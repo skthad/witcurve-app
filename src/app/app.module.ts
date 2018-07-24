@@ -3,6 +3,8 @@ import { BrowserModule } from '@angular/platform-browser';
 import { IonicApp, IonicModule, IonicErrorHandler } from 'ionic-angular';
 import { MyApp } from './app.component';
 
+import { DashboardPage } from "../pages/dashboard/dashboard";
+import { LoginPage } from "../pages/login/login";
 import { AboutPage } from '../pages/about/about';
 import { ContactPage } from '../pages/contact/contact';
 import { HomePage } from '../pages/home/home';
@@ -14,6 +16,8 @@ import { SplashScreen } from '@ionic-native/splash-screen';
 @NgModule({
   declarations: [
     MyApp,
+    DashboardPage,
+    LoginPage,
     AboutPage,
     ContactPage,
     HomePage,
@@ -26,6 +30,8 @@ import { SplashScreen } from '@ionic-native/splash-screen';
   bootstrap: [IonicApp],
   entryComponents: [
     MyApp,
+    DashboardPage,
+    LoginPage,
     AboutPage,
     ContactPage,
     HomePage,

@@ -14,3 +14,49 @@
 // To declare rules for a specific mode, create a child rule
 // for the .md, .ios, or .wp mode classes. The mode class is
 // automatically applied to the <body> element in the app.
+
+ion-app {
+  * {
+    font-family: "Roboto", "Helvetica Neue", sans-serif;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .container {
+    padding: 30px;
+  }
+
+  .margin-top-20 {
+    margin-top: 20px;
+  }
+
+  .margin-right-20 {
+    margin-right: 20px;
+  }
+
+  .margin-bottom-20 {
+    margin-bottom: 20px;
+  }
+
+  .margin-left-20 {
+    margin-left: 20px;
+  }
+
+  .margin-top-25 {
+    margin-top: 25px;
+  }
+
+  .margin-right-25 {
+    margin-right: 25px;
+  }
+
+  .margin-bottom-25 {
+    margin-bottom: 25px;
+  }
+
+  .margin-left-25 {
+    margin-left: 25px;
+  }
+}

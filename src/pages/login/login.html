@@ -1,0 +1,23 @@
+<ion-content padding>
+  <div class="container text-center">
+    <h4 class="margin-bottom-25">Chirec School Mobile App</h4>
+
+    <ion-buttons>
+      <button ion-button color="primary" outline="{{!isParent}}" (click)="changeLoginType('parent')" >Parent</button>
+      <button ion-button color="primary" outline="{{isParent}}" (click)="changeLoginType('teacher')" >Teacher</button>
+    </ion-buttons>
+
+    <ion-item *ngIf="isParent">
+      <ion-label floating>Admission ID</ion-label>
+      <ion-input type="text"></ion-input>
+    </ion-item>
+
+    <ion-item *ngIf="!isParent">
+      <ion-label floating>Employee ID</ion-label>
+      <ion-input type="text"></ion-input>
+    </ion-item>
+
+
+    <button ion-button round block color="primary" class="margin-top-20">Next >></button>
+  </div>
+</ion-content>
