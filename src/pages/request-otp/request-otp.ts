@@ -1,0 +1,156 @@
+import {Component, ViewChild} from '@angular/core';
+import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {TabsPage} from "../tabs/tabs";
+
+/**
+ * Generated class for the RequestOtpPage page.
+ *
+ * See https://ionicframework.com/docs/components/#navigation for more info on
+ * Ionic pages and navigation.
+ */
+
+@IonicPage()
+@Component({
+  selector: 'page-request-otp',
+  templateUrl: 'request-otp.html',
+})
+export class RequestOtpPage {
+  isOtpSent: Boolean = false;
+  mobileNos = [9876543210, 9087654321];
+  mobileNo;
+  timer;
+  secondsDisplay;
+  showSpinner = false;
+  user;
+  forgot;
+  error;
+  loader;
+  private otps = new Array<string>(4);
+  @ViewChild('otp1') otp1;
+  @ViewChild('otp2') otp2;
+  @ViewChild('otp3') otp3;
+  @ViewChild('otp4') otp4;
+
+  otpForm: FormGroup;
+
+  constructor(public navCtrl: NavController,
+              public navParams: NavParams,
+              public formBuilder:FormBuilder,
+              public loadingCtrl: LoadingController,) {
+    this.otpForm = this.formBuilder.group({
+      first: ['', Validators.required],
+      second: ['', Validators.required],
+      third: ['', Validators.required],
+      fourth: ['', Validators.required]
+    });
+    this.startTimer();
+    this.showSpinner = true;
+  }
+
+  ionViewDidLoad() {
+    console.log('ionViewDidLoad RequestOtpPage');
+  }
+
+  requestOTP() {
+    this.isOtpSent = true;
+  }
+
+  getLoader() {
+    return this.loadingCtrl.create({content: 'Loading, please wait..'});
+  }
+
+  verify_otp() {
+    this.navCtrl.push(TabsPage);
+  }
+
+  startTimer(): void {
+    let time =  0;
+    let seconds;
+    this.timer = setInterval(() => {
+      seconds = Math.floor(time % 60);
+
+      this.secondsDisplay = seconds < 10 ? '0' + seconds : seconds;
+
+      if (time === 30) {
+        clearInterval(this.timer);
+        this.showSpinner = false;
+        this.secondsDisplay= null;
+      } else {
+        ++time;
+      }
+    }, 1000);
+
+  }
+
+  resend_otp() {
+
+    const loader = this.getLoader();
+    loader.present();
+    if (this.forgot) {
+      this.startTimer();
+      this.showSpinner = true;
+    } else {
+      this.startTimer();
+      this.showSpinner = true;
+    }
+  }
+
+  changeInInput(event, id) {
+    this.error = null;
+    console.log(id);
+    /*if (this.otpForm.valid) {
+      console.log('valid form');
+      this.buttonClass = 'proceed-button1';
+      this.disableProceedButton = false;
+    } else {
+      this.buttonClass = 'proceed-button-inactive';
+      console.log('in-valid form');
+      this.disableProceedButton = true;
+    }*/
+
+    let value = this.otps[id - 1];
+    let earlierValue = '';
+    if (id != 1) {
+      earlierValue = this.otps[id - 1];
+    }
+
+    let prev = null;
+    let self = null;
+    let next = null;
+
+
+    if (id == 1) {
+      prev = null;
+      self = this.otp1;
+      next = this.otp2;
+    }
+    if (id == 2) {
+      prev = this.otp1;
+      self = this.otp2;
+      next = this.otp3;
+    }
+    if (id == 3) {
+      prev = this.otp2;
+      self = this.otp3;
+      next = this.otp4;
+    }
+    if (id == 4) {
+      prev = this.otp3;
+      self = this.otp4;
+      next = null;
+    }
+    if((parseInt(value) > -1) && (parseInt(value) < 10)){
+      if (next != null) {
+        next.setFocus();
+      }
+    } else if(value == ''){
+      console.log(525);
+      if (prev != null) {
+        prev.setFocus();
+      }
+    }
+
+  }
+
+}

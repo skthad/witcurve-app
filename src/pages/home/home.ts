@@ -541,13 +541,13 @@ export class HomePage {
     let pd = [];
     let index = 0;
     let date = data[0].date;
-    pd.push({date: new Date(date), diaryData: [data[0]]});
+    pd.push({date: date, diaryData: [data[0]]});
     for (let i = 1; i < data.length; i++) {
       if (date == data[i].date) {
         pd[index].diaryData.push(data[i]);
       } else {
         date = data[i].date;
-        pd.push({date: new Date(date), diaryData: [data[i]]});
+        pd.push({date: date, diaryData: [data[i]]});
         index++;
       }
     }
