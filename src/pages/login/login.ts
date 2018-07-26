@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { RequestOtpPage } from '../request-otp/request-otp';
 
 /**
  * Generated class for the LoginPage page.
@@ -30,4 +31,9 @@ export class LoginPage {
       this.isParent = false;
     }
   }
+
+  getUserInfo() {
+    this.navCtrl.push(RequestOtpPage);
+  }
+
 }

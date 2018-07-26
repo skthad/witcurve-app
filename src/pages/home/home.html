@@ -1,9 +1,31 @@
 <ion-header>
   <ion-navbar>
-    <ion-title>Home</ion-title>
+    <ion-title>Diary</ion-title>
   </ion-navbar>
 </ion-header>
 
 <ion-content padding>
-  <h2>Welcome to Witcurve!</h2>
+  <div class="sticky-wrapper text-center" *ngFor="let dd of processedData">
+    <div class="sticky"><span class="sticky-label">{{dd.date}}</span></div>
+    <ion-card *ngFor="let d of dd.diaryData">
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}{{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}{{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+      {{d.ttuDto.courseTeacherDTO.courseDTO.name}}
+    </ion-card>
+  </div>
 </ion-content>

@@ -16,8 +16,10 @@
 // automatically applied to the <body> element in the app.
 
 ion-app {
+  margin: 0;
+  background-color: #f4f4f4;
   * {
-    font-family: "Roboto", "Helvetica Neue", sans-serif;
+    font-family: Segoe, "Segoe UI", "DejaVu Sans", "Trebuchet MS", Verdana, sans-serif;
   }
 
   .text-center {

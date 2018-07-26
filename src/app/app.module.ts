@@ -8,16 +8,19 @@ import { LoginPage } from "../pages/login/login";
 import { AboutPage } from '../pages/about/about';
 import { ContactPage } from '../pages/contact/contact';
 import { HomePage } from '../pages/home/home';
+import { RequestOtpPage } from '../pages/request-otp/request-otp';
 import { TabsPage } from '../pages/tabs/tabs';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
+import {RoundProgressModule} from "angular-svg-round-progressbar";
 
 @NgModule({
   declarations: [
     MyApp,
     DashboardPage,
     LoginPage,
+    RequestOtpPage,
     AboutPage,
     ContactPage,
     HomePage,
@@ -25,6 +28,7 @@ import { SplashScreen } from '@ionic-native/splash-screen';
   ],
   imports: [
     BrowserModule,
+    RoundProgressModule,
     IonicModule.forRoot(MyApp)
   ],
   bootstrap: [IonicApp],
@@ -32,6 +36,7 @@ import { SplashScreen } from '@ionic-native/splash-screen';
     MyApp,
     DashboardPage,
     LoginPage,
+    RequestOtpPage,
     AboutPage,
     ContactPage,
     HomePage,
