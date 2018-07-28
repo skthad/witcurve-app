@@ -15,11 +15,17 @@
 // for the .md, .ios, or .wp mode classes. The mode class is
 // automatically applied to the <body> element in the app.
 
+@import "../theme/variables";
+
 ion-app {
   margin: 0;
-  background-color: #f4f4f4;
+
   * {
     font-family: Segoe, "Segoe UI", "DejaVu Sans", "Trebuchet MS", Verdana, sans-serif;
+  }
+
+  ion-content, ion-item {
+    background-color: #f4f4f4 !important;
   }
 
   .text-center {
@@ -64,5 +70,13 @@ ion-app {
 
   .padding-15 {
     padding: 15px;
+  }
+
+  .toolbar-background {
+    background-color: color($colors, primary);
+  }
+
+  .toolbar-title {
+    color: #fff;
   }
 }
