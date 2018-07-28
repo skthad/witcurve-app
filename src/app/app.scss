@@ -20,12 +20,12 @@
 ion-app {
   margin: 0;
 
-  * {
+  *:not(ion-icon) {
     font-family: Segoe, "Segoe UI", "DejaVu Sans", "Trebuchet MS", Verdana, sans-serif;
   }
 
   ion-content, ion-item {
-    background-color: #f4f4f4 !important;
+    background-color: color($colors, backg);
   }
 
   .text-center {
@@ -78,5 +78,24 @@ ion-app {
 
   .toolbar-title {
     color: #fff;
+  }
+
+  .back-button {
+    color: #ffffff;
+  }
+
+  .scroll-content {
+    padding: 0 !important;
+  }
+
+  .clear {
+    clear: both;
+  }
+
+  .flag-button1 {
+    border: 5px solid #d8ebf8;
+    background-color: #ffffff;
+    border-radius: 3px;
+    padding: 5px;
   }
 }

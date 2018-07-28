@@ -7,8 +7,23 @@
 <ion-content padding>
   <div class="sticky-wrapper text-center" *ngFor="let dd of processedData">
     <div class="sticky"><span class="sticky-label">{{dd.date}}</span></div>
-    <ion-card class="padding-15" *ngFor="let d of dd.diaryData">
+    <div class="diary-card padding-15" *ngFor="let d of dd.diaryData">
+      <div class="dc-header">
+        <span float-left text-uppercase>{{d.ttuDto.courseTeacherDTO.courseDTO.name}}</span>
+        <span float-right>{{d.ttuDto.slotDTO.startTime}}</span>
+        <div class="clear"></div>
+      </div>
+
+      <div class="dc-body">
       {{d.dailyUpdate}}
-    </ion-card>
+      </div>
+
+      <div class="card-icon-wrapper">
+        <button text-uppercase class="flag-button1" *ngIf="d.areTestsPosted">
+          Test&nbsp;
+          <ion-icon name="volume-up" ios="ios-volume-up" md="md-volume-up"></ion-icon>
+        </button>
+      </div>
+    </div>
   </div>
 </ion-content>

@@ -8,7 +8,7 @@ import { NavController } from 'ionic-angular';
 export class HomePage {
   diaryData = [
     {
-      "dailyUpdate": "Daily Update",
+      "dailyUpdate": "“The Brook” Poem has been recited, so please revise the whole poem. Also revise articles and the grammar from 3rd chapter.",
       "areTestsPosted": true,
       "areTestsShecduled": true,
       "areAssignmentsPosted": true,
@@ -27,7 +27,7 @@ export class HomePage {
           "id": 1,
           "courseDTO": {
             "id": 1,
-            "name": "Science"
+            "name": "English"
           },
           "teacherDTO": {
             "id": 1,
