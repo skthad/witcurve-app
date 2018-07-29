@@ -5,7 +5,6 @@ import { MyApp } from './app.component';
 
 import { DashboardPage } from "../pages/dashboard/dashboard";
 import { LoginPage } from "../pages/login/login";
-import { AboutPage } from '../pages/about/about';
 import { ContactPage } from '../pages/contact/contact';
 import { HomePage } from '../pages/home/home';
 import { RequestOtpPage } from '../pages/request-otp/request-otp';
@@ -14,6 +13,8 @@ import { TabsPage } from '../pages/tabs/tabs';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 import {RoundProgressModule} from "angular-svg-round-progressbar";
+import {CalenderPage} from "../pages/calender/calender";
+import { CalendarModule } from 'ionic3-calendar-en';
 
 @NgModule({
   declarations: [
@@ -21,14 +22,15 @@ import {RoundProgressModule} from "angular-svg-round-progressbar";
     DashboardPage,
     LoginPage,
     RequestOtpPage,
-    AboutPage,
     ContactPage,
     HomePage,
+    CalenderPage,
     TabsPage
   ],
   imports: [
     BrowserModule,
     RoundProgressModule,
+    CalendarModule,
     IonicModule.forRoot(MyApp)
   ],
   bootstrap: [IonicApp],
@@ -37,9 +39,9 @@ import {RoundProgressModule} from "angular-svg-round-progressbar";
     DashboardPage,
     LoginPage,
     RequestOtpPage,
-    AboutPage,
     ContactPage,
     HomePage,
+    CalenderPage,
     TabsPage
   ],
   providers: [
