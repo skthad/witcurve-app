@@ -31,7 +31,14 @@ import { CalendarModule } from 'ionic3-calendar-en';
     BrowserModule,
     RoundProgressModule,
     CalendarModule,
-    IonicModule.forRoot(MyApp)
+    IonicModule.forRoot(MyApp,{
+      menuType: 'push',
+      platforms: {
+        ios: {
+          menuType: 'overlay',
+        }
+      }
+    })
   ],
   bootstrap: [IonicApp],
   entryComponents: [
