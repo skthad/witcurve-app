@@ -1,0 +1,17 @@
+page-calender {
+  ion-calendar .calendar-row ion-col.today {
+    background-color: color($colors, light);
+  }
+
+  ion-calendar .calendar-row ion-col.select {
+    background-color: color($colors, dark);
+  }
+
+  .title-date {
+    color: color($colors, dark);
+  }
+
+  .selected-date-info .col{
+    border: 1px solid black;
+  }
+}
