@@ -14,4 +14,10 @@ page-calender {
   .selected-date-info .col{
     border: 1px solid black;
   }
+
+  .toolbar-content.toolbar-content-md {
+    ion-buttons {
+      display: inline-block;
+    }
+  }
 }
