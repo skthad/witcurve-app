@@ -18,6 +18,8 @@ import { CalendarModule } from 'ionic3-calendar-en';
 import { ProfilePage } from '../pages/profile/profile';
 import {SubjectsPage} from "../pages/subjects/subjects";
 import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
+import {NoticeBoardPage} from "../pages/notice-board/notice-board";
+import {AnalyticsPage} from "../pages/analytics/analytics";
 
 @NgModule({
   declarations: [
@@ -31,6 +33,8 @@ import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
     ProfilePage,
     SubjectsPage,
     SubjectDetailPage,
+    NoticeBoardPage,
+    AnalyticsPage,
     TabsPage
   ],
   imports: [
@@ -58,6 +62,8 @@ import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
     ProfilePage,
     SubjectsPage,
     SubjectDetailPage,
+    NoticeBoardPage,
+    AnalyticsPage,
     TabsPage
   ],
   providers: [
