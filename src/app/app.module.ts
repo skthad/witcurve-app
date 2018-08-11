@@ -15,6 +15,7 @@ import { SplashScreen } from '@ionic-native/splash-screen';
 import {RoundProgressModule} from "angular-svg-round-progressbar";
 import {CalenderPage} from "../pages/calender/calender";
 import { CalendarModule } from 'ionic3-calendar-en';
+import { ProfilePage } from '../pages/profile/profile';
 
 @NgModule({
   declarations: [
@@ -25,7 +26,8 @@ import { CalendarModule } from 'ionic3-calendar-en';
     ContactPage,
     HomePage,
     CalenderPage,
-    TabsPage
+    TabsPage,
+    ProfilePage
   ],
   imports: [
     BrowserModule,
@@ -49,7 +51,8 @@ import { CalendarModule } from 'ionic3-calendar-en';
     ContactPage,
     HomePage,
     CalenderPage,
-    TabsPage
+    TabsPage,
+    ProfilePage
   ],
   providers: [
     StatusBar,
