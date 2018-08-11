@@ -17,6 +17,7 @@ import {CalenderPage} from "../pages/calender/calender";
 import { CalendarModule } from 'ionic3-calendar-en';
 import { ProfilePage } from '../pages/profile/profile';
 import {SubjectsPage} from "../pages/subjects/subjects";
+import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import {SubjectsPage} from "../pages/subjects/subjects";
     CalenderPage,
     ProfilePage,
     SubjectsPage,
+    SubjectDetailPage,
     TabsPage
   ],
   imports: [
@@ -51,11 +53,12 @@ import {SubjectsPage} from "../pages/subjects/subjects";
     LoginPage,
     RequestOtpPage,
     ContactPage,
-    SubjectsPage,
     HomePage,
     CalenderPage,
-    TabsPage,
-    ProfilePage
+    ProfilePage,
+    SubjectsPage,
+    SubjectDetailPage,
+    TabsPage
   ],
   providers: [
     StatusBar,
