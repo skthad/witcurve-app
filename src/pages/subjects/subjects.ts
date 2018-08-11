@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {SubjectDetailPage} from "../subject-detail/subject-detail";
 
 /**
  * Generated class for the SubjectsPage page.
@@ -14,7 +15,6 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
   templateUrl: 'subjects.html',
 })
 export class SubjectsPage {
-  subjectList = ['Maths', 'Science', 'English', 'Hindi', 'Sanskrit', 'Telugu', 'Social Science'];
   subjects = [{
     name: 'Maths',
     notes: 0,
@@ -41,7 +41,7 @@ export class SubjectsPage {
   }
 
   subjectSelected(subject) {
-
+    this.navCtrl.push(SubjectDetailPage, subject);
   }
 
 }

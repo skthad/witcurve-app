@@ -36,6 +36,22 @@ ion-app {
     padding: 30px;
   }
 
+  .margin-bottom-10 {
+    margin-bottom: 10px;
+  }
+
+  .margin-top-10 {
+    margin-top: 10px;
+  }
+
+  .margin-left-10 {
+    margin-left: 10px;
+  }
+
+  .margin-right-10 {
+    margin-right: 10px;
+  }
+
   .margin-top-20 {
     margin-top: 20px;
   }
@@ -92,6 +108,10 @@ ion-app {
     clear: both;
   }
 
+  .pull-right {
+    float: right;
+  }
+
   .flag-button1 {
     border: 5px solid #d8ebf8;
     background-color: #ffffff;
@@ -114,5 +134,40 @@ ion-app {
     .student-details {
       
     }
+  }
+
+  .std-label {
+    color: color($colors, primary);
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .std-text {
+    font-size: 14px;
+  }
+
+  .card-div {
+    background-color: #ffffff !important;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 5px 10px 5px #dddddd;
+  }
+
+  .small-btn {
+    font-size: 10px;
+    padding: 5px;
+    background-color: color($colors, primary);
+    color: #ffffff;
+    margin-right: 10px;
+    border-radius: 2px;
+  }
+
+  .btn-md {
+    font-size: 12px;
+    padding: 8px;
+    background-color: color($colors, primary);
+    color: #ffffff;
+    margin-right: 10px;
+    border-radius: 2px;
   }
 }
