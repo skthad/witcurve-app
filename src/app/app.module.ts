@@ -16,6 +16,7 @@ import {RoundProgressModule} from "angular-svg-round-progressbar";
 import {CalenderPage} from "../pages/calender/calender";
 import { CalendarModule } from 'ionic3-calendar-en';
 import { ProfilePage } from '../pages/profile/profile';
+import {SubjectsPage} from "../pages/subjects/subjects";
 
 @NgModule({
   declarations: [
@@ -26,8 +27,9 @@ import { ProfilePage } from '../pages/profile/profile';
     ContactPage,
     HomePage,
     CalenderPage,
-    TabsPage,
-    ProfilePage
+    ProfilePage,
+    SubjectsPage,
+    TabsPage
   ],
   imports: [
     BrowserModule,
@@ -49,6 +51,7 @@ import { ProfilePage } from '../pages/profile/profile';
     LoginPage,
     RequestOtpPage,
     ContactPage,
+    SubjectsPage,
     HomePage,
     CalenderPage,
     TabsPage,
