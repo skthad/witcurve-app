@@ -11,6 +11,8 @@ import {DashboardPage} from "../pages/dashboard/dashboard";
 })
 export class MyApp {
   rootPage:any = DashboardPage;
+  userName:string;
+  classDetails:string;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen) {
     platform.ready().then(() => {
@@ -19,5 +21,8 @@ export class MyApp {
       statusBar.hide();
       splashScreen.hide();
     });
+
+    this.userName = 'User Middle Name';
+    this.classDetails = 'X-A'
   }
 }
