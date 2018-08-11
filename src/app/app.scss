@@ -32,6 +32,10 @@ ion-app {
     text-align: center;
   }
 
+  .text-left {
+    text-align: left;
+  }
+
   .container {
     padding: 30px;
   }
@@ -104,13 +108,24 @@ ion-app {
   }
   ion-avatar{
     .avatar-image{
-      width: 50%;
+      width: 30%;
       margin: auto;
       border-radius: 50%;
     }
   }
 
   ion-content {
+    .header-ext-wrapper {
+      background-color: darkseagreen;
+      padding: 0px 0 20px;
+      height: 40%;
+      .header-int-wrapper {        
+        background-color: indianred;
+        border-radius: 40% 15% 25% 0;
+        height: 100%;
+        padding-top: 20px;
+      }
+    }
     .student-details {
       
     }

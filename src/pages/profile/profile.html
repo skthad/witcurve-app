@@ -1,0 +1,76 @@
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Profile</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <div class="profile-wrapper">
+    <div class="avatar-wrapper">
+      <ion-avatar>
+        <img class="avatar-image" src="../../assets/imgs/logo.png">
+      </ion-avatar>
+    </div>
+    <div class="user-details">
+      <ion-list no-lines>
+        <ion-item>
+          <h3>NAME</h3>
+          <p>{{ studentName }}</p>
+        </ion-item>
+        <ion-item>
+          <h3>CLASS & SECTION</h3>
+          <p>{{ classAndSection }}</p>
+        </ion-item>
+      </ion-list>
+      <ion-list class="double-list" no-lines>
+        <ion-item>
+          <h3>DATE OF BIRTH</h3>
+          <p>{{ dateOfBirth }}</p>
+        </ion-item>
+        <ion-item>
+          <h3>ADDMISSION ID</h3>
+          <p>{{ addmissionId }}</p>
+        </ion-item>
+      </ion-list>
+      <ion-list no-lines>
+        <ion-item>
+          <span class="split-list">
+            <h3>Mobile number</h3>
+            <h3>Get SMS</h3>
+          </span>
+        </ion-item>
+        <ion-item>
+          <ion-label>{{mobileNumber_1}}</ion-label>
+          <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle>
+        </ion-item>
+        <ion-item>
+          <ion-label>{{mobileNumber_2}}</ion-label>
+          <ion-toggle [(ngModel)]="smsStatusMobile_2"></ion-toggle>
+        </ion-item>
+        <ion-item>
+          <h3>EMAIL ID</h3>
+          <p>test@test.com</p>
+        </ion-item>
+      </ion-list>
+      <ion-list no-lines>
+        <ion-item>
+          <h3>PARENT / GUARDIAN</h3>
+          <p>PARENT NAME 1</p>
+          <p>PARENT NAME 2</p>
+        </ion-item>
+        <ion-item>
+          <h3>ADDRESS</h3>
+          <p>ADDRESS LINE 1</p>
+          <p>ADDRESS LINE 2</p>
+          <p>ADDRESS LINE 3</p>
+        </ion-item>
+      </ion-list>
+
+    </div>
+  </div>
+
+
+</ion-content>
