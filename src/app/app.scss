@@ -21,7 +21,7 @@ ion-app {
   margin: 0;
 
   *:not(ion-icon) {
-    font-family: Segoe, "Segoe UI", "DejaVu Sans", "Trebuchet MS", Verdana, sans-serif;
+    font-family: roboto;
   }
 
   ion-content, ion-item {
@@ -101,5 +101,18 @@ ion-app {
 
   .color-white {
     color: white !important;
+  }
+  ion-avatar{
+    .avatar-image{
+      width: 50%;
+      margin: auto;
+      border-radius: 50%;
+    }
+  }
+
+  ion-content {
+    .student-details {
+      
+    }
   }
 }
