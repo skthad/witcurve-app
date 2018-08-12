@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 
-import { ContactPage } from '../contact/contact';
 import { HomePage } from '../home/home';
 import {CalenderPage} from "../calender/calender";
 import {SubjectsPage} from "../subjects/subjects";

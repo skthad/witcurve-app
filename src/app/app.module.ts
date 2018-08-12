@@ -5,7 +5,6 @@ import { MyApp } from './app.component';
 
 import { DashboardPage } from "../pages/dashboard/dashboard";
 import { LoginPage } from "../pages/login/login";
-import { ContactPage } from '../pages/contact/contact';
 import { HomePage } from '../pages/home/home';
 import { RequestOtpPage } from '../pages/request-otp/request-otp';
 import { TabsPage } from '../pages/tabs/tabs';
@@ -27,7 +26,6 @@ import {AnalyticsPage} from "../pages/analytics/analytics";
     DashboardPage,
     LoginPage,
     RequestOtpPage,
-    ContactPage,
     HomePage,
     CalenderPage,
     ProfilePage,
@@ -56,7 +54,6 @@ import {AnalyticsPage} from "../pages/analytics/analytics";
     DashboardPage,
     LoginPage,
     RequestOtpPage,
-    ContactPage,
     HomePage,
     CalenderPage,
     ProfilePage,
