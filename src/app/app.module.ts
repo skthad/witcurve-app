@@ -18,6 +18,8 @@ import { CalendarModule } from 'ionic3-calendar-en';
 import { ProfilePage } from '../pages/profile/profile';
 import {SubjectsPage} from "../pages/subjects/subjects";
 import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
+import { AttendancePage } from '../pages/attendance/attendance';
+import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 
 @NgModule({
   declarations: [
@@ -31,12 +33,14 @@ import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
     ProfilePage,
     SubjectsPage,
     SubjectDetailPage,
+    AttendancePage,
     TabsPage
   ],
   imports: [
     BrowserModule,
     RoundProgressModule,
     CalendarModule,
+    Ng2GoogleChartsModule,
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
       platforms: {
@@ -58,6 +62,7 @@ import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
     ProfilePage,
     SubjectsPage,
     SubjectDetailPage,
+    AttendancePage,
     TabsPage
   ],
   providers: [

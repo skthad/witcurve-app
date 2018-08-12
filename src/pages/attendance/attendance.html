@@ -1,0 +1,48 @@
+<!--
+  Generated template for the AttendancePage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Attendance</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <ion-item detail-push no-lines class="month-selector">
+    <ion-label>Month</ion-label>
+    <ion-datetime displayFormat="MMMM" placeholder="{{month}}" [(ngModel)]="myDate"></ion-datetime>
+  </ion-item>
+  <div class="card-div">
+    <div class="chart-wrapper">
+      <google-chart [data]="pieChartData"></google-chart>
+    </div>
+    <div class="summary-line">
+      <p>{{ studentName }} is present for {{ classesAttended }} out {{ workingDays }} total working days in {{ month }}</p>
+    </div>
+  </div>
+  <div>
+    <ion-item>
+      <div class="std-label">Daily Information</div>
+    </ion-item>
+    <div>
+      <div *ngFor="let day of selectedMonthData.days">
+        <div class="day-summary-wrapper">
+          <p class="date-wrapper">{{ day.date }}</p>
+          <div class="day-attendance">
+            <p [style.color]="day.attendance ? 'black' : 'red' ">
+              <span *ngIf="day.attendance">Present</span>
+              <span *ngIf="!day.attendance">Absent</span>
+            </p>
+          </div>
+          <button ion-button small class="apply-leave-btn margin-left-5" *ngIf="!day.leaveStatus&&!day.attendance">Apply Leave</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
