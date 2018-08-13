@@ -48,7 +48,10 @@ export class AttendancePage {
       ['Working Days', this.workingDays],
       ['Absent Days', this.absentDays]
     ],
-    // options: { 'title': 'Tasks' },
+    options: {
+      width: '100%',
+      'pieSliceText': 'value'
+     },
   };
   constructor(public navCtrl: NavController, public navParams: NavParams) {
   }
