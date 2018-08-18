@@ -44,7 +44,6 @@ export class DataService {
   }
 
   setCurrentStudent(studentInfo) {
-    console.log(studentInfo);
     this.studentsInfo.next(studentInfo);
     this.localStorage.store('current-student', studentInfo);
   }
