@@ -1,6 +1,43 @@
-<ion-menu [content]="content">
+<ion-menu [content]="content" type="overlay">
   <ion-content padding>
-    Hi
+    <div class="header-ext-wrapper">
+      <div class="header-int-wrapper">
+        <ion-avatar>
+          <img class="avatar-image" src="../assets/imgs/logo.png">
+        </ion-avatar>
+        <div class="student-details text-center">
+          <p>{{ userName }}</p>
+          <p>{{ classDetails }}</p>
+        </div>
+        <div class="user-buttons">
+          <ion-row justify-content-around>
+            <button ion-button color="backg" menuToggle small (click)="goToOtherPage(profilePage)"> VIEW PROFILE</button>
+            <button ion-button color="backg" menuToggle small>
+              <ion-icon name="add"> </ion-icon> ADD STUDENT</button>
+          </ion-row>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ion-list>
+        <!-- <button ion-item *ngFor="let item of items" (click)="itemSelected(item)">
+              {{ item }}
+            </button>   -->
+        <button ion-item menuToggle (click)="goToOtherPage(attendancePage)">
+          <ion-icon name="person"></ion-icon><span style="vertical-align: 5%;"> ATTENDENCE</span>
+        </button>
+        <button ion-item>
+          <ion-icon name="paper"></ion-icon> LEAVE LETTER
+        </button>
+        <button ion-item>
+          <ion-icon name="mail"></ion-icon> INBOX
+        </button>
+        <button ion-item>
+          <ion-icon name="bus"></ion-icon> BUS TRACKING
+        </button>
+      </ion-list>
+    </div>
+
   </ion-content>
 </ion-menu>
 

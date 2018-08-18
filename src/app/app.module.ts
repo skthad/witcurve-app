@@ -5,7 +5,6 @@ import { MyApp } from './app.component';
 
 import { DashboardPage } from "../pages/dashboard/dashboard";
 import { LoginPage } from "../pages/login/login";
-import { ContactPage } from '../pages/contact/contact';
 import { HomePage } from '../pages/home/home';
 import { RequestOtpPage } from '../pages/request-otp/request-otp';
 import { TabsPage } from '../pages/tabs/tabs';
@@ -15,6 +14,13 @@ import { SplashScreen } from '@ionic-native/splash-screen';
 import {RoundProgressModule} from "angular-svg-round-progressbar";
 import {CalenderPage} from "../pages/calender/calender";
 import { CalendarModule } from 'ionic3-calendar-en';
+import { ProfilePage } from '../pages/profile/profile';
+import {SubjectsPage} from "../pages/subjects/subjects";
+import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
+import { AttendancePage } from '../pages/attendance/attendance';
+import { Ng2GoogleChartsModule } from 'ng2-google-charts';
+import {NoticeBoardPage} from "../pages/notice-board/notice-board";
+import {AnalyticsPage} from "../pages/analytics/analytics";
 
 @NgModule({
   declarations: [
@@ -22,15 +28,21 @@ import { CalendarModule } from 'ionic3-calendar-en';
     DashboardPage,
     LoginPage,
     RequestOtpPage,
-    ContactPage,
     HomePage,
     CalenderPage,
+    ProfilePage,
+    SubjectsPage,
+    SubjectDetailPage,
+    AttendancePage,
+    NoticeBoardPage,
+    AnalyticsPage,
     TabsPage
   ],
   imports: [
     BrowserModule,
     RoundProgressModule,
     CalendarModule,
+    Ng2GoogleChartsModule,
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
       platforms: {
@@ -46,9 +58,14 @@ import { CalendarModule } from 'ionic3-calendar-en';
     DashboardPage,
     LoginPage,
     RequestOtpPage,
-    ContactPage,
     HomePage,
     CalenderPage,
+    ProfilePage,
+    SubjectsPage,
+    SubjectDetailPage,
+    AttendancePage,
+    NoticeBoardPage,
+    AnalyticsPage,
     TabsPage
   ],
   providers: [

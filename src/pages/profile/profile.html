@@ -1,0 +1,87 @@
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Profile</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <div class="profile-wrapper">
+    <div class="avatar-wrapper">
+      <ion-avatar>
+        <img class="avatar-image" src="../../assets/imgs/logo.png">
+      </ion-avatar>
+    </div>
+    <div class="user-details">
+      <ion-list no-lines>
+        <ion-item>
+          <div class="std-label">NAME</div>
+          <div class="std-text margin-bottom-10">
+            {{ studentName }}
+          </div>
+        </ion-item>
+        <ion-item>
+            <div class="std-label">CLASS & SECTION</div>
+            <div class="std-text margin-bottom-10">
+                {{ classAndSection }}
+            </div>
+        </ion-item>
+      </ion-list>
+      <ion-list class="double-list" no-lines>
+        <ion-item>
+            <div class="std-label">DATE OF BIRTH</div>
+            <div class="std-text margin-bottom-10">
+                {{ dateOfBirth }}
+            </div>
+        </ion-item>
+        <ion-item>
+            <div class="std-label">ADDMISSION ID</div>
+            <div class="std-text margin-bottom-10">
+                {{ addmissionId }}
+            </div>
+        </ion-item>
+      </ion-list>
+      <ion-list no-lines>
+        <ion-item>
+          <span class="split-list">
+              <div class="std-label">Mobile number</div>
+              <div class="std-label">Get SMS</div>
+          </span>
+        </ion-item>
+        <ion-item>
+          <ion-label>{{mobileNumber_1}}</ion-label>
+          <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle>
+        </ion-item>
+        <ion-item>
+          <ion-label>{{mobileNumber_2}}</ion-label>
+          <ion-toggle [(ngModel)]="smsStatusMobile_2"></ion-toggle>
+        </ion-item>
+        <ion-item>
+            <div class="std-label">EMAIL ID</div>
+            <div class="std-text margin-bottom-10">
+                test@test.com
+            </div>
+        </ion-item>
+      </ion-list>
+      <ion-list no-lines>
+        <ion-item>
+            <div class="std-label">PARENT / GUARDIAN</div>
+            <div class="std-text margin-bottom-10">
+                <p>PARENT NAME 1</p>
+                <p>PARENT NAME 2</p>
+            </div>
+        </ion-item>
+        <ion-item>
+            <div class="std-label">ADDRESS</div>
+            <div class="std-text margin-bottom-10">
+                <p>ADDRESS LINE 1</p>
+                <p>ADDRESS LINE 2</p>
+                <p>ADDRESS LINE 3</p>
+            </div>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>

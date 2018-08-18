@@ -1,0 +1,16 @@
+page-profile {
+    .user-details{
+        ion-list {
+            ion-item {
+                padding-top: 5px;
+            }
+        }
+    }
+    .double-list{
+        display: flex;
+    }
+    .split-list {
+        display: flex;
+        justify-content: space-between;
+    }
+}

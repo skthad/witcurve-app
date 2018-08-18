@@ -1,0 +1,13 @@
+page-attendance {
+    .chart-wrapper {
+        margin: -15px;
+    }
+    .day-summary-wrapper{
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        .date-wrapper{
+            width: 50%;
+        }
+    }
+}
