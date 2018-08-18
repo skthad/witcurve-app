@@ -14,4 +14,28 @@
 
 <ion-content padding>
 
+  <div class="card-div" *ngFor="let nd of noticeData" (click)="showCompleteNotice(nd)">
+    <!--<div class="item row">-->
+      <!--<div class="col-4">-->
+        <!---->
+      <!--</div>-->
+    <!--</div>
+    -->
+    <ion-grid>
+      <ion-row>
+        <ion-col col-4>
+          <ion-avatar>
+            <img class="avatar-image" src="../assets/imgs/logo.png">
+          </ion-avatar>
+        </ion-col>
+        <ion-col>
+          <div class="std-label ellipsis">{{nd.title}}</div>
+          <div class="std-text ellipsis margin-bottom-10">
+            {{nd.desc}}
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
 </ion-content>

@@ -22,6 +22,7 @@ ion-app {
 
   *:not(ion-icon) {
     font-family: roboto;
+    line-height: 1.5;
   }
 
   ion-content, ion-item {
@@ -91,7 +92,7 @@ ion-app {
   .padding-0 {
     padding: 0;
   }
-  
+
   .padding-15 {
     padding: 15px;
   }
@@ -143,7 +144,7 @@ ion-app {
       background-color: darkseagreen;
       padding: 0px 0 20px;
       height: 40%;
-      .header-int-wrapper {        
+      .header-int-wrapper {
         background-color: indianred;
         border-radius: 40% 15% 25% 0;
         height: 100%;
@@ -151,7 +152,7 @@ ion-app {
       }
     }
     .student-details {
-      
+
     }
   }
 
@@ -188,5 +189,38 @@ ion-app {
     color: #ffffff;
     margin-right: 10px;
     border-radius: 2px;
+  }
+
+  /***For adding ellipsis***/
+  .ellipsis {
+    overflow: hidden;
+    /***provide custom height based on your requirement***/
+    height: 20px;
+  }
+  .ellipsis:before {
+    content: "";
+    float: left;
+    width: 5px;
+    height: 200px;
+  }
+  .ellipsis > *:first-child {
+    float: right;
+    width: 100%;
+    margin-left: -5px;
+  }
+  .ellipsis:after {
+    content: "\02026";
+    box-sizing: content-box;
+    -webkit-box-sizing: content-box;
+    -moz-box-sizing: content-box;
+    float: right;
+    position: relative;
+    top: -25px;
+    left: 100%;
+    width: 3em;
+    margin-left: -3em;
+    padding-right: 5px;
+    text-align: right;
+    background-size: 100% 100%;/* 512x1 image,gradient for IE9. Transparent at 0% -> white at 50% -> white at 100%.*/
   }
 }
