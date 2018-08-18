@@ -21,6 +21,8 @@ import { AttendancePage } from '../pages/attendance/attendance';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import {NoticeBoardPage} from "../pages/notice-board/notice-board";
 import {AnalyticsPage} from "../pages/analytics/analytics";
+import {Ng2Webstorage} from 'ngx-webstorage';
+import {DataService} from "../srvices/data.service";
 
 @NgModule({
   declarations: [
@@ -43,6 +45,7 @@ import {AnalyticsPage} from "../pages/analytics/analytics";
     RoundProgressModule,
     CalendarModule,
     Ng2GoogleChartsModule,
+    Ng2Webstorage,
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
       platforms: {
@@ -71,6 +74,7 @@ import {AnalyticsPage} from "../pages/analytics/analytics";
   providers: [
     StatusBar,
     SplashScreen,
+    DataService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })
