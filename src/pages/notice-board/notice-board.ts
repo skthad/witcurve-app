@@ -14,12 +14,28 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
   templateUrl: 'notice-board.html',
 })
 export class NoticeBoardPage {
+  noticeData = [
+    {
+      title: 'Please dont let students to bring valuables - Principal 1',
+      desc: 'School principal Mr.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
+    },{
+      title: 'Please dont let students to bring valuables - Principal 2',
+      desc: 'School principal Mr.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
+    },{
+      title: 'Please dont let students to bring valuables - Principal 3',
+      desc: 'School principal Mr.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
+    },
+  ];
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
+  }
+
+  showCompleteNotice(notice: any) {
+    console.log("On click of notice");
   }
 
 }
