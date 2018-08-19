@@ -4,6 +4,15 @@ page-notice-board {
   }
 
   .avatar-image {
-    width: 95% !important;
+    width: 95%;
+    margin-top: 15px;
+  }
+
+  .posted-label {
+    text-align: right;
+    margin: 2px;
+    margin-right: 12px;
+    font-size: 12px;
+    color: gray;
   }
 }

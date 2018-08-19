@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -18,12 +19,18 @@ export class NoticeBoardPage {
     {
       title: 'Please dont let students to bring valuables - Principal 1',
       desc: 'School principal Mr.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
+      postedBy: 'Teacher',
+      imgUrl: '../assets/imgs/logo.png',
     },{
       title: 'Please dont let students to bring valuables - Principal 2',
       desc: 'School principal Mr.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
+      postedBy: 'Admin',
+      imgUrl: null,
     },{
       title: 'Please dont let students to bring valuables - Principal 3',
       desc: 'School principal Mr.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
+      postedBy: 'Teacher',
+      imgUrl: '',
     },
   ];
 
@@ -34,8 +41,10 @@ export class NoticeBoardPage {
     console.log('ionViewDidLoad NoticeBoardPage');
   }
 
+
   showCompleteNotice(notice: any) {
-    console.log("On click of notice");
+    this.navCtrl.push(NoticeBoardDetailsPage);
+    console.log("On click of noticeDetails");
   }
 
 }
