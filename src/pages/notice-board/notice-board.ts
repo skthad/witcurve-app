@@ -43,7 +43,7 @@ export class NoticeBoardPage {
 
 
   showCompleteNotice(notice: any) {
-    this.navCtrl.push(NoticeBoardDetailsPage);
+    this.navCtrl.push(NoticeBoardDetailsPage, {noticeDetails: notice});
     console.log("On click of noticeDetails");
   }
 
