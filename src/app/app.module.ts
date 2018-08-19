@@ -24,6 +24,8 @@ import {AnalyticsPage} from "../pages/analytics/analytics";
 import { TeachersHomepagePage } from '../pages/teachers-homepage/teachers-homepage';
 import { TeachersNoteModalPage } from '../pages/teachers-note-modal/teachers-note-modal';
 import { TeachersAnnouncementPage } from '../pages/teachers-announcement/teachers-announcement';
+import {Ng2Webstorage} from 'ngx-webstorage';
+import {DataService} from "../srvices/data.service";
 
 @NgModule({
   declarations: [
@@ -49,6 +51,7 @@ import { TeachersAnnouncementPage } from '../pages/teachers-announcement/teacher
     RoundProgressModule,
     CalendarModule,
     Ng2GoogleChartsModule,
+    Ng2Webstorage,
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
       platforms: {
@@ -80,6 +83,7 @@ import { TeachersAnnouncementPage } from '../pages/teachers-announcement/teacher
   providers: [
     StatusBar,
     SplashScreen,
+    DataService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })
