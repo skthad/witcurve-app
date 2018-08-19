@@ -21,6 +21,9 @@ import { AttendancePage } from '../pages/attendance/attendance';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import {NoticeBoardPage} from "../pages/notice-board/notice-board";
 import {AnalyticsPage} from "../pages/analytics/analytics";
+import { TeachersHomepagePage } from '../pages/teachers-homepage/teachers-homepage';
+import { TeachersNoteModalPage } from '../pages/teachers-note-modal/teachers-note-modal';
+import { TeachersAnnouncementPage } from '../pages/teachers-announcement/teachers-announcement';
 import {Ng2Webstorage} from 'ngx-webstorage';
 import {DataService} from "../srvices/data.service";
 
@@ -38,6 +41,9 @@ import {DataService} from "../srvices/data.service";
     AttendancePage,
     NoticeBoardPage,
     AnalyticsPage,
+    TeachersHomepagePage,
+    TeachersNoteModalPage,
+    TeachersAnnouncementPage,
     TabsPage
   ],
   imports: [
@@ -69,6 +75,9 @@ import {DataService} from "../srvices/data.service";
     AttendancePage,
     NoticeBoardPage,
     AnalyticsPage,
+    TeachersHomepagePage,
+    TeachersNoteModalPage,
+    TeachersAnnouncementPage,
     TabsPage
   ],
   providers: [

@@ -7,6 +7,7 @@ import { TabsPage } from '../pages/tabs/tabs';
 import {DashboardPage} from "../pages/dashboard/dashboard";
 import { ProfilePage } from '../pages/profile/profile';
 import { AttendancePage } from '../pages/attendance/attendance';
+import { TeachersHomepagePage } from '../pages/teachers-homepage/teachers-homepage';
 
 @Component({
   templateUrl: 'app.html'

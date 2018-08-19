@@ -1,0 +1,22 @@
+page-leaveletter {
+    .write_letter_button {
+        button {
+            max-width: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+    .submitted-letters {
+        ion-item {
+            ion-item{
+                vertical-align: -5%;
+            }
+            .acknowledged {
+                ion-icon {
+                    color: green;
+                }
+            }
+        }
+    }
+    
+}
