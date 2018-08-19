@@ -36,8 +36,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 1,
-          "startTime": "09:30",
-          "endTime": "10:30",
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
           "standardId": 1,
           "order": 1
         },
@@ -73,8 +73,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 2,
-          "startTime": "10:30",
-          "endTime": "11:30",
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
           "standardId": 1,
           "order": 2
         },
@@ -110,8 +110,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 3,
-          "startTime": "09:30",
-          "endTime": "10:30",
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
           "standardId": 1,
           "order": 1
         },
@@ -148,8 +148,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 4,
-          "startTime": "10:30",
-          "endTime": "11:30",
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
           "standardId": 1,
           "order": 2
         },
@@ -185,8 +185,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 5,
-          "startTime": "09:30",
-          "endTime": "10:30",
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
           "standardId": 1,
           "order": 1
         },
@@ -222,8 +222,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 6,
-          "startTime": "10:30",
-          "endTime": "11:30",
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
           "standardId": 1,
           "order": 2
         },
@@ -259,8 +259,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 7,
-          "startTime": "09:30",
-          "endTime": "10:30",
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
           "standardId": 1,
           "order": 1
         },
@@ -296,8 +296,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 8,
-          "startTime": "10:30",
-          "endTime": "11:30",
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
           "standardId": 1,
           "order": 2
         },
@@ -333,8 +333,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 9,
-          "startTime": "09:30",
-          "endTime": "10:30",
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
           "standardId": 1,
           "order": 1
         },
@@ -370,8 +370,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 10,
-          "startTime": "10:30",
-          "endTime": "11:30",
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
           "standardId": 1,
           "order": 2
         },
@@ -407,8 +407,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 11,
-          "startTime": "09:30",
-          "endTime": "10:30",
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
           "standardId": 1,
           "order": 1
         },
@@ -444,8 +444,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 12,
-          "startTime": "10:30",
-          "endTime": "11:30",
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
           "standardId": 1,
           "order": 2
         },
@@ -481,8 +481,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 13,
-          "startTime": "09:30",
-          "endTime": "10:30",
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
           "standardId": 1,
           "order": 1
         },
@@ -518,8 +518,8 @@ export class HomePage {
         },
         "slotDTO": {
           "id": 14,
-          "startTime": "10:30",
-          "endTime": "11:30",
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
           "standardId": 1,
           "order": 2
         },
