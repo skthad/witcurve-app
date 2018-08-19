@@ -14,7 +14,6 @@ export class NoticeBoardDetailsPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardDetailsPage');
-    console.log(this.navParams);
-    // this.noticeDetails = this.navParams.data;
+    this.noticeDetails = this.navParams.data.noticeDetails;
   }
 }
