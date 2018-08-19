@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { RequestOtpPage } from '../request-otp/request-otp';
+import { TeachersHomepagePage } from '../teachers-homepage/teachers-homepage';
 
 /**
  * Generated class for the LoginPage page.
@@ -29,11 +30,17 @@ export class LoginPage {
       this.isParent = true;
     } else {
       this.isParent = false;
+      this.tempFunction(); // resolve this function
     }
   }
 
   getUserInfo() {
     this.navCtrl.push(RequestOtpPage);
+  }
+
+  tempFunction() {
+    this.navCtrl.push(TeachersHomepagePage);
+    console.log('redirecting to teacher dairy page, please resolve this flow');
   }
 
 }

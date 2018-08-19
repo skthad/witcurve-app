@@ -1,0 +1,54 @@
+<!--
+  Generated template for the TeachersAnnouncementPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-buttons start>
+      <button ion-button color="backg" (click)="close()"> Close </button>
+    </ion-buttons>
+    <ion-title> Announcement </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <ion-list-header class="text-center">
+    <p>{{today | date:'fullDate'}}</p>
+  </ion-list-header>
+
+  <ion-card>
+    <ion-card-header>
+      <span>
+        {{ sectionId }}
+      </span>
+      <span class="time-wrapper pull-right">
+        {{ sectionTime }}
+      </span>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label>
+          <ion-icon name="megaphone"> </ion-icon> Announcement</ion-label>
+        <ion-select [(ngModel)]="announcementType">
+          <ion-option selected="true" value="Test">TEST</ion-option>
+          <ion-option value="HomeWork">HOME WORK</ion-option>
+          <ion-option value="Note">NOTE</ion-option>
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+  <div class="announcement-wrapper">
+      <ion-item>
+          <ion-label stacked> {{ announcementType }} Message</ion-label>
+          <ion-textarea maxlength="200" class="announcement-textarea" [(ngModel)]="announcementContent"></ion-textarea>
+        </ion-item>
+  </div>
+  <div class="announce-button text-center margin-top-10">
+      <button ion-button>Announce</button>
+  </div>
+</ion-content>

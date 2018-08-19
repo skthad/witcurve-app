@@ -21,6 +21,9 @@ import { AttendancePage } from '../pages/attendance/attendance';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import {NoticeBoardPage} from "../pages/notice-board/notice-board";
 import {AnalyticsPage} from "../pages/analytics/analytics";
+import { TeachersHomepagePage } from '../pages/teachers-homepage/teachers-homepage';
+import { TeachersNoteModalPage } from '../pages/teachers-note-modal/teachers-note-modal';
+import { TeachersAnnouncementPage } from '../pages/teachers-announcement/teachers-announcement';
 
 @NgModule({
   declarations: [
@@ -36,6 +39,9 @@ import {AnalyticsPage} from "../pages/analytics/analytics";
     AttendancePage,
     NoticeBoardPage,
     AnalyticsPage,
+    TeachersHomepagePage,
+    TeachersNoteModalPage,
+    TeachersAnnouncementPage,
     TabsPage
   ],
   imports: [
@@ -66,6 +72,9 @@ import {AnalyticsPage} from "../pages/analytics/analytics";
     AttendancePage,
     NoticeBoardPage,
     AnalyticsPage,
+    TeachersHomepagePage,
+    TeachersNoteModalPage,
+    TeachersAnnouncementPage,
     TabsPage
   ],
   providers: [

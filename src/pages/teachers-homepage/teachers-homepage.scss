@@ -1,0 +1,29 @@
+page-teachers-homepage {
+    .time-wrapper {
+        color: red;
+        float: right;
+    }
+    .class-broadcast-wrapper {
+        ion-card{
+            ion-card-content {
+                .diary-note {
+                    button {
+                        height: 34px;
+                        ion-icon{
+                            padding-right: 10px;
+                        }
+                    }
+                }
+            }
+            .announcement-wrapper{
+                button {
+                    margin-bottom: 5px;
+                    ion-icon{
+                        padding-right: 5px;
+                    }
+                }
+            }
+        }
+    }
+    
+}

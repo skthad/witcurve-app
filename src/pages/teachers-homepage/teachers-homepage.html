@@ -1,0 +1,41 @@
+<!--
+  Generated template for the TeachersHomepagePage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Diary</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <ion-list-header class="text-center">
+    <p>{{today | date:'fullDate'}}</p>
+  </ion-list-header>
+  <div class="class-broadcast-wrapper" *ngFor="let section of teacherSections ">
+    <ion-card>
+      <ion-card-header>
+           <span>
+             {{ section.sectionId }}
+           </span>
+           <span class="time-wrapper">
+              {{ section.sectionTime }}
+            </span>
+      </ion-card-header>
+      <ion-card-content>
+          {{ section.dairy_content }}
+          <div class="diary-note text-center" *ngIf="section.dairy_content == ''">
+            <button ion-button outline (click)="openDiaryModal(section.sectionId, section.sectionTime)"> <ion-icon name="add-circle"> </ion-icon> Diary Note</button>
+          </div>
+      </ion-card-content>
+      <div class="announcement-wrapper text-center">
+          <button small ion-button outline (click)="openAnnouncementModal(section.sectionId, section.sectionTime)"> <ion-icon name="megaphone"> </ion-icon> Announcement</button>
+      </div>
+    </ion-card>
+  </div>
+</ion-content>
