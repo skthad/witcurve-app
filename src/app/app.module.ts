@@ -20,6 +20,7 @@ import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
 import { AttendancePage } from '../pages/attendance/attendance';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import {NoticeBoardPage} from "../pages/notice-board/notice-board";
+import {NoticeBoardDetailsPage} from "../pages/notice-board-details/notice-board-details";
 import {AnalyticsPage} from "../pages/analytics/analytics";
 import { TeachersHomepagePage } from '../pages/teachers-homepage/teachers-homepage';
 import { TeachersNoteModalPage } from '../pages/teachers-note-modal/teachers-note-modal';
@@ -44,7 +45,8 @@ import {DataService} from "../srvices/data.service";
     TeachersHomepagePage,
     TeachersNoteModalPage,
     TeachersAnnouncementPage,
-    TabsPage
+    TabsPage,
+    NoticeBoardDetailsPage
   ],
   imports: [
     BrowserModule,
@@ -78,7 +80,8 @@ import {DataService} from "../srvices/data.service";
     TeachersHomepagePage,
     TeachersNoteModalPage,
     TeachersAnnouncementPage,
-    TabsPage
+    TabsPage,
+    NoticeBoardDetailsPage
   ],
   providers: [
     StatusBar,
