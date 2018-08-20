@@ -1,23 +1,31 @@
 <ion-content padding>
-  <div class="container text-center">
-    <h4 class="margin-bottom-25">Chirec School Mobile App</h4>
+  <div class="container img-container">
+    <img class="avatar-image" src="../assets/imgs/chirec-logo.png">
+  </div>
+  <div class="container text-center margin-top-75">
+    <!--<ion-buttons>-->
+      <!--<button ion-button color="primary" outline="{{!isParent}}" (click)="changeLoginType('parent')" >Parent</button>-->
+      <!--<button ion-button color="primary" outline="{{isParent}}" (click)="changeLoginType('teacher')" >Teacher</button>-->
+    <!--</ion-buttons>-->
 
-    <ion-buttons>
-      <button ion-button color="primary" outline="{{!isParent}}" (click)="changeLoginType('parent')" >Parent</button>
-      <button ion-button color="primary" outline="{{isParent}}" (click)="changeLoginType('teacher')" >Teacher</button>
-    </ion-buttons>
+    <ion-list>
+      <ion-item *ngIf="isParent">
+        <ion-icon name="person" item-left></ion-icon>
+        <ion-input type="text" placeholder="Admission ID"></ion-input>
+      </ion-item>
 
-    <ion-item *ngIf="isParent">
-      <ion-label floating>Admission ID</ion-label>
-      <ion-input type="text"></ion-input>
-    </ion-item>
+      <ion-item class="checkbox-item">
+        <ion-label>Information about terms & conditions</ion-label>
+        <ion-checkbox color="dark" checked="true"></ion-checkbox>
+      </ion-item>
+    </ion-list>
 
-    <ion-item *ngIf="!isParent">
-      <ion-label floating>Employee ID</ion-label>
-      <ion-input type="text"></ion-input>
-    </ion-item>
+    <!--<ion-item *ngIf="!isParent">-->
+      <!--<ion-label floating>Employee ID</ion-label>-->
+      <!--<ion-input type="text"></ion-input>-->
+    <!--</ion-item>-->
 
 
-    <button ion-button round block color="primary" class="margin-top-20" (click)="getUserInfo()">Next >></button>
+    <button ion-button round block color="primary" class="margin-top-20 login-btn" (click)="getUserInfo()">Login</button>
   </div>
 </ion-content>

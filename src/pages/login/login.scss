@@ -1,3 +1,51 @@
 page-login {
 
+  ion-content.content {
+    background-color: #0A6A84;
+  }
+
+  .img-container {
+    background-color: #fff;
+    border-bottom-left-radius: 165px;
+    border-bottom-right-radius: 100px;
+  }
+
+  .item-input {
+    border-bottom: 0 !important;
+    border-radius: 64px;
+    padding: 0 2.6rem;
+    border: 1px solid #fff;
+  }
+
+  .checkbox-item {
+    height: 20px;
+    background-color: inherit;
+    width: 90%;
+    margin: 20px auto 40px;
+    color: #fff;
+
+    ion-checkbox {
+      margin: 9px 10px 9px 4px !important;
+
+      .checkbox-icon {
+        border-color: #fff;
+      }
+
+      .checkbox-checked {
+        border-color: #fff;
+        background-color: #fff;
+
+        .checkbox-inner {
+          border-color: #0A6A84;
+        }
+      }
+    }
+  }
+
+  .login-btn {
+    background-color: #fff;
+    color: #0A6A84;
+    width: 90%;
+    margin: auto;
+  }
 }
