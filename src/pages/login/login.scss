@@ -28,6 +28,18 @@ page-login {
   .text-container {
     flex-grow: 1;
     position: relative;
+    padding: 0;
+    background-color: #fff;
+    display: flex;
+  }
+
+  .inner-container {
+    padding: 30px;
+    padding-top: 20%;
+    background-color: #0A6A84;
+    width: 100%;
+    //border-bottom-left-radius: 50px;
+    //border-bottom-right-radius: 50px;
   }
 
   .item-input {
