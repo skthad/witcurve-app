@@ -8,6 +8,7 @@ import {DashboardPage} from "../pages/dashboard/dashboard";
 import { ProfilePage } from '../pages/profile/profile';
 import { AttendancePage } from '../pages/attendance/attendance';
 import { TeachersHomepagePage } from '../pages/teachers-homepage/teachers-homepage';
+import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 
 @Component({
   templateUrl: 'app.html'
@@ -18,6 +19,7 @@ export class MyApp {
   classDetails:string;
   profilePage:any = ProfilePage;
   attendancePage:any = AttendancePage;
+  leaveletterPage: any = LeaveletterPage;
   @ViewChild('content') nav;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen) {
