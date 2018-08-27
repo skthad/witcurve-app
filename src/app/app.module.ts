@@ -28,6 +28,7 @@ import {Ng2Webstorage} from 'ngx-webstorage';
 import {DataService} from "../srvices/data.service";
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 import { ApplyleavePage } from '../pages/applyleave/applyleave';
+import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
 
 @NgModule({
   declarations: [
@@ -48,6 +49,7 @@ import { ApplyleavePage } from '../pages/applyleave/applyleave';
     TeachersAnnouncementPage,
     LeaveletterPage,
     ApplyleavePage,
+    LeaveSubmitPage,
     TabsPage
   ],
   imports: [
@@ -84,6 +86,7 @@ import { ApplyleavePage } from '../pages/applyleave/applyleave';
     TeachersAnnouncementPage,
     LeaveletterPage,
     ApplyleavePage,
+    LeaveSubmitPage,
     TabsPage
   ],
   providers: [

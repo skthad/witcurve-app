@@ -1,0 +1,21 @@
+page-leave-submit {
+    .control-btns {
+        display: flex;
+        button {
+            flex: 1;
+        }
+    }
+    .letter-body {
+        padding: 0 10px;
+    }
+    .reason-textarea {
+        textarea {
+            height: 100px;
+        }
+        height: 100px;
+        margin-top: 40px;
+    }
+    .signedBy {
+        margin-top: 25px;
+    }
+}
