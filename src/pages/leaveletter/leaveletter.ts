@@ -1,5 +1,7 @@
+
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { ApplyleavePage } from '../applyleave/applyleave';
 
 /**
  * Generated class for the LeaveletterPage page.
@@ -24,6 +26,7 @@ export class LeaveletterPage {
       'acknowledged': false
     }
   ];
+  applyleavePage:any = ApplyleavePage;
   constructor(public navCtrl: NavController, public navParams: NavParams) {
   }
 
@@ -31,4 +34,7 @@ export class LeaveletterPage {
     console.log('ionViewDidLoad LeaveletterPage');
   }
 
+  goToOtherPage(otherPage) {
+    this.navCtrl.push(otherPage);
+  }
 }

@@ -1,0 +1,12 @@
+page-applyleave {
+    .leave-heading {
+        padding: 0 10px;
+        color: #0a6a84;
+    }
+    .control-btns {
+        display: flex;
+        button {
+            flex: 1;
+        }
+    }
+}

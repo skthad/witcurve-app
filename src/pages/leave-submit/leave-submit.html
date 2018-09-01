@@ -1,0 +1,73 @@
+<!--
+  Generated template for the LeaveSubmitPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Leave Letter</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <ion-item-group>
+    <ion-item>
+      <ion-label>Reason</ion-label>
+      <ion-select [(ngModel)]="leaveReason">
+        <ion-option value="Health Related">Health Related</ion-option>
+        <ion-option value="Family Outing">Family Outing</ion-option>
+        <ion-option value="Festival Celebration">Festival Celebration</ion-option>
+        <ion-option value="otherReason">Other (write your own reason)</ion-option>
+      </ion-select>
+    </ion-item>
+    <div class="letter-body">
+      <p>
+        Dear Class teacher,
+      </p>
+      <br>
+      <div>
+        I want to bring to your notice that "{{studentName}}" will be missing school on "21 July", "22 July", "23 July" because of
+        "{{leaveReason}}".
+      </div>
+    </div>
+    <ion-item *ngIf="leaveReason == 'otherReason'">
+      <ion-textarea maxlength="200" class="reason-textarea" [(ngModel)]="otherReason" placeholder="Enter a description"></ion-textarea>
+    </ion-item>
+  </ion-item-group>
+
+  <ion-list class="signedBy" radio-group [(ngModel)]="signedBy">
+
+    <ion-list-header>
+      Thanking You,
+    </ion-list-header>
+
+    <ion-item>
+      <ion-label>Parent 1</ion-label>
+      <ion-radio value="parent1"></ion-radio>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Parent 2</ion-label>
+      <ion-radio value="parent2"></ion-radio>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Gaurdian 1</ion-label>
+      <ion-radio value="gaurdian1"></ion-radio>
+    </ion-item>
+
+  </ion-list>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="control-btns">
+      <button ion-button navPop>Back</button>
+      <button ion-button (click)="submit()">Submit</button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

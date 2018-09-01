@@ -27,6 +27,9 @@ import { TeachersNoteModalPage } from '../pages/teachers-note-modal/teachers-not
 import { TeachersAnnouncementPage } from '../pages/teachers-announcement/teachers-announcement';
 import {Ng2Webstorage} from 'ngx-webstorage';
 import {DataService} from "../srvices/data.service";
+import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
+import { ApplyleavePage } from '../pages/applyleave/applyleave';
+import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
 
 @NgModule({
   declarations: [
@@ -45,6 +48,9 @@ import {DataService} from "../srvices/data.service";
     TeachersHomepagePage,
     TeachersNoteModalPage,
     TeachersAnnouncementPage,
+    LeaveletterPage,
+    ApplyleavePage,
+    LeaveSubmitPage,
     TabsPage,
     NoticeBoardDetailsPage
   ],
@@ -80,6 +86,9 @@ import {DataService} from "../srvices/data.service";
     TeachersHomepagePage,
     TeachersNoteModalPage,
     TeachersAnnouncementPage,
+    LeaveletterPage,
+    ApplyleavePage,
+    LeaveSubmitPage,
     TabsPage,
     NoticeBoardDetailsPage
   ],
