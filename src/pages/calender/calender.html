@@ -2,7 +2,7 @@
   <ion-navbar>
       <ion-buttons left>
           <button ion-button icon-only menuToggle>
-            <ion-icon name="menu" class="color-white"></ion-icon>
+            <ion-icon name="menu" class="color-primary"></ion-icon>
           </button>
         </ion-buttons>
     <ion-title>
@@ -13,6 +13,10 @@
 
 
 <ion-content padding>
+  <div class="background">
+    <div class="backopacity"></div>
+  </div>
+  <div class="content-wrapper">
   <ion-calendar #calendar (onDaySelect)="onDaySelect($event)"></ion-calendar>
 
   <div class="content margin-top-20">
@@ -38,4 +42,5 @@
       <div class="col">col 5</div>
     </div>
   </div>-->
+  </div>
 </ion-content>

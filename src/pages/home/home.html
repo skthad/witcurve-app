@@ -2,7 +2,7 @@
   <ion-navbar>
       <ion-buttons left>
           <button ion-button icon-only menuToggle>
-            <ion-icon name="menu" class="color-white"></ion-icon>
+            <ion-icon name="menu" class="color-primary"></ion-icon>
           </button>
       </ion-buttons>
     <ion-title align-title="left" class="text-left">
@@ -12,6 +12,10 @@
 </ion-header>
 
 <ion-content padding>
+  <div class="background">
+    <div class="backopacity"></div>
+  </div>
+  <div class="content-wrapper">
   <div class="sticky-wrapper text-center" *ngFor="let dd of processedData">
     <div class="sticky"><span class="sticky-label">{{dd.date}}</span></div>
     <div class="diary-card padding-15" *ngFor="let d of dd.diaryData">
@@ -24,13 +28,7 @@
       <div class="dc-body">
       {{d.dailyUpdate}}
       </div>
-
-      <!--<div class="card-icon-wrapper">-->
-        <!--<button text-uppercase class="flag-button1" *ngIf="d.areTestsPosted">-->
-          <!--Test&nbsp;-->
-          <!--<ion-icon name="volume-up" ios="ios-volume-up" md="md-volume-up"></ion-icon>-->
-        <!--</button>-->
-      <!--</div>-->
     </div>
+  </div>
   </div>
 </ion-content>
