@@ -20,7 +20,7 @@ export class HomePage {
       "holidayName": null,
       "isLeave": false,
       "isEvent": false,
-      "date": "21-03-2018",
+      "date": "Saturday, 8 September 2018",
       "ttuDto": {
         "id": 1,
         "courseTeacherDTO": {
@@ -57,7 +57,7 @@ export class HomePage {
       "holidayName": null,
       "isLeave": false,
       "isEvent": false,
-      "date": "21-03-2018",
+      "date": "Saturday, 8 September 2018",
       "ttuDto": {
         "id": 2,
         "courseTeacherDTO": {
