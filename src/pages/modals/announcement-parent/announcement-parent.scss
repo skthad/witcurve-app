@@ -1,0 +1,9 @@
+announcement-parent-component {
+  .modal-align-center {
+    width: 80vw;
+    height: 40vh;
+    position: absolute;
+    left: calc(50% - 40vw);
+    top: calc(50% - 20vh);
+  }
+}

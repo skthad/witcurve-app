@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { NavController } from 'ionic-angular';
+import {ModalController, NavController} from 'ionic-angular';
+import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
 
 @Component({
   selector: 'page-home',
@@ -976,13 +977,22 @@ export class HomePage {
     }
   ];
   processedData = [];
-  constructor(public navCtrl: NavController) {
+  constructor(public navCtrl: NavController,
+              public modalCtrl : ModalController) {
 
   }
 
   ionViewDidLoad() {
     this.processedData = this.processData(this.diaryData);
     console.log(this.processedData);
+  }
+
+  showAnnouncement() {
+    let modalPage = this.modalCtrl.create(AnnouncementParent, {});
+    modalPage.present();
+    modalPage.onDidDismiss(() => {
+      console.log("hello");
+    })
   }
 
   processData(data) {
