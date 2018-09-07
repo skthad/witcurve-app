@@ -105,8 +105,18 @@ ion-app {
     padding: 15px;
   }
 
+  .padding-side-0 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .padding-vertical-10 {
+    padding: 10px 0;
+  }
+
   .toolbar-background {
     background-color: #ffffff;/*color($colors, primary);*/
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
   }
 
   .toolbar-title {
@@ -183,7 +193,7 @@ ion-app {
     background-color: #ffffff !important;
     padding: 20px;
     margin-bottom: 5px;
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
   }
 
   .small-btn {
@@ -254,7 +264,7 @@ ion-app {
     width: 100%;
     height: 100%;
     background-color: #ffffff;
-    opacity: 0.7;
+    opacity: 0.86;
   }
 
   .content-wrapper {
@@ -264,5 +274,6 @@ ion-app {
     width: 100%;
     height: 100%;
     z-index: 1;
+    padding-top: 5px;
   }
 }
