@@ -41,6 +41,10 @@ ion-app {
     padding: 30px;
   }
 
+  .margin-left-5 {
+    margin-left: 5px;
+  }
+
   .margin-bottom-10 {
     margin-bottom: 10px;
   }
@@ -150,6 +154,10 @@ ion-app {
     color: white !important;
   }
 
+  .color-grey {
+    color: grey;
+  }
+
   .color-primary {
     color: color($colors, primary);
   }
@@ -193,7 +201,7 @@ ion-app {
     background-color: #ffffff !important;
     padding: 20px;
     margin-bottom: 5px;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
   }
 
   .small-btn {
@@ -275,5 +283,15 @@ ion-app {
     height: 100%;
     z-index: 1;
     padding-top: 5px;
+  }
+
+  .period-time {
+    font-size: 10px;
+    margin-top: 4px;
+    color: gray;
+  }
+
+  .font-10 {
+    font-size: 10px;
   }
 }
