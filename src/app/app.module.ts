@@ -12,7 +12,7 @@ import { TabsPage } from '../pages/tabs/tabs';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 import {RoundProgressModule} from "angular-svg-round-progressbar";
-import {CalenderPage} from "../pages/calender/calender";
+import {CalenderPage} from "../pages/calender/calender-view";
 import { CalendarModule } from 'ionic3-calendar-en';
 import { ProfilePage } from '../pages/profile/profile';
 import {SubjectsPage} from "../pages/subjects/subjects";
@@ -33,6 +33,8 @@ import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
 //import {HTTP_INTERCEPTORS} from "@angular/common/http";
 //import {CustomHttpInterceptor} from "../interceptors/http.interceptor";
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
+import {Calendar} from "../components/calendar/calendar";
+import {monthName} from "../components/calendar/pipes/month-name";
 
 @NgModule({
   declarations: [
@@ -42,6 +44,8 @@ import {AnnouncementParent} from "../pages/modals/announcement-parent/announceme
     LoginPage,
     RequestOtpPage,
     HomePage,
+    monthName,
+    Calendar,
     CalenderPage,
     ProfilePage,
     SubjectsPage,
@@ -61,7 +65,7 @@ import {AnnouncementParent} from "../pages/modals/announcement-parent/announceme
   imports: [
     BrowserModule,
     RoundProgressModule,
-    CalendarModule,
+    // CalendarModule,
     Ng2GoogleChartsModule,
     Ng2Webstorage,
     IonicModule.forRoot(MyApp,{
@@ -81,6 +85,7 @@ import {AnnouncementParent} from "../pages/modals/announcement-parent/announceme
     LoginPage,
     RequestOtpPage,
     HomePage,
+    Calendar,
     CalenderPage,
     ProfilePage,
     SubjectsPage,

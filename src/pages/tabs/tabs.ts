@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 import { HomePage } from '../home/home';
-import {CalenderPage} from "../calender/calender";
+import {CalenderPage} from "../calender/calender-view";
 import {SubjectsPage} from "../subjects/subjects";
 import {NoticeBoardPage} from "../notice-board/notice-board";
 import {AnalyticsPage} from "../analytics/analytics";
