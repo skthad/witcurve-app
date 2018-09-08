@@ -23,8 +23,6 @@
         <div class="dc-header">
           <span float-left text-uppercase>{{d.ttuDto.courseTeacherDTO.courseDTO.name}}</span>
           <span float-left class="margin-left-5 period-time">{{d.ttuDto.slotDTO.startTime}}</span>
-          <span *ngIf="d.hasAnnouncement" (click)="showAnnouncement()" float-right style="width: 20px;"><img src="../../assets/imgs/announcement.svg" alt=""></span>
-          <!--<span float-right>{{d.ttuDto.slotDTO.startTime}}</span>-->
           <div class="clear"></div>
         </div>
 

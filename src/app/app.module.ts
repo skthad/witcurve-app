@@ -30,8 +30,8 @@ import {DataService} from "../srvices/data.service";
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 import { ApplyleavePage } from '../pages/applyleave/applyleave';
 import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
-import {HTTP_INTERCEPTORS} from "@angular/common/http";
-import {CustomHttpInterceptor} from "../interceptors/http.interceptor";
+//import {HTTP_INTERCEPTORS} from "@angular/common/http";
+//import {CustomHttpInterceptor} from "../interceptors/http.interceptor";
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
 
 @NgModule({
