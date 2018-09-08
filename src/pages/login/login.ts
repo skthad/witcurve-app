@@ -27,15 +27,22 @@ export class LoginPage {
 
   changeLoginType(type) {
     if (type === 'parent') {
-      this.isParent = true;
-    } else {
       this.isParent = false;
-      this.tempFunction(); // resolve this function
+      console.log(this.isParent);
+    } else {
+      this.isParent = true;
+      console.log(this.isParent);
+      // this.tempFunction(); // resolve this function
     }
   }
 
   getUserInfo() {
-    this.navCtrl.push(RequestOtpPage);
+    if(this.isParent) {
+      this.navCtrl.push(RequestOtpPage);
+    }
+    else {
+      this.navCtrl.push(TeachersHomepagePage);
+    }
   }
 
   tempFunction() {
