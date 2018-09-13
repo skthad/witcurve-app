@@ -20,7 +20,7 @@
 ion-app {
   margin: 0;
 
-  *:not(ion-icon) {
+  *:not(ion-icon), *:not(.icon) {
     font-family: roboto;
     line-height: 1.5;
   }
@@ -293,6 +293,10 @@ ion-app {
 
   .font-10 {
     font-size: 10px;
+  }
+
+  .font-32 {
+    font-size: 32px;
   }
 
   .link {
