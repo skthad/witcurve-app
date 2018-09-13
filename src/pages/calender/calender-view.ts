@@ -16,11 +16,14 @@ import * as moment from 'moment';
 })
 export class CalenderPage {
   currentDate = new Date();
+  selDate: any;
   selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
   startOfWeek = moment(this.currentDate).startOf('week').toDate();
   viewType = "month";
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
+    this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
+    console.log(this.selDate);
   }
 
   ionViewDidLoad() {
@@ -31,11 +34,10 @@ export class CalenderPage {
     this.currentDate = new Date(event.year + '-' + (event.month + 1) + '-' + event.date);
     this.selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
     this.startOfWeek = moment(this.currentDate).startOf('week').toDate();
-    console.log(this.startOfWeek);
   }
 
-  toggleCalenderView(viewType) {
+  /*toggleCalenderView(viewType) {
     this.viewType = viewType;
-  }
+  }*/
 
 }

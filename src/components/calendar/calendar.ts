@@ -43,7 +43,7 @@ export class Calendar {
     @Output() onDaySelect = new EventEmitter<dateObj>();
     @Output() onMonthSelect = new EventEmitter<any>();
     @Input() events: Array<singularDate> = [];
-    @Input() selectedDated: Date;
+    @Input() selectedDated: any;
     @Input() lang: string;
 
     currentYear: number = moment().year();
@@ -66,17 +66,7 @@ export class Calendar {
     weekHead: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
     constructor() {
-      if (this.selectedDated) {
-        this.selectedYear = moment(this.selectedDated).year();
-        this.selectedMonth = moment(this.selectedDated).month();
-        this.selectedDate = moment(this.selectedDated).date();
-        this.selectedDay = moment(this.selectedDated).day();
-        this.displayYear = moment(this.selectedDated).year();
-        this.displayMonth = moment(this.selectedDated).month();
-        this.showSelectedDate();
-      } else {
-        this.today();
-      }
+      this.today();
       this.createMonth(this.displayYear, this.displayMonth);
     }
 
@@ -85,10 +75,26 @@ export class Calendar {
     }
 
     ngAfterContentInit() {
+      if (this.selectedDated) {
+        this.selectedYear = moment(this.selectedDated).year();
+        this.selectedMonth = moment(this.selectedDated).month();
+        this.selectedDate = moment(this.selectedDated).date();
+        this.selectedDay = moment(this.selectedDated).day();
+        this.displayYear = moment(this.selectedDated).year();
+        this.displayMonth = moment(this.selectedDated).month();
+        var firstOfMonth = moment("" + this.selectedYear + "-" + (this.selectedMonth + 1) + "-1"); //saturday
+        var day = firstOfMonth.day();
+        let dayObj = {year: this.selectedDay, month: this.selectedMonth, date: this.selectedDate, isThisMonth: true, isToday: false, isSelect: false, hasEvent: false,}
+        setTimeout(() => {
+          this.daySelect(dayObj, Math.ceil((day + this.selectedDate) / 7) - 1, this.selectedDay);
+        }, 0)
+
+      }
+      /*console.log(this.selectedDated);
       if (!this.lang) { this.lang = 'en'; }
       if (this.lang === 'es') {
         this.weekHead = ['Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'];
-      }
+      }*/
     }
 
     showSelectedDate() {

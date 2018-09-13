@@ -13,7 +13,6 @@ import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 import {RoundProgressModule} from "angular-svg-round-progressbar";
 import {CalenderPage} from "../pages/calender/calender-view";
-import { CalendarModule } from 'ionic3-calendar-en';
 import { ProfilePage } from '../pages/profile/profile';
 import {SubjectsPage} from "../pages/subjects/subjects";
 import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";

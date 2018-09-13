@@ -17,11 +17,11 @@
     <div class="backopacity"></div>
   </div>
   <div class="content-wrapper">
-    <div float-right class="view-selection">
+    <!--<div float-right class="view-selection">
       <span *ngIf="viewType == 'month'" class="link" (click)="toggleCalenderView('week')">View Week</span>
       <span *ngIf="viewType != 'month'" class="link" (click)="toggleCalenderView('month')">View Month</span>
     </div>
-    <div class="clear"></div>
+    <div class="clear"></div>-->
 
     <div class="month-view" *ngIf="viewType == 'month'">
       <ion-calendar #calendar (onDaySelect)="onDaySelect($event)">
@@ -32,20 +32,6 @@
           {{selectedDate ? selectedDate : ""}}
         </div>
       </div>
-    </div>
-
-    <div class="week-view" *ngIf="viewType != 'month'">
-      <ion-grid class="grid">
-        <ion-row class="row">
-          <ion-col class="center calendar-header-col col">Sun</ion-col>
-          <ion-col class="center calendar-header-col col">Mon</ion-col>
-          <ion-col class="center calendar-header-col col">Tue</ion-col>
-          <ion-col class="center calendar-header-col col">Wed</ion-col>
-          <ion-col class="center calendar-header-col col">Thu</ion-col>
-          <ion-col class="center calendar-header-col col">Fri</ion-col>
-          <ion-col class="center calendar-header-col col">Sat</ion-col>
-        </ion-row>
-      </ion-grid>
     </div>
   </div>
 </ion-content>
