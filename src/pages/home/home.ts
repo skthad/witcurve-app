@@ -1000,6 +1000,7 @@ export class HomePage {
 
   scrollToTop() {
     document.getElementById('sticky-wrapper-0').scrollIntoView();
+    console.log(this.content.scrollHeight);
   }
 
   processData(data) {
