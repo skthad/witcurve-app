@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import {ModalController, NavController} from 'ionic-angular';
+import {Component, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import {Content, ModalController, NavController} from 'ionic-angular';
 import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
 
 @Component({
@@ -977,6 +977,9 @@ export class HomePage {
     }
   ];
   processedData = [];
+  @ViewChild(Content) content: Content;
+
+  sttButton = false;
   constructor(public navCtrl: NavController,
               public modalCtrl : ModalController) {
 
@@ -993,6 +996,10 @@ export class HomePage {
     modalPage.onDidDismiss(() => {
       console.log("hello");
     })
+  }
+
+  scrollToTop() {
+    document.getElementById('sticky-wrapper-0').scrollIntoView();
   }
 
   processData(data) {
