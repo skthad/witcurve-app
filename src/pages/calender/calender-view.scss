@@ -37,6 +37,11 @@ page-calender {
     height: calc(100vh - 410px);
   }
 
+  .upcoming {
+    overflow-y: auto;
+    height: calc(100vh - 40px);
+  }
+
   .segment-md .segment-button {
     height: 3.2rem !important;
     line-height: 3.2rem;
