@@ -64,19 +64,17 @@
                          class="input-box"></ion-input>
             </ion-item>
           </ion-col>
-          <ion-col col-2></ion-col>
         </ion-row>
         <br>
 
         <div *ngIf="error" style="color: red"> {{error}}
 
         </div>
-        <ion-row>
-          <button [ngClass]="buttonClass" [disabled]="disableProceedButton" (click)="verify_otp()" ion-button full>
-            PROCEED
-          </button>
-        </ion-row>
-        <br>
+        <!--<ion-row>-->
+          <!--<button [ngClass]="buttonClass" [disabled]="disableProceedButton" (click)="verify_otp()" ion-button full>-->
+            <!--PROCEED-->
+          <!--</button>-->
+        <!--</ion-row>-->
         <ion-row *ngIf="!showSpinner">
           <ion-col col-12>
             <h5>Didn't get OTP ?</h5>
@@ -85,18 +83,18 @@
 
         <ion-row *ngIf="!showSpinner">
           <ion-col col-12>
-            <h3 class="resend-rectangle" (click)="resend_otp()"><b>RESEND OTP</b></h3>
+            <h3 class="resend-rectangle" (click)="resend_otp()"><b>Click here to resend OTP</b></h3>
           </ion-col>
         </ion-row>
 
         <ion-row *ngIf="showSpinner && secondsDisplay">
           <ion-col col-12>
-            <p class="font-12" style="color: #4a4a4a;">OTP Sent. Wait for {{30-secondsDisplay}} seconds to request a new
+            <p class="font-12" style="color: #4a4a4a;">OTP Sent. Wait for {{60 - secondsDisplay}} seconds to request a new
               OTP…</p>
           </ion-col>
           <ion-col col-12>
             <round-progress style="margin: auto;" [animationDelay]="0" [stroke]="5" [radius]="20" [clockwise]="true"
-                            [rounded]="true" [color]="'#ff5500'" [current]="secondsDisplay" [max]="30"></round-progress>
+                            [rounded]="true" [color]="'#ff5500'" [current]="secondsDisplay" [max]="60"></round-progress>
           </ion-col>
         </ion-row>
       </form>
@@ -105,9 +103,9 @@
   </div>
 </ion-content>
 
-<ion-footer class="text-center footer">
+<ion-footer class="text-center footer" [ngClass]="{'disabled' : !mobileNo || (isOtpSent && disableProceedButton)}">
   <ion-toolbar>
-    <ion-title (click)="requestOTP()">Next</ion-title>
+    <ion-title (click)="nextClick()" >Next</ion-title>
   </ion-toolbar>
 </ion-footer>
 <!--<ion-content padding>-->

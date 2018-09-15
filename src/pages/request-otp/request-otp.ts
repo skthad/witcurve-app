@@ -26,6 +26,7 @@ export class RequestOtpPage {
   forgot;
   error;
   loader;
+  disableProceedButton = true;
   private otps = new Array<string>(4);
   @ViewChild('otp1') otp1;
   @ViewChild('otp2') otp2;
@@ -44,12 +45,20 @@ export class RequestOtpPage {
       third: ['', Validators.required],
       fourth: ['', Validators.required]
     });
-    this.startTimer();
     this.showSpinner = true;
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad RequestOtpPage');
+  }
+
+  nextClick() {
+    if (this.mobileNo && !this.isOtpSent) {
+      this.requestOTP();
+      this.startTimer();
+    } else if (this.mobileNo && !this.disableProceedButton) {
+      this.verify_otp();
+    }
   }
 
   requestOTP() {
@@ -72,7 +81,7 @@ export class RequestOtpPage {
 
       this.secondsDisplay = seconds < 10 ? '0' + seconds : seconds;
 
-      if (time === 30) {
+      if (time === 60) {
         clearInterval(this.timer);
         this.showSpinner = false;
         this.secondsDisplay= null;
@@ -99,15 +108,15 @@ export class RequestOtpPage {
   changeInInput(event, id) {
     this.error = null;
     console.log(id);
-    /*if (this.otpForm.valid) {
+    if (this.otpForm.valid) {
       console.log('valid form');
-      this.buttonClass = 'proceed-button1';
+      // this.buttonClass = 'proceed-button1';
       this.disableProceedButton = false;
     } else {
-      this.buttonClass = 'proceed-button-inactive';
+      // this.buttonClass = 'proceed-button-inactive';
       console.log('in-valid form');
       this.disableProceedButton = true;
-    }*/
+    }
 
     let value = this.otps[id - 1];
     let earlierValue = '';

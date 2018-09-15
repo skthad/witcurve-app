@@ -4,6 +4,10 @@ page-request-otp {
     font-size: 16px;
   }
 
+  .content-wrapper {
+    padding-top: 0;
+  }
+
   .container {
     padding: 0;
     height: 100%;
@@ -13,8 +17,12 @@ page-request-otp {
       margin: auto;
     }
 
-    .item-block .item-inner {
+    .mobile-num-div .item-block .item-inner {
       border: 0;
+
+      p {
+        color: color($colors, schoolDefaultColor);
+      }
     }
 
     .item-radio {
@@ -44,19 +52,17 @@ page-request-otp {
     .item-input {
       padding-left: 0;
     }
-
-    .item-inner {
-      border-bottom-color: black;
-    }
-
-    .item-md.item-input.ng-invalid.ng-touched:not(.input-has-focus):not(.item-input-has-focus) .item-inner {
-
-    }
-    }
+  }
 
   ion-footer {
     .toolbar-background {
       background-color: #042150;
+    }
+  }
+
+  ion-footer.disabled {
+    .toolbar-background {
+      opacity: 0.5;
     }
   }
 
