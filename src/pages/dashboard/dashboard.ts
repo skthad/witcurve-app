@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
-import {LoginPage} from "../login/login";
+import {SelectRolePage} from "../select-role/select-role";
 
 /**
  * Generated class for the DashboardPage page.
@@ -20,11 +20,11 @@ export class DashboardPage {
   }
 
   ionViewWillEnter() {
-    this.navCtrl.push(LoginPage);
+    this.navCtrl.push(SelectRolePage);
   }
 
   ionViewDidLoad() {
-    console.log('ionViewDidLoad DashboardPage');
+    console.log('ionViewDidLoad DashboardPage das');
   }
 
 }

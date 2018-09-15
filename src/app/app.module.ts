@@ -34,6 +34,8 @@ import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
 import {Calendar} from "../components/calendar/calendar";
 import {monthName} from "../components/calendar/pipes/month-name";
+import {SelectRolePage} from "../pages/select-role/select-role";
+import {LoginLogo} from "../components/login-logo/login-logo";
 
 @NgModule({
   declarations: [
@@ -59,7 +61,9 @@ import {monthName} from "../components/calendar/pipes/month-name";
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
-    NoticeBoardDetailsPage
+    NoticeBoardDetailsPage,
+    SelectRolePage,
+    LoginLogo
   ],
   imports: [
     BrowserModule,
@@ -99,7 +103,9 @@ import {monthName} from "../components/calendar/pipes/month-name";
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
-    NoticeBoardDetailsPage
+    NoticeBoardDetailsPage,
+    SelectRolePage,
+    LoginLogo
   ],
   providers: [
     StatusBar,
