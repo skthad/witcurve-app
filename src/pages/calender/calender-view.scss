@@ -26,4 +26,19 @@ page-calender {
     color: #666;
     text-align: center;
   }
+
+  .content-wrapper {
+    overflow: hidden;
+    padding-top: 0;
+  }
+
+  .events-container{
+    overflow-y: auto;
+    height: calc(100vh - 410px);
+  }
+
+  .segment-md .segment-button {
+    height: 3.2rem !important;
+    line-height: 3.2rem;
+  }
 }
