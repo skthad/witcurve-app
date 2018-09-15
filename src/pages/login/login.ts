@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { RequestOtpPage } from '../request-otp/request-otp';
 import { TeachersHomepagePage } from '../teachers-homepage/teachers-homepage';
+import {SelectRolePage} from "../select-role/select-role";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 
 /**
@@ -17,24 +18,20 @@ import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
   templateUrl: 'login.html',
 })
 export class LoginPage {
-  isParent: boolean = true;
+  isParent: boolean;
+  loginType;
+  id;
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
+    this.loginType = this.navParams.get('loginType');
+    this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
+  }
+
+  ionViewWillEnter() {
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad LoginPage');
-  }
-
-  changeLoginType(type) {
-    if (type === 'parent') {
-      this.isParent = false;
-      console.log(this.isParent);
-    } else {
-      this.isParent = true;
-      console.log(this.isParent);
-      // this.tempFunction(); // resolve this function
-    }
   }
 
   getUserInfo() {

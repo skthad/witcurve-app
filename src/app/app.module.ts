@@ -37,6 +37,8 @@ import { HttpClientModule } from '@angular/common/http';
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
 import {Calendar} from "../components/calendar/calendar";
 import {monthName} from "../components/calendar/pipes/month-name";
+import {SelectRolePage} from "../pages/select-role/select-role";
+import {LoginLogo} from "../components/login-logo/login-logo";
 import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
 
 @NgModule({
@@ -63,6 +65,9 @@ import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
+    NoticeBoardDetailsPage,
+    SelectRolePage,
+    LoginLogo,
     TabsTeacherPage,
     NoticeBoardDetailsPage
   ],
@@ -105,6 +110,9 @@ import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
+    NoticeBoardDetailsPage,
+    SelectRolePage,
+    LoginLogo,
     TabsTeacherPage,
     NoticeBoardDetailsPage
   ],
