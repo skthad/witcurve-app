@@ -49,4 +49,16 @@ page-home {
       display: inline-block;
     }
   }
+
+  .float-button {
+    position: absolute;
+    //background-color: black;
+    z-index: 99;
+    right: 5px;
+    bottom: 10px;
+  }
+
+  .ion-md-arrow-dropup-circle {
+    font-size: 28px;
+  }
 }

@@ -15,8 +15,10 @@
   <div class="background">
     <div class="backopacity"></div>
   </div>
-  <div class="content-wrapper">
-  <div class="sticky-wrapper text-center" *ngFor="let dd of processedData">
+  <div class="content-wrapper" #content>
+    <div #content>
+  <div class="sticky-wrapper   text-center" *ngFor="let dd of processedData; let $i = index;"
+       [id]="'sticky-wrapper-'+$i">
     <div class="sticky"><span class="sticky-label">{{dd.date}}</span></div>
     <div class="padding-15">
       <div class="diary-card padding-vertical-10" *ngFor="let d of dd.diaryData">
@@ -32,5 +34,15 @@
       </div>
   </div>
   </div>
+    </div>
+  </div>
+  <div class="float-button" (click)="scrollToTop()">
+  <span class="height-fix">
+    <a class="content">
+      <ion-label class="label label-md">
+          <ion-icon name="arrow-dropup-circle"></ion-icon>
+      </ion-label>
+    </a>
+  </span>
   </div>
 </ion-content>
