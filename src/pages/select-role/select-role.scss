@@ -14,6 +14,48 @@ select-role {
     height: 100%;
   }
 
+
+
+  .slides-div {
+    height: 200px;
+    position: relative;
+
+    .slides {
+      height: 200px;
+    }
+
+    .avatar-image {
+      height: 150px;
+    }
+
+    .btnPrev {
+      position: absolute;
+      top: 80px;
+      left: 10px;
+      font-size: 30px;
+      z-index: 99;
+    }
+
+    .btnNext {
+      position: absolute;
+      top: 80px;
+      right: 10px;
+      font-size: 30px;
+      z-index: 99;
+    }
+
+    .login-type-text {
+      text-align: center;
+      margin: 0;
+      font-size: 12px;
+      margin-top: 10px;
+      color: color($colors, schoolDefaultColor);
+      font-weight: 800;
+    }
+  }
+
+
+
   ion-footer {
     .toolbar-background {
       background-color: color($colors, schoolDefaultColor);

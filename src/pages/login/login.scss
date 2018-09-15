@@ -15,6 +15,14 @@ page-login {
     position: relative;
     height: 50%;
     color: color($colors, schoolDefaultColor);
+
+    .error-text {
+      color: red;
+      font-size: 10px;
+      width: 85%;
+      margin:auto;
+      margin-bottom: 5px;
+    }
   }
 
   .item-inner, .label, .back-button {

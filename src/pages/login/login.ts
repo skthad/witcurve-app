@@ -20,6 +20,7 @@ export class LoginPage {
   isParent: boolean;
   loginType;
   id;
+  error;
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
     this.loginType = this.navParams.get('loginType');

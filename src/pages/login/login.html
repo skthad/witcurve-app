@@ -7,9 +7,10 @@
   <div class="container">
     <login-logo></login-logo>
     <div class="login-form">
+      <p *ngIf = "error" class="error-text"> {{error}} </p>
       <ion-list>
         <ion-item>
-          <ion-label stacked>{{ isParent ? 'Student' : '' }} Admission id</ion-label>
+          <ion-label stacked>{{ isParent ? 'Student' : 'Teacher' }} Admission id</ion-label>
           <ion-input type="text" [(ngModel)]="id" name="title"></ion-input>
         </ion-item>
         <ion-item class="checkbox-item">
