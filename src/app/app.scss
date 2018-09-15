@@ -127,6 +127,15 @@ ion-app {
     color: color($colors, primary);
   }
 
+  .toolbar-title-md {
+    padding: 0;
+  }
+
+  .bar-button-menutoggle-md {
+    min-width: 40px;
+    margin: 0 !important;
+  }
+
   .back-button {
     color: color($colors, primary);
   }

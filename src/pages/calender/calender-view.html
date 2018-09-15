@@ -17,21 +17,32 @@
     <div class="backopacity"></div>
   </div>
   <div class="content-wrapper">
-    <!--<div float-right class="view-selection">
-      <span *ngIf="viewType == 'month'" class="link" (click)="toggleCalenderView('week')">View Week</span>
-      <span *ngIf="viewType != 'month'" class="link" (click)="toggleCalenderView('month')">View Month</span>
-    </div>
-    <div class="clear"></div>-->
+    <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="upcoming">
+        Upcoming
+      </ion-segment-button>
+      <ion-segment-button value="calender">
+        Calender
+      </ion-segment-button>
+    </ion-segment>
 
-    <div class="month-view" *ngIf="viewType == 'month'">
+    <div class="month-view" *ngIf="viewType == 'calender'">
       <ion-calendar #calendar (onDaySelect)="onDaySelect($event)">
       </ion-calendar>
 
-      <div class="content margin-top-20">
+      <div class="content margin-top-10">
         <div class="title-date text-center">
           {{selectedDate ? selectedDate : ""}}
         </div>
+
+        <div class="events-container">
+
+        </div>
       </div>
+    </div>
+
+    <div class="upcoming" *ngIf="viewType == 'upcoming'">
+
     </div>
   </div>
 </ion-content>

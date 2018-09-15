@@ -1,4 +1,4 @@
-import {Component, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import {Component, HostListener, ViewChild} from '@angular/core';
 import {Content, ModalController, NavController} from 'ionic-angular';
 import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
 
@@ -977,9 +977,9 @@ export class HomePage {
     }
   ];
   processedData = [];
+  showST = false;
   @ViewChild(Content) content: Content;
 
-  sttButton = false;
   constructor(public navCtrl: NavController,
               public modalCtrl : ModalController) {
 
@@ -988,6 +988,15 @@ export class HomePage {
   ionViewDidLoad() {
     this.processedData = this.processData(this.diaryData);
     console.log(this.processedData);
+  }
+
+  @HostListener('window:scroll', ['$event'])
+  scrollHandler(event) {
+    if (event.target.scrollTop/event.target.scrollHeight > 0.2) {
+      this.showST = true;
+    } else {
+      this.showST = false;
+    }
   }
 
   showAnnouncement() {

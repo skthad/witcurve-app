@@ -19,7 +19,7 @@ export class CalenderPage {
   selDate: any;
   selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
   startOfWeek = moment(this.currentDate).startOf('week').toDate();
-  viewType = "month";
+  viewType = "upcoming";
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
@@ -34,6 +34,10 @@ export class CalenderPage {
     this.currentDate = new Date(event.year + '-' + (event.month + 1) + '-' + event.date);
     this.selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
     this.startOfWeek = moment(this.currentDate).startOf('week').toDate();
+  }
+
+  segmentChanged($event) {
+    console.log($event);
   }
 
   /*toggleCalenderView(viewType) {
