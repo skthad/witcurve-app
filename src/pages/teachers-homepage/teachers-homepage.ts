@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
 import { TeachersNoteModalPage } from '../teachers-note-modal/teachers-note-modal';
 import { TeachersAnnouncementPage } from '../teachers-announcement/teachers-announcement';
+import { TeacherService } from '../../srvices/teacher.service';
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -18,7 +19,8 @@ export class TeachersHomepagePage {
   today: number;
   myDate: any;
   teacherSections: any = [] ;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public modalCtrl: ModalController) {
+  constructor(public navCtrl: NavController, public navParams: NavParams, public modalCtrl: ModalController,
+    public teacherService: TeacherService) {
     this.today = Date.now();
     this.teacherSections = [
       {
@@ -55,6 +57,11 @@ export class TeachersHomepagePage {
   openDiaryModal(sectionId, sectionTime) {
     let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'sectionId': sectionId, 'sectionTime': sectionTime });
     myModal.present();
+    this.teacherService.getClassTeacherByTeacherId().subscribe(
+      (res) => {
+        console.log(res);
+      }
+    );
   }
 
   openAnnouncementModal(sectionId, sectionTime) {

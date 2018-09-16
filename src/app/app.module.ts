@@ -30,6 +30,11 @@ import {DataService} from "../srvices/data.service";
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 import { ApplyleavePage } from '../pages/applyleave/applyleave';
 import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
+//import {HTTP_INTERCEPTORS} from "@angular/common/http";
+//import {CustomHttpInterceptor} from "../interceptors/http.interceptor";
+import { TeacherService } from '../srvices/teacher.service';
+import { HttpClient } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -60,6 +65,7 @@ import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
     CalendarModule,
     Ng2GoogleChartsModule,
     Ng2Webstorage,
+    HttpClientModule,
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
       platforms: {
@@ -96,7 +102,10 @@ import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
     StatusBar,
     SplashScreen,
     DataService,
-    {provide: ErrorHandler, useClass: IonicErrorHandler}
+    TeacherService,
+    HttpClient,
+    {provide: ErrorHandler, useClass: IonicErrorHandler},
+    //{provide: HTTP_INTERCEPTORS, useClass: CustomHttpInterceptor, multi: true},
   ]
 })
 export class AppModule {}
