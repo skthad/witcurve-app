@@ -45,7 +45,6 @@ export class RequestOtpPage {
       third: ['', Validators.required],
       fourth: ['', Validators.required]
     });
-    this.showSpinner = true;
   }
 
   ionViewDidLoad() {
@@ -54,8 +53,10 @@ export class RequestOtpPage {
 
   nextClick() {
     if (this.mobileNo && !this.isOtpSent) {
-      this.requestOTP();
+      this.showSpinner = true;
+      this.secondsDisplay = 0;
       this.startTimer();
+      this.requestOTP();
     } else if (this.mobileNo && !this.disableProceedButton) {
       this.verify_otp();
     }

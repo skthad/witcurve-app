@@ -65,11 +65,18 @@
             </ion-item>
           </ion-col>
         </ion-row>
-        <br>
 
-        <div *ngIf="error" style="color: red"> {{error}}
-
+        <div *ngIf="error" style="color: red">
+          <br>{{error}}
         </div>
+        <ion-row *ngIf="showSpinner && (secondsDisplay == 0 || secondsDisplay)">
+          <ion-col col-2></ion-col>
+          <ion-col col-2>
+            <div >
+              <span class="font-12" style="color: #4a4a4a;">0:{{60 - secondsDisplay}}</span>
+            </div>
+          </ion-col>
+        </ion-row>
         <!--<ion-row>-->
           <!--<button [ngClass]="buttonClass" [disabled]="disableProceedButton" (click)="verify_otp()" ion-button full>-->
             <!--PROCEED-->
@@ -81,22 +88,18 @@
           </ion-col>
         </ion-row>
 
-        <ion-row *ngIf="!showSpinner">
+        <ion-row>
           <ion-col col-12>
-            <h3 class="resend-rectangle" (click)="resend_otp()"><b>Click here to resend OTP</b></h3>
+            <span class="resend-rectangle font-12" (click)="resend_otp()">Click here to resend OTP</span>
           </ion-col>
         </ion-row>
 
-        <ion-row *ngIf="showSpinner && secondsDisplay">
-          <ion-col col-12>
-            <p class="font-12" style="color: #4a4a4a;">OTP Sent. Wait for {{60 - secondsDisplay}} seconds to request a new
-              OTP…</p>
-          </ion-col>
-          <ion-col col-12>
-            <round-progress style="margin: auto;" [animationDelay]="0" [stroke]="5" [radius]="20" [clockwise]="true"
-                            [rounded]="true" [color]="'#ff5500'" [current]="secondsDisplay" [max]="60"></round-progress>
-          </ion-col>
-        </ion-row>
+        <!--<ion-row *ngIf="showSpinner && secondsDisplay">-->
+          <!--<ion-col col-12>-->
+            <!--<round-progress style="margin: auto;" [animationDelay]="0" [stroke]="5" [radius]="20" [clockwise]="true"-->
+                            <!--[rounded]="true" [color]="'#ff5500'" [current]="secondsDisplay" [max]="60"></round-progress>-->
+          <!--</ion-col>-->
+        <!--</ion-row>-->
       </form>
 
     </div>

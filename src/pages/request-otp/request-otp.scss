@@ -52,6 +52,11 @@ page-request-otp {
     .item-input {
       padding-left: 0;
     }
+
+    .resend-rectangle {
+      text-decoration: underline;
+      opacity: 0.7;
+    }
   }
 
   ion-footer {
