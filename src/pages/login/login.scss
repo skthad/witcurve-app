@@ -79,6 +79,12 @@ page-login {
     }
   }
 
+  ion-footer.disabled {
+    .toolbar-background {
+      opacity: 0.5;
+    }
+  }
+
   .footer div {
     color: #fff !important;
     font-size: 2rem;

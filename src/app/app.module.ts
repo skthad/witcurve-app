@@ -40,6 +40,7 @@ import {monthName} from "../components/calendar/pipes/month-name";
 import {SelectRolePage} from "../pages/select-role/select-role";
 import {LoginLogo} from "../components/login-logo/login-logo";
 import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
+import {SetPasswordPage} from "../pages/set-password/set-password";
 
 @NgModule({
   declarations: [
@@ -69,7 +70,8 @@ import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
     SelectRolePage,
     LoginLogo,
     TabsTeacherPage,
-    NoticeBoardDetailsPage
+    NoticeBoardDetailsPage,
+    SetPasswordPage
   ],
   imports: [
     BrowserModule,
@@ -114,7 +116,8 @@ import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
     SelectRolePage,
     LoginLogo,
     TabsTeacherPage,
-    NoticeBoardDetailsPage
+    NoticeBoardDetailsPage,
+    SetPasswordPage
   ],
   providers: [
     StatusBar,

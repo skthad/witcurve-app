@@ -1,7 +1,7 @@
 import {Component, ViewChild} from '@angular/core';
 import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {TabsPage} from "../tabs/tabs";
+import {SetPasswordPage} from "../set-password/set-password";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -45,6 +45,10 @@ export class RequestOtpPage {
       third: ['', Validators.required],
       fourth: ['', Validators.required]
     });
+
+    this.isOtpSent = false;
+    this.secondsDisplay = null;
+    this.showSpinner = false;
   }
 
   ionViewDidLoad() {
@@ -53,12 +57,18 @@ export class RequestOtpPage {
 
   nextClick() {
     if (this.mobileNo && !this.isOtpSent) {
+      this.error = null;
       this.showSpinner = true;
       this.secondsDisplay = 0;
       this.startTimer();
       this.requestOTP();
     } else if (this.mobileNo && !this.disableProceedButton) {
+      this.error = null;
       this.verify_otp();
+    } else if (!this.mobileNo) {
+      this.error = 'Please select a mobile number';
+    } else if (this.disableProceedButton) {
+      this.error = 'Please enter OTP';
     }
   }
 
@@ -71,11 +81,11 @@ export class RequestOtpPage {
   }
 
   verify_otp() {
-    this.navCtrl.push(TabsPage);
+    this.navCtrl.push(SetPasswordPage);
   }
 
   startTimer(): void {
-    let time =  0;
+    let time =  1;
     let seconds;
     this.timer = setInterval(() => {
       seconds = Math.floor(time % 60);

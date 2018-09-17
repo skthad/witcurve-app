@@ -15,7 +15,7 @@
         </ion-item>
         <ion-item class="checkbox-item">
           <ion-label>I agree to <span class="terms">Terms & conditions</span></ion-label>
-          <ion-checkbox color="dark" checked="true"></ion-checkbox>
+          <ion-checkbox color="dark" [(ngModel)]="termsAccepted"></ion-checkbox>
         </ion-item>
       </ion-list>
       <p class="help-text">Help?</p>
@@ -24,7 +24,7 @@
   </div>
 </ion-content>
 
-<ion-footer class="text-center footer">
+<ion-footer class="text-center footer" [ngClass]="{'disabled' : !id || !termsAccepted}">
   <ion-toolbar>
     <ion-title (click)="getUserInfo()">Next</ion-title>
   </ion-toolbar>
