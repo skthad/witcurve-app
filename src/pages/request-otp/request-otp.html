@@ -7,7 +7,7 @@
 <ion-header class="header">
 
   <ion-navbar>
-    <ion-title>request-otp</ion-title>
+    <ion-title>REQUEST OTP</ion-title>
   </ion-navbar>
 
 </ion-header>
@@ -17,6 +17,7 @@
     <div class="container" *ngIf="!isOtpSent">
       <login-logo></login-logo>
       <div class="mobile-num-div">
+        <p *ngIf = "error" class="error-text text-center"> {{error}} </p>
         <p class="text-center">Select mobile number to receive OTP </p>
         <div class="radio-btns">
           <ion-list radio-group [(ngModel)]="mobileNo">
@@ -31,6 +32,7 @@
 
     <div class="container text-center otp-div" *ngIf="isOtpSent">
       <login-logo></login-logo>
+      <p *ngIf = "error" class="error-text text-center"> {{error}} </p>
       <h5 class="margin-bottom-25 otp-title">Please enter the four digit OTP sent to {{ mobileNo }}</h5>
 
       <form novalidate [formGroup]="otpForm">
@@ -65,15 +67,11 @@
             </ion-item>
           </ion-col>
         </ion-row>
-
-        <div *ngIf="error" style="color: red">
-          <br>{{error}}
-        </div>
         <ion-row *ngIf="showSpinner && (secondsDisplay == 0 || secondsDisplay)">
           <ion-col col-2></ion-col>
           <ion-col col-2>
             <div >
-              <span class="font-12" style="color: #4a4a4a;">0:{{60 - secondsDisplay}}</span>
+              <span class="font-12 time-display">0:{{60 - secondsDisplay}}</span>
             </div>
           </ion-col>
         </ion-row>

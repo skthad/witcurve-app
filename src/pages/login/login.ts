@@ -20,6 +20,7 @@ export class LoginPage {
   isParent: boolean;
   loginType;
   id;
+  termsAccepted = true;
   error;
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
@@ -35,11 +36,18 @@ export class LoginPage {
   }
 
   getUserInfo() {
-    if(this.isParent) {
-      this.navCtrl.push(RequestOtpPage);
-    }
-    else {
-      this.navCtrl.push(TeachersHomepagePage);
+    if (this.id && this.termsAccepted)  {
+      this.error = null;
+      if(this.isParent) {
+        this.navCtrl.push(RequestOtpPage);
+      }
+      else {
+        this.navCtrl.push(TeachersHomepagePage);
+      }
+    } else if (!this.id) {
+      this.error = 'Please enter id';
+    } else if (!this.termsAccepted) {
+      this.error = 'Please Accept the Terms & conditions';
     }
   }
 

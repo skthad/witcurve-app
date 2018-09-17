@@ -12,6 +12,15 @@ page-request-otp {
     padding: 0;
     height: 100%;
 
+    .error-text {
+      color: red;
+      font-size: 10px;
+      width: 85%;
+      margin:auto;
+      margin-bottom: 5px;
+      margin-top: 5px;
+    }
+
     .radio-btns {
       width: 80%;
       margin: auto;
@@ -56,6 +65,10 @@ page-request-otp {
     .resend-rectangle {
       text-decoration: underline;
       opacity: 0.7;
+    }
+
+    .time-display {
+      color: color($colors, schoolDefaultColor);
     }
   }
 
