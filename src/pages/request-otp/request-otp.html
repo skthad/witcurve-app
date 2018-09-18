@@ -17,13 +17,13 @@
     <div class="container" *ngIf="!isOtpSent">
       <login-logo></login-logo>
       <div class="mobile-num-div">
-        <p *ngIf = "error" class="error-text text-center"> {{error}} </p>
+        <p *ngIf = "error" class="error-text text-center"> {{ error }} </p>
         <p class="text-center">Select mobile number to receive OTP </p>
         <div class="radio-btns">
           <ion-list radio-group [(ngModel)]="mobileNo">
             <ion-item *ngFor="let mob of mobileNos">
               <ion-radio value="{{mob}}" item-left></ion-radio>
-              <ion-label>{{mob}}</ion-label>
+              <ion-label>{{ formatMobileNum(mob) }}</ion-label>
             </ion-item>
           </ion-list>
         </div>
@@ -33,7 +33,7 @@
     <div class="container text-center otp-div" *ngIf="isOtpSent">
       <login-logo></login-logo>
       <p *ngIf = "error" class="error-text text-center"> {{error}} </p>
-      <h5 class="margin-bottom-25 otp-title">Please enter the four digit OTP sent to {{ mobileNo }}</h5>
+      <h5 class="margin-bottom-25 otp-title">Please enter the four digit OTP sent to {{ formatMobileNum(mobileNo) }}</h5>
 
       <form novalidate [formGroup]="otpForm">
         <ion-row>
@@ -75,11 +75,6 @@
             </div>
           </ion-col>
         </ion-row>
-        <!--<ion-row>-->
-          <!--<button [ngClass]="buttonClass" [disabled]="disableProceedButton" (click)="verify_otp()" ion-button full>-->
-            <!--PROCEED-->
-          <!--</button>-->
-        <!--</ion-row>-->
         <ion-row *ngIf="!showSpinner">
           <ion-col col-12>
             <h5>Didn't get OTP ?</h5>
@@ -91,13 +86,6 @@
             <span class="resend-rectangle font-12" (click)="resend_otp()">Click here to resend OTP</span>
           </ion-col>
         </ion-row>
-
-        <!--<ion-row *ngIf="showSpinner && secondsDisplay">-->
-          <!--<ion-col col-12>-->
-            <!--<round-progress style="margin: auto;" [animationDelay]="0" [stroke]="5" [radius]="20" [clockwise]="true"-->
-                            <!--[rounded]="true" [color]="'#ff5500'" [current]="secondsDisplay" [max]="60"></round-progress>-->
-          <!--</ion-col>-->
-        <!--</ion-row>-->
       </form>
 
     </div>
@@ -109,81 +97,4 @@
     <ion-title (click)="nextClick()" >Next</ion-title>
   </ion-toolbar>
 </ion-footer>
-<!--<ion-content padding>-->
-<!--<div class="background">-->
-<!--<div class="backopacity"></div>-->
-<!--</div>-->
-<!--<div class="content-wrapper">-->
-<!--<div class="container text-center" *ngIf="!isOtpSent">-->
-<!--<h5 class="margin-bottom-25">Select a Mob. No. to request OTP</h5>-->
 
-<!--<ion-list radio-group [(ngModel)]="mobileNo">-->
-<!--<ion-item *ngFor="let mob of mobileNos">-->
-<!--<ion-label>{{mob}}</ion-label>-->
-<!--<ion-radio value="{{mob}}"></ion-radio>-->
-<!--</ion-item>-->
-<!--</ion-list>-->
-
-<!--<button ion-button round block color="primary" class="margin-top-20" (click)="requestOTP()">Request OTP</button>-->
-<!--</div>-->
-
-<!--<div class="container text-center" *ngIf="isOtpSent">-->
-<!--<h5 class="margin-bottom-25">OTP has been successfully sent. Please Enter</h5>-->
-
-<!--<form  novalidate [formGroup]="otpForm">-->
-<!--<ion-row>-->
-<!--<ion-col col-3>-->
-<!--<ion-item>-->
-<!--<ion-input [formControl]="otpForm.controls['first']" (ionChange)="changeInInput($event, 1)"  #otp1 type="tel" [(ngModel)] = "otps[0]" pattern="[0-9]{1}" maxlength="1"   class="input-box" ></ion-input>-->
-<!--</ion-item>-->
-<!--</ion-col>-->
-<!--<ion-col col-3>-->
-<!--<ion-item>-->
-<!--<ion-input [formControl]="otpForm.controls['second']" (ionChange)="changeInInput($event, 2)" #otp2 type="tel" [(ngModel)] = "otps[1]"   pattern="[0-9]{1}" maxlength="1"   class="input-box" ></ion-input>-->
-<!--</ion-item>-->
-<!--</ion-col>-->
-<!--<ion-col col-3>-->
-<!--<ion-item>-->
-<!--<ion-input [formControl]="otpForm.controls['third']" (ionChange)="changeInInput($event, 3)" #otp3 type="tel" [(ngModel)] = "otps[2]"   pattern="[0-9]{1}"  maxlength="1"  class="input-box" ></ion-input>-->
-<!--</ion-item>-->
-<!--</ion-col>-->
-<!--<ion-col col-3>-->
-<!--<ion-item>-->
-<!--<ion-input [formControl]="otpForm.controls['fourth']" (ionChange)="changeInInput($event, 4)" #otp4 type="tel" [(ngModel)] = "otps[3]"   pattern="[0-9]{1}" maxlength="1" class="input-box" ></ion-input>-->
-<!--</ion-item>-->
-<!--</ion-col>-->
-<!--</ion-row>-->
-<!--<br>-->
-
-<!--<div *ngIf = "error" style="color: red"> {{error}}-->
-
-<!--</div>-->
-<!--<ion-row>-->
-<!--<button  [ngClass]="buttonClass" [disabled]="disableProceedButton" (click)="verify_otp()" ion-button full>PROCEED</button>-->
-<!--</ion-row>-->
-<!--<br>-->
-<!--<ion-row *ngIf="!showSpinner">-->
-<!--<ion-col col-12>-->
-<!--<h5 >Didn't get OTP ?</h5>-->
-<!--</ion-col>-->
-<!--</ion-row>-->
-
-<!--<ion-row *ngIf="!showSpinner">-->
-<!--<ion-col col-12>-->
-<!--<h3 class="resend-rectangle" (click)="resend_otp()" ><b>RESEND OTP</b></h3>-->
-<!--</ion-col>-->
-<!--</ion-row>-->
-
-<!--<ion-row *ngIf="showSpinner && secondsDisplay">-->
-<!--<ion-col col-12>-->
-<!--<p class="font-12" style="color: #4a4a4a;">OTP Sent. Wait for {{30-secondsDisplay}} seconds to request a new OTP…</p>-->
-<!--</ion-col>-->
-<!--<ion-col col-12>-->
-<!--<round-progress style="margin: auto;" [animationDelay]="0" [stroke]="5" [radius]="20" [clockwise]="true" [rounded]="true" [color]="'#ff5500'" [current]="secondsDisplay" [max]="30"></round-progress>-->
-<!--</ion-col>-->
-<!--</ion-row>-->
-<!--</form>-->
-
-<!--</div>-->
-<!--</div>-->
-<!--</ion-content>-->
