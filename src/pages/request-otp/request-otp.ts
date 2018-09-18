@@ -52,7 +52,8 @@ export class RequestOtpPage {
   }
 
   ionViewDidLoad() {
-    console.log('ionViewDidLoad RequestOtpPage');
+    console.log('ionViewDidLoad RequestOtpPage')
+    this.formatMobileNum(this.mobileNos[0]);
   }
 
   nextClick() {
@@ -171,6 +172,22 @@ export class RequestOtpPage {
       }
     }
 
+  }
+
+  formatMobileNum(mobileNum) {
+    mobileNum = mobileNum.toString();
+    const starsAtChars = [1, 2, 5, 6, 7];
+    const chars = mobileNum.length;
+    let finalNum = '';
+    for (let i = 0; i < chars; i++) {
+      const index = starsAtChars.indexOf(i);
+      if (index > -1) {
+        finalNum += '*';
+      } else {
+        finalNum += mobileNum.charAt(i);
+      }
+    }
+  return finalNum;
   }
 
 }
