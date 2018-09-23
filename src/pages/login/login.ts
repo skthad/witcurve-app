@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { RequestOtpPage } from '../request-otp/request-otp';
 import { TeachersHomepagePage } from '../teachers-homepage/teachers-homepage';
+import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 
 /**
  * Generated class for the LoginPage page.
@@ -41,7 +42,7 @@ export class LoginPage {
       this.navCtrl.push(RequestOtpPage);
     }
     else {
-      this.navCtrl.push(TeachersHomepagePage);
+      this.navCtrl.push(TabsTeacherPage);
     }
   }
 

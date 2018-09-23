@@ -37,6 +37,7 @@ import { HttpClientModule } from '@angular/common/http';
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
 import {Calendar} from "../components/calendar/calendar";
 import {monthName} from "../components/calendar/pipes/month-name";
+import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
 
 @NgModule({
   declarations: [
@@ -62,7 +63,8 @@ import {monthName} from "../components/calendar/pipes/month-name";
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
-    NoticeBoardDetailsPage,
+    TabsTeacherPage,
+    NoticeBoardDetailsPage
   ],
   imports: [
     BrowserModule,
@@ -103,7 +105,8 @@ import {monthName} from "../components/calendar/pipes/month-name";
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
-    NoticeBoardDetailsPage,
+    TabsTeacherPage,
+    NoticeBoardDetailsPage
   ],
   providers: [
     StatusBar,

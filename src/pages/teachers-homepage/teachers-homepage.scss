@@ -1,29 +1,49 @@
+@import "../../theme/variables.scss";
 page-teachers-homepage {
+    .classCardWrapper{
+        min-height: 110px;
+        padding: 5px 15px;
+        border-bottom: 1px solid #716c6c;
+    }
+
+    .btn-placeholder{
+        box-shadow: none;
+        color: gray;
+        background-color: lightgray;
+        font-size: 12px;
+    }
     .time-wrapper {
         color: red;
         float: right;
     }
+    .color-primary{
+        color: color($colors, teacher-primary);
+    }
+    .color-white{
+        color: color($colors, white);
+    }
     .class-broadcast-wrapper {
-        ion-card{
-            ion-card-content {
                 .diary-note {
                     button {
+                       
                         height: 34px;
                         ion-icon{
                             padding-right: 10px;
                         }
                     }
                 }
-            }
             .announcement-wrapper{
+                display: flex;
+                font-size: 12px;
+                justify-content: center;
                 button {
                     margin-bottom: 5px;
+                    font-size: 12;
                     ion-icon{
                         padding-right: 5px;
                     }
                 }
             }
-        }
     }
     
 }

@@ -6,11 +6,9 @@
 -->
 <ion-header>
 
-  <ion-navbar color="teacher-primary">
-    <ion-buttons left>
-      <button ion-button color="backg" (click)="close()">
-        <ion-icon name="md-arrow-back"> </ion-icon>
-      </button>
+  <ion-navbar>
+    <ion-buttons start>
+      <button ion-button color="primary" (click)="close()"> Close </button>
     </ion-buttons>
     <ion-title> Announcement </ion-title>
   </ion-navbar>
@@ -36,7 +34,7 @@
       </ion-select>
     </ion-item>
 
-    <div class="announcement-wrapper" *ngIf="announcementType != 'Select Type'" >
+    <div class="announcement-wrapper" *ngIf="announcementType != 'Select Type'">
       <ion-item *ngIf="announcementType != 'Select Type' && announcementType != 'Note'">
         <ion-label *ngIf="announcementType == 'Test'">Test Date</ion-label>
         <ion-label *ngIf="announcementType == 'HomeWork'">Submission Date</ion-label>
@@ -56,11 +54,11 @@
       </ion-item> -->
 
       <ion-item *ngIf="announcementType != 'Note'">
-          <ion-label stacked>Topics</ion-label>
-          <ion-select placeholder="Add Topics" [(ngModel)]="selectedTopics" multiple="true" okText="Okay" cancelText="Dismiss">
-            <ion-option *ngFor="let o of syllabus" [value]="o">{{o}}</ion-option>
-          </ion-select>
-        </ion-item>
+        <ion-label stacked>Topics</ion-label>
+        <ion-select placeholder="Add Topics" [(ngModel)]="selectedTopics" multiple="true" okText="Okay" cancelText="Dismiss">
+          <ion-option *ngFor="let o of syllabus" [value]="o">{{o}}</ion-option>
+        </ion-select>
+      </ion-item>
 
       <!-- <ion-item>
           <ion-label>Topics</ion-label>
@@ -79,23 +77,21 @@
         <ion-input [(ngModel)]="inputDetails"></ion-input>
       </ion-item>
 
-      <div class="title-wrapper" *ngIf="announcementType == 'Note'" >
+      <div class="title-wrapper" *ngIf="announcementType == 'Note'">
         <ion-item>
           <ion-label stacked> Title</ion-label>
           <ion-input [(ngModel)]="inputTitle"></ion-input>
         </ion-item>
       </div>
-      <div class="announcement-wrapper" *ngIf="announcementType == 'Note'" >
+      <div class="announcement-wrapper" *ngIf="announcementType == 'Note'">
         <ion-item>
           <ion-label stacked> Body</ion-label>
           <ion-textarea maxlength="200" class="announcement-textarea" [(ngModel)]="announcementContent"></ion-textarea>
         </ion-item>
       </div>
       <div class="announce-button text-center margin-top-10">
-        <button ion-button>Post</button>
+        <button ion-button>Announce</button>
       </div>
     </div>
-
   </ion-list>
-
 </ion-content>
