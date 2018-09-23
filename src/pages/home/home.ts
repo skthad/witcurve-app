@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { NavController } from 'ionic-angular';
+import {Component, HostListener, ViewChild} from '@angular/core';
+import {Content, ModalController, NavController} from 'ionic-angular';
+import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
 
 @Component({
   selector: 'page-home',
@@ -13,6 +14,7 @@ export class HomePage {
       "areTestsShecduled": true,
       "areAssignmentsPosted": true,
       "areAssignemntsDue": true,
+      "hasAnnouncement": true,
       "isExam": false,
       "examCourse": null,
       "examType": null,
@@ -20,7 +22,7 @@ export class HomePage {
       "holidayName": null,
       "isLeave": false,
       "isEvent": false,
-      "date": "21-03-2018",
+      "date": "Saturday, 8 September 2018",
       "ttuDto": {
         "id": 1,
         "courseTeacherDTO": {
@@ -57,7 +59,7 @@ export class HomePage {
       "holidayName": null,
       "isLeave": false,
       "isEvent": false,
-      "date": "21-03-2018",
+      "date": "Saturday, 8 September 2018",
       "ttuDto": {
         "id": 2,
         "courseTeacherDTO": {
@@ -79,6 +81,453 @@ export class HomePage {
           "order": 2
         },
         "dayOfWeek": 1
+      }
+    },
+    {
+      "dailyUpdate": "“The Brook” Poem has been recited, so please revise the whole poem. Also revise articles and the grammar from 3rd chapter.",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "Saturday, 8 September 2018",
+      "ttuDto": {
+        "id": 1,
+        "courseTeacherDTO": {
+          "id": 1,
+          "courseDTO": {
+            "id": 1,
+            "name": "English"
+          },
+          "teacherDTO": {
+            "id": 1,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 1,
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
+          "standardId": 1,
+          "order": 1
+        },
+        "dayOfWeek": 1
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "Saturday, 8 September 2018",
+      "ttuDto": {
+        "id": 2,
+        "courseTeacherDTO": {
+          "id": 2,
+          "courseDTO": {
+            "id": 2,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 2,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 2,
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
+          "standardId": 1,
+          "order": 2
+        },
+        "dayOfWeek": 1
+      }
+    },
+    {
+      "dailyUpdate": "“The Brook” Poem has been recited, so please revise the whole poem. Also revise articles and the grammar from 3rd chapter.",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "Saturday, 8 September 2018",
+      "ttuDto": {
+        "id": 1,
+        "courseTeacherDTO": {
+          "id": 1,
+          "courseDTO": {
+            "id": 1,
+            "name": "English"
+          },
+          "teacherDTO": {
+            "id": 1,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 1,
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
+          "standardId": 1,
+          "order": 1
+        },
+        "dayOfWeek": 1
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "Saturday, 8 September 2018",
+      "ttuDto": {
+        "id": 2,
+        "courseTeacherDTO": {
+          "id": 2,
+          "courseDTO": {
+            "id": 2,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 2,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 2,
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
+          "standardId": 1,
+          "order": 2
+        },
+        "dayOfWeek": 1
+      }
+    },
+    {
+      "dailyUpdate": "“The Brook” Poem has been recited, so please revise the whole poem. Also revise articles and the grammar from 3rd chapter.",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "Saturday, 8 September 2018",
+      "ttuDto": {
+        "id": 1,
+        "courseTeacherDTO": {
+          "id": 1,
+          "courseDTO": {
+            "id": 1,
+            "name": "English"
+          },
+          "teacherDTO": {
+            "id": 1,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 1,
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
+          "standardId": 1,
+          "order": 1
+        },
+        "dayOfWeek": 1
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "Saturday, 8 September 2018",
+      "ttuDto": {
+        "id": 2,
+        "courseTeacherDTO": {
+          "id": 2,
+          "courseDTO": {
+            "id": 2,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 2,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 2,
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
+          "standardId": 1,
+          "order": 2
+        },
+        "dayOfWeek": 1
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "22-03-2018",
+      "ttuDto": {
+        "id": 3,
+        "courseTeacherDTO": {
+          "id": 3,
+          "courseDTO": {
+            "id": 3,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 3,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 3,
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
+          "standardId": 1,
+          "order": 1
+        },
+        "dayOfWeek": 2
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "22-03-2018",
+      "courseName":"Science",
+      "ttuDto": {
+        "id": 4,
+        "courseTeacherDTO": {
+          "id": 4,
+          "courseDTO": {
+            "id": 4,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 4,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 4,
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
+          "standardId": 1,
+          "order": 2
+        },
+        "dayOfWeek": 2
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "22-03-2018",
+      "ttuDto": {
+        "id": 3,
+        "courseTeacherDTO": {
+          "id": 3,
+          "courseDTO": {
+            "id": 3,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 3,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 3,
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
+          "standardId": 1,
+          "order": 1
+        },
+        "dayOfWeek": 2
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "22-03-2018",
+      "courseName":"Science",
+      "ttuDto": {
+        "id": 4,
+        "courseTeacherDTO": {
+          "id": 4,
+          "courseDTO": {
+            "id": 4,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 4,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 4,
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
+          "standardId": 1,
+          "order": 2
+        },
+        "dayOfWeek": 2
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "22-03-2018",
+      "ttuDto": {
+        "id": 3,
+        "courseTeacherDTO": {
+          "id": 3,
+          "courseDTO": {
+            "id": 3,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 3,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 3,
+          "startTime": "09:30 AM",
+          "endTime": "10:30 AM",
+          "standardId": 1,
+          "order": 1
+        },
+        "dayOfWeek": 2
+      }
+    },
+    {
+      "dailyUpdate": "Daily Update",
+      "areTestsPosted": true,
+      "areTestsShecduled": true,
+      "areAssignmentsPosted": true,
+      "areAssignemntsDue": true,
+      "isExam": false,
+      "examCourse": null,
+      "examType": null,
+      "isHoliday": false,
+      "holidayName": null,
+      "isLeave": false,
+      "isEvent": false,
+      "date": "22-03-2018",
+      "courseName":"Science",
+      "ttuDto": {
+        "id": 4,
+        "courseTeacherDTO": {
+          "id": 4,
+          "courseDTO": {
+            "id": 4,
+            "name": "Science"
+          },
+          "teacherDTO": {
+            "id": 4,
+            "name": "goldy"
+          }
+        },
+        "slotDTO": {
+          "id": 4,
+          "startTime": "10:30 AM",
+          "endTime": "11:30 AM",
+          "standardId": 1,
+          "order": 2
+        },
+        "dayOfWeek": 2
       }
     },
     {
@@ -528,13 +977,39 @@ export class HomePage {
     }
   ];
   processedData = [];
-  constructor(public navCtrl: NavController) {
+  showST = false;
+  @ViewChild(Content) content: Content;
+
+  constructor(public navCtrl: NavController,
+              public modalCtrl : ModalController) {
 
   }
 
   ionViewDidLoad() {
     this.processedData = this.processData(this.diaryData);
     console.log(this.processedData);
+  }
+
+  @HostListener('window:scroll', ['$event'])
+  scrollHandler(event) {
+    if (event.target.scrollTop/event.target.scrollHeight > 0.2) {
+      this.showST = true;
+    } else {
+      this.showST = false;
+    }
+  }
+
+  showAnnouncement() {
+    let modalPage = this.modalCtrl.create(AnnouncementParent, {});
+    modalPage.present();
+    modalPage.onDidDismiss(() => {
+      console.log("hello");
+    })
+  }
+
+  scrollToTop() {
+    document.getElementById('sticky-wrapper-0').scrollIntoView();
+    console.log(this.content.scrollHeight);
   }
 
   processData(data) {

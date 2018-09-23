@@ -12,8 +12,7 @@ import { TabsPage } from '../pages/tabs/tabs';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 import {RoundProgressModule} from "angular-svg-round-progressbar";
-import {CalenderPage} from "../pages/calender/calender";
-import { CalendarModule } from 'ionic3-calendar-en';
+import {CalenderPage} from "../pages/calender/calender-view";
 import { ProfilePage } from '../pages/profile/profile';
 import {SubjectsPage} from "../pages/subjects/subjects";
 import {SubjectDetailPage} from "../pages/subject-detail/subject-detail";
@@ -35,14 +34,20 @@ import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
 import { TeacherService } from '../srvices/teacher.service';
 import { HttpClient } from '@angular/common/http';
 import { HttpClientModule } from '@angular/common/http';
+import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
+import {Calendar} from "../components/calendar/calendar";
+import {monthName} from "../components/calendar/pipes/month-name";
 
 @NgModule({
   declarations: [
     MyApp,
     DashboardPage,
+    AnnouncementParent,
     LoginPage,
     RequestOtpPage,
     HomePage,
+    monthName,
+    Calendar,
     CalenderPage,
     ProfilePage,
     SubjectsPage,
@@ -57,12 +62,12 @@ import { HttpClientModule } from '@angular/common/http';
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
-    NoticeBoardDetailsPage
+    NoticeBoardDetailsPage,
   ],
   imports: [
     BrowserModule,
     RoundProgressModule,
-    CalendarModule,
+    // CalendarModule,
     Ng2GoogleChartsModule,
     Ng2Webstorage,
     HttpClientModule,
@@ -79,9 +84,11 @@ import { HttpClientModule } from '@angular/common/http';
   entryComponents: [
     MyApp,
     DashboardPage,
+    AnnouncementParent,
     LoginPage,
     RequestOtpPage,
     HomePage,
+    Calendar,
     CalenderPage,
     ProfilePage,
     SubjectsPage,
@@ -96,7 +103,7 @@ import { HttpClientModule } from '@angular/common/http';
     ApplyleavePage,
     LeaveSubmitPage,
     TabsPage,
-    NoticeBoardDetailsPage
+    NoticeBoardDetailsPage,
   ],
   providers: [
     StatusBar,

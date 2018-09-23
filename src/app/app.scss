@@ -20,7 +20,7 @@
 ion-app {
   margin: 0;
 
-  *:not(ion-icon) {
+  *:not(ion-icon), *:not(.icon) {
     font-family: roboto;
     line-height: 1.5;
   }
@@ -39,6 +39,10 @@ ion-app {
 
   .container {
     padding: 30px;
+  }
+
+  .margin-left-5 {
+    margin-left: 5px;
   }
 
   .margin-bottom-10 {
@@ -105,12 +109,31 @@ ion-app {
     padding: 15px;
   }
 
+  .padding-side-0 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .padding-vertical-10 {
+    padding: 10px 0;
+  }
+
   .toolbar-background {
     background-color: #ffffff;/*color($colors, primary);*/
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
   }
 
   .toolbar-title {
     color: color($colors, primary);
+  }
+
+  .toolbar-title-md {
+    padding: 0;
+  }
+
+  .bar-button-menutoggle-md {
+    min-width: 40px;
+    margin: 0 !important;
   }
 
   .back-button {
@@ -138,6 +161,10 @@ ion-app {
 
   .color-white {
     color: white !important;
+  }
+
+  .color-grey {
+    color: grey;
   }
 
   .color-primary {
@@ -254,7 +281,7 @@ ion-app {
     width: 100%;
     height: 100%;
     background-color: #ffffff;
-    opacity: 0.7;
+    opacity: 0.86;
   }
 
   .content-wrapper {
@@ -264,5 +291,44 @@ ion-app {
     width: 100%;
     height: 100%;
     z-index: 1;
+    padding-top: 5px;
   }
+
+  .period-time {
+    font-size: 10px;
+    margin-top: 4px;
+    color: gray;
+  }
+
+  .font-10 {
+    font-size: 10px;
+  }
+
+  .font-32 {
+    font-size: 32px;
+  }
+
+  .link {
+    color: color($colors, primary);
+    font-size: 11px;
+    font-weight: bold;
+    margin-right: 5px;
+  }
+
+
+  .modal-background {
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    margin: auto;
+  }
+
+  .position-relative {
+    position: relative;
+  }
+
+  .background-white {
+    background-color: #ffffff;
+    z-index: 9999;
+  }
+
 }

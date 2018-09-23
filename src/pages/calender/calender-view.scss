@@ -20,4 +20,30 @@ page-calender {
       display: inline-block;
     }
   }
+
+  .calendar-header-col {
+    font-size: 1rem;
+    color: #666;
+    text-align: center;
+  }
+
+  .content-wrapper {
+    overflow: hidden;
+    padding-top: 0;
+  }
+
+  .events-container{
+    overflow-y: auto;
+    height: calc(100vh - 410px);
+  }
+
+  .upcoming {
+    overflow-y: auto;
+    height: calc(100vh - 40px);
+  }
+
+  .segment-md .segment-button {
+    height: 3.2rem !important;
+    line-height: 3.2rem;
+  }
 }

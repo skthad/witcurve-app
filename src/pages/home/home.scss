@@ -8,27 +8,32 @@ page-home {
     right: 0;
     display: block;
     z-index: 1;
-    padding: 5px 0;
+    background-color: color($colors, primary);
   }
 
   .sticky-label {
-    border: 3px solid color($colors, primary);
     display: inline-block;
-    padding: 3px 6px;
-    border-radius: 5px;
-    color: color($colors, primary);
-    background-color: #ffffff;
+    padding: 3px;
+    color: #ffffff;
   }
 
   .sticky-wrapper .diary-card {
-    border-top: 1px solid #eee;
+    border-bottom: 1px solid color($colors, light);
     text-align: left;
   }
 
   .sticky-wrapper .diary-card:last-child {
+    border-bottom: none;
+  }
+
+  .sticky-wrapper .diary-card:first-child {
+    padding-top: 0 !important;
+  }
+
+  /*.sticky-wrapper .diary-card:last-child {
     border-bottom: 1px solid #707070;
     margin-bottom: 10px;
-  }
+  }*/
 
   .dc-header {
     color: color($colors, primary);
@@ -43,5 +48,12 @@ page-home {
     ion-buttons {
       display: inline-block;
     }
+  }
+
+  .float-button {
+    position: absolute;
+    z-index: 99;
+    right: 0;
+    bottom: 0;
   }
 }

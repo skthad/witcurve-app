@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-navbar>
+      <ion-buttons left>
+          <button ion-button icon-only menuToggle>
+            <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+          </button>
+        </ion-buttons>
+    <ion-title>
+      Calender
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding>
+  <div class="background">
+    <div class="backopacity"></div>
+  </div>
+  <div class="content-wrapper">
+    <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="upcoming">
+        Upcoming
+      </ion-segment-button>
+      <ion-segment-button value="calender">
+        Calender
+      </ion-segment-button>
+    </ion-segment>
+
+    <div class="month-view" *ngIf="viewType == 'calender'">
+      <ion-calendar #calendar (onDaySelect)="onDaySelect($event)">
+      </ion-calendar>
+
+      <div class="content margin-top-10">
+        <div class="title-date text-center">
+          {{selectedDate ? selectedDate : ""}}
+        </div>
+
+        <div class="events-container">
+
+        </div>
+      </div>
+    </div>
+
+    <div class="upcoming" *ngIf="viewType == 'upcoming'">
+
+    </div>
+  </div>
+</ion-content>

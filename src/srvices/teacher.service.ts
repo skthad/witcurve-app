@@ -1,7 +1,6 @@
 import { environment } from './../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 
 /*
   Generated class for the SrvicesTeacherProvider provider.
@@ -14,6 +13,7 @@ export class TeacherService {
 
     serverUrl = environment.API_URL;
     teacherId = 1;
+    termId = 2;
 
   constructor(private http: HttpClient) {
     console.log('Hello TeacherService Provider');
@@ -21,6 +21,11 @@ export class TeacherService {
   
   getClassTeacherByTeacherId() {
     const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.teacherId}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getScdByTeacherAndTermId() {
+    const serviceUrl = `${this.serverUrl}/api/slot-course-details/teacher/${this.teacherId}?termId=${this.termId}`;
     return this.http.get(serviceUrl);
   }
 }

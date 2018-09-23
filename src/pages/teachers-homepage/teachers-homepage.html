@@ -17,24 +17,24 @@
   <ion-list-header class="text-center">
     <p>{{today | date:'fullDate'}}</p>
   </ion-list-header>
-  <div class="class-broadcast-wrapper" *ngFor="let section of teacherSections ">
+  <div class="class-broadcast-wrapper" *ngFor="let class of classesToday ">
     <ion-card>
       <ion-card-header>
            <span>
-             {{ section.sectionId }}
+             {{class.gsd.standard.grade}}-{{class.gsd.standard.section}}
            </span>
            <span class="time-wrapper">
-              {{ section.sectionTime }}
+              {{ class.gsd.start }}
             </span>
       </ion-card-header>
       <ion-card-content>
-          {{ section.dairy_content }}
-          <div class="diary-note text-center" *ngIf="section.dairy_content == ''">
-            <button ion-button outline (click)="openDiaryModal(section.sectionId, section.sectionTime)"> <ion-icon name="add-circle"> </ion-icon> Diary Note</button>
+          <!-- {{ section.dairy_content }} -->
+          <div class="diary-note text-center" *ngIf="false">
+            <button ion-button outline (click)="openDiaryModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)"> <ion-icon name="add-circle"> </ion-icon> Diary Note</button>
           </div>
       </ion-card-content>
       <div class="announcement-wrapper text-center">
-          <button small ion-button outline (click)="openAnnouncementModal(section.sectionId, section.sectionTime)"> <ion-icon name="megaphone"> </ion-icon> Announcement</button>
+          <button small ion-button outline (click)="openAnnouncementModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)"> <ion-icon name="megaphone"> </ion-icon> Announcement</button>
       </div>
     </ion-card>
   </div>

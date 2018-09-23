@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ViewController } from 'ionic-angular';
+import { IonicPage, NavController, NavParams, ViewController, ModalController } from 'ionic-angular';
 
 /**
  * Generated class for the TeachersAnnouncementPage page.
@@ -16,14 +16,17 @@ import { IonicPage, NavController, NavParams, ViewController } from 'ionic-angul
 export class TeachersAnnouncementPage {
   myParam: any;
   today: any;
-  sectionId: any;
+  standardGrade: any;
+  standardSection: any;
   sectionTime: any;
-  announcementType: any  = 'Test';
+  announcementType = 'Select Type';
   announcementContent: any;
-
-  constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController) {
+  selectedDate: any;
+  syllabus = ['Number System','Algebra','Geometry','Trigonometry','Statistics','Number System','Algebra','Geometry','Trigonometry','Statistics','Number System','Algebra','Geometry','Trigonometry','Statistics','Number System','Algebra','Geometry','Trigonometry','Statistics'];
+  constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController,public modalCtrl: ModalController) {
     this.today = Date.now();
-    this.sectionId = navParams.get('sectionId');
+    this.standardGrade = navParams.get('standardGrade');
+    this.standardSection = navParams.get('standardSection');
     this.sectionTime = navParams.get('sectionTime');
   }
 
