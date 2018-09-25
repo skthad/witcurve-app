@@ -15,15 +15,16 @@ import { IonicPage, NavController, NavParams, ViewController } from 'ionic-angul
 })
 export class TeachersNoteModalPage {
   today: any;
-  sectionId: any;
+  standardGrade: any;
+  standardSection: any;
   sectionTime: any;
   diaryContent: any;
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController ) {
     this.today = Date.now();
-    this.sectionId = navParams.get('sectionId');
+    this.standardGrade = navParams.get('standardGrade');
+    this.standardSection = navParams.get('standardSection');
     this.sectionTime = navParams.get('sectionTime');
-
   }
 
   ionViewDidLoad() {

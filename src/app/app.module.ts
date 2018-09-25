@@ -31,6 +31,9 @@ import { ApplyleavePage } from '../pages/applyleave/applyleave';
 import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
 //import {HTTP_INTERCEPTORS} from "@angular/common/http";
 //import {CustomHttpInterceptor} from "../interceptors/http.interceptor";
+import { TeacherService } from '../srvices/teacher.service';
+import { HttpClient } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
 import {Calendar} from "../components/calendar/calendar";
 import {monthName} from "../components/calendar/pipes/month-name";
@@ -69,6 +72,7 @@ import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
     // CalendarModule,
     Ng2GoogleChartsModule,
     Ng2Webstorage,
+    HttpClientModule,
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
       platforms: {
@@ -108,6 +112,8 @@ import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
     StatusBar,
     SplashScreen,
     DataService,
+    TeacherService,
+    HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     //{provide: HTTP_INTERCEPTORS, useClass: CustomHttpInterceptor, multi: true},
   ]

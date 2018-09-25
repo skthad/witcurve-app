@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
 import { TeachersNoteModalPage } from '../teachers-note-modal/teachers-note-modal';
 import { TeachersAnnouncementPage } from '../teachers-announcement/teachers-announcement';
+import { TeacherService } from '../../srvices/teacher.service';
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -18,7 +19,12 @@ export class TeachersHomepagePage {
   today: number;
   myDate: any;
   teacherSections: any = [] ;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public modalCtrl: ModalController) {
+  teacherDairyData: any;
+  classesToday: any = [];
+  allClassesByTeacher: any =[];
+  dayOfTheWeek: string;
+  constructor(public navCtrl: NavController, public navParams: NavParams, public modalCtrl: ModalController,
+    public teacherService: TeacherService) {
     this.today = Date.now();
     this.teacherSections = [
       {
@@ -40,6 +46,21 @@ export class TeachersHomepagePage {
         broadcast: ''
       }
     ];
+
+    this.teacherDairyData = this.teacherService.getScdByTeacherAndTermId().subscribe(
+      (res) => {
+        console.log(res);
+        this.allClassesByTeacher = res;
+        // this.dayOfTheWeek = this.dayOfWeek();
+        this.dayOfTheWeek = 'MONDAY';
+        for(let i = 0 ; i < this.allClassesByTeacher.length ; i++ ) {
+            if( this.allClassesByTeacher[i].dayOfWeek == this.dayOfTheWeek) {
+                this.classesToday.push(this.allClassesByTeacher[i]);
+            }
+        }
+        console.log(this.classesToday);      
+      }
+    );
   }
 
   ionViewDidLoad() {
@@ -52,13 +73,32 @@ export class TeachersHomepagePage {
   //   myModal.present();
   // }
 
-  openDiaryModal(sectionId, sectionTime) {
-    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'sectionId': sectionId, 'sectionTime': sectionTime });
+  openDiaryModal(standardGrade, standardSection, sectionTime) {
+    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime });
     myModal.present();
+    this.teacherService.getClassTeacherByTeacherId().subscribe(
+      (res) => {
+        console.log(res);
+      }
+    );
   }
 
-  openAnnouncementModal(sectionId, sectionTime) {
-    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'sectionId': sectionId, 'sectionTime': sectionTime });
+  dayOfWeek() {
+    var d = new Date();
+    var weekday = new Array(7);
+    weekday[0] = "Sunday";
+    weekday[1] = "Monday";
+    weekday[2] = "Tuesday";
+    weekday[3] = "Wednesday";
+    weekday[4] = "Thursday";
+    weekday[5] = "Friday";
+    weekday[6] = "Saturday";
+
+    return weekday[d.getDay()];
+  }
+
+  openAnnouncementModal(standardGrade, standardSection, sectionTime) {
+    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime });
     announcementModal.present();
   }
 
