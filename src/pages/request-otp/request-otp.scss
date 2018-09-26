@@ -1,3 +1,91 @@
 page-request-otp {
+  .header div {
+    color: color($colors, schoolDefaultColor);
+    font-size: 16px;
+  }
 
+  .content-wrapper {
+    padding-top: 0;
+  }
+
+  .container {
+    padding: 0;
+    height: 100%;
+
+    .error-text {
+      color: red;
+      font-size: 10px;
+      width: 85%;
+      margin:auto;
+      margin-bottom: 5px;
+      margin-top: 5px;
+    }
+
+    .radio-btns {
+      width: 80%;
+      margin: auto;
+    }
+
+    .mobile-num-div .item-block .item-inner {
+      border: 0;
+
+      p {
+        color: color($colors, schoolDefaultColor);
+      }
+    }
+
+    .item-radio {
+      max-width: 200px;
+      margin: auto;
+    }
+
+    .item-radio-checked ion-label {
+      color: color($colors, schoolDefaultColor);
+    }
+
+    .radio-checked {
+      border-color: color($colors, schoolDefaultColor);
+    }
+
+    .radio-inner {
+      background-color: color($colors, schoolDefaultColor);
+    }
+  }
+
+  .otp-title {
+    font-size: 12px;
+    color: color($colors, schoolDefaultColor);
+  }
+
+  .otp-div {
+    .item-input {
+      padding-left: 0;
+    }
+
+    .resend-rectangle {
+      text-decoration: underline;
+      opacity: 0.7;
+    }
+
+    .time-display {
+      color: color($colors, schoolDefaultColor);
+    }
+  }
+
+  ion-footer {
+    .toolbar-background {
+      background-color: #042150;
+    }
+  }
+
+  ion-footer.disabled {
+    .toolbar-background {
+      opacity: 0.5;
+    }
+  }
+
+  .footer div {
+    color: #fff !important;
+    font-size: 2rem;
+  }
 }

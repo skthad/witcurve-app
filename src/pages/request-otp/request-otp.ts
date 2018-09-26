@@ -1,7 +1,7 @@
 import {Component, ViewChild} from '@angular/core';
 import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
-import {TabsPage} from "../tabs/tabs";
+import {SetPasswordPage} from "../set-password/set-password";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -26,6 +26,7 @@ export class RequestOtpPage {
   forgot;
   error;
   loader;
+  disableProceedButton = true;
   private otps = new Array<string>(4);
   @ViewChild('otp1') otp1;
   @ViewChild('otp2') otp2;
@@ -44,12 +45,32 @@ export class RequestOtpPage {
       third: ['', Validators.required],
       fourth: ['', Validators.required]
     });
-    this.startTimer();
-    this.showSpinner = true;
+
+    this.isOtpSent = false;
+    this.secondsDisplay = null;
+    this.showSpinner = false;
   }
 
   ionViewDidLoad() {
-    console.log('ionViewDidLoad RequestOtpPage');
+    console.log('ionViewDidLoad RequestOtpPage')
+    this.formatMobileNum(this.mobileNos[0]);
+  }
+
+  nextClick() {
+    if (this.mobileNo && !this.isOtpSent) {
+      this.error = null;
+      this.showSpinner = true;
+      this.secondsDisplay = 0;
+      this.startTimer();
+      this.requestOTP();
+    } else if (this.mobileNo && !this.disableProceedButton) {
+      this.error = null;
+      this.verify_otp();
+    } else if (!this.mobileNo) {
+      this.error = 'Please select a mobile number';
+    } else if (this.disableProceedButton) {
+      this.error = 'Please enter OTP';
+    }
   }
 
   requestOTP() {
@@ -61,18 +82,18 @@ export class RequestOtpPage {
   }
 
   verify_otp() {
-    this.navCtrl.push(TabsPage);
+    this.navCtrl.push(SetPasswordPage);
   }
 
   startTimer(): void {
-    let time =  0;
+    let time =  1;
     let seconds;
     this.timer = setInterval(() => {
       seconds = Math.floor(time % 60);
 
       this.secondsDisplay = seconds < 10 ? '0' + seconds : seconds;
 
-      if (time === 30) {
+      if (time === 60) {
         clearInterval(this.timer);
         this.showSpinner = false;
         this.secondsDisplay= null;
@@ -99,15 +120,15 @@ export class RequestOtpPage {
   changeInInput(event, id) {
     this.error = null;
     console.log(id);
-    /*if (this.otpForm.valid) {
+    if (this.otpForm.valid) {
       console.log('valid form');
-      this.buttonClass = 'proceed-button1';
+      // this.buttonClass = 'proceed-button1';
       this.disableProceedButton = false;
     } else {
-      this.buttonClass = 'proceed-button-inactive';
+      // this.buttonClass = 'proceed-button-inactive';
       console.log('in-valid form');
       this.disableProceedButton = true;
-    }*/
+    }
 
     let value = this.otps[id - 1];
     let earlierValue = '';
@@ -151,6 +172,22 @@ export class RequestOtpPage {
       }
     }
 
+  }
+
+  formatMobileNum(mobileNum) {
+    mobileNum = mobileNum.toString();
+    const starsAtChars = [1, 2, 5, 6, 7];
+    const chars = mobileNum.length;
+    let finalNum = '';
+    for (let i = 0; i < chars; i++) {
+      const index = starsAtChars.indexOf(i);
+      if (index > -1) {
+        finalNum += '*';
+      } else {
+        finalNum += mobileNum.charAt(i);
+      }
+    }
+  return finalNum;
   }
 
 }
