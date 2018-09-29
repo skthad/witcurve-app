@@ -3,11 +3,11 @@ import { Platform } from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
-import { TabsPage } from '../pages/tabs/tabs';
 import {DashboardPage} from "../pages/dashboard/dashboard";
 import { ProfilePage } from '../pages/profile/profile';
 import { AttendancePage } from '../pages/attendance/attendance';
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
+import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 
 @Component({
   templateUrl: 'app.html'
@@ -18,6 +18,7 @@ export class MyApp {
   classDetails:string;
   profilePage:any = ProfilePage;
   attendancePage:any = AttendancePage;
+  schoolMailPage:any = ParentMailPage;
   leaveletterPage: any = LeaveletterPage;
   @ViewChild('content') nav;
 
