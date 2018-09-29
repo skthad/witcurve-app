@@ -1,6 +1,7 @@
 import {Component, HostListener, ViewChild} from '@angular/core';
 import {Content, ModalController, NavController} from 'ionic-angular';
 import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
+import {ParentDiaryService} from "../../srvices/parent-diary.service";
 
 @Component({
   selector: 'page-home',
@@ -976,18 +977,28 @@ export class HomePage {
       }
     }
   ];
+  diaryDataList;
+  dd;
   processedData = [];
   showST = false;
   @ViewChild(Content) content: Content;
 
   constructor(public navCtrl: NavController,
-              public modalCtrl : ModalController) {
+              public modalCtrl : ModalController,
+              public pds: ParentDiaryService) {
+        this.diaryDataList = this.pds.getDiaryData().subscribe(
+          (res) => {
+            console.log(res);
+            this.dd = res;
+            this.processedData = this.processData(this.dd);
+            console.log(this.processedData);
+          }
+        );
 
   }
 
   ionViewDidLoad() {
-    this.processedData = this.processData(this.diaryData);
-    console.log(this.processedData);
+
   }
 
   @HostListener('window:scroll', ['$event'])
@@ -1018,9 +1029,9 @@ export class HomePage {
     let date = data[0].date;
     pd.push({date: date, diaryData: [data[0]]});
     for (let i = 1; i < data.length; i++) {
-      if (date == data[i].date) {
+      if (date == data[i].date && data.type === 'DAILY_UPDATE') {
         pd[index].diaryData.push(data[i]);
-      } else {
+      } else if (data.type === 'DAILY_UPDATE'){
         date = data[i].date;
         pd.push({date: date, diaryData: [data[i]]});
         index++;
