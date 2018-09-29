@@ -42,6 +42,7 @@ import {LoginLogo} from "../components/login-logo/login-logo";
 import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
 import {SetPasswordPage} from "../pages/set-password/set-password";
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
+import {ParentDiaryService} from "../srvices/parent-diary.service";
 
 @NgModule({
   declarations: [
@@ -127,6 +128,7 @@ import {ParentMailPage} from "../pages/parent-mail/parent-mail";
     SplashScreen,
     DataService,
     TeacherService,
+    ParentDiaryService,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     //{provide: HTTP_INTERCEPTORS, useClass: CustomHttpInterceptor, multi: true},
