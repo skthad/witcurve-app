@@ -2,6 +2,7 @@ import {Component, HostListener, ViewChild} from '@angular/core';
 import {Content, ModalController, NavController} from 'ionic-angular';
 import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
 import {ParentDiaryService} from "../../srvices/parent-diary.service";
+import * as moment from 'moment';
 
 @Component({
   selector: 'page-home',
@@ -977,10 +978,12 @@ export class HomePage {
       }
     }
   ];
+  moment = moment;
   diaryDataList;
   dd;
   processedData = [];
   showST = false;
+  lastDate;
   @ViewChild(Content) content: Content;
 
   constructor(public navCtrl: NavController,
@@ -990,8 +993,12 @@ export class HomePage {
           (res) => {
             console.log(res);
             this.dd = res;
+            //this.lastDate = res[res.length -1].date;
+            console.log(this.lastDate);
             this.processedData = this.processData(this.dd);
             console.log(this.processedData);
+          }, (error) => {
+            console.log(error);
           }
         );
 
@@ -999,6 +1006,16 @@ export class HomePage {
 
   ionViewDidLoad() {
 
+  }
+
+  getDailyUpdateText(data) {
+    for (const d of data.data) {
+      if (d.type === 'DAILY_UPDATE') {
+        return d.description;
+      }
+    }
+
+    return 'No Update Posted.'
   }
 
   @HostListener('window:scroll', ['$event'])
@@ -1018,22 +1035,48 @@ export class HomePage {
     })
   }
 
+  doInfinite(event) {
+    setTimeout(() => {console.log("hi");}, 500)
+  }
+
   scrollToTop() {
     document.getElementById('sticky-wrapper-0').scrollIntoView();
     console.log(this.content.scrollHeight);
   }
 
+  formatTime(time) {
+    const splitTime = time.match(/.{1,2}/g);
+    let hr = parseInt(splitTime[0]);
+    let subHr = hr;
+    if (hr > 12) {
+      subHr = hr - 12;
+    }
+
+    return (hr >= 12 ? subHr + ":" + splitTime[1] + " PM" : subHr + ":" + splitTime[1] + " AM");
+  }
+
   processData(data) {
+    this.formatTime("0940");
     let pd = [];
     let index = 0;
+    let subIndex = 0;
     let date = data[0].date;
-    pd.push({date: date, diaryData: [data[0]]});
+    let pId = data[0].scd.gsd.id;
+    pd.push({date: date, formattedDate: moment(date).format("dddd, Do MMMM YYYY"), diaryData: [{pId: pId, data: [data[0]]}]});
     for (let i = 1; i < data.length; i++) {
-      if (date == data[i].date && data.type === 'DAILY_UPDATE') {
-        pd[index].diaryData.push(data[i]);
-      } else if (data.type === 'DAILY_UPDATE'){
+      if (date == data[i].date) {
+        if (data[i].scd.gsd.id === pId) {
+          pd[index].diaryData[subIndex].data.push(data[i]);
+        } else {
+          pd[index].diaryData.push({pId: data[i].scd.gsd.id, data: [data[i]]});
+          pId = data[i].scd.gsd.id;
+          subIndex++;
+        }
+      } else {
+        subIndex = 0;
+        pd.push({date: data[i].date, formattedDate: moment(data[i].date).format("dddd, Do MMMM YYYY"), diaryData: [{pId: data[i].scd.gsd.id, data: [data[i]]}]});
         date = data[i].date;
-        pd.push({date: date, diaryData: [data[i]]});
+        pId = data[i].scd.gsd.id;
         index++;
       }
     }
