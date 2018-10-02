@@ -28,6 +28,20 @@ export class ApplyleavePage {
     console.log('ionViewDidLoad ApplyleavePage');
   }
 
+  fromDateChanged(event) {
+    this.fromDate = event;
+    if (!this.toDate || (new Date(this.toDate) < new Date(this.fromDate))) {
+      this.toDate = event;
+    }
+  }
+
+  toDateChanged(event) {
+    this.toDate = event;
+    if (!this.fromDate || (new Date(this.fromDate) > new Date(this.toDate))) {
+      this.fromDate = event;
+    }
+  }
+
   goToNext() {
     if (this.toDate > this.fromDate) {
       if(this.iUnderstand) {
