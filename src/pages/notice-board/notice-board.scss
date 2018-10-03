@@ -7,11 +7,13 @@ page-notice-board {
     background-color: #eeeeee !important;
   }
 
-  .card-div {
+  .notice-detail-div {
     padding: 0 10px;
+    background-color: #ffffff !important;
     margin: 0;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
 
-    .notice-detail-div {
+    .notice-detail-inner-div {
       border-bottom: 1px solid color($colors, light);
     }
   }
