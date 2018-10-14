@@ -39,7 +39,7 @@ export class HomePage {
 
   getDailyUpdateText(data) {
     for (const d of data.data) {
-      if (d.type === 'DAILY_UPDATE') {
+      if (d.type === 'DAILY_UPDATE' || d.type === 'SCHOOL_EVENT' || (d.date !== d.createdDate.split('T')[0])) {
         return d.description;
       }
     }
@@ -90,22 +90,22 @@ export class HomePage {
     let index = 0;
     let subIndex = 0;
     let date = data[0].date;
-    let pId = data[0].scd.gsd.id;
+    let pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
     pd.push({date: date, formattedDate: moment(date).format("dddd, Do MMMM YYYY"), diaryData: [{pId: pId, data: [data[0]]}]});
     for (let i = 1; i < data.length; i++) {
       if (date == data[i].date) {
         if (data[i].scd.gsd.id === pId) {
           pd[index].diaryData[subIndex].data.push(data[i]);
         } else {
-          pd[index].diaryData.push({pId: data[i].scd.gsd.id, data: [data[i]]});
-          pId = data[i].scd.gsd.id;
+          pd[index].diaryData.push({pId: data[0].scd ? data[0].scd.gsd.id : data[0].id, data: [data[i]]});
+          pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
           subIndex++;
         }
       } else {
         subIndex = 0;
-        pd.push({date: data[i].date, formattedDate: moment(data[i].date).format("dddd, Do MMMM YYYY"), diaryData: [{pId: data[i].scd.gsd.id, data: [data[i]]}]});
+        pd.push({date: data[i].date, formattedDate: moment(data[i].date).format("dddd, Do MMMM YYYY"), diaryData: [{pId: data[0].scd ? data[0].scd.gsd.id : data[0].id, data: [data[i]]}]});
         date = data[i].date;
-        pId = data[i].scd.gsd.id;
+        pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
         index++;
       }
     }
