@@ -21,7 +21,7 @@ export class DashboardPage {
   }
 
   ionViewWillEnter() {
-    this.navCtrl.push(SelectRolePage);
+    this.navCtrl.push(TabsPage);
   }
 
   ionViewDidLoad() {
