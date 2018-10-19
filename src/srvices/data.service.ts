@@ -1,13 +1,18 @@
 import {Injectable} from '@angular/core';
 import {LocalStorageService} from 'ngx-webstorage';
 import {Subject} from 'rxjs/Subject';
+import {HttpClient} from "@angular/common/http";
+import {environment} from "../environments/environment";
+import {ToastController} from "ionic-angular";
 
 @Injectable()
 export class DataService {
+  serverUrl = environment.API_URL;
+  addmisionId;
   private user;
   private studentsInfo = new Subject<any>();
 
-  constructor(public localStorage: LocalStorageService) {
+  constructor(public localStorage: LocalStorageService, private http: HttpClient, public toastCtrl: ToastController) {
 
   }
 
@@ -52,9 +57,41 @@ export class DataService {
     return this.studentsInfo.asObservable();
   }
 
+  setAdmissionId(admissionId) {
+    this.addmisionId = admissionId;
+  }
+
+  getAdmissionId() {
+    return this.addmisionId;
+  }
+
+  getOTPForParent(mobile) {
+    let url = `${this.serverUrl}/api/generate-otp?contactNumber=${mobile}`;
+    return this.http.post(url, {username: this.addmisionId});
+  }
+
+  validateOTPForParent(otp) {
+    let url = `${this.serverUrl}/api/authenticate?otp=true`;
+    return this.http.post(url, {username: this.addmisionId, password: otp});
+  }
+
   logout() {
     this.studentsInfo = new Subject<any>();
     this.clearUser()
     this.clearMobileDetails();
+  }
+
+  presentToast(message) {
+    let toast = this.toastCtrl.create({
+      message: message,
+      duration: 3000,
+      position: 'bottom'
+    });
+
+    toast.onDidDismiss(() => {
+      console.log('Dismissed toast');
+    });
+
+    toast.present();
   }
 }

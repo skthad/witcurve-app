@@ -83,7 +83,7 @@
 
         <ion-row>
           <ion-col col-12>
-            <span class="resend-rectangle font-12" (click)="resend_otp()">Click here to resend OTP</span>
+            <span *ngIf="!showSpinner" class="resend-rectangle font-12" (click)="resend_otp()">Click here to resend OTP</span>
           </ion-col>
         </ion-row>
       </form>

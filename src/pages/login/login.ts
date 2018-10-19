@@ -4,6 +4,7 @@ import { RequestOtpPage } from '../request-otp/request-otp';
 import { TeachersHomepagePage } from '../teachers-homepage/teachers-homepage';
 import {SelectRolePage} from "../select-role/select-role";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the LoginPage page.
@@ -24,7 +25,7 @@ export class LoginPage {
   termsAccepted = true;
   error;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService) {
     this.loginType = this.navParams.get('loginType');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
   }
@@ -38,6 +39,7 @@ export class LoginPage {
 
   getUserInfo() {
     if (this.id && this.termsAccepted)  {
+      this.ds.setAdmissionId(this.id);
       this.error = null;
       if(this.isParent) {
         this.navCtrl.push(RequestOtpPage);
