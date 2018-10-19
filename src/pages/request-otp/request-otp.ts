@@ -2,6 +2,7 @@ import {Component, ViewChild} from '@angular/core';
 import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {SetPasswordPage} from "../set-password/set-password";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -17,7 +18,7 @@ import {SetPasswordPage} from "../set-password/set-password";
 })
 export class RequestOtpPage {
   isOtpSent: Boolean = false;
-  mobileNos = [9876543210, 9087654321];
+  mobileNos = [7896892339, 6303981558];
   mobileNo;
   timer;
   secondsDisplay;
@@ -38,7 +39,7 @@ export class RequestOtpPage {
   constructor(public navCtrl: NavController,
               public navParams: NavParams,
               public formBuilder:FormBuilder,
-              public loadingCtrl: LoadingController,) {
+              public loadingCtrl: LoadingController, public ds: DataService) {
     this.otpForm = this.formBuilder.group({
       first: ['', Validators.required],
       second: ['', Validators.required],
@@ -52,7 +53,7 @@ export class RequestOtpPage {
   }
 
   ionViewDidLoad() {
-    console.log('ionViewDidLoad RequestOtpPage')
+    console.log('ionViewDidLoad RequestOtpPage');
     this.formatMobileNum(this.mobileNos[0]);
   }
 
@@ -74,7 +75,9 @@ export class RequestOtpPage {
   }
 
   requestOTP() {
-    this.isOtpSent = true;
+    this.ds.getOTPForParent(this.mobileNo).subscribe((data) => {
+      this.isOtpSent = true;
+    }, (error) => {});
   }
 
   getLoader() {

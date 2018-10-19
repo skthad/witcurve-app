@@ -1,13 +1,17 @@
 import {Injectable} from '@angular/core';
 import {LocalStorageService} from 'ngx-webstorage';
 import {Subject} from 'rxjs/Subject';
+import {HttpClient} from "@angular/common/http";
+import {environment} from "../environments/environment";
 
 @Injectable()
 export class DataService {
+  serverUrl = environment.API_URL;
+  addmisionId;
   private user;
   private studentsInfo = new Subject<any>();
 
-  constructor(public localStorage: LocalStorageService) {
+  constructor(public localStorage: LocalStorageService, private http: HttpClient) {
 
   }
 
@@ -50,6 +54,19 @@ export class DataService {
 
   getCurrentStudent() {
     return this.studentsInfo.asObservable();
+  }
+
+  setAdmissionId(admissionId) {
+    this.addmisionId = admissionId;
+  }
+
+  getAdmissionId() {
+    return this.addmisionId;
+  }
+
+  getOTPForParent(mobile) {
+    let url = `${this.serverUrl}/api/generate-otp?contactNumber=${mobile}`;
+    return this.http.post(url, {username: this.addmisionId});
   }
 
   logout() {
