@@ -85,7 +85,12 @@ export class RequestOtpPage {
   }
 
   verify_otp() {
-    this.navCtrl.push(SetPasswordPage);
+    let otp = '' + this.otps.join('');
+    this.ds.validateOTPForParent(otp).subscribe((data) => {
+      this.navCtrl.push(SetPasswordPage);
+    }, (error) => {
+      this.ds.presentToast('Please Enter Correct OTP');
+    });
   }
 
   startTimer(): void {
@@ -108,16 +113,9 @@ export class RequestOtpPage {
   }
 
   resend_otp() {
-
-    const loader = this.getLoader();
-    loader.present();
-    if (this.forgot) {
-      this.startTimer();
-      this.showSpinner = true;
-    } else {
-      this.startTimer();
-      this.showSpinner = true;
-    }
+    this.startTimer();
+    this.requestOTP();
+    this.showSpinner = true;
   }
 
   changeInInput(event, id) {
