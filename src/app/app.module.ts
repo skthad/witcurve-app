@@ -25,14 +25,13 @@ import { TeachersHomepagePage } from '../pages/teachers-homepage/teachers-homepa
 import { TeachersNoteModalPage } from '../pages/teachers-note-modal/teachers-note-modal';
 import { TeachersAnnouncementPage } from '../pages/teachers-announcement/teachers-announcement';
 import {Ng2Webstorage} from 'ngx-webstorage';
+import { IonicStorageModule } from '@ionic/storage';
 import {DataService} from "../srvices/data.service";
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 import { ApplyleavePage } from '../pages/applyleave/applyleave';
 import { LeaveSubmitPage } from '../pages/leave-submit/leave-submit';
-//import {HTTP_INTERCEPTORS} from "@angular/common/http";
-//import {CustomHttpInterceptor} from "../interceptors/http.interceptor";
 import { TeacherService } from '../srvices/teacher.service';
-import { HttpClient } from '@angular/common/http';
+import {HTTP_INTERCEPTORS, HttpClient} from '@angular/common/http';
 import { HttpClientModule } from '@angular/common/http';
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
 import {Calendar} from "../components/calendar/calendar";
@@ -43,6 +42,7 @@ import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
 import {SetPasswordPage} from "../pages/set-password/set-password";
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 import {ParentDiaryService} from "../srvices/parent-diary.service";
+import {InterceptorProvider} from "../providers/interceptor.provider";
 
 @NgModule({
   declarations: [
@@ -79,10 +79,10 @@ import {ParentDiaryService} from "../srvices/parent-diary.service";
   imports: [
     BrowserModule,
     RoundProgressModule,
-    // CalendarModule,
     Ng2GoogleChartsModule,
     Ng2Webstorage,
     HttpClientModule,
+    IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
       platforms: {
@@ -131,7 +131,7 @@ import {ParentDiaryService} from "../srvices/parent-diary.service";
     ParentDiaryService,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
-    //{provide: HTTP_INTERCEPTORS, useClass: CustomHttpInterceptor, multi: true},
+    {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},
   ]
 })
 export class AppModule {}
