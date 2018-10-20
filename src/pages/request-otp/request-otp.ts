@@ -3,6 +3,7 @@ import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angu
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {SetPasswordPage} from "../set-password/set-password";
 import {DataService} from "../../srvices/data.service";
+import {Storage} from "@ionic/storage";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -37,6 +38,7 @@ export class RequestOtpPage {
   otpForm: FormGroup;
 
   constructor(public navCtrl: NavController,
+              private storage: Storage,
               public navParams: NavParams,
               public formBuilder:FormBuilder,
               public loadingCtrl: LoadingController, public ds: DataService) {
@@ -87,6 +89,7 @@ export class RequestOtpPage {
   verify_otp() {
     let otp = '' + this.otps.join('');
     this.ds.validateOTPForParent(otp).subscribe((data) => {
+      this.storage.set('my_token', data['id_token']);
       this.navCtrl.push(SetPasswordPage);
     }, (error) => {
       this.ds.presentToast('Please Enter Correct OTP');
