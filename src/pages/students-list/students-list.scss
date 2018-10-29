@@ -1,0 +1,11 @@
+page-students-list {
+    .student-item{
+        display: flex;
+        .student-name{
+            padding-left:20px;
+        }
+        .student-roll{
+            width: 40px;
+        }
+    }
+}

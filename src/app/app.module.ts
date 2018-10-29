@@ -43,6 +43,9 @@ import {SetPasswordPage} from "../pages/set-password/set-password";
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 import {ParentDiaryService} from "../srvices/parent-diary.service";
 import {InterceptorProvider} from "../providers/interceptor.provider";
+import { TeacherClassesPage } from '../pages/teacher-classes/teacher-classes';
+import { StudentsListPage } from '../pages/students-list/students-list';
+import { StudentProfilePage } from '../pages/student-profile/student-profile';
 
 @NgModule({
   declarations: [
@@ -74,7 +77,10 @@ import {InterceptorProvider} from "../providers/interceptor.provider";
     LoginLogo,
     TabsTeacherPage,
     NoticeBoardDetailsPage,
-    SetPasswordPage
+    SetPasswordPage,
+    TeacherClassesPage,
+    StudentsListPage,
+    StudentProfilePage
   ],
   imports: [
     BrowserModule,
@@ -121,7 +127,10 @@ import {InterceptorProvider} from "../providers/interceptor.provider";
     LoginLogo,
     TabsTeacherPage,
     NoticeBoardDetailsPage,
-    SetPasswordPage
+    SetPasswordPage,
+    TeacherClassesPage,
+    StudentsListPage,
+    StudentProfilePage
   ],
   providers: [
     StatusBar,

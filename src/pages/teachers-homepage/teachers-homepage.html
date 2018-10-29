@@ -6,22 +6,22 @@
 -->
 <ion-header>
 
-    <ion-navbar color="teacher-primary">
-        <ion-buttons left>
-            <button ion-button icon-only menuToggle>
-              <span name="menu" class="wit wit-group-447 color-white font-32"></span>
-            </button>
-        </ion-buttons>
-  
-      <ion-buttons right>
-        <button ion-button icon-only menuToggle>
-          <span name="menu" class="wit wit-megaphone-1 color-white font-32"></span>
-        </button>
-      </ion-buttons>
-      <ion-title align-title="left" class="text-left">
-        Diary
-      </ion-title>
-    </ion-navbar>
+  <ion-navbar color="teacher-primary">
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+      </button>
+    </ion-buttons>
+
+    <ion-buttons right>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-megaphone-1 color-white font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title align-title="left" class="text-left">
+      Diary
+    </ion-title>
+  </ion-navbar>
 
 </ion-header>
 
@@ -31,25 +31,40 @@
     <p class="color-primary">{{today | date:'fullDate'}}</p>
   </ion-list-header>
   <div class="class-broadcast-wrapper" *ngFor="let class of classesToday ">
-    <div class="classCardWrapper">
+    <div class="classCardWrapper" *ngIf="classesToday">
       <div class="classCardHeader">
-           <span class="color-primary">
-             {{class.gsd.standard.grade}} Class - {{class.gsd.standard.section}} Section
-           </span>
-           <span class="time-wrapper">
-              {{ class.gsd.start }}
-            </span>
+        <span class="color-primary">
+          {{class.standard}} Class - {{class.section}} Section
+        </span>
+        <span class="time-wrapper">
+          {{ class.timeSlot[0] }}{{ class.timeSlot[1] }}:{{ class.timeSlot[2] }}{{ class.timeSlot[3] }}
+        </span>
       </div>
       <div class="classCardContent">
-          <!-- {{ section.dairy_content }} -->
-          <div class="diary-note text-center" *ngIf="true">
-              <button class="btn-placeholder" ion-button block>What happened in this class. </button>
+        <div class="diary-content">
+          <div class="diary-content-wrapper" *ngIf="class.description !== null">
+            <span>
+              {{ class.description }}
+            </span>
+          </div>
+
+          <div class="diary-note text-center" *ngIf="class.description === null">
+            <button class="btn-placeholder" (click)="openDiaryModal(class.standard,class.section, class.timeSlot, class.scdId)"
+              ion-button block>
+              <div class="loader" *ngIf="class.loader">
+                  <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+                </div>What happened in this class. </button>
             <!-- <button ion-button outline (click)="openDiaryModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)"> <ion-icon name="add-circle"> </ion-icon> Diary Note</button> -->
           </div>
+        </div>
       </div>
       <div class="announcement-wrapper text-center">
-          <button small ion-button round outline > <ion-icon name="megaphone"> </ion-icon> Attendance </button>
-          <button small ion-button round outline (click)="openAnnouncementModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)"> <ion-icon name="megaphone"> </ion-icon> Announcement</button>
+        <button small ion-button round outline>
+          <ion-icon name="megaphone"> </ion-icon> Attendance
+        </button>
+        <button small ion-button round outline (click)="openAnnouncementModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)">
+          <ion-icon name="megaphone"> </ion-icon> Announcement
+        </button>
       </div>
     </div>
   </div>

@@ -17,6 +17,7 @@ export class LeaveSubmitPage {
   fromDate:any;
   toDate:any;
   leaveReason: any;
+  reasonDetails: string;
   studentName: 'Mahendra Varma';
   constructor(public navCtrl: NavController, public navParams: NavParams) {
     this.fromDate = this.navParams.get('fromDate');

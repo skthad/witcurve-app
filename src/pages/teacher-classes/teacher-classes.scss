@@ -1,0 +1,22 @@
+@import "../../theme/variables.scss";
+page-teacher-classes {
+    .color-primary{
+        color: color($colors, teacher-primary);
+    }
+    .header-wrapper{
+        display: flex;
+    }
+    .header-part-2{
+        margin-left: 50px;
+    }
+    .classes-wrapper{
+        display: flex;
+        .class-wrapper{
+            width: 25px;
+        }
+        .subject-wrapper{
+            margin-left: 50px;
+        }
+    }
+
+}

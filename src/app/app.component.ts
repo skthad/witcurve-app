@@ -8,6 +8,7 @@ import { ProfilePage } from '../pages/profile/profile';
 import { AttendancePage } from '../pages/attendance/attendance';
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
+import { TabsTeacherPage } from '../pages/tabs-teachers/tabs-teacher';
 
 @Component({
   templateUrl: 'app.html'
