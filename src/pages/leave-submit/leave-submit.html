@@ -18,10 +18,10 @@
     <ion-item>
       <ion-label>Reason</ion-label>
       <ion-select [(ngModel)]="leaveReason">
-        <ion-option value="Health Related">Health Related</ion-option>
-        <ion-option value="Family Outing">Family Outing</ion-option>
-        <ion-option value="Festival Celebration">Festival Celebration</ion-option>
-        <ion-option value="otherReason">Other (write your own reason)</ion-option>
+        <ion-option value="Health Issues">Health Issues</ion-option>
+        <ion-option value="Outing">Outing</ion-option>
+        <ion-option value="Occassion">Occassion</ion-option>
+        <ion-option value="otherReason">Other</ion-option>
       </ion-select>
     </ion-item>
     <div class="letter-body">
@@ -34,8 +34,8 @@
         "{{leaveReason}}".
       </div>
     </div>
-    <ion-item *ngIf="leaveReason == 'otherReason'">
-      <ion-textarea maxlength="200" class="reason-textarea" [(ngModel)]="otherReason" placeholder="Enter a description"></ion-textarea>
+    <ion-item>
+      <ion-textarea maxlength="200" class="reason-textarea" [(ngModel)]="reasonDetails" placeholder="Enter a description"></ion-textarea>
     </ion-item>
   </ion-item-group>
 

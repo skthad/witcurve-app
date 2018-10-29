@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angu
 import { TeachersNoteModalPage } from '../teachers-note-modal/teachers-note-modal';
 import { TeachersAnnouncementPage } from '../teachers-announcement/teachers-announcement';
 import { TeacherService } from '../../srvices/teacher.service';
+import { filter } from 'rxjs/operators';
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -18,47 +19,87 @@ import { TeacherService } from '../../srvices/teacher.service';
 export class TeachersHomepagePage {
   today: number;
   myDate: any;
-  teacherSections: any = [] ;
-  teacherDairyData: any;
   classesToday: any = [];
-  allClassesByTeacher: any =[];
+  allClassesByTeacher: any = [];
   dayOfTheWeek: string;
+  dairyDataToday: any = [];
+  mapped: any;
   constructor(public navCtrl: NavController, public navParams: NavParams, public modalCtrl: ModalController,
     public teacherService: TeacherService) {
-    this.today = Date.now();
-    this.teacherSections = [
-      {
-        sectionId: 'X-A',
-        sectionTime: 'timeA',
-        dairy_content: 'This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the.',
-        broadcast: ''
-      },
-      {
-        sectionId: 'X-B',
-        sectionTime: 'timeB',
-        dairy_content: '',
-        broadcast: ''
-      },
-      {
-        sectionId: 'X-C',
-        sectionTime: 'timeC',
-        dairy_content: 'This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the.',
-        broadcast: ''
-      }
-    ];
+    
+  }
 
-    this.teacherDairyData = this.teacherService.getScdByTeacherAndTermId().subscribe(
+  ionViewWillEnter() {
+    this.today = Date.now();
+    console.log('view will enter - TeachersHomepagePage');
+    this.dayOfTheWeek = this.dayOfWeek().toUpperCase();
+    console.log('day od the week from function is -', this.dayOfTheWeek);
+    this.classesToday = [];
+    this.diaryUpdatefunction();
+  }
+
+  diaryUpdatefunction() {
+    this.teacherService.getScdByTeacherAndTermId().subscribe(
       (res) => {
         console.log(res);
         this.allClassesByTeacher = res;
-        // this.dayOfTheWeek = this.dayOfWeek();
-        this.dayOfTheWeek = 'MONDAY';
-        for(let i = 0 ; i < this.allClassesByTeacher.length ; i++ ) {
-            if( this.allClassesByTeacher[i].dayOfWeek == this.dayOfTheWeek) {
-                this.classesToday.push(this.allClassesByTeacher[i]);
+        this.dayOfTheWeek = 'WEDNESDAY';
+        this.allClassesByTeacher.forEach(element => {
+          if (element.dayOfWeek == this.dayOfTheWeek) {
+            this.classesToday.push(
+              {
+                scdId: element.id,
+                standardId: element.gsd.standard.id,
+                standard: element.gsd.standard.grade,
+                section: element.gsd.standard.section,
+                timeSlot: element.gsd.start,
+                description: null,
+                loader: true
+              }
+            );
+          }
+        });
+        console.log(this.classesToday);
+
+
+        this.teacherService.getAllEventsOnGivenDateForStaff().subscribe(
+          (res) => {
+            console.log('diary data today', res);
+            let data = res;
+            if (data.length > 0) {
+              data.forEach(element => {
+                this.dairyDataToday.push(
+                  {
+                    eventId: element.id,
+                    scdId: element.scd.id,
+                    description: element.description
+                  }
+                );
+              });
+              this.classesToday.forEach(element1 => {
+                this.dairyDataToday.forEach(element2 => {
+                  if (element1.scdId == element2.scdId) {
+                    element1.description = element2.description;
+                    element1.loader = false;
+                  } else {
+                    element1.loader = false;
+                  }
+                });
+              });
+            } else {
+              console.log('else condition run');
+              this.classesToday.forEach(element1 => {
+                element1.loader = false;
+              });
             }
-        }
-        console.log(this.classesToday);      
+            
+
+
+            
+
+            console.log('%c classesToday updated is - ', 'color:red', this.classesToday);
+          }
+        );
       }
     );
   }
@@ -68,19 +109,26 @@ export class TeachersHomepagePage {
     console.log(this.myDate);
   }
 
+  
+
   // openModalWithParams() {
   //   let myModal = this.modalCtrl.create(ModalPage, { 'myParam': this.myParam });
   //   myModal.present();
   // }
 
-  openDiaryModal(standardGrade, standardSection, sectionTime) {
-    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime });
+  openDiaryModal(standardGrade, standardSection, sectionTime, scdId) {
+    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime, 'scdId': scdId });
     myModal.present();
-    this.teacherService.getClassTeacherByTeacherId().subscribe(
-      (res) => {
-        console.log(res);
-      }
-    );
+    myModal.onDidDismiss( (data) => {
+      console.log('diary modal closed -', data);
+      this.classesToday = [];
+      this.diaryUpdatefunction();
+    });
+    // this.teacherService.getClassTeacherByTeacherId().subscribe(
+    //   (res) => {
+    //     console.log(res);
+    //   }
+    // );
   }
 
   dayOfWeek() {

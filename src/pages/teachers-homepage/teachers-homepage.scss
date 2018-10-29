@@ -1,12 +1,25 @@
 @import "../../theme/variables.scss";
 page-teachers-homepage {
-    .classCardWrapper{
+    .ion-spinner * {
+        stroke: rgb(230, 222, 222);
+      }
+    .classCardWrapper {
         min-height: 110px;
         padding: 5px 15px;
         border-bottom: 1px solid #716c6c;
+        .classCardContent {
+            .diary-content {
+                background-color: #d3d3d3;
+                border-radius: 5px;
+                .diary-content-wrapper {
+                    padding: 10px 10px;
+                    margin: 5px 0;
+                    color: #4e4c4c;
+                }
+            }
+        }
     }
-
-    .btn-placeholder{
+    .btn-placeholder {
         box-shadow: none;
         color: gray;
         background-color: lightgray;
@@ -16,34 +29,36 @@ page-teachers-homepage {
         color: red;
         float: right;
     }
-    .color-primary{
+    .color-primary {
         color: color($colors, teacher-primary);
     }
-    .color-white{
+    .color-white {
         color: color($colors, white);
     }
     .class-broadcast-wrapper {
-                .diary-note {
-                    button {
-                       
-                        height: 34px;
-                        ion-icon{
-                            padding-right: 10px;
-                        }
-                    }
+        .diary-note {
+            button {
+                height: 40px;
+                ion-icon {
+                    padding-right: 10px;
                 }
-            .announcement-wrapper{
-                display: flex;
-                font-size: 12px;
-                justify-content: center;
-                button {
-                    margin-bottom: 5px;
-                    font-size: 12;
-                    ion-icon{
-                        padding-right: 5px;
-                    }
+                .loader {
+                    position: absolute;
+                    left: 15px;
                 }
             }
+        }
+        .announcement-wrapper {
+            display: flex;
+            font-size: 12px;
+            justify-content: center;
+            button {
+                margin-bottom: 5px;
+                font-size: 12;
+                ion-icon {
+                    padding-right: 5px;
+                }
+            }
+        }
     }
-    
 }
