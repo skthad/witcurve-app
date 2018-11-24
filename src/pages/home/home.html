@@ -21,7 +21,12 @@
   <div class="background">
     <div class="backopacity"></div>
   </div>
-  <div class="content-wrapper" (scroll)="scrollHandler($event)">
+  <div class="content-wrapper" (scroll)="scrollHandler($event)"
+       infiniteScroll
+       [infiniteScrollDistance]="2"
+       [infiniteScrollThrottle]="50"
+       [scrollWindow]="false"
+       (scrolled)="onScroll()">
     <div #content>
       <div class="sticky-wrapper   text-center" *ngFor="let dd of processedData; let $i = index;"
            [id]="'sticky-wrapper-'+$i">
@@ -43,9 +48,6 @@
       </div>
       </div>
     </div>
-    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-      <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more data..."></ion-infinite-scroll-content>
-    </ion-infinite-scroll>
   </div>
 
   <div class="float-button" (click)="scrollToTop()" *ngIf="showST">

@@ -46,6 +46,7 @@ import {InterceptorProvider} from "../providers/interceptor.provider";
 import { TeacherClassesPage } from '../pages/teacher-classes/teacher-classes';
 import { StudentsListPage } from '../pages/students-list/students-list';
 import { StudentProfilePage } from '../pages/student-profile/student-profile';
+import {InfiniteScrollModule} from "ngx-infinite-scroll";
 
 @NgModule({
   declarations: [
@@ -88,6 +89,7 @@ import { StudentProfilePage } from '../pages/student-profile/student-profile';
     Ng2GoogleChartsModule,
     Ng2Webstorage,
     HttpClientModule,
+    InfiniteScrollModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
