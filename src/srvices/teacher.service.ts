@@ -16,6 +16,7 @@ export class TeacherService {
     teacherId = 1;
     termId = 1;
     date =  moment().format("DD/MM/YYYY");
+    date2 = moment().format("YYYY-MM-DD");
 
   constructor(private http: HttpClient) {
     console.log('Hello TeacherService Provider');
@@ -63,6 +64,18 @@ export class TeacherService {
     // {{baseUrl}}/api/event/staff/1?eventDate=28/10/2018&type=DAY&termId=1
     console.log(`%c checking for date - ${this.date}`, 'color: blue');
     const serviceUrl = `${this.serverUrl}/api/event/staff/${this.teacherId}?eventDate=${this.date}&type=DAY&termId=${this.termId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  //create Attendance
+  createAttendance(attendance) {
+    const serviceUrl = `${this.serverUrl}/api/event`;
+    return this.http.post(serviceUrl, attendance);
+  }
+
+  //get attendance
+  getAttendanceForAStandardOnADate(standardId) {
+    const serviceUrl = `${this.serverUrl}/api/event/attendance?date=${this.date2}&standardId=${standardId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 

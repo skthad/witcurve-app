@@ -59,10 +59,10 @@
         </div>
       </div>
       <div class="announcement-wrapper text-center">
-        <button small ion-button round outline>
+        <button small ion-button round outline (click)="openAttendancePage(class.scdId)">
           <ion-icon name="megaphone"> </ion-icon> Attendance
         </button>
-        <button small ion-button round outline (click)="openAnnouncementModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)">
+        <button small ion-button round outline (click)="openAnnouncementModal(class.standard,class.section,class.timeSlot, class.scdId)">
           <ion-icon name="megaphone"> </ion-icon> Announcement
         </button>
       </div>

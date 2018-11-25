@@ -29,6 +29,16 @@
 
 <ion-content padding>
   <ion-list>
+      <ion-list-header>
+          <div class=header-wrapper>
+            <div class="header-part-1">
+              <span class="color-primary">Roll No.</span>
+            </div>
+            <div class="header-part-2">
+              <span class="color-primary">Student Name</span>
+            </div>
+          </div>
+        </ion-list-header>
     <div class="loader-div" *ngIf="studentListByClassId.length === 0" >
       Loading ....
     </div>

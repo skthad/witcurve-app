@@ -6,13 +6,40 @@
 -->
 <ion-header>
 
-  <ion-navbar>
-    <ion-title>attendance-list</ion-title>
+  <ion-navbar color="teacher-primary">
+    <ion-buttons left>
+      <button ion-button icon-only navPop>
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+    </ion-buttons>
+    <ion-title align-title="left" class="text-left">
+      Attendance
+    </ion-title>
   </ion-navbar>
 
 </ion-header>
 
 
 <ion-content padding>
-
+  <!-- {{scdId}} -->
+  <ion-list *ngIf="!attendanceAvailable" >
+    <ion-list-header>
+        <ion-label>Student Details</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label>Select All</ion-label>
+      <ion-checkbox color="secondary" [(ngModel)]="allPresent" (click)="selectAllToggle()"></ion-checkbox>
+    </ion-item>
+    <ion-item *ngFor="let student of studentList">
+      <ion-label>{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
+      <ion-checkbox color="secondary" (click)="checkAll()" [(ngModel)]="student.studentPresent"></ion-checkbox>
+    </ion-item>
+  </ion-list>
 </ion-content>
+
+<ion-footer>
+  <ion-toolbar class="text-center">
+    <!-- <ion-title>Footer</ion-title> -->
+    <button  ion-button round center (click)="submitAttendance()">Submit</button>
+  </ion-toolbar>
+</ion-footer>

@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { IonicPage, NavController, NavParams, ViewController ,ModalController, LoadingController} from 'ionic-angular';
+import { TeacherService } from '../../srvices/teacher.service';
+import moment  from 'moment';
 
 /**
  * Generated class for the AttendanceListPage page.
@@ -14,12 +16,127 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
   templateUrl: 'attendance-list.html',
 })
 export class AttendanceListPage {
+  scdId: any;
+  studentList = [];
+  allPresent = false;
+  finalAttendance: {}[];
+  attendanceAvailable = true;
+  date2: string;
+  loading: any;
+  attendanceData: any[];
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController,public modalCtrl: ModalController, public teacherService: TeacherService ,public loadingCtrl: LoadingController) {
+    this.loadingPage();
+    // this.scdId = navParams.get('scdId');
+    this.scdId = 20;
+    this.getAttendance();
+    this.date2 = moment().format("YYYY-MM-DD");
+    console.log(`selected scdId is ${this.scdId}`);
+    this.teacherService.getStudentsByStandardId(this.scdId).subscribe(
+      (data) => {
+          console.log(data);
+          data.forEach(element => {
+            this.studentList.push(
+              {
+                studentId: element.id,
+                studentRoll: element.rollNo,
+                studentFirstName: element.student.firstName,
+                studentLastName: element.student.lastName,
+                studentPresent: false
+              }
+            )
+          });
+      }
+    );
+  }
+
+  selectAllToggle() {
+    if(this.allPresent) {
+      this.studentList.forEach(student => {
+        student.studentPresent = true;
+      });
+      this.allPresent = true;
+    } else if(!this.allPresent) {
+      this.studentList.forEach(student => {
+        student.studentPresent = false;
+      });
+      this.allPresent = false;
+    }
+    console.log(this.studentList);
+  }
+
+  checkAll() {
+    if(this.studentList.filter(this.checkIfPresent).length < this.studentList.length) {
+      this.allPresent = false;
+      console.log(' all present is false  --present count is ----', this.studentList.filter(this.checkIfPresent).length);
+    } else if(this.studentList.filter(this.checkIfPresent).length === this.studentList.length) {
+      this.allPresent = true;
+      console.log(' all present is true  --present count is ----', this.studentList.filter(this.checkIfPresent).length);
+    }
+    console.log('checkall');
+    console.log(this.studentList);
+  }
+
+  checkIfPresent(student) {
+    return student.studentPresent === true;
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad AttendanceListPage');
+  }
+
+  getAttendance() {
+    this.teacherService.getAttendanceForAStandardOnADate(this.scdId).subscribe((res)=>{
+      console.log(res);
+      res.length === 0 ? this.attendanceAvailable = false : this.attendanceAvailable = true;
+      if(res) {
+        this.loading.dismiss();
+        this.attendanceData = res;
+      }
+      console.log(this.attendanceAvailable);
+    });
+  }
+
+  submitAttendance() {
+    this.finalAttendance = this.studentList.map((student) => {
+      return {
+        name: 'Attendance',
+        description: null,
+        type: 'ATTENDANCE',
+        date: this.date2,
+        eventStartTime: null,
+        eventEndTime: null,
+        studentId: student.studentId,
+        standardId: this.scdId,
+        staffId: null,
+        grade: null,
+        present: student.studentPresent,
+        academicSessionId: null
+      }
+    });
+
+    console.log(this.finalAttendance);
+    this.teacherService.createAttendance(this.finalAttendance).subscribe((res) => {
+      console.log('attendeance response', (res));
+    }), (error) => {
+      console.log(error);
+    };
+  }
+
+  loadingPage() {
+    this.loading = this.loadingCtrl.create({
+      content: 'Attendance already submitted for this class.'
+    });
+
+    this.loading.present();
+
+    setTimeout(() => {
+      this.navCtrl.pop();
+    }, 2000);
+
+    setTimeout(() => {
+      this.loading.dismiss();
+    }, 5000);
   }
 
 }

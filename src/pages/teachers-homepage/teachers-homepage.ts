@@ -4,6 +4,7 @@ import { TeachersNoteModalPage } from '../teachers-note-modal/teachers-note-moda
 import { TeachersAnnouncementPage } from '../teachers-announcement/teachers-announcement';
 import { TeacherService } from '../../srvices/teacher.service';
 import { filter } from 'rxjs/operators';
+import { AttendanceListPage } from '../attendance-list/attendance-list';
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -148,6 +149,12 @@ export class TeachersHomepagePage {
   openAnnouncementModal(standardGrade, standardSection, sectionTime) {
     let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime });
     announcementModal.present();
+  }
+
+
+  openAttendancePage(scdId) {
+    let attendancePageModal = this.modalCtrl.create(AttendanceListPage, {'scdId': scdId});
+    attendancePageModal.present();
   }
 
 }

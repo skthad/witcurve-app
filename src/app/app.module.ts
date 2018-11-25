@@ -46,6 +46,7 @@ import {InterceptorProvider} from "../providers/interceptor.provider";
 import { TeacherClassesPage } from '../pages/teacher-classes/teacher-classes';
 import { StudentsListPage } from '../pages/students-list/students-list';
 import { StudentProfilePage } from '../pages/student-profile/student-profile';
+import { AttendanceListPage } from '../pages/attendance-list/attendance-list';
 
 @NgModule({
   declarations: [
@@ -80,7 +81,8 @@ import { StudentProfilePage } from '../pages/student-profile/student-profile';
     SetPasswordPage,
     TeacherClassesPage,
     StudentsListPage,
-    StudentProfilePage
+    StudentProfilePage,
+    AttendanceListPage
   ],
   imports: [
     BrowserModule,
@@ -130,7 +132,8 @@ import { StudentProfilePage } from '../pages/student-profile/student-profile';
     SetPasswordPage,
     TeacherClassesPage,
     StudentsListPage,
-    StudentProfilePage
+    StudentProfilePage,
+    AttendanceListPage
   ],
   providers: [
     StatusBar,

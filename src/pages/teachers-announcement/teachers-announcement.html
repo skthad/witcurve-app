@@ -41,27 +41,27 @@
       <ion-item *ngIf="announcementType != 'Select Type' && announcementType != 'Note'">
         <ion-label *ngIf="announcementType == 'Test'">Test Date</ion-label>
         <ion-label *ngIf="announcementType == 'HomeWork'">Submission Date</ion-label>
-        <ion-datetime displayFormat="DDDD MMM D, YYYY" min="2018" max="2019" placeholder="please select a date"
+        <ion-datetime displayFormat="DDDD MMM D, YYYY" [min]="today" max="2019" placeholder="please select a date"
           [(ngModel)]="selectedDate"></ion-datetime>
       </ion-item>
 
-      <ion-item *ngIf="selectedDate">
+      <!-- <ion-item *ngIf="selectedDate">
         <div class="seleted-date-status" *ngIf="selectedDate">
           <p>status message</p>
         </div>
-      </ion-item>
+      </ion-item> -->
 
       <!-- <ion-item *ngIf="announcementType != 'Note'">
         <ion-label>Topics</ion-label>
         <button (click)="showTopics()" ion-button outline item-end>Add Topics</button>
       </ion-item> -->
 
-      <ion-item *ngIf="announcementType != 'Note'">
+      <!-- <ion-item *ngIf="announcementType != 'Note'">
         <ion-label stacked>Topics</ion-label>
         <ion-select placeholder="Add Topics" [(ngModel)]="selectedTopics" multiple="true" okText="Okay" cancelText="Dismiss">
           <ion-option *ngFor="let o of syllabus" [value]="o">{{o}}</ion-option>
         </ion-select>
-      </ion-item>
+      </ion-item> -->
 
       <!-- <ion-item>
           <ion-label>Topics</ion-label>
@@ -70,23 +70,23 @@
           </ion-select>
       </ion-item> -->
 
-      <ion-item no-lines *ngIf="announcementType != 'Note'">
+      <!-- <ion-item no-lines *ngIf="announcementType != 'Note'">
         <ion-label stacked>Syllabus</ion-label>
         <ion-input [(ngModel)]="inputSyllabus"></ion-input>
-      </ion-item>
+      </ion-item> -->
 
-      <ion-item no-lines *ngIf="announcementType != 'Note'">
+      <!-- <ion-item no-lines *ngIf="announcementType != 'Note'">
         <ion-label stacked>Optional Details</ion-label>
         <ion-input [(ngModel)]="inputDetails"></ion-input>
-      </ion-item>
+      </ion-item> -->
 
-      <div class="title-wrapper" *ngIf="announcementType == 'Note'">
+      <!-- <div class="title-wrapper" *ngIf="announcementType == 'Note'">
         <ion-item>
           <ion-label stacked> Title</ion-label>
           <ion-input [(ngModel)]="inputTitle"></ion-input>
         </ion-item>
-      </div>
-      <div class="announcement-wrapper" *ngIf="announcementType == 'Note'">
+      </div> -->
+      <div class="announcement-wrapper">
         <ion-item>
           <ion-label stacked> Body</ion-label>
           <ion-textarea maxlength="200" class="announcement-textarea" [(ngModel)]="announcementContent"></ion-textarea>
