@@ -47,6 +47,7 @@ import { TeacherClassesPage } from '../pages/teacher-classes/teacher-classes';
 import { StudentsListPage } from '../pages/students-list/students-list';
 import { StudentProfilePage } from '../pages/student-profile/student-profile';
 import { AttendanceListPage } from '../pages/attendance-list/attendance-list';
+import {InfiniteScrollModule} from "ngx-infinite-scroll";
 
 @NgModule({
   declarations: [
@@ -90,6 +91,7 @@ import { AttendanceListPage } from '../pages/attendance-list/attendance-list';
     Ng2GoogleChartsModule,
     Ng2Webstorage,
     HttpClientModule,
+    InfiniteScrollModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
