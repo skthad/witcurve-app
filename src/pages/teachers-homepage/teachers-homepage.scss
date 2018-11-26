@@ -1,5 +1,8 @@
 @import "../../theme/variables.scss";
 page-teachers-homepage {
+    .noclass-message{
+        text-align: center;
+    }
     .ion-spinner * {
         stroke: rgb(230, 222, 222);
       }

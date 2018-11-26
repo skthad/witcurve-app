@@ -26,10 +26,9 @@ export class AttendanceListPage {
   attendanceData: any[];
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController,public modalCtrl: ModalController, public teacherService: TeacherService ,public loadingCtrl: LoadingController) {
-    this.loadingPage();
+    // this.loadingPage();
     // this.scdId = navParams.get('scdId');
     this.scdId = 20;
-    this.getAttendance();
     this.date2 = moment().format("YYYY-MM-DD");
     console.log(`selected scdId is ${this.scdId}`);
     this.teacherService.getStudentsByStandardId(this.scdId).subscribe(
@@ -46,6 +45,7 @@ export class AttendanceListPage {
               }
             )
           });
+          this.getAttendance();
       }
     );
   }
@@ -90,10 +90,19 @@ export class AttendanceListPage {
       console.log(res);
       res.length === 0 ? this.attendanceAvailable = false : this.attendanceAvailable = true;
       if(res) {
-        this.loading.dismiss();
         this.attendanceData = res;
       }
       console.log(this.attendanceAvailable);
+      if(this.attendanceAvailable) {
+        this.attendanceData.forEach((student_a) => {
+          this.studentList.forEach(student_b => {
+            if(student_b.studentId === student_a.studentId) {
+              student_b.studentPresent = student_a.present;
+            }
+          })
+        })
+      }
+      console.log(this.studentList);
     });
   }
 

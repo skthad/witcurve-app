@@ -1,6 +1,4 @@
 // http://ionicframework.com/docs/theming/
-
-
 // App Global Sass
 // --------------------------------------------------
 // Put style rules here that you want to apply globally. These
@@ -14,321 +12,273 @@
 // To declare rules for a specific mode, create a child rule
 // for the .md, .ios, or .wp mode classes. The mode class is
 // automatically applied to the <body> element in the app.
-
 @import "../theme/variables";
-
 ion-app {
-  margin: 0;
-
-  *:not(ion-icon), *:not(.icon) {
-    font-family: roboto;
-    line-height: 1.5;
-  }
-
-  ion-content, ion-item {
-    background-color: color($colors, backg);
-  }
-
-  .text-center {
-    text-align: center;
-  }
-
-  .text-left {
-    text-align: left;
-  }
-
-  .container {
-    padding: 30px;
-  }
-
-  .margin-left-5 {
-    margin-left: 5px;
-  }
-
-  .margin-bottom-10 {
-    margin-bottom: 10px;
-  }
-
-  .margin-top-10 {
-    margin-top: 10px;
-  }
-
-  .margin-left-10 {
-    margin-left: 10px;
-  }
-
-  .margin-right-10 {
-    margin-right: 10px;
-  }
-
-  .margin-top-20 {
-    margin-top: 20px;
-  }
-
-  .margin-right-20 {
-    margin-right: 20px;
-  }
-
-  .margin-bottom-20 {
-    margin-bottom: 20px;
-  }
-
-  .margin-left-20 {
-    margin-left: 20px;
-  }
-
-  .margin-top-25 {
-    margin-top: 25px;
-  }
-
-  .margin-right-25 {
-    margin-right: 25px;
-  }
-
-  .margin-bottom-25 {
-    margin-bottom: 25px;
-  }
-
-  .margin-left-25 {
-    margin-left: 25px;
-  }
-
-  .margin-top-75 {
-    margin-top: 75px;
-  }
-
-  .font-bold {
-    font-weight: bold;
-  }
-
-  .padding-0 {
-    padding: 0;
-  }
-
-  .padding-15 {
-    padding: 15px;
-  }
-
-  .padding-side-0 {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .padding-vertical-10 {
-    padding: 10px 0;
-  }
-
-  .toolbar-background {
-    background-color: #ffffff;/*color($colors, primary);*/
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
-  }
-
-  .toolbar-title {
-    color: color($colors, primary);
-  }
-
-  .toolbar-title-md {
-    padding: 0;
-  }
-
-  .bar-button-menutoggle-md {
-    min-width: 40px;
-    margin: 0 !important;
-  }
-
-  .back-button {
-    color: color($colors, primary);
-  }
-
-  .scroll-content {
-    padding: 0 !important;
-  }
-
-  .clear {
-    clear: both;
-  }
-
-  .pull-right {
-    float: right;
-  }
-
-  .flag-button1 {
-    border: 5px solid #d8ebf8;
-    background-color: #ffffff;
-    border-radius: 3px;
-    padding: 5px;
-  }
-
-  .color-white {
-    color: white !important;
-  }
-
-  .color-grey {
-    color: grey;
-  }
-
-  .color-primary {
-    color: color($colors, primary);
-  }
-
-  ion-avatar{
-    .avatar-image{
-      width: 30%;
-      margin: auto;
-      border-radius: 50%;
+    margin: 0;
+    *:not(ion-icon),
+    *:not(.icon) {
+        font-family: roboto;
+        line-height: 1.5;
     }
-  }
-
-  ion-content {
-    .header-ext-wrapper {
-      background-color: darkseagreen;
-      padding: 0px 0 20px;
-      height: 40%;
-      .header-int-wrapper {
-        background-color: indianred;
-        border-radius: 40% 15% 25% 0;
+    ion-content,
+    ion-item {
+        background-color: color($colors, backg);
+    }
+    .text-center {
+        text-align: center;
+    }
+    .text-left {
+        text-align: left;
+    }
+    .container {
+        padding: 30px;
+    }
+    .margin-left-5 {
+        margin-left: 5px;
+    }
+    .margin-bottom-10 {
+        margin-bottom: 10px;
+    }
+    .margin-top-10 {
+        margin-top: 10px;
+    }
+    .margin-left-10 {
+        margin-left: 10px;
+    }
+    .margin-right-10 {
+        margin-right: 10px;
+    }
+    .margin-top-20 {
+        margin-top: 20px;
+    }
+    .margin-right-20 {
+        margin-right: 20px;
+    }
+    .margin-bottom-20 {
+        margin-bottom: 20px;
+    }
+    .margin-left-20 {
+        margin-left: 20px;
+    }
+    .margin-top-25 {
+        margin-top: 25px;
+    }
+    .margin-right-25 {
+        margin-right: 25px;
+    }
+    .margin-bottom-25 {
+        margin-bottom: 25px;
+    }
+    .margin-left-25 {
+        margin-left: 25px;
+    }
+    .margin-top-75 {
+        margin-top: 75px;
+    }
+    .font-bold {
+        font-weight: bold;
+    }
+    .padding-0 {
+        padding: 0;
+    }
+    .padding-15 {
+        padding: 15px;
+    }
+    .padding-side-0 {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .padding-vertical-10 {
+        padding: 10px 0;
+    }
+    .toolbar-background {
+        background-color: #ffffff;
+        /*color($colors, primary);*/
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
+    }
+    .toolbar-title {
+        color: color($colors, primary);
+    }
+    .toolbar-title-md {
+        padding: 0;
+    }
+    .bar-button-menutoggle-md {
+        min-width: 40px;
+        margin: 0 !important;
+    }
+    .back-button {
+        color: color($colors, primary);
+    }
+    .scroll-content {
+        padding: 0 !important;
+    }
+    .clear {
+        clear: both;
+    }
+    .pull-right {
+        float: right;
+    }
+    .flag-button1 {
+        border: 5px solid #d8ebf8;
+        background-color: #ffffff;
+        border-radius: 3px;
+        padding: 5px;
+    }
+    .color-white {
+        color: white !important;
+    }
+    .color-grey {
+        color: grey;
+    }
+    .color-primary {
+        color: color($colors, primary);
+    }
+    ion-avatar {
+        .avatar-image {
+            width: 30%;
+            margin: auto;
+            border-radius: 50%;
+        }
+    }
+    ion-content {
+        .header-ext-wrapper {
+            background-color: darkseagreen;
+            padding: 0px 0 20px;
+            height: 40%;
+            .header-int-wrapper {
+                background-color: indianred;
+                border-radius: 40% 15% 25% 0;
+                height: 100%;
+                padding-top: 20px;
+            }
+        }
+        .student-details {}
+    }
+    .std-label {
+        color: color($colors, primary);
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+    .std-text {
+        font-size: 14px;
+    }
+    .card-div {
+        background-color: #ffffff !important;
+        padding: 20px;
+        margin-bottom: 5px;
+        box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .small-btn {
+        font-size: 10px;
+        padding: 5px;
+        background-color: color($colors, primary);
+        color: #ffffff;
+        margin-right: 10px;
+        border-radius: 2px;
+    }
+    .btn-md {
+        font-size: 12px;
+        padding: 8px;
+        background-color: color($colors, primary);
+        color: #ffffff;
+        margin-right: 10px;
+        border-radius: 2px;
+    }
+    /***For adding ellipsis***/
+    .ellipsis {
+        overflow: hidden;
+        /***provide custom height based on your requirement***/
+        height: 20px;
+    }
+    .ellipsis:before {
+        content: "";
+        float: left;
+        width: 5px;
+        height: 200px;
+    }
+    .ellipsis>*:first-child {
+        float: right;
+        width: 100%;
+        margin-left: -5px;
+    }
+    .ellipsis:after {
+        content: "\02026";
+        box-sizing: content-box;
+        -webkit-box-sizing: content-box;
+        -moz-box-sizing: content-box;
+        float: right;
+        position: relative;
+        top: -25px;
+        left: 100%;
+        width: 3em;
+        margin-left: -3em;
+        padding-right: 5px;
+        text-align: right;
+        background-size: 100% 100%;
+        /* 512x1 image,gradient for IE9. Transparent at 0% -> white at 50% -> white at 100%.*/
+    }
+    .background {
+        background-image: url("../assets/imgs/background.svg");
+        background-position: center center;
+        background-repeat: no-repeat;
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;
+        position: absolute;
+        width: 100%;
         height: 100%;
-        padding-top: 20px;
-      }
     }
-    .student-details {
-
+    .background .backopacity {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        opacity: 0.86;
     }
-  }
-
-  .std-label {
-    color: color($colors, primary);
-    font-size: 12px;
-    margin-bottom: 5px;
-  }
-
-  .std-text {
-    font-size: 14px;
-  }
-
-  .card-div {
-    background-color: #ffffff !important;
-    padding: 20px;
-    margin-bottom: 5px;
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
-  }
-
-  .small-btn {
-    font-size: 10px;
-    padding: 5px;
-    background-color: color($colors, primary);
-    color: #ffffff;
-    margin-right: 10px;
-    border-radius: 2px;
-  }
-
-  .btn-md {
-    font-size: 12px;
-    padding: 8px;
-    background-color: color($colors, primary);
-    color: #ffffff;
-    margin-right: 10px;
-    border-radius: 2px;
-  }
-
-  /***For adding ellipsis***/
-  .ellipsis {
-    overflow: hidden;
-    /***provide custom height based on your requirement***/
-    height: 20px;
-  }
-  .ellipsis:before {
-    content: "";
-    float: left;
-    width: 5px;
-    height: 200px;
-  }
-  .ellipsis > *:first-child {
-    float: right;
-    width: 100%;
-    margin-left: -5px;
-  }
-  .ellipsis:after {
-    content: "\02026";
-    box-sizing: content-box;
-    -webkit-box-sizing: content-box;
-    -moz-box-sizing: content-box;
-    float: right;
-    position: relative;
-    top: -25px;
-    left: 100%;
-    width: 3em;
-    margin-left: -3em;
-    padding-right: 5px;
-    text-align: right;
-    background-size: 100% 100%;/* 512x1 image,gradient for IE9. Transparent at 0% -> white at 50% -> white at 100%.*/
-  }
-  .background {
-    background-image: url("../assets/imgs/background.svg");
-    background-position: center center;
-    background-repeat: no-repeat;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    background-size: cover;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-  }
-
-  .background .backopacity {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-color: #ffffff;
-    opacity: 0.86;
-  }
-
-  .content-wrapper {
-    background-color: transparent;
-    position: absolute;
-    overflow-y: scroll;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    padding-top: 5px;
-  }
-
-  .period-time {
-    font-size: 10px;
-    margin-top: 4px;
-    color: gray;
-  }
-
-  .font-10 {
-    font-size: 10px;
-  }
-
-  .font-32 {
-    font-size: 32px;
-  }
-
-  .link {
-    color: color($colors, primary);
-    font-size: 11px;
-    font-weight: bold;
-    margin-right: 5px;
-  }
-
-
-  .modal-background {
-    background-color: rgba(0,0,0,0.5);
-    display: flex;
-    margin: auto;
-  }
-
-  .position-relative {
-    position: relative;
-  }
-
-  .background-white {
-    background-color: #ffffff;
-    z-index: 9999;
-  }
-
+    .content-wrapper {
+        background-color: transparent;
+        position: absolute;
+        overflow-y: scroll;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        padding-top: 5px;
+    }
+    .period-time {
+        font-size: 10px;
+        margin-top: 4px;
+        color: gray;
+    }
+    .font-10 {
+        font-size: 10px;
+    }
+    .font-32 {
+        font-size: 32px;
+    }
+    .link {
+        color: color($colors, primary);
+        font-size: 11px;
+        font-weight: bold;
+        margin-right: 5px;
+    }
+    .modal-background {
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        margin: auto;
+    }
+    .position-relative {
+        position: relative;
+    }
+    .background-white {
+        background-color: #ffffff;
+        z-index: 9999;
+    }
+    //Teacher Menu Tab
+    .teacher-details {
+        
+        .teacher-profile-button {
+            
+        }
+    }
 }

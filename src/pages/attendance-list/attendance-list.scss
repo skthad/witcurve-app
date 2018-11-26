@@ -2,4 +2,10 @@ page-attendance-list {
     .text-center{
         text-align: center;
     }
+    .student-present{
+        color: forestgreen;
+    }
+    .student-absent{
+        color: red;
+    }
 }

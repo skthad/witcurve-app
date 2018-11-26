@@ -13,11 +13,11 @@
       </button>
     </ion-buttons>
 
-    <ion-buttons right>
+    <!-- <ion-buttons right>
       <button ion-button icon-only menuToggle>
         <span name="menu" class="wit wit-megaphone-1 color-white font-32"></span>
       </button>
-    </ion-buttons>
+    </ion-buttons> -->
     <ion-title align-title="left" class="text-left">
       Diary
     </ion-title>
@@ -30,7 +30,11 @@
   <ion-list-header class="text-center">
     <p class="color-primary">{{today | date:'fullDate'}}</p>
   </ion-list-header>
-  <div class="class-broadcast-wrapper" *ngFor="let class of classesToday ">
+  <div class="noclass-message" *ngIf="noClassesMessage" >
+    <p>Looks like there are no classes registered for today.</p>
+    <p>Please Report to admin in case of discrepancy</p>
+  </div>
+  <div class="class-broadcast-wrapper"  *ngFor="let class of classesToday">
     <div class="classCardWrapper" *ngIf="classesToday">
       <div class="classCardHeader">
         <span class="color-primary">
@@ -62,7 +66,7 @@
         <button small ion-button round outline (click)="openAttendancePage(class.scdId)">
           <ion-icon name="megaphone"> </ion-icon> Attendance
         </button>
-        <button small ion-button round outline (click)="openAnnouncementModal(class.standard,class.section,class.timeSlot, class.scdId)">
+        <button small ion-button round outline (click)="openAnnouncementModal(class.standard,class.section,class.timeSlot, class.scdId, class.standardId, class.courseName)">
           <ion-icon name="megaphone"> </ion-icon> Announcement
         </button>
       </div>

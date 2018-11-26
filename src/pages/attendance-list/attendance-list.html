@@ -21,10 +21,20 @@
 
 
 <ion-content padding>
-  <!-- {{scdId}} -->
+
+  <div class="attendance-available" *ngIf="attendanceAvailable">
+      <ion-list>
+          <ion-list-header>
+              <ion-label class="text-center">Student Details</ion-label>
+          </ion-list-header>
+          <ion-item *ngFor="let student of studentList">
+              <ion-label [ngClass]="{'student-present': student.studentPresent, 'student-absent': !student.studentPresent}">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
+          </ion-item>
+      </ion-list>
+  </div>
   <ion-list *ngIf="!attendanceAvailable" >
     <ion-list-header>
-        <ion-label>Student Details</ion-label>
+        <ion-label class="text-center">Student Details</ion-label>
     </ion-list-header>
     <ion-item>
       <ion-label>Select All</ion-label>
@@ -37,9 +47,11 @@
   </ion-list>
 </ion-content>
 
-<ion-footer>
-  <ion-toolbar class="text-center">
-    <!-- <ion-title>Footer</ion-title> -->
-    <button  ion-button round center (click)="submitAttendance()">Submit</button>
-  </ion-toolbar>
-</ion-footer>
+<div *ngIf="!attendanceAvailable">
+    <ion-footer>
+        <ion-toolbar class="text-center">
+          <!-- <ion-title>Footer</ion-title> -->
+          <button  ion-button round center (click)="submitAttendance()">Submit</button>
+        </ion-toolbar>
+      </ion-footer>
+</div>
