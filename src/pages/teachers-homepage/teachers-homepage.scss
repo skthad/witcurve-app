@@ -1,5 +1,8 @@
 @import "../../theme/variables.scss";
 page-teachers-homepage {
+    .noclass-message{
+        text-align: center;
+    }
     .ion-spinner * {
         stroke: rgb(230, 222, 222);
       }
@@ -26,7 +29,7 @@ page-teachers-homepage {
         font-size: 12px;
     }
     .time-wrapper {
-        color: red;
+        color: color($colors, teacher-primary);
         float: right;
     }
     .color-primary {

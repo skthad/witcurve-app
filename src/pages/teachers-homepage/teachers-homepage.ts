@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
+import { IonicPage, NavController, NavParams, ModalController, MenuController } from 'ionic-angular';
 import { TeachersNoteModalPage } from '../teachers-note-modal/teachers-note-modal';
 import { TeachersAnnouncementPage } from '../teachers-announcement/teachers-announcement';
 import { TeacherService } from '../../srvices/teacher.service';
 import { filter } from 'rxjs/operators';
+import { AttendanceListPage } from '../attendance-list/attendance-list';
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -24,10 +25,17 @@ export class TeachersHomepagePage {
   dayOfTheWeek: string;
   dairyDataToday: any = [];
   mapped: any;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public modalCtrl: ModalController,
-    public teacherService: TeacherService) {
-    
-  }
+  noClassesMessage: boolean;
+  constructor(
+    public navCtrl: NavController, 
+    public navParams: NavParams, 
+    public modalCtrl: ModalController,
+    public teacherService: TeacherService,
+    public menuCtrl: MenuController
+    ) {
+      this.menuCtrl.enable(true, 'teacherMenu');
+      this.menuCtrl.enable(false, 'parentMenu');
+    }
 
   ionViewWillEnter() {
     this.today = Date.now();
@@ -52,6 +60,7 @@ export class TeachersHomepagePage {
                 standardId: element.gsd.standard.id,
                 standard: element.gsd.standard.grade,
                 section: element.gsd.standard.section,
+                courseName: element.courseTeacher.course.masterSubject,
                 timeSlot: element.gsd.start,
                 description: null,
                 loader: true
@@ -59,6 +68,11 @@ export class TeachersHomepagePage {
             );
           }
         });
+        if(this.classesToday.length === 0) {
+          this.noClassesMessage = true;
+        } else {
+          this.noClassesMessage = false;
+        }
         console.log(this.classesToday);
 
 
@@ -92,11 +106,6 @@ export class TeachersHomepagePage {
                 element1.loader = false;
               });
             }
-            
-
-
-            
-
             console.log('%c classesToday updated is - ', 'color:red', this.classesToday);
           }
         );
@@ -109,13 +118,6 @@ export class TeachersHomepagePage {
     console.log(this.myDate);
   }
 
-  
-
-  // openModalWithParams() {
-  //   let myModal = this.modalCtrl.create(ModalPage, { 'myParam': this.myParam });
-  //   myModal.present();
-  // }
-
   openDiaryModal(standardGrade, standardSection, sectionTime, scdId) {
     let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime, 'scdId': scdId });
     myModal.present();
@@ -124,11 +126,6 @@ export class TeachersHomepagePage {
       this.classesToday = [];
       this.diaryUpdatefunction();
     });
-    // this.teacherService.getClassTeacherByTeacherId().subscribe(
-    //   (res) => {
-    //     console.log(res);
-    //   }
-    // );
   }
 
   dayOfWeek() {
@@ -144,10 +141,24 @@ export class TeachersHomepagePage {
 
     return weekday[d.getDay()];
   }
+  
+  // this.scdId = navParams.get('scdId');
+  //   this.courseName = navParams.get('courseName');
+  //   this.standardId = navParams.get('standardId');
+  //   this.standardGrade = navParams.get('standardGrade');
+  //   this.standardSection = navParams.get('standardSection');
+  //   this.sectionTime = navParams.get('sectionTime');
 
-  openAnnouncementModal(standardGrade, standardSection, sectionTime) {
-    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime });
+  // class.standard,class.section,class.timeSlot, class.scdId, class.standardId, class.courseName
+  openAnnouncementModal(standardGrade, standardSection, sectionTime, scdId, standardId, courseName) {
+    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime, 'standardId': standardId, 'courseName': courseName, 'scdId': scdId });
     announcementModal.present();
+  }
+
+
+  openAttendancePage(scdId) {
+    let attendancePageModal = this.modalCtrl.create(AttendanceListPage, {'scdId': scdId});
+    attendancePageModal.present();
   }
 
 }

@@ -1,11 +1,21 @@
+@import "../../theme/variables.scss";
 page-students-list {
-    .student-item{
+    .color-primary {
+        color: color($colors, teacher-primary);
+    }
+    .header-wrapper {
         display: flex;
-        .student-name{
-            padding-left:20px;
+    }
+    .header-part-2 {
+        padding-left: 20px;
+    }
+    .student-item {
+        display: flex;
+        .student-name {
+            padding-left: 20px;
         }
-        .student-roll{
-            width: 40px;
+        .student-roll {
+            width: 60px;
         }
     }
 }
