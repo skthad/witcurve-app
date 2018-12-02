@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-navbar>
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      Direct Messages
+      <span (click)="composeNewMail()"  float-right class="compose-mail" text-uppercase>
+        <ion-icon name="md-create"></ion-icon>
+        Compose</span>
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding *ngIf="messageData">
+  <div class="row header-box">
+    <div col-6 class="header" [ngClass] = "isReceived? 'background-gray': ''" (click)="toggle('receive')">
+      RECEIVED
+    </div>
+    <div col-6 class="header" [ngClass] = "!isReceived ? 'background-gray' : ''" (click)="toggle('sent')">
+      SENT
+    </div>
+  </div>
+  <div >
+    <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
+      <div class="row">
+        <div col-1 [ngClass] = "!message.read? 'background-red': ''" >
+
+        </div>
+        <div col-11 >
+          <div class="row">
+            <div *ngIf="isReceived" col-9 text-uppercase class="std-label">
+              {{message.messageArray[message.messageArray.length - 1].postedBy}}
+            </div>
+            <div *ngIf="!isReceived" col-9 text-uppercase class="std-label">
+              {{message.messageArray[message.messageArray.length - 1].sentTo}}
+            </div>
+            <div col-3 class="object-date">
+              {{message.messageArray[message.messageArray.length - 1].date}}
+            </div>
+          </div>
+          <div class="std-title">
+            {{message.title}} <span *ngIf="message.messageArray.length > 1"> ({{message.messageArray.length}})</span>
+          </div>
+          <div class="std-text">
+            {{message.messageArray[message.messageArray.length - 1].desc}}
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>
