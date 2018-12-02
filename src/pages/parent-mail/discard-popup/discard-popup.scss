@@ -1,0 +1,36 @@
+$font-size: 13px;
+$line-height: 1.5;
+$lines-to-show: 1;
+$height: 150px;
+
+page-discard-popup {
+  ion-content {
+    //background-color: white !important;
+  }
+
+  .discard-popup {
+    width: 80%;
+    height: $height;
+    margin: auto;
+    position: relative;
+    top: calc(50vh - 75px);
+    box-sizing: border-box;
+    border: 1px solid gray;
+    background-color: white;
+  }
+
+  .popup-content {
+    text-align: center;
+  }
+
+  .position-bottom {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+  }
+
+  .bottom-button {
+    text-align: center;
+    font-size: 15px;
+  }
+}
