@@ -49,6 +49,7 @@ import { StudentProfilePage } from '../pages/student-profile/student-profile';
 import { AttendanceListPage } from '../pages/attendance-list/attendance-list';
 import {InfiniteScrollModule} from "ngx-infinite-scroll";
 import { TeacherMailHomePage } from '../pages/teacher-mail-home/teacher-mail-home';
+import {ParentMailPageModule} from "../pages/parent-mail/parent-mail.module";
 
 
 const components = [MyApp,
@@ -96,6 +97,7 @@ const components = [MyApp,
     Ng2Webstorage,
     HttpClientModule,
     InfiniteScrollModule,
+    ParentMailPageModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
