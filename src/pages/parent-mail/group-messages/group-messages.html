@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-navbar>
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      Group Messages
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding>
+  <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
+    <div class="row">
+      <div col-1 [ngClass] = "!message.read? 'background-red': ''" >
+
+      </div>
+      <div col-11 >
+        <div class="row">
+          <div col-9 text-uppercase class="std-label">
+            {{message.postedBy}}
+          </div>
+          <div col-3 class="object-date">
+            {{message.date}}
+          </div>
+        </div>
+        <div class="std-title">
+          {{message.title}}
+        </div>
+        <div class="std-text">
+          {{message.desc}}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</ion-content>
