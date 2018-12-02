@@ -11,5 +11,12 @@
 
 
 <ion-content padding>
-  hi
+  <ion-list>
+    <button  ion-item class="border-bottom" [ngClass]="i === 0 ? 'border-top': ''" *ngFor="let message of messages; let i  = index" (click)="messageSelected(message)">
+      <span class="sub-name">
+        {{ message.name }}
+        <ion-badge class="notifications-badge" *ngIf="message.notes" item-end>{{ message.notes }}</ion-badge>
+      </span>
+    </button>
+  </ion-list>
 </ion-content>
