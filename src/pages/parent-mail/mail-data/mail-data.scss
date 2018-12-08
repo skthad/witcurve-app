@@ -1,0 +1,150 @@
+$font-size: 13px;
+$line-height: 1.5;
+$lines-to-show: 2;
+
+page-mail-data {
+  ion-content {
+    background-color: white !important;
+  }
+
+  .notice-detail-div {
+    padding: 0 10px;
+    background-color: #ffffff !important;
+    margin: 0;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+
+    .notice-detail-inner-div {
+      border-bottom: 1px solid color($colors, light);
+    }
+  }
+
+  .mail-subject {
+    margin : 15px 0px 8px 0;
+    padding: 0px 15px 0px 25px;
+    border-top: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+  }
+
+  .std-label {
+    height: $font-size * $line-height;
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    padding: 5px 0;
+  }
+
+  .std-text {
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: $lines-to-show;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    padding: 5px 0;
+    margin-bottom: 15px;
+    color: gray;
+  }
+
+  .std-text-full {
+    display: block;
+  }
+
+  .std-title {
+    height: $font-size * $line-height;
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: $lines-to-show;
+    -webkit-box-orient: vertical;
+    //overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+  }
+
+  .avatar-image {
+    width: 95%;
+    margin-top: 15px;
+  }
+
+  .posted-label {
+    text-align: right;
+    margin: 2px;
+    margin-right: 12px;
+    font-size: 12px;
+    color: gray;
+  }
+
+  .object-date {
+    font-size: 12px;
+    text-align: right;
+    color: color($colors, primary);
+  }
+
+  .background-red {
+    background-color: red;
+  }
+
+  .border-bottom {
+    border-bottom: 1px solid gray;
+  }
+
+  .header {
+    text-align: center;
+  }
+
+  .background-gray {
+    background-color: lightgrey;
+  }
+
+  .header-box {
+    color: color($colors, primary);
+    margin-bottom: 15px;
+  }
+
+  .toolbar-title-md {
+    text-align: left;
+  }
+
+
+  .toolbar-title-ios {
+    text-align: left;
+  }
+
+  .full-mail-data {
+    padding-left: 25px;
+  }
+
+  .mail-data {
+    position: relative;
+  }
+
+  .arrow-button {
+    position: absolute;
+    bottom: 0px;
+    right: 10px;
+    font-size: 20px;
+    padding: 15px 0 0 15px;
+  }
+
+  .compose-mail {
+    border: 1px solid color($colors, primary);
+    padding: 2px 2px 2px 4px;
+    font-size: 12px;
+    position: relative;
+    top: 4px;
+  }
+
+  .reply-box {
+    box-sizing: border-box;
+    padding: 2px 8px;
+    color: gray;
+    border: 1px solid gray;
+    width: fit-content;
+    margin: 15px 0 5px 25px;
+  }
+
+}
