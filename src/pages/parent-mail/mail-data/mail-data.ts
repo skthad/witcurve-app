@@ -27,5 +27,11 @@ export class MailDataPage {
     console.log('ionViewDidLoad NoticeBoardPage');
   }
 
+  replyMail() {
+    this.navCtrl.push(ComposeMailPage, {
+      recipient: this.messageData.messageArray[this.messageData.messageArray.length - 1].postedBy,
+      title: this.messageData.title
+    })
+  }
 
 }
