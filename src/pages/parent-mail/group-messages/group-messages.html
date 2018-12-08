@@ -13,29 +13,35 @@
 
 
 <ion-content padding>
-  <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
-    <div class="row">
-      <div col-1 [ngClass] = "!message.read? 'background-red': ''" >
-
-      </div>
-      <div col-11 >
+  <div >
+    <div >
+      <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
         <div class="row">
-          <div col-9 text-uppercase class="std-label">
-            {{message.postedBy}}
-          </div>
-          <div col-3 class="object-date">
-            {{message.date}}
-          </div>
-        </div>
-        <div class="std-title">
-          {{message.title}}
-        </div>
-        <div class="std-text">
-          {{message.desc}}
-        </div>
+          <div col-1 [ngClass] = "!message.messageDTOs[message.messageDTOs.length - 1].read && isReceived ? 'background-red': ''" >
 
+          </div>
+          <div col-11 >
+            <div class="row">
+              <div *ngIf="isReceived" col-9 text-uppercase class="std-label">
+                {{message.messageDTOs[message.messageDTOs.length - 1].createdBy}}
+              </div>
+              <div *ngIf="!isReceived" col-9 text-uppercase class="std-label">
+                {{message.messageDTOs[message.messageDTOs.length - 1].lastModifiedBy}}
+              </div>
+              <div col-3 class="object-date">
+                {{message.messageDTOs[message.messageDTOs.length - 1].createdDate | date : 'E, d LLL'}}
+              </div>
+            </div>
+            <div class="std-title">
+              {{message.messageDTOs[message.messageDTOs.length - 1].subject}} <span *ngIf="message.messageDTOs.length  > 1"> ({{message.messageDTOs.length}})</span>
+            </div>
+            <div class="std-text">
+              {{message.messageDTOs[message.messageDTOs.length - 1].body}}
+            </div>
+
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
 </ion-content>

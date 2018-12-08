@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {ComposeMailPage} from "../compose-mail/compose-mail";
 import {MailDataPage} from "../mail-data/mail-data";
+import {SchoolMailService} from "../../../srvices/school-mail.service";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -194,11 +195,37 @@ export class DirectMessagesPage {
   isReceived: boolean = true;
   messageData;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private schoolMailService: SchoolMailService) {
   }
 
   ionViewDidEnter() {
-    this.messageData = this.receivedMessageData;
+    // this.messageData = this.receivedMessageData;
+  }
+
+  ionViewWillEnter() {
+    this.getInboxMsgs();
+    this.getOutboxMsgs();
+    this.isReceived=true;
+  }
+
+  getInboxMsgs() {
+    this.schoolMailService.getMessageThread('inbox', 'PERSONAL')
+      .subscribe( (data) => {
+        this.receivedMessageData = data['content'];
+        this.messageData = this.receivedMessageData;
+      }, (error) => {
+        console.log(error);
+      });
+  }
+
+  getOutboxMsgs() {
+    this.schoolMailService.getMessageThread('outbox', 'PERSONAL')
+      .subscribe( (data) => {
+        this.sentMessageData = data['content'];
+      }, (error) => {
+        console.log(error);
+      });
   }
 
   ionViewDidLoad() {
@@ -208,7 +235,8 @@ export class DirectMessagesPage {
 
   showCompleteMessage(message: any) {
     if(message){
-        this.navCtrl.push(MailDataPage, {msgData: message});
+        this.navCtrl.push(MailDataPage, {msgData: message,
+        msgType: 'direct'});
     }
   }
 
