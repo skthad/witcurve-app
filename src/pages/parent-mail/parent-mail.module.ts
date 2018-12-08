@@ -5,12 +5,14 @@ import {GroupMessagesPage} from "./group-messages/group-messages";
 import {DirectMessagesPage} from "./direct-messages/direct-messages";
 import {ComposeMailPage} from "./compose-mail/compose-mail";
 import {DiscardPopupPage} from "./discard-popup/discard-popup";
+import {MailDataPage} from "./mail-data/mail-data";
 
 @NgModule({
   declarations: [
     GroupMessagesPage,
     DirectMessagesPage,
     ComposeMailPage,
+    MailDataPage,
     DiscardPopupPage
   ],
   imports: [
@@ -20,6 +22,7 @@ import {DiscardPopupPage} from "./discard-popup/discard-popup";
     GroupMessagesPage,
     DirectMessagesPage,
     ComposeMailPage,
+    MailDataPage,
     DiscardPopupPage
   ]
 })

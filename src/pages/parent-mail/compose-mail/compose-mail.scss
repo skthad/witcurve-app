@@ -58,4 +58,24 @@ page-compose-mail {
     color: #042150;
     font-weight: bold;
   }
+
+  .recipient-header {
+    margin: 15px 0 10px 25px;
+    color: color($colors, primary);
+  }
+
+  .recipient-area {
+    padding: 10px 0 10px 25px;
+    box-sizing: border-box;
+    border-top: 1px solid gray;
+  }
+
+  .recipient-area-footer {
+    border-bottom: 1px solid gray;
+  }
+
+  .arrow-button {
+    margin-right: 12px;
+    float: right;
+  }
 }
