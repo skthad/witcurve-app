@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-navbar>
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      School Mail
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding *ngIf="messageData">
+  <div class="mail-subject">
+    {{messageData.title}} <span *ngIf="messageData && messageData.messageArray && messageData.messageArray.length > 1"> ({{messageData.messageArray.length}})</span>
+  </div>
+  <div class="mail-data" *ngFor="let message of messageData.messageArray; let i = index" >
+    <div class="border-bottom" >
+        <div col-12  class="full-mail-data">
+          <div class="row">
+            <div col-9 text-uppercase class="std-label">
+              {{message.postedBy}}
+            </div>
+            <div col-3 class="object-date">
+              {{message.date}}
+            </div>
+          </div>
+          <div class="std-text" [ngClass] = " i === (messageData.messageArray.length - 1) ? 'std-text-full': ''">
+            {{message.desc}}
+          </div>
+          <div class="arrow-button">
+            <ion-icon *ngIf="i !== (messageData.messageArray.length - 1)" name="md-arrow-dropdown"></ion-icon>
+            <ion-icon  *ngIf="i === (messageData.messageArray.length - 1)" name="md-arrow-dropup"></ion-icon>
+          </div>
+
+        </div>
+    </div>
+  </div>
+
+  <div class="reply-box">
+    <ion-icon name="ios-undo-outline"></ion-icon>
+    REPLY
+  </div>
+
+</ion-content>
