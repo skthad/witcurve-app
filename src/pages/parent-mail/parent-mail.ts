@@ -2,6 +2,7 @@ import {Component} from "@angular/core";
 import {NavController, NavParams} from "ionic-angular";
 import {GroupMessagesPage} from "./group-messages/group-messages";
 import {DirectMessagesPage} from "./direct-messages/direct-messages";
+import {SchoolMailService} from "../../srvices/school-mail.service";
 
 @Component({
   selector: 'page-parent-mail',
@@ -23,11 +24,37 @@ export class ParentMailPage {
     }
   ];
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+
+
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private schoolMailService: SchoolMailService) {
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad ParentMailPage');
+  }
+
+  ionViewWillEnter() {
+    this.getMailCounts();
+  }
+
+  getMailCounts() {
+    this.schoolMailService.getInboxCount()
+      .subscribe( (data) => {
+        console.log(data);
+        this.messages[0].notes = data['PERSONAL'];
+        if (data['SUBJECT_NOTE'] !==  null) {
+          this.messages[1].notes = data['SUBJECT_NOTE']
+        } else{
+          this.messages[1].notes = 0;
+        }
+      }, (error) => {
+
+      });
+  }
+
+  ionViewWillLeave() {
+
   }
 
   messageSelected(message) {

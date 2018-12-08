@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ModalController, NavController, NavParams, Platform} from 'ionic-angular';
 import {DiscardPopupPage} from "../discard-popup/discard-popup";
+import {SchoolMailService} from "../../../srvices/school-mail.service";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -23,8 +24,10 @@ export class ComposeMailPage {
   messageData;
   mailDescription = '';
   unregisterBackButtonAction: any;
+  threadId;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private platform: Platform,
+              private schoolMailService: SchoolMailService,
               private modalCtrl: ModalController) {
     if (this.navParams.get('title')) {
       this.mailSubject = this.navParams.get('title');
@@ -32,6 +35,9 @@ export class ComposeMailPage {
     if ( this.navParams.get('recipient')) {
       this.mailRecipient = this.navParams.get('recipient');
       this.isRecipient = true;
+    }
+    if(this.navParams.get('threadId')) {
+      this.threadId= this.navParams.get('threadId');
     }
   }
 
@@ -58,12 +64,6 @@ export class ComposeMailPage {
   }
 
 
-  showCompleteMessage(message: any) {
-    if(message){
-
-    }
-  }
-
   discardMail() {
    let modalRef = this.modalCtrl.create(DiscardPopupPage);
    modalRef.present();
@@ -77,7 +77,25 @@ export class ComposeMailPage {
   }
 
   sendMail() {
+    if (this.threadId ) {
+     this.replyMail()
+    } else {
+      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailDescription)
+        .subscribe((data) => {
+          this.navCtrl.pop();
+        }, (error) => {
 
+        });
+    }
+  }
+
+  replyMail() {
+    this.schoolMailService.replyMessage(this.mailSubject, this.mailDescription, 5, this.threadId, 67 )
+      .subscribe( ( data) => {
+        this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length()-3));
+      }, (error) => {
+
+      });
   }
 
   selectRecipient(recipient) {

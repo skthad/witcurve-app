@@ -6,6 +6,8 @@ import { Injectable } from '@angular/core';
 export class SchoolMailService {
   serverUrl = environment.API_URL;
   studentId = 1000;
+  userId = 67;
+  toUserId = 5;
 
   constructor(private http: HttpClient) {
   }
@@ -19,7 +21,7 @@ export class SchoolMailService {
     let messageBody = {
       subject: subject,
       body: body,
-      fromUserId: fromUserId ? fromUserId : this.studentId,
+      fromUserId: fromUserId ? fromUserId : this.userId,
       toUserId: toUserId,
       messageThreadId: messageThreadId
     };
@@ -27,14 +29,39 @@ export class SchoolMailService {
     return this.http.post(serviceUrl, messageBody);
   }
 
-  getMessageThread(type:string) {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.studentId}/${type}?type=MEETING_REQUEST&read=true&approved=true`;
+  getMessageThread(boxType:string, type:string) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.userId}/${boxType}?type=${type}`;
     return this.http.get(serviceUrl);
   }
 
   getInboxCount(id?: number) {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${id? id : this.studentId}/inbox/count`;
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${id? id : this.userId}/inbox/count`;
     return this.http.get(serviceUrl);
+  }
+
+  createMessage(msgType: string,  subject: string, body: string, toUserId?: number, fromUserId?: number ) {
+      let messageBody = {
+        subject: subject,
+        body: body,
+        fromUserId: fromUserId ? fromUserId : this.userId,
+        toUserId: toUserId ? toUserId : this.toUserId
+      };
+
+      let messageDTOs = [];
+      messageDTOs.push(messageBody);
+      let completeMessage = {
+        messageType : msgType,
+        fromUserId: fromUserId ? fromUserId : this.userId,
+        toUserId: toUserId ? toUserId : this.toUserId,
+        messageDTOs: messageDTOs
+      };
+    const serviceUrl = `${this.serverUrl}/api/message-thread`;
+    return this.http.post(serviceUrl, completeMessage);
+  }
+
+  readMessageThread(msgId) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/read/message/${msgId}`;
+    return this.http.patch(serviceUrl, null);
   }
 
 

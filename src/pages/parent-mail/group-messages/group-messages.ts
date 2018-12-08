@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {SchoolMailService} from "../../../srvices/school-mail.service";
+import {MailDataPage} from "../mail-data/mail-data";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -13,7 +15,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
   templateUrl: 'group-messages.html',
 })
 export class GroupMessagesPage {
-  messageData = [
+  messageDatas = [
     // {
     //   title: 'Please dont let students to bring valuables - Principal 1',
     //   desc: 'School principal Mrcard-div.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
@@ -74,15 +76,35 @@ export class GroupMessagesPage {
     }
   ];
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  messageData: any;
+
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private schoolMailService: SchoolMailService) {
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
   }
 
+  ionViewWillEnter() {
+   this.getGroupMessages();
+  }
+
+  getGroupMessages() {
+    this.schoolMailService.getMessageThread('inbox', 'SUBJECT_NOTE')
+      .subscribe( (data) => {
+        this.messageData = data['content'];
+      }, (error) => {
+
+      });
+  }
+
 
   showCompleteMessage(message: any) {
+    this.navCtrl.push(MailDataPage, {
+      msgData: message,
+      msgType: 'group'
+    });
   }
 
 }
