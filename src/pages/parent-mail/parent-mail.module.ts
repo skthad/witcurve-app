@@ -6,6 +6,7 @@ import {DirectMessagesPage} from "./direct-messages/direct-messages";
 import {ComposeMailPage} from "./compose-mail/compose-mail";
 import {DiscardPopupPage} from "./discard-popup/discard-popup";
 import {MailDataPage} from "./mail-data/mail-data";
+import {SchoolMailService} from "../../srvices/school-mail.service";
 
 @NgModule({
   declarations: [
@@ -17,6 +18,9 @@ import {MailDataPage} from "./mail-data/mail-data";
   ],
   imports: [
     IonicPageModule.forChild(ParentMailPage),
+  ],
+  providers : [
+    SchoolMailService
   ],
   entryComponents : [
     GroupMessagesPage,

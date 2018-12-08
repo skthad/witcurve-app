@@ -26,7 +26,13 @@ export class ComposeMailPage {
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private platform: Platform,
               private modalCtrl: ModalController) {
-    this.mailSubject = this.navParams.get('mailSubject');
+    if (this.navParams.get('title')) {
+      this.mailSubject = this.navParams.get('title');
+    }
+    if ( this.navParams.get('recipient')) {
+      this.mailRecipient = this.navParams.get('recipient');
+      this.isRecipient = true;
+    }
   }
 
   ionViewWillEnter() {

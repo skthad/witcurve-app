@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 @Injectable()
-export class ParentDiaryService {
+export class SchoolMailService {
   serverUrl = environment.API_URL;
   studentId = 1000;
 
