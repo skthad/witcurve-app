@@ -15,183 +15,11 @@ import {DiscardPopupPage} from "../discard-popup/discard-popup";
 })
 export class ComposeMailPage {
   mailSubject;
-  receivedMessageData = [
-    // {
-    //   title: 'Please dont let students to bring valuables - Principal 1',
-    //   desc: 'School principal Mrcard-div.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
-    //   postedBy: 'Teacher',
-    //   imgUrl: '../assets/imgs/logo.png',
-    // },
-    {
-      title: 'Poor Academic Performance',
-      read: false,
-      messageArray : [
-        {
-
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '05-11-2018',
-          imgUrl: null,
-        }, {
-          desc: 'Dear Sir, My ward has been announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          date: '05-11-2018',
-          imgUrl: null,
-        }, {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '05-11-2018',
-          imgUrl: null,
-        }
-      ]
-    }, {
-      title: 'term fees are due',
-      read: false,
-      messageArray : [
-        {
-          desc: 'Dear Parent/Guardian, I am obliged to bring to your kind notice that has announced in the school assembly that students ' +
-          'are not allowed to bring any valuable items such as gold',
-          postedBy: 'Administration',
-          date: '04-11-2018',
-          imgUrl: '',
-        }
-      ]
-    }, {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '03-11-2018',
-          imgUrl: null
-        }
-      ]
-    },
-    {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [ {
-
-        desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-        'that students are not allowed to bring any valuable items such as gold as they can come into school',
-        postedBy: 'English Teacher',
-        date: '03-11-2018',
-        imgUrl: null
-      }]
-
-    },
-    {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '02-11-2018',
-          imgUrl: null
-        }
-      ]
-    },
-    {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '01-11-2018',
-          imgUrl: null
-        }
-      ]
-    }
+  mailRecipients =[
+    "Administration", "Class Teacher", "Science Teacher", "Telugu Teacher", "Mathematics Teacher", "Hindi Teacher"
   ];
-
-  sentMessageData = [
-    // {
-    //   title: 'Please dont let students to bring valuables - Principal 1',
-    //   desc: 'School principal Mrcard-div.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
-    //   postedBy: 'Teacher',
-    //   imgUrl: '../assets/imgs/logo.png',
-    // },
-    {
-      title: 'Academic Performance',
-      read: true,
-      messageArray: [
-        {
-
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'Administration',
-          date: '03-11-2018',
-          imgUrl: null,
-        },
-        {
-
-          desc: 'Dear Sir, Kindly see, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          sentTo: 'Maths Teacher',
-          date: '03-11-2018',
-          imgUrl: null
-        }
-      ]
-    },{
-      title: 'term fees are due',
-      read: true,
-      messageArray : [
-        {
-
-          desc: 'Dear Parent/Guardian, I am obliged to bring to your kind notice that has announced in the school assembly that students ' +
-          'are not allowed to bring any valuable items such as gold',
-          postedBy: 'You',
-          sentTo: 'Maths Teacher',
-          date: '04-11-2018',
-          imgUrl: '',
-        }
-      ]
-    }, {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          sentTo: 'Science Teacher',
-          date: '03-11-2018',
-          imgUrl: null,
-        }
-      ]
-    }, {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray: [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          date: '05-11-2018',
-          imgUrl: null
-        }, {
-          desc: 'Dear Sir, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          sentTo: 'English Teacher',
-          date: '05-11-2018',
-          imgUrl: null
-        }
-      ]
-    }
-
-  ];
-  isReceived: boolean = true;
+  mailRecipient;
+  isRecipient: boolean = false;
   messageData;
   mailDescription = '';
   unregisterBackButtonAction: any;
@@ -213,7 +41,6 @@ export class ComposeMailPage {
     }, 101); // Priority 101 will override back button handling (we set in app.component.ts) as it is bigger then priority 100 configured in app.component.ts file */
   }
   ionViewDidEnter() {
-    this.messageData = this.receivedMessageData;
   }
 
   ionViewWillLeave() {
@@ -231,16 +58,6 @@ export class ComposeMailPage {
     }
   }
 
-  toggle(data) {
-    if (data === 'receive') {
-      this.isReceived = true;
-      this.messageData = this.receivedMessageData;
-    } else {
-      this.isReceived = false;
-      this.messageData = this.sentMessageData;
-    }
-  }
-
   discardMail() {
    let modalRef = this.modalCtrl.create(DiscardPopupPage);
    modalRef.present();
@@ -255,6 +72,11 @@ export class ComposeMailPage {
 
   sendMail() {
 
+  }
+
+  selectRecipient(recipient) {
+    this.mailRecipient = recipient;
+    this.isRecipient= true;
   }
 
 }

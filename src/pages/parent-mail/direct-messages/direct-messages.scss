@@ -123,6 +123,8 @@ page-direct-messages {
     border: 1px solid color($colors, primary);
     padding: 2px 2px 2px 4px;
     font-size: 12px;
+    position: relative;
+    top: 4px;
   }
 
   .scroll-content {

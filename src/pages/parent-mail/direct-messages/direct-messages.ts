@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {ComposeMailPage} from "../compose-mail/compose-mail";
+import {MailDataPage} from "../mail-data/mail-data";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -207,7 +208,7 @@ export class DirectMessagesPage {
 
   showCompleteMessage(message: any) {
     if(message){
-
+        this.navCtrl.push(MailDataPage, {msgData: message});
     }
   }
 
