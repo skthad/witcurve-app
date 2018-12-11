@@ -283,6 +283,36 @@ ion-app {
     }
 }
 
+.school-mail {
+  .notifications-badge {
+    background-color: #e31431;
+    border-radius: 100%;
+    margin: 0 !important;
+    float: right;
+  }
+
+  .list {
+    margin-top: 50px;
+  }
+
+  .border-bottom {
+    //border-bottom: 1px solid black;
+  }
+
+  .border-top {
+    //border-top: 1px solid black;
+  }
+
+  .list-md .item-block .item-inner {
+    border: none
+  }
+
+
+  .list-ios .item-block .item-inner {
+    border: none
+  }
+}
+
 .modal-wrapper {
   left: 0;
   top: 0;

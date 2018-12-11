@@ -6,8 +6,8 @@ import { Injectable } from '@angular/core';
 export class SchoolMailService {
   serverUrl = environment.API_URL;
   studentId = 1000;
-  userId = 67;
-  toUserId = 5;
+  userId = 1;
+  toUserId = 13;
 
   constructor(private http: HttpClient) {
   }
@@ -29,8 +29,9 @@ export class SchoolMailService {
     return this.http.post(serviceUrl, messageBody);
   }
 
-  getMessageThread(boxType:string, type:string) {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.userId}/${boxType}?type=${type}`;
+  getMessageThread(boxType:string, type:string, userId?: number) {
+    let id = userId ? userId : this.userId;
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${id}/${boxType}?type=${type}`;
     return this.http.get(serviceUrl);
   }
 
@@ -64,5 +65,16 @@ export class SchoolMailService {
     return this.http.patch(serviceUrl, null);
   }
 
+  getStudentStandardByStudentId(studentId?: number  ) {
+    let id = studentId ? studentId : this.userId;
+    const serviceUrl = `${this.serverUrl}/api/student-standard/student/${id}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getCourseTeacherByStandard(standardId) {
+    let id = standardId;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/standard/${id}`;
+    return this.http.get(serviceUrl);
+  }
 
 }

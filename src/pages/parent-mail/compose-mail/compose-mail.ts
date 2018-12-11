@@ -16,9 +16,7 @@ import {SchoolMailService} from "../../../srvices/school-mail.service";
 })
 export class ComposeMailPage {
   mailSubject;
-  mailRecipients =[
-    "Administration", "Class Teacher", "Science Teacher", "Telugu Teacher", "Mathematics Teacher", "Hindi Teacher"
-  ];
+  mailRecipients:any;
   mailRecipient;
   isRecipient: boolean = false;
   messageData;
@@ -42,7 +40,29 @@ export class ComposeMailPage {
   }
 
   ionViewWillEnter() {
+    if (!this.threadId) {
+      this.getStudentStandard();
+    }
+  }
 
+  getStudentStandard() {
+    this.schoolMailService.getStudentStandardByStudentId()
+      .subscribe( (data) => {
+        this.getTeachersList(data['standardId']);
+
+      }, (error) => {
+
+      });
+  }
+
+  getTeachersList(standardId) {
+    this.schoolMailService.getCourseTeacherByStandard(standardId)
+      .subscribe( (data) => {
+        let some = data;
+        this.mailRecipients = some;
+      }, (error) => {
+
+      });
   }
 
   initializeBackButtonCustomHandler() {
@@ -80,7 +100,7 @@ export class ComposeMailPage {
     if (this.threadId ) {
      this.replyMail()
     } else {
-      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailDescription)
+      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailDescription, this.mailRecipient)
         .subscribe((data) => {
           this.navCtrl.pop();
         }, (error) => {
@@ -90,7 +110,7 @@ export class ComposeMailPage {
   }
 
   replyMail() {
-    this.schoolMailService.replyMessage(this.mailSubject, this.mailDescription, 5, this.threadId, 67 )
+    this.schoolMailService.replyMessage(this.mailSubject, this.mailDescription, 5, this.threadId, 1 )
       .subscribe( ( data) => {
         this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length()-3));
       }, (error) => {
@@ -99,7 +119,7 @@ export class ComposeMailPage {
   }
 
   selectRecipient(recipient) {
-    this.mailRecipient = recipient;
+    this.mailRecipient = recipient.teacher.userId;
     this.isRecipient= true;
   }
 
