@@ -11,7 +11,6 @@ export class DataService {
   addmisionId;
   private user;
   private studentsInfo = new Subject<any>();
-  private mailInfo = new Subject<any>();
 
   constructor(public localStorage: LocalStorageService, private http: HttpClient, public toastCtrl: ToastController) {
 
@@ -33,14 +32,6 @@ export class DataService {
   clearUser() {
     this.user = null;
     this.localStorage.clear('user-info');
-  }
-
-  startMailCount(id) {
-    this.mailInfo.next(id);
-  }
-
-  getMailInfo() {
-    return this.mailInfo.asObservable();
   }
 
   setMobile(mobile) {

@@ -56,21 +56,9 @@ export class MyApp {
 
     this.userName = 'User Middle Name';
     this.classDetails = 'X-A';
-    this.dataService.getMailInfo()
-      .subscribe( (data) => {
-        if (data) {
-          this.startMailCounting();
-        }
-      })
   }
 
-  startMailCounting() {
-    if (this.mailInterval) {
-      clearInterval(this.mailInterval);
-      this.mailInterval = null;
-    }
-   this.mailInterval =
-    setInterval( () => {
+  getMailCounts() {
       this.schoolMailService.getInboxCount()
         .subscribe((data) => {
           console.log(data);
@@ -83,20 +71,23 @@ export class MyApp {
         }, (error) => {
 
         });
-    }, 2000);
   }
 
 
   goToOtherPage(otherPage) {
     if (otherPage === 'schoolMailPage') {
       this.showSchoolToggle = !this.showSchoolToggle;
+      if (this.showSchoolToggle) {
+        this.getMailCounts();
+      }
     } else {
+      this.showSchoolToggle = false;
       this.nav.push(otherPage);
     }
   }
 
   messageSelected(message) {
-
+    this.showSchoolToggle = !this.showSchoolToggle;
     switch (message.name) {
       case 'Direct Messages':
         this.nav.push(DirectMessagesPage);
