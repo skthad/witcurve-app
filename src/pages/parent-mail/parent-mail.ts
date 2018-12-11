@@ -12,11 +12,11 @@ import {SchoolMailService} from "../../srvices/school-mail.service";
 export class ParentMailPage {
   messages = [{
     name: 'Direct Messages',
-    notes: 3,
+    notes: 0,
   },
     {
       name: 'Group Messages',
-      notes: 1,
+      notes: 0,
     },
     {
       name: 'Meeting Request',

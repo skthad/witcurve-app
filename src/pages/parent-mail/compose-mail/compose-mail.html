@@ -15,7 +15,7 @@
     </div>
     <div *ngFor="let recipient of mailRecipients; let i = index">
       <div (click)="selectRecipient(recipient)" class="recipient-area" [ngClass] = "i === mailRecipients.length - 1 ? 'recipient-area-footer': ''">
-        {{recipient}}
+        {{recipient.course.masterSubject}} <span *ngIf="recipient.teacher.type === 'TEACHING'"> Teacher</span>
         <span class="arrow-button">
           <ion-icon name="ios-arrow-forward"></ion-icon>
         </span>

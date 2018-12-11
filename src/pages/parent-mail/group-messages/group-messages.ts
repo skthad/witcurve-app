@@ -91,7 +91,7 @@ export class GroupMessagesPage {
   }
 
   getGroupMessages() {
-    this.schoolMailService.getMessageThread('inbox', 'SUBJECT_NOTE')
+    this.schoolMailService.getMessageThread('inbox', 'SUBJECT_NOTE', 67)
       .subscribe( (data) => {
         this.messageData = data['content'];
       }, (error) => {
