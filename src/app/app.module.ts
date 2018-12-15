@@ -50,6 +50,7 @@ import { AttendanceListPage } from '../pages/attendance-list/attendance-list';
 import {InfiniteScrollModule} from "ngx-infinite-scroll";
 import { TeacherMailHomePage } from '../pages/teacher-mail-home/teacher-mail-home';
 import {ParentMailPageModule} from "../pages/parent-mail/parent-mail.module";
+import {NoticeService} from "../srvices/notice.service";
 
 
 const components = [MyApp,
@@ -118,6 +119,7 @@ const components = [MyApp,
     DataService,
     TeacherService,
     ParentDiaryService,
+    NoticeService,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},
