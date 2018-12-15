@@ -19,7 +19,7 @@ import {Storage} from "@ionic/storage";
 })
 export class RequestOtpPage {
   isOtpSent: Boolean = false;
-  mobileNos = [8688327413, 6303981558];
+  mobileNos = [8688327413, 8789358470, 7896892339, 9800175292];
   mobileNo;
   timer;
   secondsDisplay;

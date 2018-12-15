@@ -52,6 +52,7 @@ import { TeacherMailHomePage } from '../pages/teacher-mail-home/teacher-mail-hom
 import {ParentMailPageModule} from "../pages/parent-mail/parent-mail.module";
 import { TPersonalMesssagePage } from '../pages/t-personal-messsage/t-personal-messsage';
 import { TProfilePage } from '../pages/t-profile/t-profile';
+import {NoticeService} from "../srvices/notice.service";
 
 
 const components = [MyApp,
@@ -123,6 +124,7 @@ const components = [MyApp,
     DataService,
     TeacherService,
     ParentDiaryService,
+    NoticeService,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},
