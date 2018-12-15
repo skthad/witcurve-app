@@ -90,6 +90,7 @@ export class RequestOtpPage {
     let otp = '' + this.otps.join('');
     this.ds.validateOTPForParent(otp).subscribe((data) => {
       this.storage.set('my_token', data['id_token']);
+      console.log(this.storage.get('my_token'));
       this.navCtrl.push(SetPasswordPage);
     }, (error) => {
       this.ds.presentToast('Please Enter Correct OTP');

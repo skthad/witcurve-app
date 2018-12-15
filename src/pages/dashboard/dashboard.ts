@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {SelectRolePage} from "../select-role/select-role";
 import {TabsPage} from "../tabs/tabs";
+import {Storage} from "@ionic/storage";
 
 /**
  * Generated class for the DashboardPage page.
@@ -17,11 +18,17 @@ import {TabsPage} from "../tabs/tabs";
 })
 export class DashboardPage {
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,) {
   }
 
   ionViewWillEnter() {
-    this.navCtrl.push(SelectRolePage);
+    this.storage.get('my_token').then((val) => {
+      if (val) {
+        this.navCtrl.push(TabsPage);
+      } else {
+        this.navCtrl.push(SelectRolePage);
+      }
+    });
   }
 
   ionViewDidLoad() {
