@@ -36,6 +36,7 @@ export class RequestOtpPage {
   @ViewChild('otp4') otp4;
 
   otpForm: FormGroup;
+  loginType: any;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
@@ -52,6 +53,7 @@ export class RequestOtpPage {
     this.isOtpSent = false;
     this.secondsDisplay = null;
     this.showSpinner = false;
+    this.loginType = this.navParams.get('loginType');
   }
 
   ionViewDidLoad() {
@@ -90,7 +92,7 @@ export class RequestOtpPage {
     let otp = '' + this.otps.join('');
     this.ds.validateOTPForParent(otp).subscribe((data) => {
       this.storage.set('my_token', data['id_token']);
-      this.navCtrl.push(SetPasswordPage);
+      this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
     }, (error) => {
       this.ds.presentToast('Please Enter Correct OTP');
     });

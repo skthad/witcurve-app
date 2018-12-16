@@ -20,7 +20,7 @@ export class StudentProfilePage {
   studentName: string;
   dateOfBirth: any;
   registeredMobileNumber: any;
-  email: any;
+  email = '';
   address1: any;
   city: any;
   constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
@@ -38,7 +38,7 @@ export class StudentProfilePage {
       this.studentName = `${ this.studentData.firstName } ${ this.studentData.middleName } ${ this.studentData.lastName }`;
       this.dateOfBirth = this.studentData.dateOfBirth;
       this.registeredMobileNumber = this.studentData.registeredMobileNumber;
-      this.email = this.studentData.user.email;
+      this.email = this.studentData.user.email || this.email;
       this.address1 = this.studentData.address1;
       this.address1 = this.studentData.address2;
       this.city = this.studentData.city;

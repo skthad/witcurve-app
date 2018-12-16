@@ -24,10 +24,12 @@ export class LoginPage {
   id;
   termsAccepted = true;
   error;
+  isTeacher: boolean;
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService) {
     this.loginType = this.navParams.get('loginType');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
+    this.loginType == 'Teacher' ? this.isTeacher = true : this.isTeacher = false;
   }
 
   ionViewWillEnter() {
@@ -42,10 +44,11 @@ export class LoginPage {
       this.ds.setAdmissionId(this.id);
       this.error = null;
       if(this.isParent) {
-        this.navCtrl.push(RequestOtpPage);
+        this.navCtrl.push(RequestOtpPage , {loginType: this.loginType} );
       }
-      else {
-        this.navCtrl.push(TabsTeacherPage);
+      else if (this.isTeacher) {
+        // this.navCtrl.push(TabsTeacherPage);
+        this.navCtrl.push(RequestOtpPage , {loginType: this.loginType} );
       }
     } else if (!this.id) {
       this.error = 'Please enter id';

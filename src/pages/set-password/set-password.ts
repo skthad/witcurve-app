@@ -1,6 +1,7 @@
-import {IonicPage, NavController} from "ionic-angular";
+import {IonicPage, NavController, NavParams} from "ionic-angular";
 import {Component} from "@angular/core";
 import {TabsPage} from "../tabs/tabs";
+import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
 
 @IonicPage()
 @Component({
@@ -13,9 +14,10 @@ export class SetPasswordPage {
   pwd;
   repwd;
   pwdMatch = false;
+  loginType: any;
 
-  constructor(private navCtrl: NavController) {
-
+  constructor(private navCtrl: NavController, public navParams: NavParams) {
+    this.loginType = this.navParams.get('loginType');
   }
 
   changeInInput() {
@@ -27,6 +29,11 @@ export class SetPasswordPage {
   }
 
   goToTabsPage() {
-    this.navCtrl.push(TabsPage);
+    if (this.loginType == 'Parent') {
+      this.navCtrl.push(TabsPage);
+    } else if (this.loginType == 'Teacher') {
+      this.navCtrl.push(TabsTeacherPage);
+    }
+    
   }
 }
