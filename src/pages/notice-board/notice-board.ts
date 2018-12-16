@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
+import {NoticeService} from "../../srvices/notice.service";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -15,7 +16,7 @@ import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-detai
   templateUrl: 'notice-board.html',
 })
 export class NoticeBoardPage {
-  noticeData = [
+  /*noticeData = [
     // {
     //   title: 'Please dont let students to bring valuables - Principal 1',
     //   desc: 'School principal Mrcard-div.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
@@ -23,49 +24,60 @@ export class NoticeBoardPage {
     //   imgUrl: '../assets/imgs/logo.png',
     // },
     {
-      title: 'Please dont let students to bring valuables',
-      desc: 'School principal Mr.Balaji has announced in the school assembly ' +
+      name: 'Please dont let students to bring valuables',
+      description: 'School principal Mr.Balaji has announced in the school assembly ' +
         'that students are not allowed to bring any valuable items such as gold as they can come into school',
       postedBy: 'Admin',
       imgUrl: null,
     }, {
-      title: 'Schedule for Unit Test 1 is updated in Calender',
-      desc: 'School principal Mr.Balaji has announced in the school assembly that students ' +
+      name: 'Schedule for Unit Test 1 is updated in Calender',
+      description: 'School principal Mr.Balaji has announced in the school assembly that students ' +
         'are not allowed to bring any valuable items such as gold',
       postedBy: 'Teacher',
       imgUrl: '',
     }, {
-      title: 'Extracurricular activity for students',
-      desc: 'School principal Mr.Balaji has announced in the school assembly that students ' +
+      name: 'Extracurricular activity for students',
+      description: 'School principal Mr.Balaji has announced in the school assembly that students ' +
         'are not allowed to bring any valuable items such as gold',
       postedBy: 'Teacher',
       imgUrl: '',
     }, {
-      title: 'International Yoga celebration on 21st June, 2018',
-      desc: 'School principal Mr.Balaji has announced in the school assembly that students ' +
+      name: 'International Yoga celebration on 21st June, 2018',
+      description: 'School principal Mr.Balaji has announced in the school assembly that students ' +
         'are not allowed to bring any valuable items such as gold',
       postedBy: 'Teacher',
       imgUrl: '',
     }, {
-      title: 'Academic session starts from 18th June, 2018',
-      desc: 'School principal Mr.Balaji has announced in the school assembly that students ' +
+      name: 'Academic session starts from 18th June, 2018',
+      description: 'School principal Mr.Balaji has announced in the school assembly that students ' +
         'are not allowed to bring any valuable items such as gold',
       postedBy: 'Teacher',
       imgUrl: '',
     }, {
-      title: 'Please dont let students to bring valuables',
-      desc: 'School principal Mr.Balaji has announced in the school assembly that students ' +
+      name: 'Please dont let students to bring valuables',
+      description: 'School principal Mr.Balaji has announced in the school assembly that students ' +
         'are not allowed to bring any valuable items such as gold',
       postedBy: 'Teacher',
       imgUrl: '',
     },
-  ];
+  ];*/
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  noticeData = [];
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private noticeService: NoticeService) {
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
+  }
+
+  ionViewWillEnter() {
+    this.noticeService.getStudentNotices(1, 1)
+      .subscribe( (data) => {
+        this.noticeData = data['content'];
+      }, (error) => {
+
+      });
   }
 
 

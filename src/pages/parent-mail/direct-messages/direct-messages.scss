@@ -1,0 +1,134 @@
+$font-size: 13px;
+$line-height: 1.5;
+$lines-to-show: 1;
+
+page-direct-messages {
+  ion-content {
+    background-color: white !important;
+  }
+
+  .notice-detail-div {
+    padding: 0 10px;
+    background-color: #ffffff !important;
+    margin: 0;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+
+    .notice-detail-inner-div {
+      border-bottom: 1px solid color($colors, light);
+    }
+  }
+
+  .std-label {
+    height: $font-size * $line-height;
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    padding: 5px 0;
+  }
+
+  .std-text {
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: $lines-to-show;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    padding: 5px 0;
+    color: gray;
+  }
+
+  .std-title {
+    height: $font-size * $line-height;
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: $lines-to-show;
+    -webkit-box-orient: vertical;
+    //overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+  }
+
+  .avatar-image {
+    width: 95%;
+    margin-top: 15px;
+  }
+
+  .posted-label {
+    text-align: right;
+    margin: 2px;
+    margin-right: 12px;
+    font-size: 12px;
+    color: gray;
+  }
+
+  .object-date {
+    font-size: 12px;
+  }
+
+  .background-red {
+    background-color: red;
+  }
+
+  [col-1] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 3%;
+    -ms-flex: 0 0 3%;
+    flex: 0 0 3%;
+    width: 3%;
+    max-width: 3%;
+  }
+
+  [col-11] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 97%;
+    -ms-flex: 0 0 97%;
+    flex: 0 0 97%;
+    width: 97%;
+    max-width: 97%;
+    padding: 5px 25px;
+  }
+
+  .border-bottom {
+    border-bottom: 1px solid gray;
+  }
+
+  .header {
+    text-align: center;
+  }
+
+  .background-gray {
+    background-color: lightgrey;
+  }
+
+  .header-box {
+    color: color($colors, primary);
+    margin-bottom: 15px;
+  }
+
+  .toolbar-title-md {
+    text-align: left;
+  }
+
+
+  .toolbar-title-ios {
+    text-align: left;
+  }
+
+  .compose-mail {
+    border: 1px solid color($colors, primary);
+    padding: 2px 2px 2px 4px;
+    font-size: 12px;
+    position: relative;
+    top: 4px;
+  }
+
+  .scroll-content {
+    margin-top: 56px;
+  }
+
+}

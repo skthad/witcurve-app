@@ -6,12 +6,18 @@
 
 </ion-header>
 
-<ion-content padding>
+<ion-content *ngIf="noticeDetails" padding>
   <ion-grid>
-    <ion-row>
+    <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
       <ion-col col-8 push-2>
         <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
       </ion-col>
     </ion-row>
+    <div class="notice-header">
+      {{noticeDetails.name}}
+    </div>
+    <div class="notice-description">
+      {{noticeDetails.description}}
+    </div>
   </ion-grid>
 </ion-content>

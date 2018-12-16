@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-navbar>
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      School Mail
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding *ngIf="messageData">
+  <div class="mail-subject">
+    {{messageData.messageDTOs[0].subject}} <span *ngIf="messageData && messageData.messageDTOs && messageData.messageDTOs.length > 1"> ({{messageData.messageDTOs.length}})</span>
+  </div>
+  <div class="mail-data" (click)="toggleOpenedMail(i)" *ngFor="let message of messageData.messageDTOs; let i = index" >
+    <div *ngIf="openedMail.length === messageData.messageDTOs.length" class="border-bottom" >
+        <div col-12  class="full-mail-data">
+          <div class="row">
+            <div col-9 text-uppercase class="std-label">
+              {{message.createdBy}}
+            </div>
+            <div col-3 class="object-date">
+              {{message.createdDate | date : 'E, d LLL'}}
+            </div>
+          </div>
+          <div class="std-text" [ngClass] = " openedMail[i].open ? 'std-text-full': ''">
+            {{message.body}}
+          </div>
+          <div class="arrow-button">
+            <ion-icon *ngIf="!openedMail[i].open" name="md-arrow-dropdown"></ion-icon>
+            <ion-icon  *ngIf="openedMail[i].open" name="md-arrow-dropup"></ion-icon>
+          </div>
+
+        </div>
+    </div>
+  </div>
+
+  <div *ngIf="msgType === 'direct'" (click)="replyMail()" class="reply-box">
+    <ion-icon name="ios-undo-outline"></ion-icon>
+    REPLY
+  </div>
+
+</ion-content>

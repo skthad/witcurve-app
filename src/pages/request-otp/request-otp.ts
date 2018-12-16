@@ -4,6 +4,7 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {SetPasswordPage} from "../set-password/set-password";
 import {DataService} from "../../srvices/data.service";
 import {Storage} from "@ionic/storage";
+import {ParentService} from "../../srvices/parent.service";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -19,7 +20,7 @@ import {Storage} from "@ionic/storage";
 })
 export class RequestOtpPage {
   isOtpSent: Boolean = false;
-  mobileNos = [8688327413, 6303981558];
+  mobileNos = [];
   mobileNo;
   timer;
   secondsDisplay;
@@ -42,6 +43,7 @@ export class RequestOtpPage {
               private storage: Storage,
               public navParams: NavParams,
               public formBuilder:FormBuilder,
+              private parentService: ParentService,
               public loadingCtrl: LoadingController, public ds: DataService) {
     this.otpForm = this.formBuilder.group({
       first: ['', Validators.required],
@@ -56,9 +58,14 @@ export class RequestOtpPage {
     this.loginType = this.navParams.get('loginType');
   }
 
+  ionViewWillEnter() {
+    let user = this.ds.getUser();
+    this.mobileNos.push(user['mobileNumbers']);
+  }
+
+
   ionViewDidLoad() {
     console.log('ionViewDidLoad RequestOtpPage');
-    this.formatMobileNum(this.mobileNos[0]);
   }
 
   nextClick() {
