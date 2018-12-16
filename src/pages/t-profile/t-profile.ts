@@ -1,0 +1,54 @@
+import { Component } from '@angular/core';
+import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { TeacherService } from '../../srvices/teacher.service';
+
+/**
+ * Generated class for the TProfilePage page.
+ *
+ * See https://ionicframework.com/docs/components/#navigation for more info on
+ * Ionic pages and navigation.
+ */
+
+@IonicPage()
+@Component({
+  selector: 'page-t-profile',
+  templateUrl: 't-profile.html',
+})
+export class TProfilePage {
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  mobileNumber_1 = 9988998801;
+  dateOfBirth: string = 'XX/XX/XXXX';
+  teacherData: any;
+  address1: string;
+  address2: string;
+  address3: string;
+  teacherName: string;
+  emailId: string;
+
+  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+    this.getTeacher();
+  }
+
+  getTeacher() {
+    this.teacherService.getStaffDetails(1).subscribe((res) => {
+      this.teacherData = res;
+      console.log(res);
+      this.firstName = this.teacherData.firstName;
+      this.middleName = this.teacherData.middleName ;
+      this.lastName = this.teacherData.lastName ;
+      this.mobileNumber_1 = this.teacherData.primaryPhone ;
+      this.dateOfBirth = this.teacherData.dateOfBirth ;
+      this.address1 = this.teacherData.address1;
+      this.address2 = this.teacherData.address2;
+      this.address3 = this.teacherData.city;
+      this.emailId = this.teacherData.user.email;
+      this.teacherName = `${this.firstName} ${this.middleName} ${this.lastName}`;
+    })
+  }
+  ionViewDidLoad() {
+    console.log('ionViewDidLoad ProfilePage');
+  }
+
+}

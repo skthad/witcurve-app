@@ -27,8 +27,7 @@
 
 
 <ion-content padding>
-  <ion-list>
-    <ion-list-header>
+    <!-- <ion-list-header>
       <div class=header-wrapper>
         <div class="header-part-1">
           <span class="color-primary">Class</span>
@@ -37,18 +36,42 @@
           <span class="color-primary">Subject</span>
         </div>
       </div>
-    </ion-list-header>
+    </ion-list-header> -->
       <div *ngFor="let class of classesAssignedToTeacher">
-        <ion-item>
-          <div class=classes-wrapper (click)="openStudentsList(class.id)" >
-            <div class="class-wrapper">
-              <span>{{class.standard}}-{{class.section}}</span>
-            </div>
-            <div class="subject-wrapper">
-              <span>{{class.subject}}</span>
-            </div>
+          <div class=classes-wrapper (click)="openStudentsList(class.id, class.standard, class.section)" >
+            <ion-card>
+                <ion-card-content>
+                  <ion-card-title>
+                      {{class.standard}}-{{class.section}}
+                    </ion-card-title>
+                  <p>
+                      {{ class.masterSubject }} {{class.subject}}
+                  </p>
+                  <p>
+                    {{ class.description }}
+                  </p>
+                </ion-card-content>
+                <ion-row no-padding>
+                    <ion-col>
+                      <button ion-button clear small color="danger" icon-start>
+                        <ion-icon name='people'></ion-icon>
+                        Show Student List
+                      </button>
+                    </ion-col>
+                    <!-- <ion-col text-center>
+                      <button ion-button clear small color="danger" icon-start>
+                        <ion-icon name='musical-notes'></ion-icon>
+                        Listen
+                      </button>
+                    </ion-col>
+                    <ion-col text-right>
+                      <button ion-button clear small color="danger" icon-start>
+                        <ion-icon name='share-alt'></ion-icon>
+                        Share
+                      </button>
+                    </ion-col> -->
+                  </ion-row>
+              </ion-card>
           </div>
-        </ion-item>
       </div>
-  </ion-list>
 </ion-content>

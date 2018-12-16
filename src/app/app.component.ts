@@ -9,6 +9,7 @@ import { AttendancePage } from '../pages/attendance/attendance';
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 import { TabsTeacherPage } from '../pages/tabs-teachers/tabs-teacher';
+import { TProfilePage } from '../pages/t-profile/t-profile';
 
 @Component({
   templateUrl: 'app.html'
@@ -21,6 +22,7 @@ export class MyApp {
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
   leaveletterPage: any = LeaveletterPage;
+  tProfilePage: any = TProfilePage;
   @ViewChild('content') nav;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen) {

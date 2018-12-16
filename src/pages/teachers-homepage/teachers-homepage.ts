@@ -58,8 +58,8 @@ export class TeachersHomepagePage {
               {
                 scdId: element.id,
                 standardId: element.gsd.standard.id,
-                standard: element.gsd.standard.grade,
-                section: element.gsd.standard.section,
+                standard: element.courseTeacher.standard.grade,
+                section: element.courseTeacher.standard.section,
                 courseName: element.courseTeacher.course.masterSubject,
                 timeSlot: element.gsd.start,
                 description: null,
