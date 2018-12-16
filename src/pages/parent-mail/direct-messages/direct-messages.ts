@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {ComposeMailPage} from "../compose-mail/compose-mail";
 import {MailDataPage} from "../mail-data/mail-data";
 import {SchoolMailService} from "../../../srvices/school-mail.service";
+import {DataService} from "../../../srvices/data.service";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -194,9 +195,12 @@ export class DirectMessagesPage {
   ];
   isReceived: boolean = true;
   messageData;
+  userId;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService,
               private schoolMailService: SchoolMailService) {
+    this.userId = this.ds.getUser()['userId'];
   }
 
   ionViewDidEnter() {
@@ -210,7 +214,7 @@ export class DirectMessagesPage {
   }
 
   getInboxMsgs() {
-    this.schoolMailService.getMessageThread('inbox', 'PERSONAL')
+    this.schoolMailService.getMessageThread('inbox', 'PERSONAL', this.userId)
       .subscribe( (data) => {
         this.receivedMessageData = data['content'];
         this.messageData = this.receivedMessageData;
@@ -220,7 +224,7 @@ export class DirectMessagesPage {
   }
 
   getOutboxMsgs() {
-    this.schoolMailService.getMessageThread('outbox', 'PERSONAL')
+    this.schoolMailService.getMessageThread('outbox', 'PERSONAL', this.userId)
       .subscribe( (data) => {
         this.sentMessageData = data['content'];
       }, (error) => {

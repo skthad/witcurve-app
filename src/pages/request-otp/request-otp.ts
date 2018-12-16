@@ -59,9 +59,23 @@ export class RequestOtpPage {
   }
 
   ionViewWillEnter() {
-    let user = this.ds.getUser();
-    this.mobileNos.push(user['mobileNumbers']);
+   this.populateUserAndPhone();
   }
+
+  populateUserAndPhone() {
+    if (this.loginType === 'Parent') {
+      let user = this.ds.getUser();
+      this.mobileNos.push(user['mobileNumbers']);
+    } else  {
+      let user = this.ds.getUser();
+      if (user['primaryPhone']) {
+        this.mobileNos.push(user['primaryPhone']);
+      }
+      if (user['secondaryPhone']) {
+        this.mobileNos.push(user['secondaryPhone']);
+      }
+    }
+}
 
 
   ionViewDidLoad() {
