@@ -46,13 +46,15 @@ export class LoginPage {
       // this.ds.setAdmissionId(this.id);
       this.error = null;
       if(this.isParent) {
-        this.parentService.getStudentBySchoolAndAdmissionId(this.id)
+        this.parentService.getStudentBySchoolAndAdmissionId(this.id, 'students', 'admissionId')
           .subscribe( (data) => {
             let mobileNumbers = data['registeredMobileNumber'];
             let userName = data['userName'];
+            let userId= data['userId'];
             let user = {
               userName: userName,
-              mobileNumbers: mobileNumbers
+              mobileNumbers: mobileNumbers,
+              userId: userId
             };
             this.ds.setAdmissionId(data['userName']);
 
@@ -64,7 +66,25 @@ export class LoginPage {
       }
       else if (this.isTeacher) {
         // this.navCtrl.push(TabsTeacherPage);
-        this.navCtrl.push(RequestOtpPage , {loginType: this.loginType} );
+        this.parentService.getStudentBySchoolAndAdmissionId(this.id, 'staff', 'staffId')
+          .subscribe( (data) => {
+            let primaryPhone = data['primaryPhone'];
+            let secondaryPhone = data['secondaryPhone'];
+            let userName = data['userName'];
+            let userId= data['userId'];
+            let user = {
+              userName: userName,
+              primaryPhone: primaryPhone,
+              secondaryPhone: secondaryPhone,
+              userId: userId
+            };
+            this.ds.setAdmissionId(data['userName']);
+
+            this.ds.setUser(user);
+            this.navCtrl.push(RequestOtpPage  , {loginType: this.loginType});
+          }, (error) => {
+
+          });
       }
     } else if (!this.id) {
       this.error = 'Please enter id';

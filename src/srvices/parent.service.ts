@@ -12,8 +12,8 @@ export class ParentService {
   constructor(private http: HttpClient) {
   }
 
-  getStudentBySchoolAndAdmissionId(admissionId) {
-    const serviceUrl = `${this.serverUrl}/api/students/school/${this.school}?admissionId=${admissionId}`;
+  getStudentBySchoolAndAdmissionId(admissionId, admissionType, admissionIdType) {
+    const serviceUrl = `${this.serverUrl}/api/${admissionType}/school/${this.school}?${admissionIdType}=${admissionId}`;
     return this.http.get(serviceUrl);
   }
 }
