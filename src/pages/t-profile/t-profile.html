@@ -1,0 +1,66 @@
+<ion-header>
+
+    <ion-navbar>
+      <ion-title>Profile</ion-title>
+    </ion-navbar>
+  
+  </ion-header>
+  
+  
+  <ion-content padding>
+    <div class="profile-wrapper">
+      <div class="avatar-wrapper">
+        <ion-avatar>
+          <img class="avatar-image" src="./assets/imgs/logo.png">
+        </ion-avatar>
+      </div>
+      <div class="user-details">
+        <ion-list no-lines>
+          <ion-item>
+            <div class="std-label">NAME</div>
+            <div class="std-text margin-bottom-10">
+              {{ teacherName }}
+            </div>
+          </ion-item>
+          
+        </ion-list>
+        <ion-list class="double-list" no-lines>
+          <ion-item>
+              <div class="std-label">DATE OF BIRTH</div>
+              <div class="std-text margin-bottom-10">
+                  {{ dateOfBirth }}
+              </div>
+          </ion-item>
+          
+        </ion-list>
+        <ion-list no-lines>
+          <ion-item>
+            <span class="split-list">
+                <div class="std-label">Mobile number</div>
+            </span>
+          </ion-item>
+          <ion-item>
+            <ion-label>{{mobileNumber_1}}</ion-label>
+            <!-- <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle> -->
+          </ion-item>
+          <ion-item>
+              <div class="std-label">EMAIL ID</div>
+              <div class="std-text margin-bottom-10">
+                  {{ emailId }}
+              </div>
+          </ion-item>
+        </ion-list>
+        <ion-list no-lines>
+          <ion-item>
+              <div class="std-label">ADDRESS</div>
+              <div class="std-text margin-bottom-10">
+                  <p>{{ address1 }}</p>
+                  <p>{{ address2 }}</p>
+                  <p>{{ address3 }}</p>
+              </div>
+          </ion-item>
+        </ion-list>
+      </div>
+    </div>
+  </ion-content>
+  

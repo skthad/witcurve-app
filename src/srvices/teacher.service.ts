@@ -21,6 +21,17 @@ export class TeacherService {
   constructor(private http: HttpClient) {
     console.log('Hello TeacherService Provider');
   }
+
+  //staff details by id
+  getStaffDetails(id) {
+    const serviceUrl = `${this.serverUrl}/api/staff/${id}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getStudentDetails(id) {
+    const serviceUrl = `${this.serverUrl}/api/student/${id}`
+    return this.http.get(serviceUrl);
+  }
   
   getClassTeacherByTeacherId() {
     const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.teacherId}`;

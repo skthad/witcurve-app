@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { TPersonalMesssagePage } from '../t-personal-messsage/t-personal-messsage';
 
 /**
  * Generated class for the TeacherMailHomePage page.
@@ -15,6 +16,15 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 })
 export class TeacherMailHomePage {
 
+  goToPage(requestType) {
+    console.log('bad nad bad', requestType);
+    if(requestType == 'personalMessage') {
+      this.navCtrl.push(TPersonalMesssagePage);
+    } else if(requestType == 'subjectNote') {
+      this.navCtrl.push(TPersonalMesssagePage);
+    }
+  }
+    
   constructor(public navCtrl: NavController, public navParams: NavParams) {
   }
 
