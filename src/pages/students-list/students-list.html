@@ -1,0 +1,63 @@
+<!--
+  Generated template for the StudentsListPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar color="teacher-primary">
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+      </button>
+    </ion-buttons>
+
+    <!-- <ion-buttons right>
+    <button ion-button icon-only menuToggle>
+      <span name="menu" class="wit wit-megaphone-1 color-white font-32"></span>
+    </button>
+  </ion-buttons> -->
+
+    <ion-title align-title="left" class="text-left">
+      Student List
+    </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <ion-list>
+    <ion-list-header>
+      <div class="header-wrapper">
+        Class: {{standard}} Section: {{section}}
+      </div>
+      <ion-note class="time" item-end>Class Strength - {{ studentListByClassId.length }}</ion-note>
+    </ion-list-header>
+    <div class="student-list" *ngIf="studentListByClassId !== []">
+      <div class="student-wrapper" *ngFor="let student of studentListByClassId">
+        <ion-item (click)="studentProfile(student.studentId)">
+          <ion-avatar item-start class="avatar-wrapper">
+            <h2 class="name-alpha">{{ student.studentFirstName[0] }}</h2>
+          </ion-avatar>
+          <h2 class="name">{{ student.studentFirstName}} {{ student.studentLastName }}</h2>
+          <p class="subject">Roll No : {{student.studentRoll}}</p>
+          <!-- <ion-note class="time" item-end>3:43 pm</ion-note> -->
+        </ion-item>
+      </div>
+      <div *ngIf="studentListByClassId.length === 0">
+        <div class="student-wrapper-placeholder" *ngFor="let item of arrayOne(8)">
+          <ion-item>
+            <ion-avatar item-start class="avatar-wrapper animated-background">
+              <h2 class="name-alpha"></h2>
+            </ion-avatar>
+            <div class="name animated-background"></div>
+            <div class="subject animated-background"></div>
+            <!-- <ion-note class="time" item-end>3:43 pm</ion-note> -->
+          </ion-item>
+        </div>
+      </div>
+    </div>
+  </ion-list>
+</ion-content>

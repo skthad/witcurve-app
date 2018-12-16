@@ -4,6 +4,7 @@ import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {SetPasswordPage} from "../set-password/set-password";
 import {DataService} from "../../srvices/data.service";
 import {Storage} from "@ionic/storage";
+import {ParentService} from "../../srvices/parent.service";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -19,7 +20,7 @@ import {Storage} from "@ionic/storage";
 })
 export class RequestOtpPage {
   isOtpSent: Boolean = false;
-  mobileNos = [7896892339, 6303981558];
+  mobileNos = [];
   mobileNo;
   timer;
   secondsDisplay;
@@ -36,11 +37,13 @@ export class RequestOtpPage {
   @ViewChild('otp4') otp4;
 
   otpForm: FormGroup;
+  loginType: any;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
               public navParams: NavParams,
               public formBuilder:FormBuilder,
+              private parentService: ParentService,
               public loadingCtrl: LoadingController, public ds: DataService) {
     this.otpForm = this.formBuilder.group({
       first: ['', Validators.required],
@@ -52,11 +55,31 @@ export class RequestOtpPage {
     this.isOtpSent = false;
     this.secondsDisplay = null;
     this.showSpinner = false;
+    this.loginType = this.navParams.get('loginType');
   }
+
+  ionViewWillEnter() {
+   this.populateUserAndPhone();
+  }
+
+  populateUserAndPhone() {
+    if (this.loginType === 'Parent') {
+      let user = this.ds.getUser();
+      this.mobileNos.push(user['mobileNumbers']);
+    } else  {
+      let user = this.ds.getUser();
+      if (user['primaryPhone']) {
+        this.mobileNos.push(user['primaryPhone']);
+      }
+      if (user['secondaryPhone']) {
+        this.mobileNos.push(user['secondaryPhone']);
+      }
+    }
+}
+
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad RequestOtpPage');
-    this.formatMobileNum(this.mobileNos[0]);
   }
 
   nextClick() {
@@ -91,7 +114,7 @@ export class RequestOtpPage {
     this.ds.validateOTPForParent(otp).subscribe((data) => {
       this.storage.set('my_token', data['id_token']);
       console.log(this.storage.get('my_token'));
-      this.navCtrl.push(SetPasswordPage);
+      this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
     }, (error) => {
       this.ds.presentToast('Please Enter Correct OTP');
     });

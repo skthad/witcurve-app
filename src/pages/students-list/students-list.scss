@@ -1,0 +1,68 @@
+@import "../../theme/variables.scss";
+page-students-list {
+    .color-primary {
+        color: color($colors, teacher-primary);
+    }
+    .header-wrapper {
+        display: flex;
+    }
+    .header-part-2 {
+        padding-left: 20px;
+    }
+    .avatar-wrapper {
+        background: grey;
+        border-radius: 50%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+    .name-alpha {
+        padding-top: 3px;
+    }
+    .student-wrapper-placeholder {
+        .avatar-wrapper {
+            display: block;
+            background: #eee;
+        }
+        .name {
+            display: block;
+            border-radius: 5px;
+            width: 80%;
+            margin-bottom: 3px;
+            height: 25px;
+            background-color: #eee;
+        }
+        .subject {
+            display: block;
+            border-radius: 5px;
+            width: 40%;
+            height: 21px;
+            background-color: #eee;
+        }
+    }
+
+    // Placeholder CSS
+       
+       @keyframes placeHolderShimmer{
+           0%{
+               background-position: -468px 0
+           }
+           100%{
+               background-position: 468px 0
+           }
+       }
+       
+       .animated-background {
+           animation-duration: 1.75s;
+           animation-fill-mode: forwards;
+           animation-iteration-count: infinite;
+           animation-name: placeHolderShimmer;
+           animation-timing-function: linear;
+           background: darkgray;
+           background: linear-gradient(to right, #eeeeee 10%, #dddddd 18%, #eeeeee 33%);
+           background-size: 800px 104px;
+           position: relative;
+       }
+}

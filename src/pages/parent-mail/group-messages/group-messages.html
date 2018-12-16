@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-navbar>
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      Group Messages
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding>
+  <div >
+    <div >
+      <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
+        <div class="row">
+          <div col-1 [ngClass] = "!message.messageDTOs[message.messageDTOs.length - 1].read  ? 'background-red': ''" >
+
+          </div>
+          <div col-11 >
+            <div class="row">
+              <div col-9 text-uppercase class="std-label">
+                {{message.messageDTOs[message.messageDTOs.length - 1].createdBy}}
+              </div>
+              <div col-3 class="object-date">
+                {{message.messageDTOs[message.messageDTOs.length - 1].createdDate | date : 'E, d LLL'}}
+              </div>
+            </div>
+            <div class="std-title">
+              {{message.messageDTOs[message.messageDTOs.length - 1].subject}} <span *ngIf="message.messageDTOs.length  > 1"> ({{message.messageDTOs.length}})</span>
+            </div>
+            <div class="std-text">
+              {{message.messageDTOs[message.messageDTOs.length - 1].body}}
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

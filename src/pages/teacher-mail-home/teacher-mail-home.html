@@ -1,0 +1,66 @@
+<!--
+  Generated template for the TeacherMailHomePage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar color="teacher-primary">
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+      </button>
+    </ion-buttons>
+
+    <!-- <ion-buttons right>
+        <button ion-button icon-only menuToggle>
+          <span name="menu" class="wit wit-megaphone-1 color-white font-32"></span>
+        </button>
+      </ion-buttons> -->
+    <ion-title align-title="left" class="text-left">
+      MailBox
+    </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <ion-list class="login-sliding-demo">
+    <!-- <ion-list-header>
+      Mail Groups
+    </ion-list-header> -->
+
+    <!-- <ion-item>
+      <ion-avatar item-start>
+        <img src="./assets/imgs/logo.png">
+      </ion-avatar>
+      <h2> Satya Teja </h2>
+      <p> Hi this is a test message</p>
+      <ion-note item-end>
+        12:30
+      </ion-note>
+    </ion-item> -->
+
+    <ion-item (click)="goToPage('personalMessage')" >
+      <ion-icon  name="person" item-start></ion-icon>
+      <h2>Personal Messages</h2>
+      <p> This contains personal one to one messages </p>
+      <ion-badge color="secondary" item-end>2</ion-badge>
+    </ion-item>
+    <ion-item (click)="goToPage(subjectNote)">
+      <ion-icon  name="people" item-start></ion-icon>
+      <h2>Subject Note</h2>
+      <p> This contains Group messages </p>
+      <ion-badge color="secondary" item-end>2</ion-badge>
+    </ion-item>
+    <ion-item (click)="goToPage(meetingRequest)">
+      <ion-icon name="timer" item-start></ion-icon>
+      <h2>Meeting Requests</h2>
+      <p> Current Status </p>
+      <ion-badge color="secondary" item-end>2</ion-badge>
+    </ion-item>
+  </ion-list>
+  
+</ion-content>

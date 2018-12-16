@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-title>
+        <span (click)="discardMail()" float-left class="compose-mail" text-uppercase>
+      <ion-icon name="ios-close-circle-outline"></ion-icon>
+          </span>
+    COMPOSE MAIL
+  </ion-title>
+</ion-header>
+
+
+<ion-content padding>
+  <div *ngIf="!isRecipient">
+    <div class="recipient-header">
+      Select recipient to continue
+    </div>
+    <div *ngFor="let recipient of mailRecipients; let i = index">
+      <div (click)="selectRecipient(recipient)" class="recipient-area" [ngClass] = "i === mailRecipients.length - 1 ? 'recipient-area-footer': ''">
+        {{recipient.course.masterSubject}} <span *ngIf="recipient.teacher.type === 'TEACHING'"> Teacher</span>
+        <span class="arrow-button">
+          <ion-icon name="ios-arrow-forward"></ion-icon>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="isRecipient">
+    <div class="mail-subject">
+      <ion-input placeholder="Subject" [(ngModel)] = "mailSubject">
+      </ion-input>
+    </div>
+    <div class="mail-description">
+      <ion-textarea placeholder="Write your mail here .... " [(ngModel)] = "mailDescription">
+
+      </ion-textarea>
+    </div>
+  </div>
+
+</ion-content>
+<ion-footer *ngIf="isRecipient">
+  <div class="send-footer">
+    <div (click)="sendMail()" class="send-button">
+      SEND
+    </div>
+  </div>
+
+</ion-footer>

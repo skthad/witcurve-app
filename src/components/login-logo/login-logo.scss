@@ -12,9 +12,11 @@
   .logo-div {
     height: 100%;
     display: flex;
+    padding: 4% 4%;
     img {
-      height: 200px;
+      height: inherit;
       margin: auto;
+      object-fit: contain;
     }
   }
 

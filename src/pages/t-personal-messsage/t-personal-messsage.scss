@@ -1,0 +1,22 @@
+page-t-personal-messsage {
+    .avatar-wrapper {
+        background: grey;
+        border-radius: 50%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+    .name-alpha{
+        padding-top: 3px;
+    }
+
+    .unread .name, .unread .subject{
+        font-weight: 700;
+        color: black;
+    }
+    .unread .time {
+        color: #59d859;
+    }
+}

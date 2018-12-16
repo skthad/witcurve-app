@@ -1,0 +1,80 @@
+import { environment } from './../environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+
+@Injectable()
+export class SchoolMailService {
+  serverUrl = environment.API_URL;
+  studentId = 1000;
+  userId = 1;
+  toUserId = 13;
+
+  constructor(private http: HttpClient) {
+  }
+
+  getMessageThreadById(id) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/${id}`;
+    return this.http.get(serviceUrl);
+  }
+
+  replyMessage(subject: string, body: string, toUserId: number, messageThreadId:number, fromUserId?: number) {
+    let messageBody = {
+      subject: subject,
+      body: body,
+      fromUserId: fromUserId ? fromUserId : this.userId,
+      toUserId: toUserId,
+      messageThreadId: messageThreadId
+    };
+    const serviceUrl = `${this.serverUrl}/api/message-thread/reply-message`;
+    return this.http.post(serviceUrl, messageBody);
+  }
+
+  getMessageThread(boxType:string, type:string, userId?: number) {
+    let id = userId ? userId : this.userId;
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${id}/${boxType}?type=${type}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getInboxCount(id?: number) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${id? id : this.userId}/inbox/count`;
+    return this.http.get(serviceUrl);
+  }
+
+  createMessage(msgType: string,  subject: string, body: string, toUserId?: number, fromUserId?: number ) {
+      let messageBody = {
+        subject: subject,
+        body: body,
+        fromUserId: fromUserId ? fromUserId : this.userId,
+        toUserId: toUserId ? toUserId : this.toUserId
+      };
+
+      let messageDTOs = [];
+      messageDTOs.push(messageBody);
+      let completeMessage = {
+        messageType : msgType,
+        fromUserId: fromUserId ? fromUserId : this.userId,
+        toUserId: toUserId ? toUserId : this.toUserId,
+        messageDTOs: messageDTOs
+      };
+    const serviceUrl = `${this.serverUrl}/api/message-thread`;
+    return this.http.post(serviceUrl, completeMessage);
+  }
+
+  readMessageThread(msgId) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/read/message/${msgId}`;
+    return this.http.patch(serviceUrl, null);
+  }
+
+  getStudentStandardByStudentId(studentId?: number  ) {
+    let id = studentId ? studentId : this.userId;
+    const serviceUrl = `${this.serverUrl}/api/student-standard/student/${id}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getCourseTeacherByStandard(standardId) {
+    let id = standardId;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/standard/${id}`;
+    return this.http.get(serviceUrl);
+  }
+
+}

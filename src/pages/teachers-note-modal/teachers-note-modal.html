@@ -6,12 +6,15 @@
 -->
 <ion-header>
 
-  <ion-navbar>
-    <ion-buttons start>
-      <button ion-button color="primary" (click)="close()"> Close </button>
-    </ion-buttons>
-    <ion-title> Announcement </ion-title>
-  </ion-navbar>
+  <ion-navbar color="teacher-primary">
+    <ion-title align-title="left" class="text-left color-white">
+        Diary Note
+      </ion-title>
+  <ion-buttons left>
+    <button ion-button color="color-white" (click)="close()"> Close </button>
+  </ion-buttons>
+  
+</ion-navbar>
 
 </ion-header>
 
@@ -40,6 +43,6 @@
     </div>
   </ion-card>
   <div class="diary-button text-center margin-top-10">
-    <button ion-button>Post</button>
+    <button (click)="postDiaryData();" ion-button>Post</button>
   </div>
 </ion-content>

@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { Platform } from 'ionic-angular';
+import {Platform, Tab, Tabs} from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -8,6 +8,13 @@ import { ProfilePage } from '../pages/profile/profile';
 import { AttendancePage } from '../pages/attendance/attendance';
 import { LeaveletterPage } from '../pages/leaveletter/leaveletter';
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
+import { TabsTeacherPage } from '../pages/tabs-teachers/tabs-teacher';
+import {TabsPage} from "../pages/tabs/tabs";
+import {GroupMessagesPage} from "../pages/parent-mail/group-messages/group-messages";
+import {DirectMessagesPage} from "../pages/parent-mail/direct-messages/direct-messages";
+import {SchoolMailService} from "../srvices/school-mail.service";
+import {DataService} from "../srvices/data.service";
+import { TProfilePage } from '../pages/t-profile/t-profile';
 
 @Component({
   templateUrl: 'app.html'
@@ -20,9 +27,28 @@ export class MyApp {
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
   leaveletterPage: any = LeaveletterPage;
+  tProfilePage: any = TProfilePage;
+  showSchoolToggle: boolean = false;
+
+  messages = [{
+    name: 'Direct Messages',
+    notes: 0,
+  },
+    {
+      name: 'Group Messages',
+      notes: 0,
+    },
+    {
+      name: 'Meeting Request',
+      notes: 0,
+    }
+  ];
+  userId;
   @ViewChild('content') nav;
 
-  constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen) {
+  constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
+              private dataService: DataService,
+              private schoolMailService: SchoolMailService) {
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
       // Here you can do any higher level native things you might need.
@@ -31,10 +57,50 @@ export class MyApp {
     });
 
     this.userName = 'User Middle Name';
-    this.classDetails = 'X-A'
+    this.classDetails = 'X-A';
   }
 
+  getMailCounts() {
+    this.userId = this.dataService.getUser()['userId'];
+      this.schoolMailService.getInboxCount(this.userId)
+        .subscribe((data) => {
+          console.log(data);
+          this.messages[0].notes = data['PERSONAL'];
+          if (data['SUBJECT_NOTE'] !== null) {
+            this.messages[1].notes = data['SUBJECT_NOTE'];
+          } else {
+            this.messages[1].notes = 0;
+          }
+        }, (error) => {
+
+        });
+  }
+
+
   goToOtherPage(otherPage) {
-    this.nav.push(otherPage);
+    if (otherPage === 'schoolMailPage') {
+      this.showSchoolToggle = !this.showSchoolToggle;
+      if (this.showSchoolToggle) {
+        this.getMailCounts();
+      }
+    } else {
+      this.showSchoolToggle = false;
+      this.nav.push(otherPage);
+    }
+  }
+
+  messageSelected(message) {
+    this.showSchoolToggle = !this.showSchoolToggle;
+    switch (message.name) {
+      case 'Direct Messages':
+        this.nav.push(DirectMessagesPage);
+        break;
+      case 'Group Messages':
+        this.nav.push(GroupMessagesPage);
+        break;
+      case 'Meeting Request':
+        // this.navCtrl.push();
+        break;
+    }
   }
 }

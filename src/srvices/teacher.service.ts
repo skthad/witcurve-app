@@ -1,6 +1,7 @@
 import { environment } from './../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import * as moment from 'moment';
 
 /*
   Generated class for the SrvicesTeacherProvider provider.
@@ -13,10 +14,23 @@ export class TeacherService {
 
     serverUrl = environment.API_URL;
     teacherId = 1;
-    termId = 2;
+    termId = 1;
+    date =  moment().format("DD/MM/YYYY");
+    date2 = moment().format("YYYY-MM-DD");
 
   constructor(private http: HttpClient) {
     console.log('Hello TeacherService Provider');
+  }
+
+  //staff details by id
+  getStaffDetails(id) {
+    const serviceUrl = `${this.serverUrl}/api/staff/${id}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getStudentDetails(id) {
+    const serviceUrl = `${this.serverUrl}/api/student/${id}`
+    return this.http.get(serviceUrl);
   }
   
   getClassTeacherByTeacherId() {
@@ -26,6 +40,54 @@ export class TeacherService {
 
   getScdByTeacherAndTermId() {
     const serviceUrl = `${this.serverUrl}/api/slot-course-details/teacher/${this.teacherId}?termId=${this.termId}`;
-    return this.http.get(serviceUrl);
+    return this.http.get<any[]>(serviceUrl);
   }
+
+
+  // get a list of all the courses by a teacher in a given term
+  getCourseTeacherByTeacherId() {
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.teacherId}?termId=${this.termId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+  //Please do not use this function in final build (figure out teacher auth)
+  authenticateWithoutOTP() {
+    const serviceUrl = `${this.serverUrl}/api/authenticate`;
+    return this.http.post(serviceUrl, {
+      "username":"staff",
+      "password":"witcurve"
+    });
+  }
+
+// get student list by class id
+  getStudentsByStandardId(id) {
+    const serviceUrl = `${this.serverUrl}/api/student-standard/standard/${id}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  dailyUpdateService(dairyNote) {
+    console.log(dairyNote);
+    const url = `${this.serverUrl}/api/event`;
+    return this.http.post( url, [dairyNote]);
+  } 
+
+  //check teacher posted events for date
+  getAllEventsOnGivenDateForStaff() {
+    // {{baseUrl}}/api/event/staff/1?eventDate=28/10/2018&type=DAY&termId=1
+    console.log(`%c checking for date - ${this.date}`, 'color: blue');
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.teacherId}?eventDate=${this.date}&type=DAY&termId=${this.termId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  //create Attendance
+  createAttendance(attendance) {
+    const serviceUrl = `${this.serverUrl}/api/event`;
+    return this.http.post(serviceUrl, attendance);
+  }
+
+  //get attendance
+  getAttendanceForAStandardOnADate(standardId) {
+    const serviceUrl = `${this.serverUrl}/api/event/attendance?date=${this.date2}&standardId=${standardId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
 }

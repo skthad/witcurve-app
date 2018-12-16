@@ -1,0 +1,78 @@
+<ion-header>
+
+    <ion-navbar>
+      <ion-title>Student Profile</ion-title>
+    </ion-navbar>
+  
+  </ion-header>
+  
+  
+  <ion-content padding>
+    <div class="profile-wrapper" >
+      <div class="avatar-wrapper">
+        <ion-avatar>
+          <img class="avatar-image" src="./assets/imgs/logo.png">
+        </ion-avatar>
+      </div>
+      <div class="user-details">
+        <ion-list no-lines>
+          <ion-item>
+              <ion-label color="primary" stacked>
+                  NAME
+              </ion-label>
+              <div item-content class="item-content-div" >
+                  <div *ngIf="studentData">{{ studentName }}</div>
+                  <div *ngIf="!studentData" class="placeholder">
+                      <div class="animated-background"></div>
+                    </div>
+                </div>
+          </ion-item>
+          
+        </ion-list>
+        <ion-list class="double-list" no-lines>
+          <ion-item>
+              <ion-label color="primary" stacked>
+                  DATE OF BIRTH
+              </ion-label>
+              <div item-content class="item-content-div">
+                  {{ dateOfBirth }}
+                </div>
+          </ion-item>
+          
+        </ion-list>
+        <ion-list no-lines>
+          <ion-item>
+            <ion-label color="primary" stacked>
+                Mobile number
+              </ion-label>
+            <div item-content class="item-content-div">
+                {{registeredMobileNumber}}
+              </div>
+            <!-- <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle> -->
+          </ion-item>
+          <ion-item>
+              <ion-label color="primary" stacked>
+                MAIL ID
+                </ion-label> 
+                
+                  <div item-content class="item-content-div">
+                      {{ email }}
+                    </div>
+          </ion-item>
+        </ion-list>
+        <ion-list no-lines>
+          <ion-item>
+            <ion-label color="primary" stacked>
+               ADDRESS
+            </ion-label>
+            <div item-content class="item-content-div">
+                <p>{{ address1 }}</p>
+                <p>{{ address2 }}</p>
+                <p>{{ city }}</p>
+              </div>
+          </ion-item>
+        </ion-list>
+      </div>
+    </div>
+  </ion-content>
+  

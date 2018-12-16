@@ -1,0 +1,57 @@
+<!--
+  Generated template for the AttendanceListPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar color="teacher-primary">
+    <ion-buttons left>
+      <button ion-button icon-only navPop>
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+    </ion-buttons>
+    <ion-title align-title="left" class="text-left">
+      Attendance
+    </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+
+  <div class="attendance-available" *ngIf="attendanceAvailable">
+      <ion-list>
+          <ion-list-header>
+              <ion-label class="text-center">Student Details</ion-label>
+          </ion-list-header>
+          <ion-item *ngFor="let student of studentList">
+              <ion-label [ngClass]="{'student-present': student.studentPresent, 'student-absent': !student.studentPresent}">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
+          </ion-item>
+      </ion-list>
+  </div>
+  <ion-list *ngIf="!attendanceAvailable" >
+    <ion-list-header>
+        <ion-label class="text-center">Student Details</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-label>Select All</ion-label>
+      <ion-checkbox color="secondary" [(ngModel)]="allPresent" (click)="selectAllToggle()"></ion-checkbox>
+    </ion-item>
+    <ion-item *ngFor="let student of studentList">
+      <ion-label>{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
+      <ion-checkbox color="secondary" (click)="checkAll()" [(ngModel)]="student.studentPresent"></ion-checkbox>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+<div *ngIf="!attendanceAvailable">
+    <ion-footer>
+        <ion-toolbar class="text-center">
+          <!-- <ion-title>Footer</ion-title> -->
+          <button  ion-button round center (click)="submitAttendance()">Submit</button>
+        </ion-toolbar>
+      </ion-footer>
+</div>

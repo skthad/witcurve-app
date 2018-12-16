@@ -43,38 +43,58 @@ import {SetPasswordPage} from "../pages/set-password/set-password";
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 import {ParentDiaryService} from "../srvices/parent-diary.service";
 import {InterceptorProvider} from "../providers/interceptor.provider";
+import { TeacherClassesPage } from '../pages/teacher-classes/teacher-classes';
+import { StudentsListPage } from '../pages/students-list/students-list';
+import { StudentProfilePage } from '../pages/student-profile/student-profile';
+import { AttendanceListPage } from '../pages/attendance-list/attendance-list';
+import {InfiniteScrollModule} from "ngx-infinite-scroll";
+import { TeacherMailHomePage } from '../pages/teacher-mail-home/teacher-mail-home';
+import {ParentMailPageModule} from "../pages/parent-mail/parent-mail.module";
+import { TPersonalMesssagePage } from '../pages/t-personal-messsage/t-personal-messsage';
+import { TProfilePage } from '../pages/t-profile/t-profile';
+import {NoticeService} from "../srvices/notice.service";
+import {ParentService} from "../srvices/parent.service";
+
+
+const components = [MyApp,
+  DashboardPage,
+  AnnouncementParent,
+  LoginPage,
+  RequestOtpPage,
+  HomePage,
+  Calendar,
+  CalenderPage,
+  ProfilePage,
+  SubjectsPage,
+  SubjectDetailPage,
+  ParentMailPage,
+  AttendancePage,
+  NoticeBoardPage,
+  AnalyticsPage,
+  TeachersHomepagePage,
+  TeachersNoteModalPage,
+  TeachersAnnouncementPage,
+  LeaveletterPage,
+  ApplyleavePage,
+  LeaveSubmitPage,
+  TabsPage,
+  NoticeBoardDetailsPage,
+  SelectRolePage,
+  LoginLogo,
+  TabsTeacherPage,
+  NoticeBoardDetailsPage,
+  SetPasswordPage,
+  TeacherClassesPage,
+  StudentsListPage,
+  StudentProfilePage,
+  AttendanceListPage,
+  TeacherMailHomePage,
+  TPersonalMesssagePage,
+  TProfilePage];
 
 @NgModule({
   declarations: [
-    MyApp,
-    DashboardPage,
-    AnnouncementParent,
-    LoginPage,
-    RequestOtpPage,
-    HomePage,
-    monthName,
-    Calendar,
-    CalenderPage,
-    ProfilePage,
-    SubjectsPage,
-    SubjectDetailPage,
-    ParentMailPage,
-    AttendancePage,
-    NoticeBoardPage,
-    AnalyticsPage,
-    TeachersHomepagePage,
-    TeachersNoteModalPage,
-    TeachersAnnouncementPage,
-    LeaveletterPage,
-    ApplyleavePage,
-    LeaveSubmitPage,
-    TabsPage,
-    NoticeBoardDetailsPage,
-    SelectRolePage,
-    LoginLogo,
-    TabsTeacherPage,
-    NoticeBoardDetailsPage,
-    SetPasswordPage
+    ...components,monthName
   ],
   imports: [
     BrowserModule,
@@ -82,46 +102,22 @@ import {InterceptorProvider} from "../providers/interceptor.provider";
     Ng2GoogleChartsModule,
     Ng2Webstorage,
     HttpClientModule,
+    InfiniteScrollModule,
+    ParentMailPageModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
+      swipeBackEnabled: true,
       platforms: {
         ios: {
-          menuType: 'overlay',
+          menuType: 'overlay'
         }
       }
     })
   ],
   bootstrap: [IonicApp],
   entryComponents: [
-    MyApp,
-    DashboardPage,
-    AnnouncementParent,
-    LoginPage,
-    RequestOtpPage,
-    HomePage,
-    Calendar,
-    CalenderPage,
-    ProfilePage,
-    SubjectsPage,
-    SubjectDetailPage,
-    ParentMailPage,
-    AttendancePage,
-    NoticeBoardPage,
-    AnalyticsPage,
-    TeachersHomepagePage,
-    TeachersNoteModalPage,
-    TeachersAnnouncementPage,
-    LeaveletterPage,
-    ApplyleavePage,
-    LeaveSubmitPage,
-    TabsPage,
-    NoticeBoardDetailsPage,
-    SelectRolePage,
-    LoginLogo,
-    TabsTeacherPage,
-    NoticeBoardDetailsPage,
-    SetPasswordPage
+    ...components
   ],
   providers: [
     StatusBar,
@@ -129,6 +125,8 @@ import {InterceptorProvider} from "../providers/interceptor.provider";
     DataService,
     TeacherService,
     ParentDiaryService,
+    NoticeService,
+    ParentService,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},

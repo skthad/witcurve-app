@@ -1,0 +1,58 @@
+import { Subject } from 'rxjs/Subject';
+import { TeacherService } from './../../srvices/teacher.service';
+import { Component } from '@angular/core';
+import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { StudentsListPage } from '../students-list/students-list';
+
+
+/**
+ * Generated class for the TeacherClassesPage page.
+ *
+ * See https://ionicframework.com/docs/components/#navigation for more info on
+ * Ionic pages and navigation.
+ */
+
+@IonicPage()
+@Component({
+  selector: 'page-teacher-classes',
+  templateUrl: 'teacher-classes.html',
+})
+export class TeacherClassesPage {
+
+  classesAssignedToTeacher: any;
+  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+    this.teacherService.getCourseTeacherByTeacherId().subscribe(
+      (data) => {
+        console.log(data[0].standard.grade, data[0].standard.section, data);
+        data.forEach(element => {
+          this.classesAssignedToTeacher.push(
+            {
+              id: element.standard.id,
+              standard: element.standard.grade,
+              section: element.standard.section,
+              subject: element.course.courseName,
+              description: element.course.description,
+              masterSubject: element.course.masterSubject
+            }
+          )
+        });
+        console.log(this.classesAssignedToTeacher);
+      });
+    this.classesAssignedToTeacher = [
+      {
+        id:1,
+        standard: '10',
+        section: 'A',
+        subject: 'English'
+      }
+    ]
+  }
+
+  openStudentsList(classId, classStandard, classSection) {
+    this.navCtrl.push(StudentsListPage, {id: classId, standard: classStandard, section: classSection});
+  }
+  ionViewDidLoad() {
+    console.log('ionViewDidLoad TeacherClassesPage');
+  }
+
+}

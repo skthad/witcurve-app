@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
+import { IonicPage, NavController, NavParams, ModalController, MenuController } from 'ionic-angular';
 import { TeachersNoteModalPage } from '../teachers-note-modal/teachers-note-modal';
 import { TeachersAnnouncementPage } from '../teachers-announcement/teachers-announcement';
 import { TeacherService } from '../../srvices/teacher.service';
+import { filter } from 'rxjs/operators';
+import { AttendanceListPage } from '../attendance-list/attendance-list';
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -18,47 +20,95 @@ import { TeacherService } from '../../srvices/teacher.service';
 export class TeachersHomepagePage {
   today: number;
   myDate: any;
-  teacherSections: any = [] ;
-  teacherDairyData: any;
   classesToday: any = [];
-  allClassesByTeacher: any =[];
+  allClassesByTeacher: any = [];
   dayOfTheWeek: string;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public modalCtrl: ModalController,
-    public teacherService: TeacherService) {
-    this.today = Date.now();
-    this.teacherSections = [
-      {
-        sectionId: 'X-A',
-        sectionTime: 'timeA',
-        dairy_content: 'This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the.',
-        broadcast: ''
-      },
-      {
-        sectionId: 'X-B',
-        sectionTime: 'timeB',
-        dairy_content: '',
-        broadcast: ''
-      },
-      {
-        sectionId: 'X-C',
-        sectionTime: 'timeC',
-        dairy_content: 'This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the teacher will type. This is what the.',
-        broadcast: ''
-      }
-    ];
+  dairyDataToday: any = [];
+  mapped: any;
+  noClassesMessage: boolean;
+  constructor(
+    public navCtrl: NavController, 
+    public navParams: NavParams, 
+    public modalCtrl: ModalController,
+    public teacherService: TeacherService,
+    public menuCtrl: MenuController
+    ) {
+      this.menuCtrl.enable(true, 'teacherMenu');
+      this.menuCtrl.enable(false, 'parentMenu');
+    }
 
-    this.teacherDairyData = this.teacherService.getScdByTeacherAndTermId().subscribe(
+  ionViewWillEnter() {
+    this.today = Date.now();
+    console.log('view will enter - TeachersHomepagePage');
+    this.dayOfTheWeek = this.dayOfWeek().toUpperCase();
+    console.log('day od the week from function is -', this.dayOfTheWeek);
+    this.classesToday = [];
+    this.diaryUpdatefunction();
+  }
+
+  diaryUpdatefunction() {
+    this.teacherService.getScdByTeacherAndTermId().subscribe(
       (res) => {
         console.log(res);
         this.allClassesByTeacher = res;
-        // this.dayOfTheWeek = this.dayOfWeek();
-        this.dayOfTheWeek = 'MONDAY';
-        for(let i = 0 ; i < this.allClassesByTeacher.length ; i++ ) {
-            if( this.allClassesByTeacher[i].dayOfWeek == this.dayOfTheWeek) {
-                this.classesToday.push(this.allClassesByTeacher[i]);
-            }
+        this.dayOfTheWeek = 'WEDNESDAY';
+        this.allClassesByTeacher.forEach(element => {
+          if (element.dayOfWeek == this.dayOfTheWeek) {
+            this.classesToday.push(
+              {
+                scdId: element.id,
+                standardId: element.gsd.standard.id,
+                standard: element.courseTeacher.standard.grade,
+                section: element.courseTeacher.standard.section,
+                courseName: element.courseTeacher.course.masterSubject,
+                timeSlot: element.gsd.start,
+                description: null,
+                loader: true
+              }
+            );
+          }
+        });
+        if(this.classesToday.length === 0) {
+          this.noClassesMessage = true;
+        } else {
+          this.noClassesMessage = false;
         }
-        console.log(this.classesToday);      
+        console.log(this.classesToday);
+
+
+        this.teacherService.getAllEventsOnGivenDateForStaff().subscribe(
+          (res) => {
+            console.log('diary data today', res);
+            let data = res;
+            if (data.length > 0) {
+              data.forEach(element => {
+                this.dairyDataToday.push(
+                  {
+                    eventId: element.id,
+                    scdId: element.scd.id,
+                    description: element.description
+                  }
+                );
+              });
+              this.classesToday.forEach(element1 => {
+                this.dairyDataToday.forEach(element2 => {
+                  if (element1.scdId == element2.scdId) {
+                    element1.description = element2.description;
+                    element1.loader = false;
+                  } else {
+                    element1.loader = false;
+                  }
+                });
+              });
+            } else {
+              console.log('else condition run');
+              this.classesToday.forEach(element1 => {
+                element1.loader = false;
+              });
+            }
+            console.log('%c classesToday updated is - ', 'color:red', this.classesToday);
+          }
+        );
       }
     );
   }
@@ -68,19 +118,14 @@ export class TeachersHomepagePage {
     console.log(this.myDate);
   }
 
-  // openModalWithParams() {
-  //   let myModal = this.modalCtrl.create(ModalPage, { 'myParam': this.myParam });
-  //   myModal.present();
-  // }
-
-  openDiaryModal(standardGrade, standardSection, sectionTime) {
-    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime });
+  openDiaryModal(standardGrade, standardSection, sectionTime, scdId) {
+    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime, 'scdId': scdId });
     myModal.present();
-    this.teacherService.getClassTeacherByTeacherId().subscribe(
-      (res) => {
-        console.log(res);
-      }
-    );
+    myModal.onDidDismiss( (data) => {
+      console.log('diary modal closed -', data);
+      this.classesToday = [];
+      this.diaryUpdatefunction();
+    });
   }
 
   dayOfWeek() {
@@ -96,10 +141,24 @@ export class TeachersHomepagePage {
 
     return weekday[d.getDay()];
   }
+  
+  // this.scdId = navParams.get('scdId');
+  //   this.courseName = navParams.get('courseName');
+  //   this.standardId = navParams.get('standardId');
+  //   this.standardGrade = navParams.get('standardGrade');
+  //   this.standardSection = navParams.get('standardSection');
+  //   this.sectionTime = navParams.get('sectionTime');
 
-  openAnnouncementModal(standardGrade, standardSection, sectionTime) {
-    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime });
+  // class.standard,class.section,class.timeSlot, class.scdId, class.standardId, class.courseName
+  openAnnouncementModal(standardGrade, standardSection, sectionTime, scdId, standardId, courseName) {
+    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime, 'standardId': standardId, 'courseName': courseName, 'scdId': scdId });
     announcementModal.present();
+  }
+
+
+  openAttendancePage(scdId) {
+    let attendancePageModal = this.modalCtrl.create(AttendanceListPage, {'scdId': scdId});
+    attendancePageModal.present();
   }
 
 }

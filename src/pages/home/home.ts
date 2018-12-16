@@ -64,8 +64,8 @@ export class HomePage {
     })
   }
 
-  doInfinite(event) {
-    setTimeout(() => {console.log("hi");}, 500)
+  onScroll() {
+    console.log('scrolled!!');
   }
 
   scrollToTop() {
