@@ -63,6 +63,11 @@ export class RequestOtpPage {
     this.mobileNos.push(user['mobileNumbers']);
   }
 
+  ionViewWillEnter() {
+    let user = this.ds.getUser();
+    this.mobileNos.push(user['mobileNumbers']);
+  }
+
   ionViewDidLoad() {
     console.log('ionViewDidLoad RequestOtpPage');
   }
