@@ -5,6 +5,7 @@ import { TeachersHomepagePage } from '../teachers-homepage/teachers-homepage';
 import {SelectRolePage} from "../select-role/select-role";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {DataService} from "../../srvices/data.service";
+import {ParentService} from "../../srvices/parent.service";
 
 /**
  * Generated class for the LoginPage page.
@@ -25,7 +26,8 @@ export class LoginPage {
   termsAccepted = true;
   error;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService) {
+  constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService,
+              private parentService: ParentService) {
     this.loginType = this.navParams.get('loginType');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
   }
@@ -39,10 +41,24 @@ export class LoginPage {
 
   getUserInfo() {
     if (this.id && this.termsAccepted)  {
-      this.ds.setAdmissionId(this.id);
+      // this.ds.setAdmissionId(this.id);
       this.error = null;
       if(this.isParent) {
-        this.navCtrl.push(RequestOtpPage);
+        this.parentService.getStudentBySchoolAndAdmissionId(this.id)
+          .subscribe( (data) => {
+            let mobileNumbers = data['registeredMobileNumber'];
+            let userName = data['userName'];
+            let user = {
+              userName: userName,
+              mobileNumbers: mobileNumbers
+            };
+            this.ds.setAdmissionId(data['userName']);
+
+            this.ds.setUser(user);
+            this.navCtrl.push(RequestOtpPage);
+          }, (error) => {
+
+          });
       }
       else {
         this.navCtrl.push(TabsTeacherPage);
