@@ -28,7 +28,7 @@
     <div >
       <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
         <div class="row">
-          <div col-1 [ngClass] = "!message.messageDTOs[message.messageDTOs.length - 1].read && isReceived ? 'background-red': ''" >
+          <div col-1 [ngClass] = "!message.messageDTOs[message.messageDTOs.length - 1].read && isReceived  && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== userId ? 'background-red': ''" >
 
           </div>
           <div col-11 >

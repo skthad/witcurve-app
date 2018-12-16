@@ -43,7 +43,7 @@ export class MyApp {
       notes: 0,
     }
   ];
-  mailInterval;
+  userId;
   @ViewChild('content') nav;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
@@ -61,7 +61,8 @@ export class MyApp {
   }
 
   getMailCounts() {
-      this.schoolMailService.getInboxCount()
+    this.userId = this.dataService.getUser()['userId'];
+      this.schoolMailService.getInboxCount(this.userId)
         .subscribe((data) => {
           console.log(data);
           this.messages[0].notes = data['PERSONAL'];
