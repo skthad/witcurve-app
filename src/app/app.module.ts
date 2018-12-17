@@ -54,6 +54,7 @@ import { TPersonalMesssagePage } from '../pages/t-personal-messsage/t-personal-m
 import { TProfilePage } from '../pages/t-profile/t-profile';
 import {NoticeService} from "../srvices/notice.service";
 import {ParentService} from "../srvices/parent.service";
+import {ScreenOrientation} from "@ionic-native/screen-orientation";
 
 
 const components = [MyApp,
@@ -127,6 +128,7 @@ const components = [MyApp,
     ParentDiaryService,
     NoticeService,
     ParentService,
+    ScreenOrientation,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},
