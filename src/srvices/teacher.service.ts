@@ -2,6 +2,7 @@ import { environment } from './../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import * as moment from 'moment';
+import { TGlobalProvider } from '../providers/t-global/t-global';
 
 /*
   Generated class for the SrvicesTeacherProvider provider.
@@ -13,13 +14,15 @@ import * as moment from 'moment';
 export class TeacherService {
 
     serverUrl = environment.API_URL;
-    teacherId = 1;
+    teacherId: number;
     termId = 1;
     date =  moment().format("DD/MM/YYYY");
     date2 = moment().format("YYYY-MM-DD");
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient,  public tGlobal: TGlobalProvider) {
     console.log('Hello TeacherService Provider');
+    this.teacherId = this.tGlobal.teacherId;
+    console.log(`teacher id is set to ${this.teacherId}`);
   }
 
   //staff details by id
