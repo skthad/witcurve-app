@@ -6,6 +6,7 @@ import {SelectRolePage} from "../select-role/select-role";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {DataService} from "../../srvices/data.service";
 import {ParentService} from "../../srvices/parent.service";
+import { TGlobalProvider } from '../../providers/t-global/t-global';
 
 /**
  * Generated class for the LoginPage page.
@@ -28,7 +29,8 @@ export class LoginPage {
   isTeacher: boolean;
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService,
-              private parentService: ParentService) {
+              private parentService: ParentService,
+              public tGlobal: TGlobalProvider) {
     this.loginType = this.navParams.get('loginType');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
     this.loginType == 'Teacher' ? this.isTeacher = true : this.isTeacher = false;
@@ -68,6 +70,10 @@ export class LoginPage {
         // this.navCtrl.push(TabsTeacherPage);
         this.parentService.getStudentBySchoolAndAdmissionId(this.id, 'staff', 'staffId')
           .subscribe( (data) => {
+            this.tGlobal.teacherDataPrimary = data;
+            this.tGlobal.teacherId = data['id'];
+            this.tGlobal.teacherUserId = data['userId'];
+            console.log(this.tGlobal.teacherDataPrimary, this.tGlobal.teacherId, this.tGlobal.teacherUserId);
             let primaryPhone = data['primaryPhone'];
             let secondaryPhone = data['secondaryPhone'];
             let userName = data['userName'];
@@ -92,10 +98,4 @@ export class LoginPage {
       this.error = 'Please Accept the Terms & conditions';
     }
   }
-
-  tempFunction() {
-    this.navCtrl.push(TeachersHomepagePage);
-    console.log('redirecting to teacher dairy page, please resolve this flow');
-  }
-
 }

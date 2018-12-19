@@ -35,10 +35,11 @@ export class StudentProfilePage {
   getStudentData(id) {
     this.teacherService.getStudentDetails(id).subscribe((res)=> {
       this.studentData = res;
+      console.log(this.studentData);
       this.studentName = `${ this.studentData.firstName } ${ this.studentData.middleName } ${ this.studentData.lastName }`;
       this.dateOfBirth = this.studentData.dateOfBirth;
       this.registeredMobileNumber = this.studentData.registeredMobileNumber;
-      this.email = this.studentData.user.email || this.email;
+      // this.email = this.studentData.user.email || this.email;
       this.address1 = this.studentData.address1;
       this.address1 = this.studentData.address2;
       this.city = this.studentData.city;
