@@ -54,7 +54,6 @@ import { TPersonalMesssagePage } from '../pages/t-personal-messsage/t-personal-m
 import { TProfilePage } from '../pages/t-profile/t-profile';
 import {NoticeService} from "../srvices/notice.service";
 import {ParentService} from "../srvices/parent.service";
-import { ProvidersTGlobalProvider } from '../providers/providers-t-global/providers-t-global';
 import { TGlobalProvider } from '../providers/t-global/t-global';
 
 
@@ -132,7 +131,6 @@ const components = [MyApp,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},
-    ProvidersTGlobalProvider,
     TGlobalProvider,
   ]
 })
