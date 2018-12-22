@@ -196,11 +196,13 @@ export class DirectMessagesPage {
   isReceived: boolean = true;
   messageData;
   userId;
+  user;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private schoolMailService: SchoolMailService) {
-    this.userId = this.ds.getUser()['userId'];
+    this.user = this.ds.getUser();
+    this.userId = this.user['userId'];
   }
 
   ionViewDidEnter() {
@@ -234,6 +236,7 @@ export class DirectMessagesPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
+    this.getStudentStandard();
   }
 
 
@@ -256,6 +259,26 @@ export class DirectMessagesPage {
 
   composeNewMail() {
     this.navCtrl.push(ComposeMailPage, {mailSubject: ''});
+  }
+
+  getStudentStandard() {
+    this.schoolMailService.getStudentStandardByStudentId(this.user['studentId'])
+      .subscribe( (data) => {
+        this.getTeachersList(data['standardId']);
+
+      }, (error) => {
+
+      });
+  }
+
+  getTeachersList(standardId) {
+    this.schoolMailService.getCourseTeacherByStandard(standardId)
+      .subscribe( (data) => {
+        let some = data;
+        this.ds.setTeachersForParentMail(JSON.stringify(some));
+      }, (error) => {
+
+      });
   }
 
 }
