@@ -1,3 +1,4 @@
+import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TPersonalMesssagePage } from '../t-personal-messsage/t-personal-messsage';
@@ -15,6 +16,10 @@ import { TPersonalMesssagePage } from '../t-personal-messsage/t-personal-messsag
   templateUrl: 'teacher-mail-home.html',
 })
 export class TeacherMailHomePage {
+  unreadData: any;
+  personalMessageUnreadCount: any;
+  subjectNoteUnreadCount: any;
+  meetingRequestUnreadCount: any;
 
   goToPage(requestType) {
     console.log('bad nad bad', requestType);
@@ -25,7 +30,21 @@ export class TeacherMailHomePage {
     }
   }
     
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+    this.teacherService.inboxUnreadMessageCount().subscribe((res) => {
+      console.log(res);
+      if(res) {
+        this.unreadData = res;
+        console.log(res);
+      }
+      if(this.unreadData) {
+        this.personalMessageUnreadCount = this.unreadData.PERSONAL;
+        console.log(this.personalMessageUnreadCount);
+        this.meetingRequestUnreadCount = this.unreadData.MEETING_REQUEST;
+        this.subjectNoteUnreadCount = this.unreadData.SUBJECT_NOTE;
+      }
+    });
+    
   }
 
   ionViewDidLoad() {

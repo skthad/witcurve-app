@@ -15,6 +15,7 @@ export class TeacherService {
 
     serverUrl = environment.API_URL;
     teacherId: number;
+    teacherUserId: number;
     termId = 1;
     date =  moment().format("DD/MM/YYYY");
     date2 = moment().format("YYYY-MM-DD");
@@ -22,6 +23,7 @@ export class TeacherService {
   constructor(private http: HttpClient,  public tGlobal: TGlobalProvider) {
     console.log('Hello TeacherService Provider');
     this.teacherId = this.tGlobal.teacherId;
+    this.teacherUserId = this.tGlobal.teacherUserId;
     console.log(`teacher id is set to ${this.teacherId}`);
   }
 
@@ -93,4 +95,24 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
+  // mailbox services
+  inboxUnreadMessageCount() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.teacherUserId}/inbox/count`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  getPersonalMessageThreads() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.teacherUserId}/inbox?type=PERSONAL`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  getSubjectNoteMessageThreads() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.teacherUserId}/inbox?type=SUBJECT_NOTE`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  getMessageThreadById(threadId) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/${threadId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
 }
