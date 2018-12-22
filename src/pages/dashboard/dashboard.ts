@@ -22,13 +22,15 @@ export class DashboardPage {
   }
 
   ionViewWillEnter() {
-    this.storage.get('my_token').then((val) => {
-      if (val) {
-        this.navCtrl.push(TabsPage);
-      } else {
-        this.navCtrl.push(SelectRolePage);
-      }
-    });
+    this.navCtrl.push(SelectRolePage);
+    // this.storage.get('my_token').then((val) => {
+    //   console.log('clear clear');
+    //   if (val) {
+    //     this.navCtrl.push(TabsPage);
+    //   } else {
+    //     this.navCtrl.push(SelectRolePage);
+    //   }
+    // });
   }
 
   ionViewDidLoad() {
