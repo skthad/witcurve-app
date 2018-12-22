@@ -25,6 +25,7 @@ export class ComposeMailPage {
   unregisterBackButtonAction: any;
   threadId;
   userId;
+  user;
   toUserId;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private platform: Platform,
@@ -44,18 +45,20 @@ export class ComposeMailPage {
     if(this.navParams.get('toUserId')) {
       this.toUserId= this.navParams.get('toUserId');
     }
-    this.userId = this.ds.getUser()['userId']
+    this.user = this.ds.getUser();
+    this.userId = this.user['userId'];
   }
 
   ionViewWillEnter() {
     if (!this.threadId) {
-      this.getStudentStandard();
+      // this.getStudentStandard();
+      this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
     }
     this.initializeBackButtonCustomHandler();
   }
 
   getStudentStandard() {
-    this.schoolMailService.getStudentStandardByStudentId()
+    this.schoolMailService.getStudentStandardByStudentId(this.user['studentId'])
       .subscribe( (data) => {
         this.getTeachersList(data['standardId']);
 
