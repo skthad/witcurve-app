@@ -56,7 +56,7 @@ export class ComposeMailPage {
     }
     this.initializeBackButtonCustomHandler();
   }
-
+/*
   getStudentStandard() {
     this.schoolMailService.getStudentStandardByStudentId(this.user['studentId'])
       .subscribe( (data) => {
@@ -75,7 +75,7 @@ export class ComposeMailPage {
       }, (error) => {
 
       });
-  }
+  }*/
 
   initializeBackButtonCustomHandler() {
     this.unregisterBackButtonAction = this.platform.registerBackButtonAction((event) => {

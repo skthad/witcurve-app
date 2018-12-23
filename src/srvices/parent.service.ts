@@ -16,4 +16,17 @@ export class ParentService {
     const serviceUrl = `${this.serverUrl}/api/${admissionType}/school/${this.school}?${admissionIdType}=${admissionId}`;
     return this.http.get(serviceUrl);
   }
+
+
+  getStudentStandardByStudentId(studentId?: number  ) {
+    let id = studentId ? studentId : this.userId;
+    const serviceUrl = `${this.serverUrl}/api/student-standard/student/${id}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getCourseTeacherByStandard(standardId) {
+    let id = standardId;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/standard/${id}`;
+    return this.http.get(serviceUrl);
+  }
 }
