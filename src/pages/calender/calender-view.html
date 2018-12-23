@@ -6,13 +6,13 @@
         </button>
       </ion-buttons>
       <ion-title align-title="left" class="text-left">
-        Calender
+        Calendar
       </ion-title>
     </ion-navbar>
   </ion-header>
 
 
-<ion-content padding>
+<ion-content (swipe) = "swipe($event)" padding>
   <div class="background">
     <div class="backopacity"></div>
   </div>
@@ -21,12 +21,12 @@
       <ion-segment-button value="upcoming">
         Upcoming
       </ion-segment-button>
-      <ion-segment-button value="calender">
-        Calender
+      <ion-segment-button value="calendar">
+        Calendar
       </ion-segment-button>
     </ion-segment>
 
-    <div class="month-view" *ngIf="viewType == 'calender'">
+    <div class="month-view" *ngIf="viewType == 'calendar'">
       <ion-calendar #calendar (onDaySelect)="onDaySelect($event)">
       </ion-calendar>
 
@@ -41,8 +41,31 @@
       </div>
     </div>
 
-    <div class="upcoming" *ngIf="viewType == 'upcoming'">
+    <div class="upcoming" *ngIf="viewType == 'upcoming' && upcomingEvents && upcomingEvents.size > 0">
+      <div *ngFor="let upcomingMapEvents of getMapValues(); let i = index">
+        <div class="event-date">
+          <ion-icon name="ios-calendar"></ion-icon>
+          {{upcomingMapEvents[0] | date: 'EEEE, d LLLL y'}}
+          <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index">
+            <div class="row">
+              <div col-1>
 
+              </div>
+              <div col-11 class="full-event" [ngClass] = "(j +1)===upcomingMapEvents[1].length ? 'border-bottom': ''">
+                <div class="event-name">
+                  {{event.name}}
+                </div>
+                <div class="event-description">
+                  {{event.description}}
+                </div>
+
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </ion-content>
