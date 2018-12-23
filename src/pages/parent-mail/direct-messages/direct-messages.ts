@@ -4,6 +4,7 @@ import {ComposeMailPage} from "../compose-mail/compose-mail";
 import {MailDataPage} from "../mail-data/mail-data";
 import {SchoolMailService} from "../../../srvices/school-mail.service";
 import {DataService} from "../../../srvices/data.service";
+import {ParentService} from "../../../srvices/parent.service";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -200,6 +201,7 @@ export class DirectMessagesPage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private parentService: ParentService,
               private schoolMailService: SchoolMailService) {
     this.user = this.ds.getUser();
     this.userId = this.user['userId'];
@@ -262,7 +264,7 @@ export class DirectMessagesPage {
   }
 
   getStudentStandard() {
-    this.schoolMailService.getStudentStandardByStudentId(this.user['studentId'])
+    this.parentService.getStudentStandardByStudentId(this.user['studentId'])
       .subscribe( (data) => {
         this.getTeachersList(data['standardId']);
 
@@ -272,7 +274,7 @@ export class DirectMessagesPage {
   }
 
   getTeachersList(standardId) {
-    this.schoolMailService.getCourseTeacherByStandard(standardId)
+    this.parentService.getCourseTeacherByStandard(standardId)
       .subscribe( (data) => {
         let some = data;
         this.ds.setTeachersForParentMail(JSON.stringify(some));

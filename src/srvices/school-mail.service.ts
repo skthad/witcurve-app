@@ -8,6 +8,7 @@ export class SchoolMailService {
   studentId = 1000;
   userId = 1;
   toUserId = 13;
+  sessionId = 1;
 
   constructor(private http: HttpClient) {
   }
@@ -65,15 +66,9 @@ export class SchoolMailService {
     return this.http.patch(serviceUrl, null);
   }
 
-  getStudentStandardByStudentId(studentId?: number  ) {
-    let id = studentId ? studentId : this.userId;
-    const serviceUrl = `${this.serverUrl}/api/student-standard/student/${id}`;
-    return this.http.get(serviceUrl);
-  }
 
-  getCourseTeacherByStandard(standardId) {
-    let id = standardId;
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/standard/${id}`;
+  getLeaveApplicationsForStudent(studentId) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application/student/${studentId}?sessionId=${this.sessionId}`;
     return this.http.get(serviceUrl);
   }
 
