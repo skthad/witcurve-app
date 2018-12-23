@@ -56,11 +56,13 @@ export class LoginPage {
               let userName = data['userName'];
               let userId = data['userId'];
               let studentId= data['id'];
+              let firstName = data['firstName'];
               let user = {
                 userName: userName,
                 mobileNumbers: mobileNumbers,
                 userId: userId,
-                studentId: studentId
+                studentId: studentId,
+                firstName: firstName
               };
               this.ds.setAdmissionId(data['userName']);
 
