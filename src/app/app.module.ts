@@ -55,6 +55,7 @@ import { TProfilePage } from '../pages/t-profile/t-profile';
 import {NoticeService} from "../srvices/notice.service";
 import {ParentService} from "../srvices/parent.service";
 import {ScreenOrientation} from "@ionic-native/screen-orientation";
+import {EventService} from "../srvices/event.service";
 
 
 const components = [MyApp,
@@ -128,6 +129,7 @@ const components = [MyApp,
     ParentDiaryService,
     NoticeService,
     ParentService,
+    EventService,
     ScreenOrientation,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
