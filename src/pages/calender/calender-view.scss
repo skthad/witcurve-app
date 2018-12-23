@@ -10,6 +10,7 @@ page-calender {
 
   .title-date {
     color: color($colors, dark);
+    margin-bottom: 5px;
   }
 
   .selected-date-info .col{
@@ -50,56 +51,56 @@ page-calender {
 
   .event-date {
     text-align: center;
-    margin-top: 5px;
+    .date-area {
+      margin: 5px 0;
+    }
     ion-icon {
       color:  color($colors, primary);
     }
+  }
 
-    .detailed-event {
-      margin-top: 5px;
+  .detailed-event {
+    [col-1] {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 $side-border-width;
+      -ms-flex: 0 0 $side-border-width;
+      flex: 0 0 $side-border-width;
+      width: $side-border-width;
+      max-width: $side-border-width;
+      padding: 0;
+      background-color: color($colors, primary);
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+    }
 
-      [col-1] {
-        -webkit-box-flex: 0;
-        -webkit-flex: 0 0 $side-border-width;
-        -ms-flex: 0 0 $side-border-width;
-        flex: 0 0 $side-border-width;
-        width: $side-border-width;
-        max-width: $side-border-width;
-        padding: 0;
-        background-color: color($colors, primary);
-        border-top-left-radius: 8px;
-        border-bottom-left-radius: 8px;
+    [col-11] {
+
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 calc(100vw - 25px);
+      -ms-flex: 0 0 calc(100vw - 25px);
+      flex: 0 0 calc(100vw - 25px);
+      width: calc(100vw - 25px);
+      max-width: calc(100vw - 25px);
+      padding: 0;
+    }
+    .full-event {
+      min-height: 100px;
+      border-top: 1px solid color($colors, primary);
+      border-right: 1px solid color($colors, primary);
+      padding: 10px;
+      text-align: left;
+
+      .event-name {
+        color: color($colors, primary);
       }
-
-      [col-11] {
-
-        -webkit-box-flex: 0;
-        -webkit-flex: 0 0 calc(100vw - 25px);
-        -ms-flex: 0 0 calc(100vw - 25px);
-        flex: 0 0 calc(100vw - 25px);
-        width: calc(100vw - 25px);
-        max-width: calc(100vw - 25px);
-        padding: 0;
+      .event-description {
+        padding: 2px;
+        font-size: 12px;
       }
-      .full-event {
-        min-height: 100px;
-        border-top: 1px solid color($colors, primary);
-        border-right: 1px solid color($colors, primary);
-        padding: 10px;
-        text-align: left;
+    }
 
-        .event-name {
-          color: color($colors, primary);
-        }
-        .event-description {
-          padding: 2px;
-          font-size: 12px;
-        }
-      }
-
-      .border-bottom {
-        border-bottom: 1px solid color($colors, primary);
-      }
+    .border-bottom {
+      border-bottom: 1px solid color($colors, primary);
     }
   }
 }

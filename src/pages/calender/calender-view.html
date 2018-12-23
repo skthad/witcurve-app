@@ -35,8 +35,25 @@
           {{selectedDate ? selectedDate : ""}}
         </div>
 
-        <div class="events-container">
+        <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
+          <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
+            <div class="row">
+              <div col-1>
 
+              </div>
+              <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents.length ? 'border-bottom': ''">
+                <div class="event-name">
+                  {{event.name}}
+                </div>
+                <div class="event-description">
+                  {{event.description}}
+                </div>
+
+              </div>
+            </div>
+
+
+          </div>
         </div>
       </div>
     </div>
@@ -44,8 +61,10 @@
     <div class="upcoming" *ngIf="viewType == 'upcoming' && upcomingEvents && upcomingEvents.size > 0">
       <div *ngFor="let upcomingMapEvents of getMapValues(); let i = index">
         <div class="event-date">
-          <ion-icon name="ios-calendar"></ion-icon>
-          {{upcomingMapEvents[0] | date: 'EEEE, d LLLL y'}}
+          <div class="date-area">
+            <ion-icon name="ios-calendar"></ion-icon>
+            {{upcomingMapEvents[0] | date: 'EEEE, d LLLL y'}}
+          </div>
           <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index">
             <div class="row">
               <div col-1>
