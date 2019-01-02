@@ -1,0 +1,55 @@
+<!--
+  Generated template for the TComposeMailPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar color="teacher-primary">
+    <!-- <ion-buttons left>
+          <button ion-button icon-only menuToggle>
+            <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+          </button>
+        </ion-buttons> -->
+    <ion-title align-title="left" class="text-left">
+      Compose Mail
+    </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+    <ion-list>
+        <ion-item>
+          <ion-label>Mail Type</ion-label>
+          <ion-select [(ngModel)]="mailType">
+            <ion-option value="nes">Personal</ion-option>
+            <ion-option value="n64">Subject Note</ion-option>
+            <ion-option value="ps">Meeting Request</ion-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+            <ion-label>Class and Section</ion-label>
+            <ion-select [(ngModel)]="classAndSection">
+              <ion-option value="nes">Personal</ion-option>
+              <ion-option value="n64">Subject Note</ion-option>
+              <ion-option value="ps">Meeting Request</ion-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+              <ion-label>Student</ion-label>
+              <ion-select [(ngModel)]="selectedStudent">
+                <ion-option value="nes">Personal</ion-option>
+                <ion-option value="n64">Subject Note</ion-option>
+                <ion-option value="ps">Meeting Request</ion-option>
+              </ion-select>
+            </ion-item>
+            <ion-item>
+                <ion-label stacked> Body</ion-label>
+                <ion-textarea maxlength="200" class="mail-textarea" [(ngModel)]="mailBody"></ion-textarea>
+              </ion-item>
+      </ion-list>
+
+</ion-content>

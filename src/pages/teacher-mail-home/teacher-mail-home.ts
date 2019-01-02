@@ -2,6 +2,7 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TPersonalMesssagePage } from '../t-personal-messsage/t-personal-messsage';
+import { TComposeMailPage } from '../t-compose-mail/t-compose-mail';
 
 /**
  * Generated class for the TeacherMailHomePage page.
@@ -47,6 +48,9 @@ export class TeacherMailHomePage {
     
   }
 
+  composeMail() {
+    this.navCtrl.push(TComposeMailPage);
+  }
   ionViewDidLoad() {
     console.log('ionViewDidLoad TeacherMailHomePage');
   }

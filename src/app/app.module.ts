@@ -56,6 +56,7 @@ import {NoticeService} from "../srvices/notice.service";
 import {ParentService} from "../srvices/parent.service";
 import { TGlobalProvider } from '../providers/t-global/t-global';
 import { TMessageThreadPage } from '../pages/t-message-thread/t-message-thread';
+import { TComposeMailPage } from '../pages/t-compose-mail/t-compose-mail';
 
 
 
@@ -94,6 +95,7 @@ const components = [MyApp,
   TeacherMailHomePage,
   TPersonalMesssagePage,
   TMessageThreadPage,
+  TComposeMailPage,
   TProfilePage];
 
 @NgModule({

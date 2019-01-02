@@ -22,7 +22,8 @@ export class TeacherService {
 
   constructor(private http: HttpClient,  public tGlobal: TGlobalProvider) {
     console.log('Hello TeacherService Provider');
-    this.teacherId = this.tGlobal.teacherId;
+    // this.teacherId = this.tGlobal.teacherId;
+    this.teacherId = 4;
     this.teacherUserId = this.tGlobal.teacherUserId;
     console.log(`teacher id is set to ${this.teacherId}`);
   }
@@ -113,6 +114,11 @@ export class TeacherService {
 
   getMessageThreadById(threadId) {
     const serviceUrl = `${this.serverUrl}/api/message-thread/${threadId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  getCourseTeacherByTeacherId() {
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.teacherId}?termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 }
