@@ -31,12 +31,12 @@
     </ion-item>
 
     <ion-item>
-      <p>
+      <p *ngIf="workingDays">
         Applying leave for a total of {{workingDays}} working days.
       </p>
     </ion-item>
 
-    <ion-list no-lines *ngIf="toDate>fromDate">
+    <ion-list no-lines *ngIf="toDate>=fromDate">
       <ion-item>
         <p>
           Your child will be missing {{missingContent}}.

@@ -17,11 +17,14 @@ select-role {
 
 
   .slides-div {
-    height: 200px;
+    height: calc(100vh - 353px);
+    min-height: calc(50vh - 44px);
+    display: flex;
     position: relative;
 
     .slides {
       height: 200px;
+      margin: auto;
     }
 
     .avatar-image {
@@ -30,18 +33,20 @@ select-role {
 
     .btnPrev {
       position: absolute;
-      top: 80px;
+      top: 46%;
       left: 10px;
       font-size: 30px;
       z-index: 99;
+      color: color($colors, primary);
     }
 
     .btnNext {
       position: absolute;
-      top: 80px;
+      top: 46%;
       right: 10px;
       font-size: 30px;
       z-index: 99;
+      color: color($colors, primary);
     }
 
     .login-type-text {

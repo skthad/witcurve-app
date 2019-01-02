@@ -18,5 +18,67 @@ page-leaveletter {
             }
         }
     }
-    
+
+  .leave-letter {
+    margin: 2.5% 7.5%;
+    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16);
+    background-color: #efefef;
+    height: auto;
+    padding: 3%;
+  }
+
+  .acknowledgement {
+    width: 100%;
+    color: white;
+  }
+
+  .pending {
+    width: 100%;
+    padding: 3px;
+    text-align: center;
+    border-radius: 15px;
+    background-color: #f14040;
+  }
+
+  .acknowledged-right {
+    width: 100%;
+    padding: 3px;
+    text-align: center;
+    border-radius: 15px;
+    background-color: #009b77;
+  }
+
+  .dates {
+    color: black;
+    text-align: left;
+  }
+
+  [col-5] {
+    padding: 0;
+  }
+
+  [col-7] {
+    padding: 3px;
+  }
+
+  .border-bottom {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+    width: 50%;
+    margin-top: 18px;
+  }
+
+  .leave-subject {
+    margin: 10px 0;
+    line-height: 1.19;
+  }
+
+  .leave-body {
+    margin: 0 0 10px 0;
+    line-height: 1.19;
+  }
+
+  .leave-dear {
+    line-height: 1.19;
+  }
+
 }

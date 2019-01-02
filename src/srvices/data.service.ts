@@ -48,6 +48,14 @@ export class DataService {
     }
   }
 
+  setTeachersForParentMail(data) {
+    this.localStorage.store('teacher-mail', data);
+  }
+
+  getTeachersForParentMail() {
+    return this.localStorage.retrieve('teacher-mail');
+  }
+
   setCurrentStudent(studentInfo) {
     this.studentsInfo.next(studentInfo);
     this.localStorage.store('current-student', studentInfo);
