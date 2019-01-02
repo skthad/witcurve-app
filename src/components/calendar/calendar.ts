@@ -33,7 +33,7 @@ import * as _ from "lodash";
             </ion-row>
     
         </ion-grid>
-        <button class="abs-btn" ion-button small (click)="today()" color="backg">TODAY</button>
+        <button class="abs-btn" ion-button small (click)="today()" [ngClass]="lastSelect - 1=== currentDate ? 'in-active': '' " color="backg">TODAY</button>
       </div>
 `
 })
