@@ -8,7 +8,7 @@ export class SchoolMailService {
   studentId = 1000;
   userId = 1;
   toUserId = 13;
-  sessionId = 1;
+  sessionId = 1001;  //todo
 
   constructor(private http: HttpClient) {
   }
@@ -69,6 +69,12 @@ export class SchoolMailService {
 
   getLeaveApplicationsForStudent(studentId) {
     const serviceUrl = `${this.serverUrl}/api/leave-application/student/${studentId}?sessionId=${this.sessionId}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getLeaveCount(fromDate, toDate) {
+    let isSaturdayWorking= false; //todo
+    const serviceUrl = `${this.serverUrl}/api/leave-application/leave-count/?fromDate=${fromDate}&toDate=${toDate}&sessionId=${this.sessionId}&isSaturdayWorking=${isSaturdayWorking}`;
     return this.http.get(serviceUrl);
   }
 
