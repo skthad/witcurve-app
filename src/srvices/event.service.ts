@@ -20,7 +20,6 @@ export class EventService {
 
   getAllUpcomingOnGivenDateForStudent(date, studentId?: number) {
     let id = studentId ? studentId : this.studentId;
-    // date ='19/09/2018'; //todo
     const serviceUrl = `${this.serverUrl}/api/event/student/${id}?eventDate=${date}&type=UPCOMING_EVENTS`;
     return this.http.get(serviceUrl);
   }
