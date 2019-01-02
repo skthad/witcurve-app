@@ -72,7 +72,6 @@ export class LoginPage {
             this.navCtrl.push(RequestOtpPage  , {loginType: this.loginType});
           }, (error) => {
               this.isClicked = false;
-
             });
       }
       else if (this.isTeacher) {
