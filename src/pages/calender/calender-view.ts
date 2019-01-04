@@ -64,10 +64,15 @@ export class CalenderPage {
     this.viewType = viewType;
   }*/
 
-  swipe(event) {
+  swipeFunction(event) {
     console.log(event.direction);
-    if (event.direction === 2) {
-
+    if (this.viewType === 'upcoming' && event.direction === 2) {
+      this.viewType = 'calendar';
+      this.getDailyEvent();
+    } else if (this.viewType === 'calendar' && event.direction === 4) {
+      this.viewType = 'upcoming';
+      this.getUpcomingEvents();
+      this.dailyEvents = null;
     }
   }
 
