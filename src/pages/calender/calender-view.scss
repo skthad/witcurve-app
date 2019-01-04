@@ -1,4 +1,4 @@
-$side-border-width: 25px;
+$side-border-width: 16px;
 page-calender {
   ion-calendar .calendar-row ion-col.today {
     background-color: color($colors, light);
@@ -76,11 +76,11 @@ page-calender {
     [col-11] {
 
       -webkit-box-flex: 0;
-      -webkit-flex: 0 0 calc(100vw - 25px);
-      -ms-flex: 0 0 calc(100vw - 25px);
-      flex: 0 0 calc(100vw - 25px);
-      width: calc(100vw - 25px);
-      max-width: calc(100vw - 25px);
+      -webkit-flex: 0 0 calc(100vw - 16px);
+      -ms-flex: 0 0 calc(100vw - 16px);
+      flex: 0 0 calc(100vw - 16px);
+      width: calc(100vw - 16px);
+      max-width: calc(100vw - 16px);
       padding: 0;
     }
     .full-event {
