@@ -30,6 +30,7 @@ export class RequestOtpPage {
   error;
   loader;
   disableProceedButton = true;
+  isClicked: boolean= false;
   private otps = new Array<string>(4);
   @ViewChild('otp1') otp1;
   @ViewChild('otp2') otp2;
@@ -84,14 +85,18 @@ export class RequestOtpPage {
 
   nextClick() {
     if (this.mobileNo && !this.isOtpSent) {
-      this.error = null;
-      this.showSpinner = true;
-      this.secondsDisplay = 0;
-      this.startTimer();
-      this.requestOTP();
+      if (!this.isClicked) {
+        this.error = null;
+        this.showSpinner = true;
+        this.secondsDisplay = 0;
+        this.startTimer();
+        this.requestOTP();
+      }
     } else if (this.mobileNo && !this.disableProceedButton) {
       this.error = null;
-      this.verify_otp();
+      if (!this.isClicked) {
+        this.verify_otp();
+      }
     } else if (!this.mobileNo) {
       this.error = 'Please select a mobile number';
     } else if (this.disableProceedButton) {
@@ -100,9 +105,13 @@ export class RequestOtpPage {
   }
 
   requestOTP() {
+    this.isClicked = true;
     this.ds.getOTPForParent(this.mobileNo).subscribe((data) => {
       this.isOtpSent = true;
-    }, (error) => {});
+      this.isClicked = false;
+    }, (error) => {
+      this.isClicked = false;
+    });
   }
 
   getLoader() {
@@ -111,9 +120,11 @@ export class RequestOtpPage {
 
   verify_otp() {
     let otp = '' + this.otps.join('');
+    this.isClicked = true;
     this.ds.validateOTPForParent(otp).subscribe((data) => {
       this.storage.set('my_token', data['id_token']);
       console.log(this.storage.get('my_token'));
+      this.isClicked= false;
       if (this.loginType === 'Parent') {
         setTimeout( () => {
           this.setStandardAndRollNumber();
@@ -121,6 +132,7 @@ export class RequestOtpPage {
       }
       this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
     }, (error) => {
+      this.isClicked=false;
       this.ds.presentToast('Please Enter Correct OTP');
     });
   }
