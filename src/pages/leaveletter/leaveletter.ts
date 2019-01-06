@@ -69,7 +69,7 @@ export class LeaveletterPage {
   }
 
   getLeaveApplication() {
-    this.schoolMailService.getLeaveApplicationsForStudent(this.user['studentId'])
+    this.schoolMailService.getLeaveApplicationsForStudent(this.user['studentId'], this.user['sessionId'])
       .subscribe( (data) => {
         this.submittedLetters = data;
         this.populateOpenedView();

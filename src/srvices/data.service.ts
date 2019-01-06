@@ -83,6 +83,11 @@ export class DataService {
     return this.http.post(url, {username: this.addmisionId, password: otp});
   }
 
+  validateWithPassword(password) {
+    let url = `${this.serverUrl}/api/authenticate`;
+    return this.http.post(url, {username: this.addmisionId, password: password});
+  }
+
   logout() {
     this.studentsInfo = new Subject<any>();
     this.clearUser()

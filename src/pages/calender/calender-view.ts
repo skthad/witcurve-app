@@ -64,15 +64,20 @@ export class CalenderPage {
     this.viewType = viewType;
   }*/
 
-  swipe(event) {
+  swipeFunction(event) {
     console.log(event.direction);
-    if (event.direction === 2) {
-
+    if (this.viewType === 'upcoming' && event.direction === 2) {
+      this.viewType = 'calendar';
+      this.getDailyEvent();
+    } else if (this.viewType === 'calendar' && event.direction === 4) {
+      this.viewType = 'upcoming';
+      this.getUpcomingEvents();
+      this.dailyEvents = null;
     }
   }
 
   getUpcomingEvents() {
-    let todaysDate = new Date().toLocaleDateString('en-TT');
+    let todaysDate = new Date().toLocaleDateString('sv-SE');
     this.eventService.getAllUpcomingOnGivenDateForStudent(todaysDate, this.user['studentId'])
       .subscribe( (data) => {
         this.populateUpcomingEvents(data);
@@ -105,9 +110,9 @@ export class CalenderPage {
   getDailyEvent(date? ) {
     let todaysDate;
     if (!date) {
-      todaysDate = new Date().toLocaleDateString('en-TT');
+      todaysDate = new Date().toLocaleDateString('sv-SE');
     } else {
-      todaysDate = date.toLocaleDateString('en-TT');
+      todaysDate = date.toLocaleDateString('sv-SE');
     }
 
     this.eventService.getAllEventsOnGivenDateForStudent(todaysDate, this.user['studentId'])

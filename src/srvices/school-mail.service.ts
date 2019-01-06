@@ -8,7 +8,6 @@ export class SchoolMailService {
   studentId = 1000;
   userId = 1;
   toUserId = 13;
-  sessionId = 1001;  //todo
 
   constructor(private http: HttpClient) {
   }
@@ -67,14 +66,39 @@ export class SchoolMailService {
   }
 
 
-  getLeaveApplicationsForStudent(studentId) {
-    const serviceUrl = `${this.serverUrl}/api/leave-application/student/${studentId}?sessionId=${this.sessionId}`;
+  getLeaveApplicationsForStudent(studentId, sessionId) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application/student/${studentId}?sessionId=${sessionId}`;
     return this.http.get(serviceUrl);
   }
 
-  getLeaveCount(fromDate, toDate) {
+  getLeaveCount(fromDate, toDate, sessionId) {
     let isSaturdayWorking= false; //todo
-    const serviceUrl = `${this.serverUrl}/api/leave-application/leave-count/?fromDate=${fromDate}&toDate=${toDate}&sessionId=${this.sessionId}&isSaturdayWorking=${isSaturdayWorking}`;
+    const serviceUrl = `${this.serverUrl}/api/leave-application/leave-count/?fromDate=${fromDate}&toDate=${toDate}&sessionId=${sessionId}&isSaturdayWorking=${isSaturdayWorking}`;
+    return this.http.get(serviceUrl);
+  }
+
+  createLeaveApplication(reason: string, type: string, sessionId: number, studentId: number, guardianId: number, fromDate, toDate, description) {
+    let leaveBody = {
+      reason: reason,
+      type: type,
+      sessionId: sessionId,
+      appliedStudentId: studentId,
+      appliedGuardianId: guardianId,
+      fromLeaveDate: fromDate,
+      toLeaveDate: toDate,
+      description: description
+    };
+    const serviceUrl = `${this.serverUrl}/api/leave-application`;
+    return this.http.post(serviceUrl, leaveBody);
+  }
+
+  getGuardiansByStudentId(studentId) {
+    const serviceUrl = `${this.serverUrl}/api/guardian/student/${studentId}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getUserContext() {
+    const serviceUrl = `${this.serverUrl}/api/user-context`;
     return this.http.get(serviceUrl);
   }
 
