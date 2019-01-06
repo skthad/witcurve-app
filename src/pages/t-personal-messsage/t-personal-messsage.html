@@ -24,7 +24,7 @@
   <ion-list>
     <div class="message-wrapper" *ngIf="messagesData">
       <div class="message" *ngFor="let message of messagesData">
-      <ion-item [ngClass]="message.read ? 'read' : 'unread'" (click)="openMessageThread(message.id , message.messageDTOs[0].fromUserName)" >
+      <ion-item [ngClass]="message.read ? 'read' : 'unread'" (click)="openMessageThread(message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
         <ion-avatar item-start class="avatar-wrapper">
           <h2 class="name-alpha">{{ message.messageDTOs[0].fromUserName[0] }}</h2>
         </ion-avatar>

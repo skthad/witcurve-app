@@ -2,6 +2,7 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TPersonalMesssagePage } from '../t-personal-messsage/t-personal-messsage';
+import { TComposeMailPage } from '../t-compose-mail/t-compose-mail';
 
 /**
  * Generated class for the TeacherMailHomePage page.
@@ -47,8 +48,27 @@ export class TeacherMailHomePage {
     
   }
 
+  composeMail() {
+    this.navCtrl.push(TComposeMailPage);
+  }
   ionViewDidLoad() {
     console.log('ionViewDidLoad TeacherMailHomePage');
+  }
+
+  ionViewWillEnter() {
+    this.teacherService.inboxUnreadMessageCount().subscribe((res) => {
+      console.log(res);
+      if(res) {
+        this.unreadData = res;
+        console.log(res);
+      }
+      if(this.unreadData) {
+        this.personalMessageUnreadCount = this.unreadData.PERSONAL;
+        console.log(this.personalMessageUnreadCount);
+        this.meetingRequestUnreadCount = this.unreadData.MEETING_REQUEST;
+        this.subjectNoteUnreadCount = this.unreadData.SUBJECT_NOTE;
+      }
+    });
   }
 
 }

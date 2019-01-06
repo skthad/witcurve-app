@@ -29,15 +29,25 @@ export class TPersonalMesssagePage {
         this.messagesData = this.resData.content;
         console.log(this.messagesData);
       }
-    })
+    });
   }
 
-  openMessageThread(threadId, fromUserName) {
-    this.navCtrl.push(TMessageThreadPage , {threadId, fromUserName});
+  openMessageThread(threadId, fromUserName, fromUserId) {
+    this.navCtrl.push(TMessageThreadPage , {threadId, fromUserName, fromUserId});
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad TPersonalMesssagePage');
   }
 
+  ionViewWillEnter() {
+    this.teacherService.getPersonalMessageThreads().subscribe((res) => {
+      console.log('response received', res);
+      if(res) {
+        this.resData = res;
+        this.messagesData = this.resData.content;
+        console.log(this.messagesData);
+      }
+    });
+  }
 }
