@@ -30,7 +30,8 @@
       </p>
       <br>
       <div>
-        I want to bring to your notice that "{{studentName}}" will be missing school on "21 July", "22 July", "23 July" because of
+        I want to bring to your notice that "{{studentName}}" will be missing school on {{fromDate | date: 'd MMMM'}}
+        <span *ngIf="fromDate !== toDate"> to {{toDate | date : 'd MMMM'}} </span> because of
         "{{leaveReason}}".
       </div>
     </div>

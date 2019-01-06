@@ -72,7 +72,8 @@ export class ApplyleavePage {
 
   goToNext() {
     if (this.toDate >= this.fromDate) {
-      if(this.iUnderstand) {
+      // if(this.iUnderstand) {
+      if(this.workingDays && this.workingDays > 0) {
         console.log('acknowledgement given');
         console.log('toDate given', this.toDate);
         console.log('fromDate given ', this.fromDate);
@@ -82,12 +83,20 @@ export class ApplyleavePage {
           });
       } else {
         let toast = this.toastCtrl.create({
-          message: 'Please select I understand to acknowledge the missing activities.',
+          message: 'There is no working days in this period',
           duration: 3000,
           position: 'bottom'
         });
         toast.present();
       }
+      /*else {
+        let toast = this.toastCtrl.create({
+          message: 'Please select I understand to acknowledge the missing activities.',
+          duration: 3000,
+          position: 'bottom'
+        });
+        toast.present();
+      }*/
     }
     else {
       let toast = this.toastCtrl.create({
