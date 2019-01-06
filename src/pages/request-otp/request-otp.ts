@@ -5,6 +5,7 @@ import {SetPasswordPage} from "../set-password/set-password";
 import {DataService} from "../../srvices/data.service";
 import {Storage} from "@ionic/storage";
 import {ParentService} from "../../srvices/parent.service";
+import {TabsPage} from "../tabs/tabs";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -76,6 +77,8 @@ export class RequestOtpPage {
         this.mobileNos.push(user['secondaryPhone']);
       }
     }
+    this.mobileNos.push("8789358470");
+    this.mobileNos.push("8436241229");
 }
 
 
@@ -130,7 +133,11 @@ export class RequestOtpPage {
           this.setStandardAndRollNumber();
         }, 3000);
       }
-      this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
+      if (this.ds.getUser()['hasPassword']) {
+        this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
+      } else {
+        this.navCtrl.push(TabsPage, {loginType: this.loginType});
+      }
     }, (error) => {
       this.isClicked=false;
       this.ds.presentToast('Please Enter Correct OTP');

@@ -20,16 +20,25 @@ export class HomePage {
   constructor(public navCtrl: NavController,
               public modalCtrl : ModalController,
               public pds: ParentDiaryService) {
-        this.diaryDataList = this.pds.getDiaryData().subscribe(
-          (res) => {
-            console.log(res);
-            this.dd = res;
-            this.processedData = this.processData(this.dd);
-            console.log(this.processedData);
-          }, (error) => {
-            console.log(error);
-          }
-        );
+
+  }
+
+  ionViewWillEnter() {
+    this.getDiaryData();
+  }
+
+  getDiaryData() {
+    let date = new Date().toLocaleDateString('sv-SE');
+    this.diaryDataList = this.pds.getDiaryData(date).subscribe(
+      (res) => {
+        console.log(res);
+        this.dd = res;
+        this.processedData = this.processData(this.dd);
+        console.log(this.processedData);
+      }, (error) => {
+        console.log(error);
+      }
+    );
 
   }
 
