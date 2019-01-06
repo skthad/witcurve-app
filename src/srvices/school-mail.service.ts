@@ -95,7 +95,11 @@ export class SchoolMailService {
   getGuardiansByStudentId(studentId) {
     const serviceUrl = `${this.serverUrl}/api/guardian/student/${studentId}`;
     return this.http.get(serviceUrl);
+  }
 
+  getUserContext() {
+    const serviceUrl = `${this.serverUrl}/api/user-context`;
+    return this.http.get(serviceUrl);
   }
 
 }

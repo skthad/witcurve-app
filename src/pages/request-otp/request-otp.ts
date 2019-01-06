@@ -77,8 +77,6 @@ export class RequestOtpPage {
         this.mobileNos.push(user['secondaryPhone']);
       }
     }
-    this.mobileNos.push("8789358470");
-    this.mobileNos.push("8436241229");
 }
 
 
@@ -134,9 +132,9 @@ export class RequestOtpPage {
         }, 3000);
       }
       if (this.ds.getUser()['hasPassword']) {
-        this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
-      } else {
         this.navCtrl.push(TabsPage, {loginType: this.loginType});
+      } else {
+        this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
       }
     }, (error) => {
       this.isClicked=false;
