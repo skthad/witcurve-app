@@ -21,35 +21,56 @@
 
 
 <ion-content padding>
+  <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
     <ion-list>
-        <ion-item>
-          <ion-label>Mail Type</ion-label>
-          <ion-select [(ngModel)]="mailType">
-            <ion-option value="nes">Personal</ion-option>
-            <ion-option value="n64">Subject Note</ion-option>
-            <ion-option value="ps">Meeting Request</ion-option>
-          </ion-select>
+      <ion-item>
+        <ion-label>Type</ion-label>
+        <ion-select required [(ngModel)]="mailType" name="mailType" formControlName="mailType">
+          <ion-option value="PERSONAL">Mail</ion-option>
+          <ion-option value="SUBJECT_NOTE">Subject Note</ion-option>
+          <ion-option value="MEETING_REQUEST">Meeting Request</ion-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label>Class and Section</ion-label>
+        <ion-select formControlName="classAndSection" name="classAndSection" [(ngModel)]="classAndSection"
+          #standardDetails (ionChange)="getstudentList(standardDetails.value)">
+          <div *ngFor="let course of courseList">
+            <ion-option required value="{{course.id}}">{{course.standard.grade}}-{{course.standard.section}}
+              ({{course.course.masterSubject}})</ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+      <ion-item *ngIf="mailType === 'PERSONAL' || mailType === 'MEETING_REQUEST'">
+        <ion-label>Student</ion-label>
+        <ion-select formControlName="selectedStudent" name="selectedStudent" [(ngModel)]="selectedStudent"
+          #studentDetails (ionChange)="studentSelected(studentDetails.value)">
+          <div *ngFor="let student of studentList">
+            <ion-option required value="{{student.student.userId}}">{{student.student.firstName}}
+              {{student.student.lastName}}</ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+      <ion-item *ngIf="mailType === 'MEETING_REQUEST'">
+          <ion-label>Date</ion-label>
+          <ion-datetime displayFormat="DD/MMM/YYYY" [min]="today" max="2020" formControlName="meetingDate" name="meetingDate" [(ngModel)]="meetingDate">
+          </ion-datetime>
         </ion-item>
-        <ion-item>
-            <ion-label>Class and Section</ion-label>
-            <ion-select [(ngModel)]="classAndSection">
-              <ion-option value="nes">Personal</ion-option>
-              <ion-option value="n64">Subject Note</ion-option>
-              <ion-option value="ps">Meeting Request</ion-option>
-            </ion-select>
+        <ion-item *ngIf="mailType === 'MEETING_REQUEST'">
+            <ion-label>Time</ion-label>
+            <ion-datetime displayFormat="HH mm" formControlName="meetingTime" name="meetingTime" [(ngModel)]="meetingTime">
+            </ion-datetime>
           </ion-item>
-          <ion-item>
-              <ion-label>Student</ion-label>
-              <ion-select [(ngModel)]="selectedStudent">
-                <ion-option value="nes">Personal</ion-option>
-                <ion-option value="n64">Subject Note</ion-option>
-                <ion-option value="ps">Meeting Request</ion-option>
-              </ion-select>
-            </ion-item>
-            <ion-item>
-                <ion-label stacked> Body</ion-label>
-                <ion-textarea maxlength="200" class="mail-textarea" [(ngModel)]="mailBody"></ion-textarea>
-              </ion-item>
-      </ion-list>
-
+      <ion-item>
+        <ion-label color="primary" floating>Subject</ion-label>
+        <ion-input required formControlName="mailSubject" name="mailSubject" [(ngModel)]="mailSubject"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked> Body</ion-label>
+        <ion-textarea required maxlength="200" formControlName="mailBody" class="mail-textarea" name="mailBody"
+          [(ngModel)]="mailBody"></ion-textarea>
+      </ion-item>
+    </ion-list>
+    <button ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>
+  </form>
 </ion-content>

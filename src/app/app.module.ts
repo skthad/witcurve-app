@@ -57,6 +57,7 @@ import {ParentService} from "../srvices/parent.service";
 import { TGlobalProvider } from '../providers/t-global/t-global';
 import { TMessageThreadPage } from '../pages/t-message-thread/t-message-thread';
 import { TComposeMailPage } from '../pages/t-compose-mail/t-compose-mail';
+import { TReplyMailPage } from '../pages/t-reply-mail/t-reply-mail';
 
 
 
@@ -96,6 +97,7 @@ const components = [MyApp,
   TPersonalMesssagePage,
   TMessageThreadPage,
   TComposeMailPage,
+  TReplyMailPage,
   TProfilePage];
 
 @NgModule({

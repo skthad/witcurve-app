@@ -55,4 +55,20 @@ export class TeacherMailHomePage {
     console.log('ionViewDidLoad TeacherMailHomePage');
   }
 
+  ionViewWillEnter() {
+    this.teacherService.inboxUnreadMessageCount().subscribe((res) => {
+      console.log(res);
+      if(res) {
+        this.unreadData = res;
+        console.log(res);
+      }
+      if(this.unreadData) {
+        this.personalMessageUnreadCount = this.unreadData.PERSONAL;
+        console.log(this.personalMessageUnreadCount);
+        this.meetingRequestUnreadCount = this.unreadData.MEETING_REQUEST;
+        this.subjectNoteUnreadCount = this.unreadData.SUBJECT_NOTE;
+      }
+    });
+  }
+
 }
