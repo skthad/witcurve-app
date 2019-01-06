@@ -7,6 +7,7 @@ import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {DataService} from "../../srvices/data.service";
 import {ParentService} from "../../srvices/parent.service";
 import { TGlobalProvider } from '../../providers/t-global/t-global';
+import {PasswordLoginPage} from "../password-login/password-login";
 
 /**
  * Generated class for the LoginPage page.
@@ -61,6 +62,11 @@ export class LoginPage {
               let firstName = data['firstName'];
               let middleName = data['middleName'];
               let lastName = data['lastName'];
+              let dateOfBirth = data['dateOfBirth'];
+              let hasPassword;
+              if (data['hasPassword']) {
+                hasPassword = data['hasPassword'];
+              }
               let user = {
                 userName: userName,
                 mobileNumbers: mobileNumbers,
@@ -68,12 +74,18 @@ export class LoginPage {
                 studentId: studentId,
                 firstName: firstName,
                 middleName: middleName,
-                lastName: lastName
+                lastName: lastName,
+                dateOfBirth: dateOfBirth,
+                hasPassword: hasPassword
               };
               this.ds.setAdmissionId(data['userName']);
 
             this.ds.setUser(user);
-            this.navCtrl.push(RequestOtpPage  , {loginType: this.loginType});
+            if (data['hasPassword']){
+             this.navCtrl.push(PasswordLoginPage, {loginType: this.loginType})
+            } else {
+              this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
+            }
           }, (error) => {
               this.isClicked = false;
             });
