@@ -15,6 +15,7 @@ import {DirectMessagesPage} from "../pages/parent-mail/direct-messages/direct-me
 import {SchoolMailService} from "../srvices/school-mail.service";
 import {DataService} from "../srvices/data.service";
 import { TProfilePage } from '../pages/t-profile/t-profile';
+import {ScreenOrientation} from "@ionic-native/screen-orientation";
 
 @Component({
   templateUrl: 'app.html'
@@ -48,12 +49,16 @@ export class MyApp {
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
               private dataService: DataService,
+              private screenOrientation: ScreenOrientation,
               private schoolMailService: SchoolMailService) {
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
       // Here you can do any higher level native things you might need.
       statusBar.hide();
       splashScreen.hide();
+      if (platform.is('android')) {
+        this.screenOrientation.lock(this.screenOrientation.ORIENTATIONS.PORTRAIT);
+      }
     });
 
     this.userName = 'User Middle Name';

@@ -114,10 +114,30 @@ export class RequestOtpPage {
     this.ds.validateOTPForParent(otp).subscribe((data) => {
       this.storage.set('my_token', data['id_token']);
       console.log(this.storage.get('my_token'));
+      if (this.loginType === 'Parent') {
+        setTimeout( () => {
+          this.setStandardAndRollNumber();
+        }, 3000);
+      }
       this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
     }, (error) => {
       this.ds.presentToast('Please Enter Correct OTP');
     });
+  }
+
+  setStandardAndRollNumber() {
+    let studentId = this.ds.getUser()['studentId'];
+    this.parentService.getStudentStandardByStudentId(studentId)
+      .subscribe( (data) => {
+        let user = this.ds.getUser();
+        let standardId = data['standardId'];
+        let rollNo = data['rollNo'];
+        user.standardId = standardId;
+        user.rollNo = rollNo;
+        this.ds.setUser(user);
+      }, (error) => {
+
+      });
   }
 
   startTimer(): void {

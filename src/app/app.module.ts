@@ -54,6 +54,8 @@ import { TPersonalMesssagePage } from '../pages/t-personal-messsage/t-personal-m
 import { TProfilePage } from '../pages/t-profile/t-profile';
 import {NoticeService} from "../srvices/notice.service";
 import {ParentService} from "../srvices/parent.service";
+import {ScreenOrientation} from "@ionic-native/screen-orientation";
+import {EventService} from "../srvices/event.service";
 import { TGlobalProvider } from '../providers/t-global/t-global';
 import { TMessageThreadPage } from '../pages/t-message-thread/t-message-thread';
 import { TComposeMailPage } from '../pages/t-compose-mail/t-compose-mail';
@@ -135,6 +137,8 @@ const components = [MyApp,
     ParentDiaryService,
     NoticeService,
     ParentService,
+    EventService,
+    ScreenOrientation,
     HttpClient,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},

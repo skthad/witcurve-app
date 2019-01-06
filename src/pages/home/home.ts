@@ -89,24 +89,34 @@ export class HomePage {
     let pd = [];
     let index = 0;
     let subIndex = 0;
-    let date = data[0].date;
-    let pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
-    pd.push({date: date, formattedDate: moment(date).format("dddd, Do MMMM YYYY"), diaryData: [{pId: pId, data: [data[0]]}]});
-    for (let i = 1; i < data.length; i++) {
-      if (date == data[i].date) {
-        if (data[i].scd.gsd.id === pId) {
-          pd[index].diaryData[subIndex].data.push(data[i]);
+    if (data.length > 0) {
+      let date = data[0].date;
+      let pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
+      pd.push({
+        date: date,
+        formattedDate: moment(date).format("dddd, Do MMMM YYYY"),
+        diaryData: [{pId: pId, data: [data[0]]}]
+      });
+      for (let i = 1; i < data.length; i++) {
+        if (date == data[i].date) {
+          if (data[i].scd.gsd.id === pId) {
+            pd[index].diaryData[subIndex].data.push(data[i]);
+          } else {
+            pd[index].diaryData.push({pId: data[0].scd ? data[0].scd.gsd.id : data[0].id, data: [data[i]]});
+            pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
+            subIndex++;
+          }
         } else {
-          pd[index].diaryData.push({pId: data[0].scd ? data[0].scd.gsd.id : data[0].id, data: [data[i]]});
+          subIndex = 0;
+          pd.push({
+            date: data[i].date,
+            formattedDate: moment(data[i].date).format("dddd, Do MMMM YYYY"),
+            diaryData: [{pId: data[0].scd ? data[0].scd.gsd.id : data[0].id, data: [data[i]]}]
+          });
+          date = data[i].date;
           pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
-          subIndex++;
+          index++;
         }
-      } else {
-        subIndex = 0;
-        pd.push({date: data[i].date, formattedDate: moment(data[i].date).format("dddd, Do MMMM YYYY"), diaryData: [{pId: data[0].scd ? data[0].scd.gsd.id : data[0].id, data: [data[i]]}]});
-        date = data[i].date;
-        pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
-        index++;
       }
     }
 
