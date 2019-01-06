@@ -67,10 +67,12 @@
       </ion-list>
       <ion-list no-lines>
         <ion-item>
-            <div class="std-label">PARENT / GUARDIAN</div>
-            <div class="std-text margin-bottom-10">
-                <p>PARENT NAME 1</p>
-                <p>PARENT NAME 2</p>
+            <div *ngIf="guardians" class="std-label">PARENT / GUARDIAN</div>
+            <div *ngFor="let guardian of guardians" class="std-text margin-bottom-10">
+                <p> {{guardian.firstName}}
+                  <span *ngIf="guardian.middleName">{{guardian.middleName}} </span>
+                  <span *ngIf="guardian.lastName"> {{guardian.lastName}}</span>
+                </p>
             </div>
         </ion-item>
         <ion-item>
