@@ -1,0 +1,266 @@
+import {Component, ViewChild} from '@angular/core';
+import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
+import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {SetPasswordPage} from "../set-password/set-password";
+import {DataService} from "../../srvices/data.service";
+import {Storage} from "@ionic/storage";
+import {ParentService} from "../../srvices/parent.service";
+import {RequestOtpPage} from "../request-otp/request-otp";
+import {TabsPage} from "../tabs/tabs";
+import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
+
+/**
+ * Generated class for the RequestOtpPage page.
+ *
+ * See https://ionicframework.com/docs/components/#navigation for more info on
+ * Ionic pages and navigation.
+ */
+
+@IonicPage()
+@Component({
+  selector: 'page-password-login',
+  templateUrl: 'password-login.html',
+})
+export class PasswordLoginPage {
+  isOtpSent: Boolean = false;
+  mobileNos = [];
+  mobileNo;
+  timer;
+  secondsDisplay;
+  showSpinner = false;
+  user;
+  forgot;
+  error;
+  loader;
+  disableProceedButton = true;
+  isClicked: boolean= false;
+  private otps = new Array<string>(4);
+  @ViewChild('otp1') otp1;
+  @ViewChild('otp2') otp2;
+  @ViewChild('otp3') otp3;
+  @ViewChild('otp4') otp4;
+  password = '';
+  otpForm: FormGroup;
+  loginType: any;
+
+  constructor(public navCtrl: NavController,
+              private storage: Storage,
+              public navParams: NavParams,
+              public formBuilder:FormBuilder,
+              private parentService: ParentService,
+              public loadingCtrl: LoadingController, public ds: DataService) {
+    this.otpForm = this.formBuilder.group({
+      first: ['', Validators.required],
+      second: ['', Validators.required],
+      third: ['', Validators.required],
+      fourth: ['', Validators.required]
+    });
+
+    this.isOtpSent = false;
+    this.secondsDisplay = null;
+    this.showSpinner = false;
+    this.loginType = this.navParams.get('loginType');
+  }
+
+  ionViewWillEnter() {
+   this.populateUserAndPhone();
+  }
+
+  populateUserAndPhone() {
+    if (this.loginType === 'Parent') {
+      let user = this.ds.getUser();
+      this.mobileNos.push(user['mobileNumbers']);
+    } else  {
+      let user = this.ds.getUser();
+      if (user['primaryPhone']) {
+        this.mobileNos.push(user['primaryPhone']);
+      }
+      if (user['secondaryPhone']) {
+        this.mobileNos.push(user['secondaryPhone']);
+      }
+    }
+    this.mobileNos.push("8789358470");
+    this.mobileNos.push("8436241229");
+}
+
+
+  ionViewDidLoad() {
+    console.log('ionViewDidLoad RequestOtpPage');
+  }
+
+  nextClick() {
+    if (this.password && this.password.length > 0) {
+      if (!this.isClicked) {
+        this.error = null;
+        this.verifyPassword();
+      }
+    } else if (this.password.length < 1) {
+      this.error = 'Please enter password';
+    }
+  }
+
+  verifyPassword() {
+    this.isClicked = true;
+    this.ds.validateWithPassword(this.password).subscribe((data) => {
+      this.isClicked = false;
+      this.storage.set('my_token', data['id_token']);
+      console.log(this.storage.get('my_token'));
+      this.isClicked= false;
+      if (this.loginType === 'Parent') {
+        setTimeout( () => {
+          this.setStandardAndRollNumber();
+        }, 3000);
+      }
+      if (this.loginType === 'Parent') {
+        this.navCtrl.push(TabsPage, {loginType: this.loginType});
+      } else if (this.loginType === 'Teacher') {
+        this.navCtrl.push(TabsTeacherPage, {loginType: this.loginType});
+      }
+    }, (error) => {
+      this.isClicked = false;
+      this.ds.presentToast('Wrong credentials');
+    });
+  }
+
+  getLoader() {
+    return this.loadingCtrl.create({content: 'Loading, please wait..'});
+  }
+
+
+  setStandardAndRollNumber() {
+    let studentId = this.ds.getUser()['studentId'];
+    this.parentService.getStudentStandardByStudentId(studentId)
+      .subscribe( (data) => {
+        let user = this.ds.getUser();
+        let standard = data['standard'];
+        let standardId = standard['id'];
+        let grade = standard['grade'];
+        let section = standard['section'];
+        let classTeacherId = standard['classTeacherId'];
+        let term = standard['term'];
+        let termId = term['id'];
+        let session = term['session'];
+        let sessionId = session['id'];
+        let schoolInfo = session['schoolInfo'];
+        let schoolInfoId = schoolInfo['id'];
+        let school = schoolInfo['school'];
+        let schoolId = school['id'];
+
+        let rollNo = data['rollNo'];
+        user.standardId = standardId;
+        user.rollNo = rollNo;
+        user.grade = grade;
+        user.section = section;
+        user.classTeacherId = classTeacherId;
+        user.termId = termId;
+        user.sessionId = sessionId;
+        user.schoolnfoId = schoolInfoId;
+        user.schoolId = schoolId;
+        this.ds.setUser(user);
+      }, (error) => {
+
+      });
+  }
+
+  startTimer(): void {
+    let time =  1;
+    let seconds;
+    this.timer = setInterval(() => {
+      seconds = Math.floor(time % 60);
+
+      this.secondsDisplay = seconds < 10 ? '0' + seconds : seconds;
+
+      if (time === 60) {
+        clearInterval(this.timer);
+        this.showSpinner = false;
+        this.secondsDisplay= null;
+      } else {
+        ++time;
+      }
+    }, 1000);
+
+  }
+
+  resend_otp() {
+    this.startTimer();
+    this.showSpinner = true;
+  }
+
+  changeInInput(event, id) {
+    this.error = null;
+    console.log(id);
+    if (this.otpForm.valid) {
+      console.log('valid form');
+      // this.buttonClass = 'proceed-button1';
+      this.disableProceedButton = false;
+    } else {
+      // this.buttonClass = 'proceed-button-inactive';
+      console.log('in-valid form');
+      this.disableProceedButton = true;
+    }
+
+    let value = this.otps[id - 1];
+    let earlierValue = '';
+    if (id != 1) {
+      earlierValue = this.otps[id - 1];
+    }
+
+    let prev = null;
+    let self = null;
+    let next = null;
+
+
+    if (id == 1) {
+      prev = null;
+      self = this.otp1;
+      next = this.otp2;
+    }
+    if (id == 2) {
+      prev = this.otp1;
+      self = this.otp2;
+      next = this.otp3;
+    }
+    if (id == 3) {
+      prev = this.otp2;
+      self = this.otp3;
+      next = this.otp4;
+    }
+    if (id == 4) {
+      prev = this.otp3;
+      self = this.otp4;
+      next = null;
+    }
+    if((parseInt(value) > -1) && (parseInt(value) < 10)){
+      if (next != null) {
+        next.setFocus();
+      }
+    } else if(value == ''){
+      console.log(525);
+      if (prev != null) {
+        prev.setFocus();
+      }
+    }
+
+  }
+
+  formatMobileNum(mobileNum) {
+    mobileNum = mobileNum.toString();
+    const starsAtChars = [1, 2, 5, 6, 7];
+    const chars = mobileNum.length;
+    let finalNum = '';
+    for (let i = 0; i < chars; i++) {
+      const index = starsAtChars.indexOf(i);
+      if (index > -1) {
+        finalNum += '*';
+      } else {
+        finalNum += mobileNum.charAt(i);
+      }
+    }
+  return finalNum;
+  }
+
+  loginUsingOTP() {
+    this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
+  }
+
+}
