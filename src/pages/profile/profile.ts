@@ -27,6 +27,11 @@ export class ProfilePage {
   user;
   guardians;
   admissionId;
+  email;
+  currentUser;
+  student;
+  addresses = [];
+  mobileNos = [];
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -38,15 +43,41 @@ export class ProfilePage {
     this.user = this.ds.getUser();
     this.generateUserDetails();
     this.getGuardians();
+    this.getUserContext();
   }
 
   getGuardians() {
     this.schoolMailService.getGuardiansByStudentId(this.user['studentId'])
       .subscribe( (data) => {
-      this.guardians = data;
+        this.guardians = data;
+      }, (error) => {
+      });
+  }
+
+  getUserContext() {
+    this.schoolMailService.getUserContext()
+      .subscribe( (data) => {
+        if (data && data['currentUser']) {
+          this.currentUser= data['currentUser'];
+          if (this.currentUser['email']) {
+            this.email = this.currentUser['email'];
+          }
+        }
+        if (data && data['studentStandardDTO'] && data['studentStandardDTO']['student']) {
+          this.student = data['studentStandardDTO']['student'];
+          if (this.student['address1']) {
+            this.addresses.push(this.student['address1']);
+          }
+          if (this.student['address2']) {
+            this.addresses.push(this.student['address2']);
+          }
+          if (this.student['address3']) {
+            this.addresses.push(this.student['address3']);
+          }
+        }
       }, (error) => {
 
-      })
+      });
   }
 
   generateUserDetails() {
@@ -60,6 +91,7 @@ export class ProfilePage {
     this.classAndSection  =this.user['grade'] + ', ' + this.user['section'];
     this.dateOfBirth = this.user['dateOfBirth'];
     this.addmissionId = this.ds.getAdmissionId();
+    this.mobileNos.push(this.user['mobileNumbers'])
   }
 
   ionViewDidLoad() {
