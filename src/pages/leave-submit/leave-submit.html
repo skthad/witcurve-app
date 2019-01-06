@@ -18,10 +18,10 @@
     <ion-item>
       <ion-label>Reason</ion-label>
       <ion-select [(ngModel)]="leaveReason">
-        <ion-option value="Health Issues">Health Issues</ion-option>
-        <ion-option value="Outing">Outing</ion-option>
-        <ion-option value="Occassion">Occassion</ion-option>
-        <ion-option value="otherReason">Other</ion-option>
+        <ion-option value="HEALTH_ISSUES">Health Issues</ion-option>
+        <ion-option value="OUTING">Outing</ion-option>
+        <ion-option value="OCCASION">Occassion</ion-option>
+        <ion-option value="OTHER">Other</ion-option>
       </ion-select>
     </ion-item>
     <div class="letter-body">
@@ -39,27 +39,19 @@
     </ion-item>
   </ion-item-group>
 
-  <ion-list class="signedBy" radio-group [(ngModel)]="signedBy">
+  <ion-list class="signedBy" radio-group [(ngModel)]="guardianId">
 
     <ion-list-header>
       Thanking You,
     </ion-list-header>
-
-    <ion-item>
-      <ion-label>Parent 1</ion-label>
-      <ion-radio value="parent1"></ion-radio>
-    </ion-item>
-
-    <ion-item>
-      <ion-label>Parent 2</ion-label>
-      <ion-radio value="parent2"></ion-radio>
-    </ion-item>
-
-    <ion-item>
-      <ion-label>Gaurdian 1</ion-label>
-      <ion-radio value="gaurdian1"></ion-radio>
-    </ion-item>
-
+    <div *ngIf="guardians && guardians.length > 0">
+      <div *ngFor="let guardian of guardians">
+        <ion-item>
+          <ion-label>{{guardian.type}}</ion-label>
+          <ion-radio value="{{guardian.id}}"></ion-radio>
+        </ion-item>
+      </div>
+    </div>
   </ion-list>
 </ion-content>
 
