@@ -58,6 +58,7 @@ import {ScreenOrientation} from "@ionic-native/screen-orientation";
 import {EventService} from "../srvices/event.service";
 import { TGlobalProvider } from '../providers/t-global/t-global';
 import { TMessageThreadPage } from '../pages/t-message-thread/t-message-thread';
+import {PasswordLoginPage} from "../pages/password-login/password-login";
 
 
 
@@ -96,6 +97,7 @@ const components = [MyApp,
   TeacherMailHomePage,
   TPersonalMesssagePage,
   TMessageThreadPage,
+  PasswordLoginPage,
   TProfilePage];
 
 @NgModule({
