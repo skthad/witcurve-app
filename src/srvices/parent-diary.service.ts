@@ -11,7 +11,7 @@ export class ParentDiaryService {
   }
 
   getDiaryData(eventDate?: string) {
-    const startDate = eventDate || "19/09/2018";
+    const startDate = eventDate || "2018-09-19";
     const serviceUrl = `${this.serverUrl}/api/event/student/${this.studentId}?eventDate=${startDate}&type=DIARY`;
     return this.http.get(serviceUrl);
   }

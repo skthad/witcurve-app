@@ -50,35 +50,33 @@
               <div class="std-label">Get SMS</div>
           </span>
         </ion-item>
-        <ion-item>
-          <ion-label>{{mobileNumber_1}}</ion-label>
-          <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle>
-        </ion-item>
-        <ion-item>
-          <ion-label>{{mobileNumber_2}}</ion-label>
-          <ion-toggle [(ngModel)]="smsStatusMobile_2"></ion-toggle>
-        </ion-item>
+        <div *ngFor="let mobile of mobileNos">
+          <ion-item>
+            <ion-label>{{mobile}}</ion-label>
+            <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle>
+          </ion-item>
+        </div>
         <ion-item>
             <div class="std-label">EMAIL ID</div>
-            <div class="std-text margin-bottom-10">
-                test@test.com
+            <div *ngIf="email" class="std-text margin-bottom-10">
+               {{email}}
             </div>
         </ion-item>
       </ion-list>
       <ion-list no-lines>
         <ion-item>
-            <div class="std-label">PARENT / GUARDIAN</div>
-            <div class="std-text margin-bottom-10">
-                <p>PARENT NAME 1</p>
-                <p>PARENT NAME 2</p>
+            <div *ngIf="guardians" class="std-label">PARENT / GUARDIAN</div>
+            <div *ngFor="let guardian of guardians" class="std-text margin-bottom-10">
+                <p> {{guardian.firstName}}
+                  <span *ngIf="guardian.middleName">{{guardian.middleName}} </span>
+                  <span *ngIf="guardian.lastName"> {{guardian.lastName}}</span>
+                </p>
             </div>
         </ion-item>
         <ion-item>
-            <div class="std-label">ADDRESS</div>
-            <div class="std-text margin-bottom-10">
-                <p>ADDRESS LINE 1</p>
-                <p>ADDRESS LINE 2</p>
-                <p>ADDRESS LINE 3</p>
+            <div *ngIf="addresses && addresses.length > 0" class="std-label">ADDRESS</div>
+            <div *ngFor="let address of addresses" class="std-text margin-bottom-10">
+                <p>{{address}}</p>
             </div>
         </ion-item>
       </ion-list>

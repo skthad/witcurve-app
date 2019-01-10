@@ -17,16 +17,26 @@ import {SchoolMailService} from "../../srvices/school-mail.service";
   templateUrl: 'applyleave.html',
 })
 export class ApplyleavePage {
-  studentName: string ;
+  studentName: string = '' ;
   fromDate: any;
   toDate: any;
   workingDays;
   missingContent = '"Math Test", "English Quiz"';
   iUnderstand: boolean;
+  user;
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
               private schoolMailService: SchoolMailService,
               private ds : DataService) {
-  this.studentName = this.ds.getUser()['firstName'];
+    this.user = this.ds.getUser();
+    if (this.user.firstName) {
+      this.studentName += this.user['firstName'];
+    }
+    if (this.user.middleName) {
+      this.studentName += ' '+ this.user['middleName'];
+    }
+    if (this.user.lastName) {
+      this.studentName += ' '  +this.user['lastName'];
+    }
   }
 
   ionViewDidLoad() {
@@ -52,7 +62,7 @@ export class ApplyleavePage {
   getLeavesCount() {
     let toDate = new Date(this.toDate).toLocaleDateString('sv-SE');
     let fromDate = new Date(this.fromDate).toLocaleDateString('sv-SE');
-    this.schoolMailService.getLeaveCount( fromDate, toDate)
+    this.schoolMailService.getLeaveCount( fromDate, toDate, this.user['sessionId'])
       .subscribe( (data) => {
         this.workingDays = data;
       }, (error) => {
@@ -62,7 +72,8 @@ export class ApplyleavePage {
 
   goToNext() {
     if (this.toDate >= this.fromDate) {
-      if(this.iUnderstand) {
+      // if(this.iUnderstand) {
+      if(this.workingDays && this.workingDays > 0) {
         console.log('acknowledgement given');
         console.log('toDate given', this.toDate);
         console.log('fromDate given ', this.fromDate);
@@ -72,12 +83,20 @@ export class ApplyleavePage {
           });
       } else {
         let toast = this.toastCtrl.create({
-          message: 'Please select I understand to acknowledge the missing activities.',
+          message: 'There is no working days in this period',
           duration: 3000,
           position: 'bottom'
         });
         toast.present();
       }
+      /*else {
+        let toast = this.toastCtrl.create({
+          message: 'Please select I understand to acknowledge the missing activities.',
+          duration: 3000,
+          position: 'bottom'
+        });
+        toast.present();
+      }*/
     }
     else {
       let toast = this.toastCtrl.create({
