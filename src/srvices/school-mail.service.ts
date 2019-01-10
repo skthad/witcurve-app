@@ -65,15 +65,40 @@ export class SchoolMailService {
     return this.http.patch(serviceUrl, null);
   }
 
-  getStudentStandardByStudentId(studentId?: number  ) {
-    let id = studentId ? studentId : this.userId;
-    const serviceUrl = `${this.serverUrl}/api/student-standard/student/${id}`;
+
+  getLeaveApplicationsForStudent(studentId, sessionId) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application/student/${studentId}?sessionId=${sessionId}`;
     return this.http.get(serviceUrl);
   }
 
-  getCourseTeacherByStandard(standardId) {
-    let id = standardId;
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/standard/${id}`;
+  getLeaveCount(fromDate, toDate, sessionId) {
+    let isSaturdayWorking= false; //todo
+    const serviceUrl = `${this.serverUrl}/api/leave-application/leave-count/?fromDate=${fromDate}&toDate=${toDate}&sessionId=${sessionId}&isSaturdayWorking=${isSaturdayWorking}`;
+    return this.http.get(serviceUrl);
+  }
+
+  createLeaveApplication(reason: string, type: string, sessionId: number, studentId: number, guardianId: number, fromDate, toDate, description) {
+    let leaveBody = {
+      reason: reason,
+      type: type,
+      sessionId: sessionId,
+      appliedStudentId: studentId,
+      appliedGuardianId: guardianId,
+      fromLeaveDate: fromDate,
+      toLeaveDate: toDate,
+      description: description
+    };
+    const serviceUrl = `${this.serverUrl}/api/leave-application`;
+    return this.http.post(serviceUrl, leaveBody);
+  }
+
+  getGuardiansByStudentId(studentId) {
+    const serviceUrl = `${this.serverUrl}/api/guardian/student/${studentId}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getUserContext() {
+    const serviceUrl = `${this.serverUrl}/api/user-context`;
     return this.http.get(serviceUrl);
   }
 

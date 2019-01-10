@@ -7,11 +7,11 @@
 <ion-header>
 
   <ion-navbar color="teacher-primary">
-    <ion-buttons left>
+    <!-- <ion-buttons left>
       <button ion-button icon-only menuToggle>
         <span name="menu" class="wit wit-group-447 color-white font-32"></span>
       </button>
-    </ion-buttons>
+    </ion-buttons> -->
     <ion-title align-title="left" class="text-left">
       Personal Messages
     </ion-title>
@@ -22,17 +22,23 @@
 
 <ion-content padding>
   <ion-list>
-      <ion-item  class="unread">
-          <ion-avatar item-start class="avatar-wrapper">
-            <h2 class="name-alpha">W</h2>
-          </ion-avatar>
-          <h2 class="name">Woody</h2>
-          <p class="subject">This town ain't big enough for the two of us!</p>
-          <ion-note class="time" item-end>3:43 pm</ion-note>
-        </ion-item>
+    <div class="message-wrapper" *ngIf="messagesData">
+      <div class="message" *ngFor="let message of messagesData">
+      <ion-item [ngClass]="message.read ? 'read' : 'unread'" (click)="openMessageThread(message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
+        <ion-avatar item-start class="avatar-wrapper">
+          <h2 class="name-alpha">{{ message.messageDTOs[0].fromUserName[0] }}</h2>
+        </ion-avatar>
+        <h2 class="name">{{ message.messageDTOs[0].fromUserName }}</h2>
+        <p class="subject">{{ message.messageDTOs[0].subject}}</p>
+        <!-- <ion-note class="time" *ngIf="message.lastModifiedDate - today"  item-end>{{ message.messageDTOs[0].createdDate }}</ion-note> -->
+        <!-- <ion-note class="time" item-end>{{ message.messageDTOs[0].createdDate | date:['shortTime'] }}</ion-note> -->
+      </ion-item>
+    </div>
+    </div>
 
-      
 
-    
+
+
+
   </ion-list>
 </ion-content>

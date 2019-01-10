@@ -23,9 +23,47 @@
         <ion-list-header>
             <div class="std-label">Submited For Approval</div>
         </ion-list-header>
-        <ion-item-group>
-          <ion-item *ngFor='let submitedLetter of submitedLetters' no-lines>
-            
+        <ion-item-group *ngIf="submittedLetters && submittedLetters.length > 0">
+          <div *ngFor="let submitLetter of submittedLetters; let i = index;" (click)="toggleView(i)" >
+            <div class="leave-letter">
+              <div class="row">
+                <div col-7 class="dates">
+                  {{submitLetter.fromLeaveDate}}
+                </div>
+                <div col-5 class = "acknowledgement">
+                  <div class = "pending" *ngIf="!submitLetter.approved"> Pending</div>
+                  <div  class="acknowledged-right" *ngIf="submitLetter.approved">Acknowledged </div>
+                </div>
+              </div>
+              <div *ngIf="getView(i)">
+                <div class="border-bottom">
+                </div>
+                <div class="leave-subject">
+                  Subject: Leave application of {{user.firstName}}
+                </div>
+                <div class="leave-dear">
+                  Dear Teacher/Admin ,
+                </div>
+                <div  class="leave-body">
+                  I would like to inform you that my ward ,{{user.firstName}} :
+                  roll no-{{user.rollNo}} is a student of class/sec {{user.standardId}} . Due to {{submitLetter.reason}}
+                  that is {{submitLetter.description}}, my ward will be missing the school .
+                  Therefore, i request you to consider our situation and grant
+                  leave for  {{submitLetter.days}} day<span *ngIf="submitLetter.days > 1">s </span> from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} .
+                </div>
+                <div class="leave-dear">
+                  Thanking you,
+                </div>
+                <div class="leave-body">
+                  {{submitLetter.createdBy}}
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!--<ion-item *ngFor='let submitedLetter of submitedLetters' no-lines>
+
             <span class="date">
                 <ion-icon style="vertical-align: 5%;" name="calendar" item-start></ion-icon>
               {{ submitedLetter.date }}
@@ -34,13 +72,13 @@
               Acknowledged
               <ion-icon name="checkmark-circle" item-end></ion-icon>
             </span>
-            
+
             <span class="awaiting pull-right" *ngIf="!submitedLetter.acknowledged">
               Awaiting
               <ion-icon name="help-circle" *ngIf="!submitedLetter.acknowledged" item-end></ion-icon>
             </span>
-            
-          </ion-item>
+
+          </ion-item>-->
         </ion-item-group>
       </ion-list>
 

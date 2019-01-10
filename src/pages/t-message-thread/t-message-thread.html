@@ -1,0 +1,57 @@
+<!--
+  Generated template for the TMessageThreadPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar color="teacher-primary">
+    <!-- <ion-buttons left>
+          <button ion-button icon-only menuToggle>
+            <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+          </button>
+        </ion-buttons> -->
+    <ion-title align-title="left" class="text-left">
+      {{fromUserName}}
+    </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+
+  <div class="message-wrapper"  *ngIf="apiRes_messageDTOs" >
+    <div class="message" *ngFor="let message of apiRes_messageDTOs">
+    <ion-card>
+      <ion-item>
+        <ion-avatar item-start class="avatar-wrapper">
+          <h2 class="name-alpha">{{message.fromUserName[0]}}</h2>
+        </ion-avatar>
+        <h2>{{message.fromUserName}}</h2>
+      </ion-item>
+
+      <ion-card-content>
+        <p>{{message.body}}</p>
+      </ion-card-content>
+
+      <ion-row>
+        <ion-col>
+          <button ion-button icon-start clear small (click)="replyToMail(message.fromUserName)">
+            <ion-icon name="undo"></ion-icon>
+            <div>Reply</div>
+          </button>
+        </ion-col>
+        <ion-col center text-center>
+            <ion-note>
+             {{message.createdDate.slice(0,10) }}
+            </ion-note>
+          </ion-col>
+      </ion-row>
+
+    </ion-card>
+  </div>
+</div>
+
+</ion-content>

@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angular';
 import { LeaveSubmitPage } from '../leave-submit/leave-submit';
+import {DataService} from "../../srvices/data.service";
+import {SchoolMailService} from "../../srvices/school-mail.service";
 
 /**
  * Generated class for the ApplyleavePage page.
@@ -15,13 +17,26 @@ import { LeaveSubmitPage } from '../leave-submit/leave-submit';
   templateUrl: 'applyleave.html',
 })
 export class ApplyleavePage {
-  studentName: string = 'Mahendra Varma';
+  studentName: string = '' ;
   fromDate: any;
   toDate: any;
-  workingDays: number = 4;
+  workingDays;
   missingContent = '"Math Test", "English Quiz"';
   iUnderstand: boolean;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController) {
+  user;
+  constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
+              private schoolMailService: SchoolMailService,
+              private ds : DataService) {
+    this.user = this.ds.getUser();
+    if (this.user.firstName) {
+      this.studentName += this.user['firstName'];
+    }
+    if (this.user.middleName) {
+      this.studentName += ' '+ this.user['middleName'];
+    }
+    if (this.user.lastName) {
+      this.studentName += ' '  +this.user['lastName'];
+    }
   }
 
   ionViewDidLoad() {
@@ -30,21 +45,35 @@ export class ApplyleavePage {
 
   fromDateChanged(event) {
     this.fromDate = event;
-    if (!this.toDate || (new Date(this.toDate) < new Date(this.fromDate))) {
+    if (!this.toDate || (new Date(this.toDate) <= new Date(this.fromDate))) {
       this.toDate = event;
     }
+    this.getLeavesCount();
   }
 
   toDateChanged(event) {
     this.toDate = event;
-    if (!this.fromDate || (new Date(this.fromDate) > new Date(this.toDate))) {
+    if (!this.fromDate || (new Date(this.fromDate) >= new Date(this.toDate))) {
       this.fromDate = event;
     }
+    this.getLeavesCount();
+  }
+
+  getLeavesCount() {
+    let toDate = new Date(this.toDate).toLocaleDateString('sv-SE');
+    let fromDate = new Date(this.fromDate).toLocaleDateString('sv-SE');
+    this.schoolMailService.getLeaveCount( fromDate, toDate, this.user['sessionId'])
+      .subscribe( (data) => {
+        this.workingDays = data;
+      }, (error) => {
+
+      });
   }
 
   goToNext() {
-    if (this.toDate > this.fromDate) {
-      if(this.iUnderstand) {
+    if (this.toDate >= this.fromDate) {
+      // if(this.iUnderstand) {
+      if(this.workingDays && this.workingDays > 0) {
         console.log('acknowledgement given');
         console.log('toDate given', this.toDate);
         console.log('fromDate given ', this.fromDate);
@@ -54,12 +83,20 @@ export class ApplyleavePage {
           });
       } else {
         let toast = this.toastCtrl.create({
-          message: 'Please select I understand to acknowledge the missing activities.',
+          message: 'There is no working days in this period',
           duration: 3000,
           position: 'bottom'
         });
         toast.present();
       }
+      /*else {
+        let toast = this.toastCtrl.create({
+          message: 'Please select I understand to acknowledge the missing activities.',
+          duration: 3000,
+          position: 'bottom'
+        });
+        toast.present();
+      }*/
     }
     else {
       let toast = this.toastCtrl.create({

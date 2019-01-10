@@ -48,6 +48,14 @@ export class DataService {
     }
   }
 
+  setTeachersForParentMail(data) {
+    this.localStorage.store('teacher-mail', data);
+  }
+
+  getTeachersForParentMail() {
+    return this.localStorage.retrieve('teacher-mail');
+  }
+
   setCurrentStudent(studentInfo) {
     this.studentsInfo.next(studentInfo);
     this.localStorage.store('current-student', studentInfo);
@@ -73,6 +81,11 @@ export class DataService {
   validateOTPForParent(otp) {
     let url = `${this.serverUrl}/api/authenticate?otp=true`;
     return this.http.post(url, {username: this.addmisionId, password: otp});
+  }
+
+  validateWithPassword(password) {
+    let url = `${this.serverUrl}/api/authenticate`;
+    return this.http.post(url, {username: this.addmisionId, password: password});
   }
 
   logout() {

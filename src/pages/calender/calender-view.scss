@@ -1,3 +1,4 @@
+$side-border-width: 16px;
 page-calender {
   ion-calendar .calendar-row ion-col.today {
     background-color: color($colors, light);
@@ -9,6 +10,7 @@ page-calender {
 
   .title-date {
     color: color($colors, dark);
+    margin-bottom: 5px;
   }
 
   .selected-date-info .col{
@@ -45,5 +47,60 @@ page-calender {
   .segment-md .segment-button {
     height: 3.2rem !important;
     line-height: 3.2rem;
+  }
+
+  .event-date {
+    text-align: center;
+    .date-area {
+      margin: 5px 0;
+    }
+    ion-icon {
+      color:  color($colors, primary);
+    }
+  }
+
+  .detailed-event {
+    [col-1] {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 $side-border-width;
+      -ms-flex: 0 0 $side-border-width;
+      flex: 0 0 $side-border-width;
+      width: $side-border-width;
+      max-width: $side-border-width;
+      padding: 0;
+      background-color: color($colors, primary);
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+    }
+
+    [col-11] {
+
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 calc(100vw - 16px);
+      -ms-flex: 0 0 calc(100vw - 16px);
+      flex: 0 0 calc(100vw - 16px);
+      width: calc(100vw - 16px);
+      max-width: calc(100vw - 16px);
+      padding: 0;
+    }
+    .full-event {
+      min-height: 100px;
+      border-top: 1px solid color($colors, primary);
+      border-right: 1px solid color($colors, primary);
+      padding: 10px;
+      text-align: left;
+
+      .event-name {
+        color: color($colors, primary);
+      }
+      .event-description {
+        padding: 2px;
+        font-size: 12px;
+      }
+    }
+
+    .border-bottom {
+      border-bottom: 1px solid color($colors, primary);
+    }
   }
 }

@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import { TeacherService } from '../../srvices/teacher.service';
+import { TMessageThreadPage } from '../t-message-thread/t-message-thread';
 
 /**
  * Generated class for the TPersonalMesssagePage page.
@@ -14,12 +16,38 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
   templateUrl: 't-personal-messsage.html',
 })
 export class TPersonalMesssagePage {
+  messagesData: any;
+  resData: any;
+  today: any;
+  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+    this.today = Date.now();
+    console.log(this.today);
+    this.teacherService.getPersonalMessageThreads().subscribe((res) => {
+      console.log('response received', res);
+      if(res) {
+        this.resData = res;
+        this.messagesData = this.resData.content;
+        console.log(this.messagesData);
+      }
+    });
+  }
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  openMessageThread(threadId, fromUserName, fromUserId) {
+    this.navCtrl.push(TMessageThreadPage , {threadId, fromUserName, fromUserId});
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad TPersonalMesssagePage');
   }
 
+  ionViewWillEnter() {
+    this.teacherService.getPersonalMessageThreads().subscribe((res) => {
+      console.log('response received', res);
+      if(res) {
+        this.resData = res;
+        this.messagesData = this.resData.content;
+        console.log(this.messagesData);
+      }
+    });
+  }
 }
