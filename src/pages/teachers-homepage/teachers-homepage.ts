@@ -26,6 +26,8 @@ export class TeachersHomepagePage {
   dairyDataToday: any = [];
   mapped: any;
   noClassesMessage: boolean;
+  testRes: any[];
+  announcementsRes: any[];
   constructor(
     public navCtrl: NavController, 
     public navParams: NavParams, 
@@ -44,6 +46,8 @@ export class TeachersHomepagePage {
     console.log('day od the week from function is -', this.dayOfTheWeek);
     this.classesToday = [];
     this.diaryUpdatefunction();
+    this.testUpdateFunction();
+    this.assignmentUpdateFunction();
   }
 
   diaryUpdatefunction() {
@@ -111,6 +115,22 @@ export class TeachersHomepagePage {
         );
       }
     );
+  }
+
+  testUpdateFunction() {
+    this.teacherService.getTestByStaffOnGivenDate().subscribe((data) => {
+      if(data) {
+        this.testRes = data;
+      }
+    });
+  }
+
+  assignmentUpdateFunction() {
+    this.teacherService.getAssignmentByStaffOnGivenDate().subscribe((data) => {
+      if(data) {
+        this.announcementsRes = data;
+      }
+    });
   }
 
   ionViewDidLoad() {

@@ -1,12 +1,9 @@
-import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
-
 import {CalenderPage} from "../calender/calender-view";
-import {NoticeBoardPage} from "../notice-board/notice-board";
 import {TeachersHomepagePage} from "../teachers-homepage/teachers-homepage";
 import { TeacherClassesPage } from '../teacher-classes/teacher-classes';
-import {Storage} from "@ionic/storage";
 import { TeacherMailHomePage } from '../teacher-mail-home/teacher-mail-home';
+import { TNoticeBoardPage } from '../t-notice-board/t-notice-board';
 
 @Component({
   templateUrl: 'tabs-teacher.html'
@@ -17,15 +14,9 @@ export class TabsTeacherPage {
   tab2Root = CalenderPage;
   tab3Root = TeacherMailHomePage;
   tab4Root = TeacherClassesPage;
-  tab5Root = NoticeBoardPage;
+  tab5Root = TNoticeBoardPage;
 
 
-  constructor( private teacherService: TeacherService, private storage: Storage) {
-    // this.storage.set('my_token', data['id_token']);
-      this.teacherService.authenticateWithoutOTP().subscribe(
-        (data) => {
-          this.storage.set('my_token', data['id_token']);
-        }
-      )
+  constructor() {
     }
 }

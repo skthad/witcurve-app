@@ -68,6 +68,7 @@ export class RequestOtpPage {
       this.mobileNos.push(user['mobileNumbers']);
     } else  {
       let user = this.ds.getUser();
+      console.log('get user data -> ', user);
       if (user['primaryPhone']) {
         this.mobileNos.push(user['primaryPhone']);
       }

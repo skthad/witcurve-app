@@ -19,18 +19,31 @@ export class TeacherService {
     termId = 1;
     date =  moment().format("DD/MM/YYYY");
     date2 = moment().format("YYYY-MM-DD");
+    dateAWeekFromNow = moment().add(7, 'days').format("YYYY-MM-DD");
 
   constructor(private http: HttpClient,  public tGlobal: TGlobalProvider) {
     console.log('Hello TeacherService Provider');
     this.teacherId = this.tGlobal.teacherId;
-    // this.teacherId = 4;
+    // this.tGlobal.teacherId = 2;
     this.teacherUserId = this.tGlobal.teacherUserId;
+    // this.teacherUserId = 6;
     console.log(`teacher id is set to ${this.teacherId}`);
   }
 
   //staff details by id
   getStaffDetails(id) {
     const serviceUrl = `${this.serverUrl}/api/staff/${id}`;
+    return this.http.get(serviceUrl);
+  }
+  
+  //staff details by username
+  getStaffDetailsByUserName(userName) {
+    const serviceUrl = `${this.serverUrl}/api/staff/username/${userName}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getStaffNotices() {
+    const serviceUrl = `${this.serverUrl}/api/event/term/${this.termId}?staffId=${this.tGlobal.teacherId}`;
     return this.http.get(serviceUrl);
   }
 
@@ -40,18 +53,18 @@ export class TeacherService {
   }
   
   getClassTeacherByTeacherId() {
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.teacherId}`;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.tGlobal.teacherId}`;
     return this.http.get(serviceUrl);
   }
 
   getScdByTeacherAndTermId() {
-    const serviceUrl = `${this.serverUrl}/api/slot-course-details/teacher/${this.teacherId}?termId=${this.termId}`;
+    const serviceUrl = `${this.serverUrl}/api/slot-course-details/teacher/${this.tGlobal.teacherId}?termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   // get a list of all the courses by a teacher in a given term
   getCourseTeacherByTeacherId() {
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.teacherId}?termId=${this.termId}`;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.tGlobal.teacherId}?termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
   //Please do not use this function in final build (figure out teacher auth)
@@ -79,7 +92,7 @@ export class TeacherService {
   getAllEventsOnGivenDateForStaff() {
     // {{baseUrl}}/api/event/staff/1?eventDate=28/10/2018&type=DAY&termId=1
     console.log(`%c checking for date - ${this.date2}`, 'color: blue');
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.teacherId}?eventDate=${this.date2}&type=DAY&termId=${this.termId}`;
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=DAY&termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -97,17 +110,22 @@ export class TeacherService {
 
   // mailbox services
   inboxUnreadMessageCount() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.teacherUserId}/inbox/count`;
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox/count`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   getPersonalMessageThreads() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.teacherUserId}/inbox?type=PERSONAL`;
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox?type=PERSONAL`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   getSubjectNoteMessageThreads() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.teacherUserId}/inbox?type=SUBJECT_NOTE`;
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox?type=SUBJECT_NOTE`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+  
+  getMeetingRequestMessageThreads() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox?type=MEETING_REQUEST`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -135,7 +153,11 @@ export class TeacherService {
     console.log(`read api message id ${id}`);
     const serviceUrl = `${this.serverUrl}/api/message-thread/read/message/${id}`;
     return this.http.patch(serviceUrl , {});
-    // api/message-thread/read/message/71
+  }
+
+  approveMeetingRequest(id) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/thread-approval/${id}`;
+    return this.http.patch(serviceUrl , {});
   }
 
   replyMessage(messageBody) {
@@ -143,8 +165,34 @@ export class TeacherService {
     return this.http.post(serviceUrl, messageBody);
   }
 
-  // getCourseTeacherByTeacherId() {
-  //   const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.teacherId}?termId=${this.termId}`;
-  //   return this.http.get<any[]>(serviceUrl);
-  // }
+  getAWeekAssignmentsForStaff() {
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=ASSIGNMENT&termId=${this.termId}`;
+    return this.http.get<any[]>(serviceUrl);    
+  }
+
+  getAWeekTestsForStaff() {
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=TEST&termId=${this.termId}`;
+    return this.http.get<any[]>(serviceUrl);    
+  }
+  
+  getOutboxSubjectNotes() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/outbox?type=SUBJECT_NOTE` ;
+    return this.http.get<any[]>(serviceUrl);    
+  }
+  
+  getOutboxMeetingRequests() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/outbox?type=MEETING_REQUEST` ;
+    return this.http.get<any[]>(serviceUrl);
+  }
+  
+  // getAnnouncementsTestAndAssignmentByStaff
+  getTestByStaffOnGivenDate() {
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=TEST&termId=${this.termId}` ;
+    return this.http.get<any[]>(serviceUrl);
+  }
+  
+  getAssignmentByStaffOnGivenDate() {
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=ASSIGNMENT&termId=${this.termId}` ;
+    return this.http.get<any[]>(serviceUrl);
+  }
 }

@@ -12,12 +12,6 @@
         <span name="menu" class="wit wit-group-447 color-white font-32"></span>
       </button>
     </ion-buttons>
-
-    <!-- <ion-buttons right>
-        <button ion-button icon-only menuToggle>
-          <span name="menu" class="wit wit-megaphone-1 color-white font-32"></span>
-        </button>
-      </ion-buttons> -->
     <ion-title align-title="left" class="text-left">
       MailBox
     </ion-title>
@@ -49,7 +43,7 @@
       <p> This contains personal one to one messages </p>
       <ion-badge color="secondary" item-end>{{ personalMessageUnreadCount }}</ion-badge>
     </ion-item>
-    <ion-item (click)="goToPage('subjectNote')">
+    <ion-item (click)="goToPage('announcements')">
       <ion-icon  name="people" item-start></ion-icon>
       <h2>Announcements</h2>
       <p> This contains Group messages </p>

@@ -82,6 +82,8 @@ export class TComposeMailPage {
     // this.replyToUserId = this.navParams.get('replyToUserId');
     this.teacherId = this.tGlobal.teacherId;
     this.teacherUserId = this.tGlobal.teacherUserId;
+    // this.teacherId =2;
+    // this.teacherUserId = 6;
     console.log(`teacher id is set to ${this.teacherId}`);
     this.today =  moment().format("YYYY-MM-DD");
     this.teacherService.getCourseTeacherByTeacherId().subscribe((res) => {

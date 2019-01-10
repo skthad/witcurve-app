@@ -60,6 +60,9 @@ import { TGlobalProvider } from '../providers/t-global/t-global';
 import { TMessageThreadPage } from '../pages/t-message-thread/t-message-thread';
 import { TComposeMailPage } from '../pages/t-compose-mail/t-compose-mail';
 import { TReplyMailPage } from '../pages/t-reply-mail/t-reply-mail';
+import { TMbAnnouncementsPage } from '../pages/t-mb-announcements/t-mb-announcements';
+import { TMeetingRequestsPage } from '../pages/t-meeting-requests/t-meeting-requests';
+import { TNoticeBoardPage } from '../pages/t-notice-board/t-notice-board';
 
 
 
@@ -100,6 +103,9 @@ const components = [MyApp,
   TMessageThreadPage,
   TComposeMailPage,
   TReplyMailPage,
+  TMeetingRequestsPage,
+  TMbAnnouncementsPage,
+  TNoticeBoardPage,
   TProfilePage];
 
 @NgModule({

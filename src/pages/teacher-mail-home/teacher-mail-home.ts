@@ -3,6 +3,8 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TPersonalMesssagePage } from '../t-personal-messsage/t-personal-messsage';
 import { TComposeMailPage } from '../t-compose-mail/t-compose-mail';
+import { TMbAnnouncementsPage } from '../t-mb-announcements/t-mb-announcements';
+import { TMeetingRequestsPage } from '../t-meeting-requests/t-meeting-requests';
 
 /**
  * Generated class for the TeacherMailHomePage page.
@@ -23,11 +25,12 @@ export class TeacherMailHomePage {
   meetingRequestUnreadCount: any;
 
   goToPage(requestType) {
-    console.log('bad nad bad', requestType);
     if(requestType == 'personalMessage') {
       this.navCtrl.push(TPersonalMesssagePage);
-    } else if(requestType == 'subjectNote') {
-      this.navCtrl.push(TPersonalMesssagePage);
+    } else if(requestType == 'announcements') {
+      this.navCtrl.push(TMbAnnouncementsPage);
+    } else if (requestType == 'meetingRequest') {
+      this.navCtrl.push(TMeetingRequestsPage);
     }
   }
     
