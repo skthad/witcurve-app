@@ -1,0 +1,95 @@
+<!--
+  Generated template for the TMeetingRequestsPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+    <ion-navbar color="teacher-primary">
+        <!-- <ion-buttons left>
+          <button ion-button icon-only menuToggle>
+            <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+          </button>
+        </ion-buttons> -->
+        <ion-title align-title="left" class="text-left">
+          Meeting Requests
+        </ion-title>
+      </ion-navbar>
+      <ion-toolbar no-border-top>
+          <ion-segment [(ngModel)]="requestType">
+            <ion-segment-button value="received">
+              Received
+            </ion-segment-button>
+            <ion-segment-button value="sent">
+                Sent
+            </ion-segment-button>
+          </ion-segment>
+        </ion-toolbar>
+      
+</ion-header>
+
+
+<ion-content padding>
+    <div class="message-wrapper" *ngIf="requestType == 'received' && ReceivedRes">
+        <div class="message" *ngFor="let message of ReceivedRes.content">
+        <ion-card>
+            <ion-card-header>
+              {{message.messageDTOs[0].fromUserName}}
+            </ion-card-header>
+          <ion-card-content>
+            <p><b>{{message.messageDTOs[0].subject}}</b></p>
+            <p>{{message.messageDTOs[0].body}}</p>
+            <p>Meeting Date - {{message.meetingDate}}</p>
+            <p>Meeting Time - {{message.meetingTime.slice(0,3)}}:{{message.meetingTime.slice(3,5)}}</p>
+          </ion-card-content>
+          <ion-row>
+              <ion-col *ngIf="!message.approved" >
+                  <button ion-button icon-start clear small (click)="approve(message.id)">
+                      <ion-icon name="checkmark"></ion-icon>
+                    <div>Approve</div>
+                  </button>
+                </ion-col>
+              <ion-col *ngIf="message.approved">
+                  <p> <ion-icon name="checkmark"></ion-icon> Approved</p>
+                </ion-col>
+            <ion-col center text-center>
+                <ion-note>
+                    sent on {{message.createdDate.slice(0,10) }}
+                </ion-note>
+              </ion-col>
+          </ion-row>
+        </ion-card>
+      </div>
+    </div>
+
+    <div class="message-wrapper" *ngIf="requestType == 'sent' && sentRes">
+        <div class="message" *ngFor="let message of sentRes.content">
+        <ion-card>
+            <ion-card-header>
+                {{message.messageDTOs[0].toUserName}}
+            </ion-card-header>
+          <ion-card-content>
+              <p><b>{{message.messageDTOs[0].subject}}</b></p>
+              <p>{{message.messageDTOs[0].body}}</p>
+              <p>Meeting Date - {{message.meetingDate}}</p>
+              <p>Meeting Time - {{message.meetingTime.slice(0,3)}}:{{message.meetingTime.slice(3,5)}}</p>
+          </ion-card-content>
+          <ion-row>
+              <ion-col *ngIf="message.approved">
+                  <p> <ion-icon name="checkmark"></ion-icon> Approved</p>
+                </ion-col>
+                <ion-col *ngIf="!message.approved">
+                  <p> <ion-icon name="time"></ion-icon>Awaiting Approval</p>
+                </ion-col>
+            <ion-col center text-center>
+                <ion-note>
+                    sent on {{message.createdDate.slice(0,10) }}
+                </ion-note>
+              </ion-col>
+          </ion-row>
+        </ion-card>
+      </div>
+    </div>
+
+</ion-content>

@@ -1,3 +1,5 @@
+import { TeacherService } from './../../srvices/teacher.service';
+import { SetPasswordPage } from './../set-password/set-password';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { RequestOtpPage } from '../request-otp/request-otp';
@@ -7,6 +9,7 @@ import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {DataService} from "../../srvices/data.service";
 import {ParentService} from "../../srvices/parent.service";
 import { TGlobalProvider } from '../../providers/t-global/t-global';
+import {Storage} from "@ionic/storage";
 import {PasswordLoginPage} from "../password-login/password-login";
 
 /**
@@ -32,6 +35,8 @@ export class LoginPage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService,
               private parentService: ParentService,
+              private teacherService: TeacherService,
+              private storage: Storage,
               public tGlobal: TGlobalProvider) {
     this.loginType = this.navParams.get('loginType');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
@@ -91,11 +96,17 @@ export class LoginPage {
             });
       }
       else if (this.isTeacher) {
+      //   let data = {
+      //     "id_token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyNjgiLCJhdXRoIjoiUk9MRV9HVUFSRElBTiIsImV4cCI6MTU0NzExOTUxN30.gIbksAEzYc8fLoHmSJgGRwMlELo1JpjS81vWjgktk9CrOzjc8rgUvO-WQ3UMowbafPF_TCtryxP3xcKP7F6GHQ"
+      // };
+      // this.storage.set('my_token', data['id_token']);
+      // this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
         // this.navCtrl.push(TabsTeacherPage);
-        this.parentService.getStudentBySchoolAndAdmissionId(this.id, 'staff', 'staffId')
+        this.teacherService.getStaffDetailsByUserName(this.id)
           .subscribe( (data) => {
             this.isClicked = false;
             this.tGlobal.teacherDataPrimary = data;
+            // this.tGlobal.teacherId =  4;
             this.tGlobal.teacherId = data['id'];
             this.tGlobal.teacherUserId = data['userId'];
             console.log(this.tGlobal.teacherDataPrimary, this.tGlobal.teacherId, this.tGlobal.teacherUserId);

@@ -62,6 +62,34 @@
           </div>
         </div>
       </div>
+      <div class="announcements-wrapper" *ngFor="let item of announcementsRes" >
+        <div class="announcement-item" *ngIf="item.standardId == class.standardId" >
+            <ion-card>
+                <ion-card-header>
+                  <!-- <h3>Assignment</h3> -->
+                  <p>{{item.name}}</p>
+                </ion-card-header>
+                <ion-card-content>
+                  <p>{{item.description}}</p>
+                  <p>Date of submission - {{ item.date }}</p>
+                </ion-card-content>
+              </ion-card>
+        </div>
+      </div>
+      <div class="test-wrapper" *ngFor="let item of testRes" >
+          <div class="test-item" *ngIf="item.standardId == class.standardId" >
+              <ion-card>
+                  <ion-card-header>
+                    <!-- <h3>Test</h3> -->
+                    <p>{{item.name}}</p>
+                  </ion-card-header>
+                  <ion-card-content>
+                    <p>{{item.description}}</p>
+                    <p>Date of Test - {{ item.date }}</p>
+                  </ion-card-content>
+                </ion-card>
+          </div>
+        </div>
       <div class="announcement-wrapper text-center">
         <button small ion-button round outline (click)="openAttendancePage(class.scdId)">
           <ion-icon name="megaphone"> </ion-icon> Attendance

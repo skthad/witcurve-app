@@ -33,7 +33,7 @@
       <div class="header-wrapper">
         Class: {{standard}} Section: {{section}}
       </div>
-      <ion-note class="time" item-end>Class Strength - {{ studentListByClassId.length }}</ion-note>
+      <ion-note class="time" item-end>Class Strength: {{ studentListByClassId.length }}</ion-note>
     </ion-list-header>
     <div class="student-list" *ngIf="studentListByClassId !== []">
       <div class="student-wrapper" *ngFor="let student of studentListByClassId">
