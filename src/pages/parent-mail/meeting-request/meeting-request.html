@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-navbar>
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+     Meeting Request
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding>
+  <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
+    <ion-list>
+      <ion-item>
+        <ion-label>Subject</ion-label>
+        <ion-select disabled="{{disabled}}" required [(ngModel)]="mailRecipient" name="mailType" formControlName="subject" #teachers (ionChange)="selectTeacher(teachers)">
+          <div *ngFor="let teacher of getMapEnteries()">
+            <ion-option  value="{{teacher[0]}}">{{teacher[0]}}</ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+
+      <ion-item *ngIf="!disabled">
+        <ion-label>Teacher Name</ion-label>
+        <ion-select required [(ngModel)]="teacherUserId"  formControlName="teacherName" #teacherValue (ionChange)="selectCourse(teacherValue)">
+          <div *ngFor="let teacher of teacherNameArray">
+            <ion-option  value="{{teacher.teacher.userId}}">{{teacher.teacher.firstName}}
+              <span *ngIf="teacher.teacher.middleName"> {{teacher.teacher.middleName}} </span>
+              <span *ngIf="teacher.teacher.lastName"> {{teacher.teacher.lastName}} </span>
+            </ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+
+
+      <ion-item *ngIf="disabled">
+        <ion-label>Teacher Name</ion-label>
+        <ion-select disabled="{{disabled}}" [(ngModel)]="teacherName" [placeholder]="teacherName" name="teacherName"  formControlName="teacherName" >
+            <ion-option value="{{teacherName}}">{{teacherName}} </ion-option>
+        </ion-select>
+      </ion-item>
+
+
+
+      <ion-item >
+        <ion-label>Date</ion-label>
+        <ion-datetime displayFormat="DD/MMM/YYYY" [min]="today" max="2020" formControlName="meetingDate" name="meetingDate" [(ngModel)]="meetingDate">
+        </ion-datetime>
+      </ion-item>
+      <ion-item >
+        <ion-label>Time</ion-label>
+        <ion-datetime displayFormat="HH mm" formControlName="meetingTime" name="meetingTime" [(ngModel)]="meetingTime">
+        </ion-datetime>
+      </ion-item>
+      <ion-item>
+        <ion-label color="primary" floating>Subject</ion-label>
+        <ion-input required formControlName="mailSubject" name="mailSubject" [(ngModel)]="mailSubject"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked> Body</ion-label>
+        <ion-textarea required maxlength="200" formControlName="mailBody" class="mail-textarea" name="mailBody"
+                      [(ngModel)]="mailBody"></ion-textarea>
+      </ion-item>
+    </ion-list>
+    <button ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>
+  </form>
+</ion-content>

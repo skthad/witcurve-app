@@ -16,6 +16,7 @@ import {SchoolMailService} from "../srvices/school-mail.service";
 import {DataService} from "../srvices/data.service";
 import { TProfilePage } from '../pages/t-profile/t-profile';
 import {ScreenOrientation} from "@ionic-native/screen-orientation";
+import {MeetingRequestPage} from "../pages/parent-mail/meeting-request/meeting-request";
 
 @Component({
   templateUrl: 'app.html'
@@ -104,7 +105,7 @@ export class MyApp {
         this.nav.push(GroupMessagesPage);
         break;
       case 'Meeting Request':
-        // this.navCtrl.push();
+        this.nav.push(MeetingRequestPage);
         break;
     }
   }

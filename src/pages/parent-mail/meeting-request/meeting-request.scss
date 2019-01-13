@@ -1,0 +1,95 @@
+$font-size: 13px;
+$line-height: 1.5;
+$lines-to-show: 1;
+
+page-meeting-request {
+
+  .mail-textarea{
+    textarea {
+      height: 200px;
+    }
+    height: 200px;
+  }
+  .form-group{
+    text-align: center;
+  }
+  ion-content {
+    background-color: white !important;
+  }
+
+  .toolbar-title-md {
+    text-align: left;
+  }
+
+
+  .toolbar-title-ios {
+    text-align: left;
+  }
+
+  .compose-mail {
+    padding: 2px 2px 2px 4px;
+    font-size: 17px;
+    color: color($colors, primary);
+    font-weight: bold;
+    margin: 2px 6px 0px 7px;
+  }
+
+  .mail-subject {
+    margin : 15px 0px 8px 0;
+    padding: 0px 15px 0px 25px;
+    border-top: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+    input {
+      padding: 2px 0;
+      margin: 0;
+    }
+  }
+
+  .mail-description {
+    margin: 15px 0px 8px 0;
+    padding: 0px 15px 0px 25px;
+    textarea {
+      padding: 2px 0;
+      margin: 0;
+      height: calc(100vh - 151px);
+    }
+  }
+
+  .send-footer {
+    height: 50px;
+    border-top: 1px solid gray;
+  }
+
+  .send-button {
+    float: right;
+    border: 1px solid #042150;
+    margin: 10px;
+    padding: 3px 10px;
+    color: #042150;
+    font-weight: bold;
+  }
+
+  .recipient-header {
+    margin: 15px 0 10px 25px;
+    color: color($colors, primary);
+  }
+
+  .recipient-area {
+    padding: 10px 0 10px 25px;
+    box-sizing: border-box;
+    border-top: 1px solid gray;
+  }
+
+  .recipient-area-footer {
+    border-bottom: 1px solid gray;
+  }
+
+  .arrow-button {
+    margin-right: 12px;
+    float: right;
+  }
+
+  .select-md .select-placeholder {
+    color: #000000;
+  }
+}
