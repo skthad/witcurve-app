@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {SubjectDetailPage} from "../subject-detail/subject-detail";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the SubjectsPage page.
@@ -32,16 +33,58 @@ export class SubjectsPage {
     notes: 0,
   },
   ];
+  teachersList;
+  teacherMap;
+  teacherMapWithId;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService) {
+    this.teachersList = JSON.parse(this.ds.getTeachersForParentMail());
+    this.populateTeacher();
+
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad SubjectsPage');
   }
 
-  subjectSelected(subject) {
-    this.navCtrl.push(SubjectDetailPage, subject);
+  ionViewWillEnter() {
+
+  }
+
+
+  populateTeacher() {
+    let map = new Map();
+    for (let teacher of this.teachersList) {
+      if (map.has(teacher.course.masterSubject)) {
+        let mapArray =  map.get(teacher.course.masterSubject);
+        mapArray.push(teacher);
+        map.set(teacher.course.masterSubject, mapArray)
+      } else {
+        let mapArray = [];
+        mapArray.push(teacher);
+        map.set(teacher.course.masterSubject, mapArray)
+      }
+    }
+
+    this.teacherMap = map;
+    this.populateTeacherMapWithId();
+  }
+
+  populateTeacherMapWithId() {
+    let map = new Map();
+    for (let teacher of this.teachersList) {
+      map.set(teacher.teacher.userId, teacher);
+    }
+    this.teacherMapWithId = map;
+  }
+
+  getMapEnteries() {
+    return Array.from(this.teacherMap.entries());
+  }
+
+  subjectSelected(teacher) {
+    this.navCtrl.push(SubjectDetailPage, {teacher: this.teacherMap.get(teacher)});
   }
 
 }

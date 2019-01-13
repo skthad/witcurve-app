@@ -8,38 +8,55 @@
 </ion-header>
 
 
-<ion-content padding>
-  <div *ngIf="!isRecipient">
-    <div class="recipient-header">
-      Select recipient to continue
-    </div>
-    <div *ngFor="let recipient of mailRecipients; let i = index">
-      <div (click)="selectRecipient(recipient)" class="recipient-area" [ngClass] = "i === mailRecipients.length - 1 ? 'recipient-area-footer': ''">
-        {{recipient.course.masterSubject}} <span *ngIf="recipient.teacher.type === 'TEACHING'"> Teacher</span>
-        <span class="arrow-button">
-          <ion-icon name="ios-arrow-forward"></ion-icon>
-        </span>
+<ion-content padding >
+  <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
+    <ion-list>
+      <div *ngIf="!threadId">
+      <ion-item>
+        <ion-label>Subject</ion-label>
+        <ion-select disabled="{{disabled}}" required [(ngModel)]="mailRecipient" name="mailType" formControlName="subject" #teachers (ionChange)="selectTeacher(teachers)">
+          <div *ngFor="let teacher of getMapEnteries()">
+            <ion-option  value="{{teacher[0]}}">{{teacher[0]}}</ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+
+      <ion-item *ngIf="!disabled">
+        <ion-label>Teacher Name</ion-label>
+        <ion-select required [(ngModel)]="teacherUserId"  formControlName="teacherName" #teacherValue (ionChange)="selectCourse(teacherValue)">
+          <div *ngFor="let teacher of teacherNameArray">
+            <ion-option  value="{{teacher.teacher.userId}}">{{teacher.teacher.firstName}}
+              <span *ngIf="teacher.teacher.middleName"> {{teacher.teacher.middleName}} </span>
+              <span *ngIf="teacher.teacher.lastName"> {{teacher.teacher.lastName}} </span>
+            </ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+
+
+      <ion-item *ngIf="disabled">
+        <ion-label>Teacher Name</ion-label>
+        <ion-select disabled="{{disabled}}" [(ngModel)]="teacherName" [placeholder]="teacherName" name="teacherName"  formControlName="teacherName" >
+          <ion-option value="{{teacherName}}">{{teacherName}} </ion-option>
+        </ion-select>
+      </ion-item>
       </div>
-    </div>
-  </div>
-  <div *ngIf="isRecipient">
-    <div class="mail-subject">
-      <ion-input placeholder="Subject" [(ngModel)] = "mailSubject">
-      </ion-input>
-    </div>
-    <div class="mail-description">
-      <ion-textarea placeholder="Write your mail here .... " [(ngModel)] = "mailDescription">
 
-      </ion-textarea>
-    </div>
-  </div>
-
+      <ion-item>
+        <ion-label color="primary" floating>Subject</ion-label>
+        <ion-input required formControlName="mailSubject" name="mailSubject" [(ngModel)]="mailSubject"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked> Body</ion-label>
+        <ion-textarea required maxlength="200" formControlName="mailBody" class="mail-textarea" name="mailBody"
+                      [(ngModel)]="mailBody"></ion-textarea>
+      </ion-item>
+    </ion-list>
+    <!--<button ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>-->
+  </form>
 </ion-content>
-<ion-footer *ngIf="isRecipient">
-  <div class="send-footer">
-    <div (click)="sendMail()" class="send-button">
-      SEND
-    </div>
-  </div>
+
+<ion-footer >
+  <button (click)="sendMail()" ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>
 
 </ion-footer>

@@ -40,7 +40,7 @@ export class SchoolMailService {
     return this.http.get(serviceUrl);
   }
 
-  createMessage(msgType: string,  subject: string, body: string, toUserId?: number, fromUserId?: number ) {
+  createMessage(msgType: string,  subject: string, body: string, toUserId: number, fromUserId: number ) {
       let messageBody = {
         subject: subject,
         body: body,
@@ -58,6 +58,11 @@ export class SchoolMailService {
       };
     const serviceUrl = `${this.serverUrl}/api/message-thread`;
     return this.http.post(serviceUrl, completeMessage);
+  }
+
+  createMeetingRequest(messageBody) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread`;
+    return this.http.post(serviceUrl, messageBody);
   }
 
   readMessageThread(msgId) {
