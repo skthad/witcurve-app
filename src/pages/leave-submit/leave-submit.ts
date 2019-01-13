@@ -64,7 +64,7 @@ export class LeaveSubmitPage {
       let toast = this.toastCtrl.create({
         message: 'Please select leave Reason',
         duration: 3000,
-        position: 'bottom'
+        position: 'top'
       });
       toast.present();
       return;
@@ -72,7 +72,7 @@ export class LeaveSubmitPage {
       let toast = this.toastCtrl.create({
         message: 'Please select Reason details',
         duration: 3000,
-        position: 'bottom'
+        position: 'top'
       });
       toast.present();
       return;
@@ -80,7 +80,7 @@ export class LeaveSubmitPage {
       let toast = this.toastCtrl.create({
         message: 'Please select guardian',
         duration: 3000,
-        position: 'bottom'
+        position: 'top'
       });
       toast.present();
       return;
@@ -94,7 +94,7 @@ export class LeaveSubmitPage {
           let toast = this.toastCtrl.create({
             message: error['error']['Error Message'],
             duration: 3000,
-            position: 'bottom'
+            position: 'top'
           });
           toast.present();
         });

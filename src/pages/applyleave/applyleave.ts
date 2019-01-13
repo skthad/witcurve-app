@@ -85,7 +85,7 @@ export class ApplyleavePage {
         let toast = this.toastCtrl.create({
           message: 'There is no working days in this period',
           duration: 3000,
-          position: 'bottom'
+          position: 'top'
         });
         toast.present();
       }
