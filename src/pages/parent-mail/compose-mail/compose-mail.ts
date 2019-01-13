@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { ModalController, NavController, NavParams, Platform} from 'ionic-angular';
+import {ModalController, NavController, NavParams, Platform, ToastController} from 'ionic-angular';
 import {DiscardPopupPage} from "../discard-popup/discard-popup";
 import {SchoolMailService} from "../../../srvices/school-mail.service";
 import {DataService} from "../../../srvices/data.service";
+import * as moment from "moment";
+import {FormBuilder, Validators} from "@angular/forms";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -26,11 +28,45 @@ export class ComposeMailPage {
   threadId;
   userId;
   user;
-  toUserId;
+  teacherUserId;
+  teacherName;
+  courserTeacherDTOId;
+  disabled = false;
+  tabBarElement;
+  mailBody;
+
+  courseList: any;
+  studentList: any;
+  mailObj: any;
+  meetingDate: any;
+  meetingTime: any;
+  courseDTOId: any;
+  reply: any;
+  meetingRequestBody = {
+    "messageType": "MEETING_REQUEST",
+    "courseTeacherDTO": {"id":null},
+    "fromUserId": null,
+    "toUserId": null,
+    "meetingDate": "YYYY-MM-DD",
+    "meetingTime": "HHmm",
+    "messageDTOs": [
+      {
+        "subject": "empty",
+        "body": "empty",
+        "fromUserId": null,
+        "toUserId": null
+      }
+    ]
+  };
+  teacherMap;
+  teacherNameArray = [];
+  teacherMapWithId;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private platform: Platform,
               private schoolMailService: SchoolMailService,
               private ds: DataService,
+              private formBuilder: FormBuilder,
+              private toastCtrl: ToastController,
               private modalCtrl: ModalController) {
     if (this.navParams.get('title')) {
       this.mailSubject = this.navParams.get('title');
@@ -43,13 +79,98 @@ export class ComposeMailPage {
       this.threadId= this.navParams.get('threadId');
     }
     if(this.navParams.get('toUserId')) {
-      this.toUserId= this.navParams.get('toUserId');
+      this.teacherUserId= this.navParams.get('toUserId');
     }
     this.user = this.ds.getUser();
     this.userId = this.user['userId'];
+
+    if (this.navParams.get('recipient')) {
+      this.mailRecipient = this.navParams.get('recipient');
+      this.teacherName = this.navParams.get('teacherName');
+    }
+    if (this.navParams.get('teacherUserId')) {
+      this.teacherUserId = this.navParams.get('teacherUserId');
+      this.courserTeacherDTOId = this.navParams.get('courserTeacherDTOId');
+      this.disabled = true;
+    }
+    this.tabBarElement = document.querySelector('ion-tabs .tabbar');
+    this.user = this.ds.getUser();
+    this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
+    this.populateTeacher();
+    if (this.threadId) {
+      this.mailObj = this.formBuilder.group({
+        mailSubject: ['', Validators.required],
+        mailBody: ['', Validators.required]
+      });
+    } else {
+      this.mailObj = this.formBuilder.group({
+        subject: ['', Validators.required],
+        teacherName: ['', Validators.required],
+        mailSubject: ['', Validators.required],
+        mailBody: ['', Validators.required]
+      });
+    }
   }
 
+
+  populateTeacher() {
+    let map = new Map();
+    for (let teacher of this.mailRecipients) {
+      if (map.has(teacher.course.masterSubject)) {
+        let mapArray =  map.get(teacher.course.masterSubject);
+        mapArray.push(teacher);
+        map.set(teacher.course.masterSubject, mapArray)
+      } else {
+        let mapArray = [];
+        mapArray.push(teacher);
+        map.set(teacher.course.masterSubject, mapArray)
+      }
+    }
+
+    this.teacherMap = map;
+    this.populateTeacherMapWithId();
+  }
+
+  populateTeacherMapWithId() {
+    let map = new Map();
+    for (let teacher of this.mailRecipients) {
+      map.set(teacher.teacher.userId, teacher);
+    }
+    this.teacherMapWithId = map;
+  }
+
+  getMapEnteries() {
+    return Array.from(this.teacherMap.entries());
+  }
+
+  selectTeacher(teacher) {
+    this.teacherNameArray = this.teacherMap.get(teacher._value);
+    if (this.teacherNameArray.length === 1) {
+      this.teacherUserId = this.teacherNameArray[0].teacher.userId;
+      this.courserTeacherDTOId = this.teacherNameArray[0].id;
+    } else {
+      this.courserTeacherDTOId = null;
+      this.teacherUserId = null;
+    }
+
+  }
+
+  selectCourse(value) {
+    try {
+      if (value._value) {
+        this.courserTeacherDTOId = this.teacherMapWithId.get(parseInt(value._value)).id;
+      }
+    } catch (e) {
+
+    }
+    console.log('selected');
+  }
+
+
   ionViewWillEnter() {
+    if(this.tabBarElement) {
+      this.tabBarElement.style.display = 'none';
+    }
     if (!this.threadId) {
       // this.getStudentStandard();
       this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
@@ -89,6 +210,9 @@ export class ComposeMailPage {
 
   ionViewWillLeave() {
     this.unregisterBackButtonAction && this.unregisterBackButtonAction();
+    if(this.tabBarElement) {
+      this.tabBarElement.style.display = 'flex';
+    }
   }
 
   ionViewDidLoad() {
@@ -112,19 +236,38 @@ export class ComposeMailPage {
     if (this.threadId ) {
      this.replyMail()
     } else {
-      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailDescription, this.mailRecipient, this.userId)
+      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailBody, this.courserTeacherDTOId, this.userId)
         .subscribe((data) => {
-          this.navCtrl.pop();
+          this.presentToast();
         }, (error) => {
 
         });
     }
   }
 
+  presentToast(length?) {
+    let toast = this.toastCtrl.create({
+      message: 'Message was sent successfully',
+      duration: 1500,
+      position: 'top'
+    });
+
+    toast.onDidDismiss(() => {
+      console.log('Dismissed toast');
+      if (length) {
+        this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length()-length));
+      } else {
+        this.navCtrl.pop();
+      }
+    });
+
+    toast.present();
+  }
+
   replyMail() {
-    this.schoolMailService.replyMessage(this.mailSubject, this.mailDescription, this.toUserId, this.threadId, this.userId )
+    this.schoolMailService.replyMessage(this.mailSubject, this.mailDescription, this.teacherUserId, this.threadId, this.userId )
       .subscribe( ( data) => {
-        this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length()-3));
+        this.presentToast(3);
       }, (error) => {
 
       });
