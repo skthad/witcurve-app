@@ -34,23 +34,57 @@ export class SubjectsPage {
   },
   ];
   teachersList;
+  teacherMap;
+  teacherMapWithId;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService) {
+    this.teachersList = JSON.parse(this.ds.getTeachersForParentMail());
+    this.populateTeacher();
 
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad SubjectsPage');
-    this.teachersList = JSON.parse(this.ds.getTeachersForParentMail());
   }
 
   ionViewWillEnter() {
-    this.teachersList = JSON.parse(this.ds.getTeachersForParentMail());
+
+  }
+
+
+  populateTeacher() {
+    let map = new Map();
+    for (let teacher of this.teachersList) {
+      if (map.has(teacher.course.masterSubject)) {
+        let mapArray =  map.get(teacher.course.masterSubject);
+        mapArray.push(teacher);
+        map.set(teacher.course.masterSubject, mapArray)
+      } else {
+        let mapArray = [];
+        mapArray.push(teacher);
+        map.set(teacher.course.masterSubject, mapArray)
+      }
+    }
+
+    this.teacherMap = map;
+    this.populateTeacherMapWithId();
+  }
+
+  populateTeacherMapWithId() {
+    let map = new Map();
+    for (let teacher of this.teachersList) {
+      map.set(teacher.teacher.userId, teacher);
+    }
+    this.teacherMapWithId = map;
+  }
+
+  getMapEnteries() {
+    return Array.from(this.teacherMap.entries());
   }
 
   subjectSelected(teacher) {
-    this.navCtrl.push(SubjectDetailPage, {teacher: teacher});
+    this.navCtrl.push(SubjectDetailPage, {teacher: this.teacherMap.get(teacher)});
   }
 
 }
