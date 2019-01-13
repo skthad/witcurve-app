@@ -1,4 +1,4 @@
-import { AlertController } from 'ionic-angular';
+import {AlertController, ToastController} from 'ionic-angular';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Storage } from '@ionic/storage';
@@ -6,11 +6,13 @@ import { Storage } from '@ionic/storage';
 import { Observable } from 'rxjs';
 import { _throw } from 'rxjs/observable/throw';
 import { catchError, mergeMap } from 'rxjs/operators';
+import {DataService} from "../srvices/data.service";
 
 @Injectable()
 export class InterceptorProvider implements HttpInterceptor {
 
-  constructor(private storage: Storage, private alertCtrl: AlertController) { }
+  constructor(private storage: Storage, private alertCtrl: AlertController,
+              private ds: DataService ) { }
 
   // Intercepts all HTTP requests!
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -24,7 +26,10 @@ export class InterceptorProvider implements HttpInterceptor {
           catchError(error => {
             // Perhaps display an error for specific status codes here already?
             let msg = error.message;
-
+            if (error.status === 401) {
+              this.ds.setLLoginError(error);
+              this.ds.clearMobileDetails();
+            }
             let alert = this.alertCtrl.create({
               title: error.name,
               message: msg,

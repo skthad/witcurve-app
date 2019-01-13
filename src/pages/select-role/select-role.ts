@@ -2,6 +2,7 @@ import {IonicPage, NavController, NavParams} from "ionic-angular";
 import {Component, ViewChild} from "@angular/core";
 import {LoginPage} from "../login/login";
 import { Slides } from 'ionic-angular';
+import {DataService} from "../../srvices/data.service";
 
 @IonicPage()
 @Component({
@@ -12,7 +13,13 @@ export class SelectRolePage {
   @ViewChild(Slides) slides: Slides;
   currentSlideIndex = 0;
 
-  constructor(public navCtrl: NavController) {
+  constructor(public navCtrl: NavController,
+              private ds: DataService) {
+    this.ds.getLoginError().subscribe( () => {
+      this.navCtrl.setRoot(SelectRolePage);
+      this.ds.logout();
+      this.navCtrl.popAll();
+    });
   }
 
   redirectToLogin() {
