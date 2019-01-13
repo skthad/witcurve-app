@@ -18,4 +18,11 @@ page-leave-submit {
     .signedBy {
         margin-top: 25px;
     }
+  ion-footer .toolbar-background {
+    background-color: color($colors, primary);
+  }
+
+  .footer div {
+    color: #fff !important;
+  }
 }
