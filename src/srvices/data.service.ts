@@ -21,6 +21,38 @@ export class DataService {
     this.localStorage.store('user-info', user);
   }
 
+  setUserDetails(data) {
+    let user = this.getUser();
+    let standard = data['standard'];
+    let standardId = standard['id'];
+    let grade = standard['grade'];
+    let section = standard['section'];
+    let classTeacherId = standard['classTeacherId'];
+    let term = standard['term'];
+    let termId = term['id'];
+    let termStartDate = term['startDate'];
+    let session = term['session'];
+    let sessionId = session['id'];
+    let schoolInfo = session['schoolInfo'];
+    let schoolInfoId = schoolInfo['id'];
+    let school = schoolInfo['school'];
+    let schoolId = school['id'];
+
+
+    let rollNo = data['rollNo'];
+    user.standardId = standardId;
+    user.rollNo = rollNo;
+    user.grade = grade;
+    user.section = section;
+    user.classTeacherId = classTeacherId;
+    user.termId = termId;
+    user.termStartDate = termStartDate;
+    user.sessionId = sessionId;
+    user.schoolnfoId = schoolInfoId;
+    user.schoolId = schoolId;
+    this.setUser(user);
+  }
+
   getUser() {
     if (!this.user) {
       this.user = this.localStorage.retrieve('user-info');

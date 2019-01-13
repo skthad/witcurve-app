@@ -7,7 +7,7 @@
 <ion-header>
 
   <ion-navbar>
-    <ion-title>{{subjectName}}</ion-title>
+    <ion-title>{{teachers.course.masterSubject}}</ion-title>
   </ion-navbar>
 
 </ion-header>
@@ -16,12 +16,14 @@
 <ion-content padding>
   <div class="card-div">
     <div class="std-label">Teacher</div>
-    <div class="std-text margin-bottom-10">
-      Dhiraj Kumar, B.Sc, B.Ed
+    <div *ngIf="teachers.teacher.firstName" class="std-text margin-bottom-10">
+      {{teachers.teacher.firstName}}
+      <span *ngIf="teachers.teacher.middleName"> {{teachers.teacher.middleName}}</span>
+      <span *ngIf="teachers.teacher.lastName"> {{teachers.teacher.lastName}}</span>
     </div>
     <div>
-      <button class="btn-md">MESSAGE</button>
-      <button class="btn-md">REQUEST MEETING</button>
+      <button (click)="openDirectMsg()" class="btn-md">MESSAGE</button>
+      <button (click)="opemMeetingRequest()" class="btn-md">REQUEST MEETING</button>
     </div>
   </div>
 

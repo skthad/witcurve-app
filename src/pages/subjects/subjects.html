@@ -14,10 +14,10 @@
 
 <ion-content padding>
   <ion-list>
-    <button text-uppercase ion-item *ngFor="let subject of subjects" (click)="subjectSelected(subject)">
+    <button text-uppercase ion-item *ngFor="let teachers of teachersList" (click)="subjectSelected(teachers)">
       <span class="sub-name">
-        {{ subject.name }}
-        <ion-badge class="notifications-badge" *ngIf="subject.notes" item-end>{{ subject.notes }}</ion-badge>
+        {{ teachers.course.masterSubject }}
+        <!--<ion-badge class="notifications-badge" *ngIf="subject.notes" item-end>{{ subject.notes }}</ion-badge>-->
       </span>
     </button>
   </ion-list>

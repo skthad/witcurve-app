@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {SubjectDetailPage} from "../subject-detail/subject-detail";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the SubjectsPage page.
@@ -32,16 +33,24 @@ export class SubjectsPage {
     notes: 0,
   },
   ];
+  teachersList;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService) {
+
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad SubjectsPage');
+    this.teachersList = JSON.parse(this.ds.getTeachersForParentMail());
   }
 
-  subjectSelected(subject) {
-    this.navCtrl.push(SubjectDetailPage, subject);
+  ionViewWillEnter() {
+    this.teachersList = JSON.parse(this.ds.getTeachersForParentMail());
+  }
+
+  subjectSelected(teacher) {
+    this.navCtrl.push(SubjectDetailPage, {teacher: teacher});
   }
 
 }

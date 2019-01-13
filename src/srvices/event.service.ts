@@ -24,4 +24,9 @@ export class EventService {
     return this.http.get(serviceUrl);
   }
 
+  getAttendamceForStudent(fromDate, toDate, studentId) {
+    const serviceUrl = `${this.serverUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&studentId=${studentId}`;
+    return this.http.get(serviceUrl);
+  }
+
 }

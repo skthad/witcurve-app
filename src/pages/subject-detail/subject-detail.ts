@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {ComposeMailPage} from "../parent-mail/compose-mail/compose-mail";
 
 /**
  * Generated class for the SubjectDetailPage page.
@@ -15,13 +16,22 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 })
 export class SubjectDetailPage {
   subjectName;
+  teachers;
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
-    this.subjectName = this.navParams.get('name' );
+    this.teachers = this.navParams.get('teacher' );
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad SubjectDetailPage');
+  }
+
+  openDirectMsg(){
+    this.navCtrl.push(ComposeMailPage, {recipient: this.teachers.teacher.userId});
+  }
+
+  opemMeetingRequest() {
+
   }
 
 }
