@@ -52,7 +52,7 @@ export class LoginPage {
       if (!this.isClicked) {
         this.isClicked = true;
         if (this.isParent) {
-          this.parentService.getStudentBySchoolAndAdmissionId(this.id, 'students', 'admissionId')
+          this.parentService.getUserByUsername(this.id, 'students')
             .subscribe((data) => {
               this.isClicked = false;
               let mobileNumbers = data['registeredMobileNumber'];
@@ -92,7 +92,7 @@ export class LoginPage {
       }
       else if (this.isTeacher) {
         // this.navCtrl.push(TabsTeacherPage);
-        this.parentService.getStudentBySchoolAndAdmissionId(this.id, 'staff', 'staffId')
+        this.parentService.getUserByUsername(this.id, 'staff')
           .subscribe( (data) => {
             this.isClicked = false;
             this.tGlobal.teacherDataPrimary = data;
