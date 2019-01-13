@@ -238,7 +238,6 @@ export class DirectMessagesPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
-    this.getTeachersList(this.user['standardId']);
   }
 
 
@@ -264,14 +263,5 @@ export class DirectMessagesPage {
   }
 
 
-  getTeachersList(standardId) {
-    this.parentService.getCourseTeacherByStandard(standardId)
-      .subscribe( (data) => {
-        let some = data;
-        this.ds.setTeachersForParentMail(JSON.stringify(some));
-      }, (error) => {
-
-      });
-  }
 
 }
