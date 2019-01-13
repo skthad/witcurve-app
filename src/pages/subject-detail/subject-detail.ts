@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {ComposeMailPage} from "../parent-mail/compose-mail/compose-mail";
+import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
 
 /**
  * Generated class for the SubjectDetailPage page.
@@ -17,21 +18,46 @@ import {ComposeMailPage} from "../parent-mail/compose-mail/compose-mail";
 export class SubjectDetailPage {
   subjectName;
   teachers;
+  firstTeacher;
 
   constructor(public navCtrl: NavController, public navParams: NavParams) {
     this.teachers = this.navParams.get('teacher' );
+    this.firstTeacher = this.teachers[0];
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad SubjectDetailPage');
   }
 
-  openDirectMsg(){
-    this.navCtrl.push(ComposeMailPage, {recipient: this.teachers.teacher.userId});
-  }
+  openDirectMsg(teacher){
+    let teacherName = teacher.teacher.firstName;
+    if (teacher.teacher.middleName) {
+      teacherName += ' ' + teacher.teacher.middleName;
+    }
+    if (teacher.teacher.lastName) {
+      teacherName += ' ' + teacher.teacher.lastName;
+    }
+    this.navCtrl.push(ComposeMailPage, {
+      recipient: this.firstTeacher.course.masterSubject,
+      teacherUserId: teacher.teacher.userId,
+      teacherName: teacherName,
+      courserTeacherDTOId: teacher.id
+    });  }
 
-  opemMeetingRequest() {
-
+  opemMeetingRequest(teacher) {
+    let teacherName = teacher.teacher.firstName;
+    if (teacher.teacher.middleName) {
+      teacherName += ' ' + teacher.teacher.middleName;
+    }
+    if (teacher.teacher.lastName) {
+      teacherName += ' ' + teacher.teacher.lastName;
+    }
+    this.navCtrl.push(MeetingRequestPage, {
+      recipient: this.firstTeacher.course.masterSubject,
+      teacherUserId: teacher.teacher.userId,
+      teacherName: teacherName,
+      courserTeacherDTOId: teacher.id
+    });
   }
 
 }

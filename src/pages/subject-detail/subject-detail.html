@@ -7,23 +7,25 @@
 <ion-header>
 
   <ion-navbar>
-    <ion-title>{{teachers.course.masterSubject}}</ion-title>
+    <ion-title>{{  firstTeacher.course.masterSubject}}</ion-title>
   </ion-navbar>
 
 </ion-header>
 
 
 <ion-content padding>
-  <div class="card-div">
-    <div class="std-label">Teacher</div>
-    <div *ngIf="teachers.teacher.firstName" class="std-text margin-bottom-10">
-      {{teachers.teacher.firstName}}
-      <span *ngIf="teachers.teacher.middleName"> {{teachers.teacher.middleName}}</span>
-      <span *ngIf="teachers.teacher.lastName"> {{teachers.teacher.lastName}}</span>
-    </div>
-    <div>
-      <button (click)="openDirectMsg()" class="btn-md">MESSAGE</button>
-      <button (click)="opemMeetingRequest()" class="btn-md">REQUEST MEETING</button>
+  <div *ngFor="let teacher of teachers">
+    <div class="card-div">
+      <div class="std-label">Teacher</div>
+      <div *ngIf="teacher.teacher.firstName" class="std-text margin-bottom-10">
+        {{teacher.teacher.firstName}}
+        <span *ngIf="teacher.teacher.middleName"> {{teacher.teacher.middleName}}</span>
+        <span *ngIf="teacher.teacher.lastName"> {{teacher.teacher.lastName}}</span>
+      </div>
+      <div>
+        <button (click)="openDirectMsg(teacher)" class="btn-md">MESSAGE</button>
+        <button (click)="opemMeetingRequest(teacher)" class="btn-md">REQUEST MEETING</button>
+      </div>
     </div>
   </div>
 

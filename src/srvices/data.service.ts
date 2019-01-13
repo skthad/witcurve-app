@@ -10,6 +10,7 @@ export class DataService {
   serverUrl = environment.API_URL;
   addmisionId;
   private user;
+  private loginError = new Subject<any>();
   private studentsInfo = new Subject<any>();
 
   constructor(public localStorage: LocalStorageService, private http: HttpClient, public toastCtrl: ToastController) {
@@ -61,6 +62,15 @@ export class DataService {
     return this.user;
   }
 
+  setLLoginError(error) {
+    console.log(error);
+    this.loginError.next(error);
+  }
+
+  getLoginError() {
+    return this.loginError.asObservable();
+  }
+
   clearUser() {
     this.user = null;
     this.localStorage.clear('user-info');
@@ -82,6 +92,12 @@ export class DataService {
 
   setTeachersForParentMail(data) {
     this.localStorage.store('teacher-mail', data);
+  }
+
+  clearTeacherForParentMail() {
+    if (this.getTeachersForParentMail()) {
+      this.localStorage.clear('teacher-mail');
+    }
   }
 
   getTeachersForParentMail() {
@@ -122,7 +138,8 @@ export class DataService {
 
   logout() {
     this.studentsInfo = new Subject<any>();
-    this.clearUser()
+    this.clearUser();
+    this.clearTeacherForParentMail();
     this.clearMobileDetails();
   }
 
