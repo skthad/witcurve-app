@@ -64,6 +64,8 @@ import { TReplyMailPage } from '../pages/t-reply-mail/t-reply-mail';
 import { TMbAnnouncementsPage } from '../pages/t-mb-announcements/t-mb-announcements';
 import { TMeetingRequestsPage } from '../pages/t-meeting-requests/t-meeting-requests';
 import { TNoticeBoardPage } from '../pages/t-notice-board/t-notice-board';
+import { TCalendarPage } from '../pages/t-calandar/t-calendar';
+import { TPasswordResetPage } from '../pages/t-password-reset/t-password-reset';
 
 
 
@@ -108,6 +110,8 @@ const components = [MyApp,
   TMeetingRequestsPage,
   TMbAnnouncementsPage,
   TNoticeBoardPage,
+  TCalendarPage,
+  TPasswordResetPage,
   TProfilePage];
 
 @NgModule({

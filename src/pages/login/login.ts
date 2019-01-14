@@ -51,6 +51,7 @@ export class LoginPage {
   }
 
   getUserInfo() {
+    console.log('clicked');
     if (this.id && this.termsAccepted)  {
       // this.ds.setAdmissionId(this.id);
       this.error = null;
@@ -96,6 +97,7 @@ export class LoginPage {
             });
       }
       else if (this.isTeacher) {
+        console.log('clicked');
       //   let data = {
       //     "id_token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyNjgiLCJhdXRoIjoiUk9MRV9HVUFSRElBTiIsImV4cCI6MTU0NzExOTUxN30.gIbksAEzYc8fLoHmSJgGRwMlELo1JpjS81vWjgktk9CrOzjc8rgUvO-WQ3UMowbafPF_TCtryxP3xcKP7F6GHQ"
       // };
@@ -122,8 +124,15 @@ export class LoginPage {
             };
             this.ds.setAdmissionId(data['userName']);
 
+              // this.ds.setUser(user);
+              // this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
+
               this.ds.setUser(user);
+            if (data['hasPassword']){
+             this.navCtrl.push(PasswordLoginPage, {loginType: this.loginType})
+            } else {
               this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
+            }
             }, (error) => {
               this.isClicked = false;
             });

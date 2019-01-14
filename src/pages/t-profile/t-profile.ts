@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
+import { TPasswordResetPage } from '../t-password-reset/t-password-reset';
 
 /**
  * Generated class for the TProfilePage page.
@@ -18,7 +19,7 @@ export class TProfilePage {
   firstName: string;
   middleName: string;
   lastName: string;
-  mobileNumber_1 = 9988998801;
+  mobileNumber_1 = 'XXXXXXXXXX';
   dateOfBirth: string = 'XX/XX/XXXX';
   teacherData: any;
   address1: string;
@@ -43,12 +44,15 @@ export class TProfilePage {
       this.address1 = this.teacherData.address1;
       this.address2 = this.teacherData.address2;
       this.address3 = this.teacherData.city;
-      this.emailId = this.teacherData.user.email;
       this.teacherName = `${this.firstName} ${this.middleName} ${this.lastName}`;
     })
   }
   ionViewDidLoad() {
     console.log('ionViewDidLoad ProfilePage');
+  }
+
+  managePasswords() {
+    this.navCtrl.push(TPasswordResetPage);
   }
 
 }

@@ -104,7 +104,7 @@ export class TeacherService {
 
   //get attendance
   getAttendanceForAStandardOnADate(standardId) {
-    const serviceUrl = `${this.serverUrl}/api/event/attendance?date=${this.date2}&standardId=${standardId}`;
+    const serviceUrl = `${this.serverUrl}/api/event/attendance?fromDate=${this.date2}&toDate=${this.date2}&standardId=${standardId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -156,9 +156,15 @@ export class TeacherService {
   }
 
   approveMeetingRequest(id) {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/thread-approval/${id}`;
+    const serviceUrl = `${this.serverUrl}/api/message-thread/thread-approval/${id}?status=APPROVED`;
     return this.http.patch(serviceUrl , {});
   }
+  
+  declineMeetingRequest(id) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/thread-approval/${id}?status=DECLINED`;
+    return this.http.patch(serviceUrl , {});
+  }
+
 
   replyMessage(messageBody) {
     const serviceUrl = `${this.serverUrl}/api/message-thread/reply-message`;
@@ -186,13 +192,24 @@ export class TeacherService {
   }
   
   // getAnnouncementsTestAndAssignmentByStaff
-  getTestByStaffOnGivenDate() {
+  getTestByStaffToday() {
     const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=TEST&termId=${this.termId}` ;
     return this.http.get<any[]>(serviceUrl);
   }
   
-  getAssignmentByStaffOnGivenDate() {
+  getAssignmentByStaffToday() {
     const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=ASSIGNMENT&termId=${this.termId}` ;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  // getAnnouncementsTestAndAssignmentByStaff
+  getAssignmentByStaffOnGivenDate(date) {
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=ASSIGNMENT&termId=${this.termId}` ;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  getTestsByStaffOnGivenDate(date) {
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=TEST&termId=${this.termId}` ;
     return this.http.get<any[]>(serviceUrl);
   }
 }
