@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ViewController ,ModalController, LoadingController} from 'ionic-angular';
+import { IonicPage, NavController, NavParams, ViewController ,ModalController, LoadingController, ToastController} from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
 import moment  from 'moment';
 
@@ -25,7 +25,15 @@ export class AttendanceListPage {
   loading: any;
   attendanceData: any[];
 
-  constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController,public modalCtrl: ModalController, public teacherService: TeacherService ,public loadingCtrl: LoadingController) {
+  constructor(
+    public navCtrl: NavController, 
+    public navParams: NavParams, 
+    public viewCtrl: ViewController,
+    public modalCtrl: ModalController, 
+    public teacherService: TeacherService,
+    public loadingCtrl: LoadingController,
+    private toastCtrl: ToastController,
+    ) {
     // this.loadingPage();
     // this.scdId = navParams.get('scdId');
     this.scdId = 20;
@@ -127,9 +135,25 @@ export class AttendanceListPage {
     console.log(this.finalAttendance);
     this.teacherService.createAttendance(this.finalAttendance).subscribe((res) => {
       console.log('attendeance response', (res));
+      this.presentToast();
     }), (error) => {
       console.log(error);
     };
+  }
+
+  presentToast() {
+    let toast = this.toastCtrl.create({
+      message: 'Attendance Submitted Successfully',
+      duration: 1500,
+      position: 'top'
+    });
+  
+    toast.onDidDismiss(() => {
+      console.log('Dismissed toast');
+      this.navCtrl.pop();
+    });
+  
+    toast.present();
   }
 
   loadingPage() {

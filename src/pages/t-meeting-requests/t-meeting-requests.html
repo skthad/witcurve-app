@@ -49,10 +49,14 @@
                       <ion-icon name="checkmark"></ion-icon>
                     <div>Approve</div>
                   </button>
+                  <button ion-button icon-start clear small (click)="decline(message.id)">
+                      <ion-icon name="close"></ion-icon>
+                    <div>Decline</div>
+                  </button>
                 </ion-col>
               <ion-col *ngIf="message.approved">
                   <p> <ion-icon name="checkmark"></ion-icon> Approved</p>
-                </ion-col>
+              </ion-col>
             <ion-col center text-center>
                 <ion-note>
                     sent on {{message.createdDate.slice(0,10) }}

@@ -1,0 +1,96 @@
+<!--
+  Generated template for the TCalandarPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+  <ion-navbar color="teacher-primary">
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+      </button>
+    </ion-buttons>
+    <ion-title align-title="left" class="text-left">
+      Calendar
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content  padding>
+<div class="background">
+  <div class="backopacity"></div>
+</div>
+<div (swipe) = "swipeFunction($event)" class="content-wrapper">
+  <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+    <ion-segment-button value="upcoming">
+      Upcoming
+    </ion-segment-button>
+    <ion-segment-button value="calendar">
+      Calendar
+    </ion-segment-button>
+  </ion-segment>
+
+  <div class="month-view" *ngIf="viewType == 'calendar'">
+    <ion-calendar #calendar (onDaySelect)="onDaySelect($event)">
+    </ion-calendar>
+
+    <div class="content margin-top-10">
+      <div class="title-date text-center">
+        {{selectedDate ? selectedDate : ""}}
+      </div>
+
+      <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
+        <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
+          <div class="row">
+            <div col-1>
+
+            </div>
+            <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents.length ? 'border-bottom': ''">
+              <div class="event-name">
+                {{event.name}}
+              </div>
+              <div class="event-description">
+                {{event.description}}
+              </div>
+
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div (swipe) = "swipeFunction($event)" class="upcoming" *ngIf="viewType == 'upcoming' && upcomingEvents && upcomingEvents.size > 0">
+    <div *ngFor="let upcomingMapEvents of getMapValues(); let i = index">
+      <div class="event-date">
+        <div class="date-area">
+          <ion-icon name="ios-calendar"></ion-icon>
+          {{upcomingMapEvents[0] | date: 'EEEE, d LLLL y'}}
+        </div>
+        <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index">
+          <div class="row">
+            <div col-1>
+
+            </div>
+            <div col-11 class="full-event" [ngClass] = "(j +1)===upcomingMapEvents[1].length ? 'border-bottom': ''">
+              <div class="event-name">
+                {{event.name}}
+              </div>
+              <div class="event-description">
+                {{event.description}}
+              </div>
+
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</ion-content>

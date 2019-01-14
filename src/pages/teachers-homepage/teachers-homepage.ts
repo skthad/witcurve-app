@@ -118,7 +118,7 @@ export class TeachersHomepagePage {
   }
 
   testUpdateFunction() {
-    this.teacherService.getTestByStaffOnGivenDate().subscribe((data) => {
+    this.teacherService.getTestByStaffToday().subscribe((data) => {
       if(data) {
         this.testRes = data;
       }
@@ -126,7 +126,7 @@ export class TeachersHomepagePage {
   }
 
   assignmentUpdateFunction() {
-    this.teacherService.getAssignmentByStaffOnGivenDate().subscribe((data) => {
+    this.teacherService.getAssignmentByStaffToday().subscribe((data) => {
       if(data) {
         this.announcementsRes = data;
       }
