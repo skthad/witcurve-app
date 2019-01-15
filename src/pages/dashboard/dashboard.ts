@@ -3,6 +3,8 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {SelectRolePage} from "../select-role/select-role";
 import {TabsPage} from "../tabs/tabs";
 import {Storage} from "@ionic/storage";
+import {DataService} from "../../srvices/data.service";
+import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 
 /**
  * Generated class for the DashboardPage page.
@@ -17,8 +19,10 @@ import {Storage} from "@ionic/storage";
   templateUrl: 'dashboard.html',
 })
 export class DashboardPage {
-
-  constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,) {
+  user;
+  constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,
+              private  ds: DataService) {
+    this.user = this.ds.getUser();
   }
 
   ionViewWillEnter() {
@@ -26,7 +30,13 @@ export class DashboardPage {
     this.storage.get('my_token').then((val) => {
       console.log('clear clear');
       if (val) {
-        this.navCtrl.push(TabsPage);
+        if (this.user['loginType'] === 'Parent') {
+          this.navCtrl.push(TabsPage);
+        } else if (this.user['loginType'] === 'Teacher') {
+          this.navCtrl.push(TabsTeacherPage);
+        } else {
+          this.navCtrl.push(SelectRolePage);
+        }
       } else {
         this.navCtrl.push(SelectRolePage);
       }
