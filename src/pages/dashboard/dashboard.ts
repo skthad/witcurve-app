@@ -5,6 +5,7 @@ import {TabsPage} from "../tabs/tabs";
 import {Storage} from "@ionic/storage";
 import {DataService} from "../../srvices/data.service";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
+import { TGlobalProvider } from '../../providers/t-global/t-global';
 
 /**
  * Generated class for the DashboardPage page.
@@ -21,7 +22,7 @@ import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 export class DashboardPage {
   user;
   constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,
-              private  ds: DataService) {
+              private  ds: DataService,  public tGlobal: TGlobalProvider) {
     this.user = this.ds.getUser();
   }
 
@@ -33,6 +34,8 @@ export class DashboardPage {
         if (this.user['loginType'] === 'Parent') {
           this.navCtrl.push(TabsPage);
         } else if (this.user['loginType'] === 'Teacher') {
+          this.tGlobal.teacherId = this.user['staffId'];
+          this.tGlobal.teacherUserId = this.user['userId'];
           this.navCtrl.push(TabsTeacherPage);
         } else {
           this.navCtrl.push(SelectRolePage);
