@@ -116,11 +116,13 @@ export class LoginPage {
             let primaryPhone = data['primaryPhone'];
             let secondaryPhone = data['secondaryPhone'];
             let userName = data['userName'];
+            let staffId = data['id'];
             let userId= data['userId'];
             let user = {
               userName: userName,
               primaryPhone: primaryPhone,
               secondaryPhone: secondaryPhone,
+              staffId: staffId,
               userId: userId,
               loginType: 'Teacher'
             };
