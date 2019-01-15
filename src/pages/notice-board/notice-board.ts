@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
 import {NoticeService} from "../../srvices/notice.service";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -63,8 +64,11 @@ export class NoticeBoardPage {
   ];*/
 
   noticeData = [];
+  user;
   constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService,
               private noticeService: NoticeService) {
+    this.user = this.ds.getUser();
   }
 
   ionViewDidLoad() {

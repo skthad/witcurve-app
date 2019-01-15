@@ -1,8 +1,8 @@
 <ion-header>
-    <ion-navbar color="teacher-primary">
+    <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}">
       <ion-buttons left>
         <button ion-button icon-only menuToggle>
-          <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+          <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'"></span>
         </button>
       </ion-buttons>
       <ion-title align-title="left" class="text-left">
