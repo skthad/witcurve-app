@@ -81,7 +81,8 @@ export class LoginPage {
                 middleName: middleName,
                 lastName: lastName,
                 dateOfBirth: dateOfBirth,
-                hasPassword: hasPassword
+                hasPassword: hasPassword,
+                loginType: 'Parent'
               };
               this.ds.setAdmissionId(data['userName']);
 
@@ -118,7 +119,8 @@ export class LoginPage {
               userName: userName,
               primaryPhone: primaryPhone,
               secondaryPhone: secondaryPhone,
-              userId: userId
+              userId: userId,
+              loginType: 'Teacher'
             };
             this.ds.setAdmissionId(data['userName']);
 

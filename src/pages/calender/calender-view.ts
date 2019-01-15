@@ -77,13 +77,15 @@ export class CalenderPage {
   }
 
   getUpcomingEvents() {
-    let todaysDate = new Date().toLocaleDateString('sv-SE');
-    this.eventService.getAllUpcomingOnGivenDateForStudent(todaysDate, this.user['studentId'])
-      .subscribe( (data) => {
-        this.populateUpcomingEvents(data);
-      }, (error) => {
+    if (this.user['loginType'] === 'Parent') {
+      let todaysDate = new Date().toLocaleDateString('sv-SE');
+      this.eventService.getAllUpcomingOnGivenDateForStudent(todaysDate, this.user['studentId'])
+        .subscribe((data) => {
+          this.populateUpcomingEvents(data);
+        }, (error) => {
 
-      } );
+        });
+    }
   }
 
   populateUpcomingEvents(datas) {
@@ -114,13 +116,14 @@ export class CalenderPage {
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
     }
+    if (this.user['loginType'] === 'Parent') {
+      this.eventService.getAllEventsOnGivenDateForStudent(todaysDate, this.user['studentId'])
+        .subscribe((data) => {
+          this.dailyEvents = data;
+        }, (error) => {
 
-    this.eventService.getAllEventsOnGivenDateForStudent(todaysDate, this.user['studentId'])
-      .subscribe((data) => {
-        this.dailyEvents = data;
-      }, (error) => {
-
-      });
+        });
+    }
   }
 
 }
