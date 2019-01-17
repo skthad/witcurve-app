@@ -33,12 +33,13 @@
       </ion-item>
 
       <ion-card-content>
-        <p>{{message.body}}</p>
+        <h3>SUBJECT: {{message.subject}}</h3>
+        <p>BODY: {{message.body}}</p>
       </ion-card-content>
 
       <ion-row>
         <ion-col>
-          <button ion-button icon-start clear small (click)="replyToMail(message.fromUserName)">
+          <button ion-button icon-start clear small (click)="replyToMail(message.fromUserName, message.subject)">
             <ion-icon name="undo"></ion-icon>
             <div>Reply</div>
           </button>

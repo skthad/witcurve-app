@@ -66,6 +66,8 @@ import { TMeetingRequestsPage } from '../pages/t-meeting-requests/t-meeting-requ
 import { TNoticeBoardPage } from '../pages/t-notice-board/t-notice-board';
 import { TCalendarPage } from '../pages/t-calandar/t-calendar';
 import { TPasswordResetPage } from '../pages/t-password-reset/t-password-reset';
+import { TApplyLeavePage } from '../pages/t-apply-leave/t-apply-leave';
+import { TLeaveLetterPage } from '../pages/t-leave-letter/t-leave-letter';
 
 
 
@@ -111,6 +113,8 @@ const components = [MyApp,
   TMbAnnouncementsPage,
   TNoticeBoardPage,
   TCalendarPage,
+  TApplyLeavePage,
+  TLeaveLetterPage,
   TPasswordResetPage,
   TProfilePage];
 

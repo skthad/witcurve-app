@@ -1,0 +1,81 @@
+<!--
+  Generated template for the TLeaveLetterPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+    <ion-navbar color="teacher-primary">
+      <!-- <ion-buttons left>
+            <button ion-button icon-only menuToggle>
+              <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+            </button>
+          </ion-buttons> -->
+      <ion-title align-title="left" class="text-left">
+        Leave Letter
+      </ion-title>
+    </ion-navbar>
+  
+  </ion-header>
+  
+  <ion-content padding>
+    <ion-item-group>
+      <ion-item>
+        <ion-label>Reason</ion-label>
+        <ion-select [(ngModel)]="leaveReason">
+          <ion-option value="HEALTH_ISSUES">Health Issues</ion-option>
+          <ion-option value="OUTING">Outing</ion-option>
+          <ion-option value="OCCASION">Occassion</ion-option>
+          <ion-option value="OTHER">Other</ion-option>
+        </ion-select>
+      </ion-item>
+      <div class="letter-body">
+        <p>
+          Dear Mr/Mrs Administrator,
+        </p>
+        <br>
+        <div>
+          I want to bring to your notice that I will be on leave on {{fromDate | date: 'd MMMM'}}
+          <span *ngIf="fromDate !== toDate"> to {{toDate | date : 'd MMMM'}} </span> because of
+          "{{leaveReason}}".
+        </div>
+      </div>
+      <ion-item>
+        <ion-textarea maxlength="200" class="reason-textarea" [(ngModel)]="reasonDetails" placeholder="Enter a description"></ion-textarea>
+      </ion-item>
+    </ion-item-group>
+  
+    <!-- <ion-list class="signedBy" radio-group [(ngModel)]="guardianId">
+  
+      <ion-list-header>
+        Thanking You,
+      </ion-list-header>
+      <div *ngIf="guardians && guardians.length > 0">
+        <div *ngFor="let guardian of guardians">
+          <ion-item>
+            <ion-label>{{guardian.type}}</ion-label>
+            <ion-radio value="{{guardian.id}}"></ion-radio>
+          </ion-item>
+        </div>
+      </div>
+    </ion-list> -->
+
+    <ion-list>
+        <ion-list-header>
+            Thanking You,
+          </ion-list-header>
+          <ion-item>
+            {{ staffName }}
+          </ion-item>
+    </ion-list>
+  </ion-content>
+  
+  <ion-footer class="text-center footer">
+  
+    <ion-toolbar>
+      <ion-title (click)="submit()">SUBMIT</ion-title>
+    </ion-toolbar>
+  
+  </ion-footer>
+  

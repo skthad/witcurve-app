@@ -44,7 +44,7 @@
             <p>Meeting Time - {{message.meetingTime.slice(0,3)}}:{{message.meetingTime.slice(3,5)}}</p>
           </ion-card-content>
           <ion-row>
-              <ion-col *ngIf="!message.approved" >
+              <ion-col *ngIf="!message.status" >
                   <button ion-button icon-start clear small (click)="approve(message.id)">
                       <ion-icon name="checkmark"></ion-icon>
                     <div>Approve</div>
@@ -54,14 +54,16 @@
                     <div>Decline</div>
                   </button>
                 </ion-col>
-              <ion-col *ngIf="message.approved">
+              <ion-col *ngIf="message.status === 'APPROVED'">
                   <p> <ion-icon name="checkmark"></ion-icon> Approved</p>
               </ion-col>
-            <ion-col center text-center>
-                <ion-note>
-                    sent on {{message.createdDate.slice(0,10) }}
-                </ion-note>
+              <ion-col *ngIf="message.status === 'DECLINED'">
+                  <p> <ion-icon name="close"></ion-icon> Declined</p>
               </ion-col>
+        
+                <!-- <ion-note>
+                    sent on {{message.createdDate.slice(0,10) }}
+                </ion-note> -->
           </ion-row>
         </ion-card>
       </div>

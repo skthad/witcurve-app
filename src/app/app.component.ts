@@ -17,6 +17,7 @@ import {DataService} from "../srvices/data.service";
 import { TProfilePage } from '../pages/t-profile/t-profile';
 import {ScreenOrientation} from "@ionic-native/screen-orientation";
 import {MeetingRequestPage} from "../pages/parent-mail/meeting-request/meeting-request";
+import { TApplyLeavePage } from '../pages/t-apply-leave/t-apply-leave';
 
 @Component({
   templateUrl: 'app.html'
@@ -29,6 +30,7 @@ export class MyApp {
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
   leaveletterPage: any = LeaveletterPage;
+  tApplyLeavePage: any = TApplyLeavePage;
   tProfilePage: any = TProfilePage;
   showSchoolToggle: boolean = false;
 

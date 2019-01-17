@@ -30,7 +30,7 @@ export class DashboardPage {
     // this.navCtrl.push(SelectRolePage);
     this.storage.get('my_token').then((val) => {
       console.log('clear clear');
-      if (val) {
+      if (val && this.user) {
         if (this.user['loginType'] === 'Parent') {
           this.navCtrl.push(TabsPage);
         } else if (this.user['loginType'] === 'Teacher') {

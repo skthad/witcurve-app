@@ -41,26 +41,40 @@
         {{selectedDate ? selectedDate : ""}}
       </div>
 
-      <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
-        <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
+      <div class="events-container" *ngIf="dailyEvents1 && dailyEvents1.length > 0">
+        <div class="detailed-event" *ngFor=" let event of dailyEvents1; let j = index">
           <div class="row">
             <div col-1>
-
             </div>
-            <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents.length ? 'border-bottom': ''">
+            <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents1.length ? 'border-bottom': ''">
               <div class="event-name">
                 {{event.name}}
               </div>
               <div class="event-description">
                 {{event.description}}
               </div>
-
             </div>
           </div>
-
-
         </div>
       </div>
+
+      <div class="events-container" *ngIf="dailyEvents2 && dailyEvents2.length > 0">
+          <div class="detailed-event" *ngFor=" let event of dailyEvents2; let j = index">
+            <div class="row">
+              <div col-1>
+              </div>
+              <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents2.length ? 'border-bottom': ''">
+                <div class="event-name">
+                  {{event.name}}
+                </div>
+                <div class="event-description">
+                  {{event.description}}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
     </div>
   </div>
 

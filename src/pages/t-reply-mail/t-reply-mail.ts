@@ -33,15 +33,18 @@ export class TReplyMailPage {
   };
   teacherId: any;
   teacherUserId: any;
+  subject: any;
   constructor(public navCtrl: NavController, public navParams: NavParams,public tGlobal: TGlobalProvider, private formBuilder: FormBuilder, public teacherService: TeacherService, private toastCtrl: ToastController) {
     this.teacherId = this.tGlobal.teacherId;
     this.teacherUserId = this.tGlobal.teacherUserId;
     this.threadId = this.navParams.get('threadId');
     this.replyToUserId = this.navParams.get('replyToUserId');
     this.receiverUserName = this.navParams.get('fromUserName');
+    this.subject = this.navParams.get('subject');
+    this.mailSubject = `RE: ${this.subject}`;
     this.replyObj = this.formBuilder.group({
       mailBody: ['', Validators.required],
-      mailSubject: ['', Validators.required],
+      mailSubject: [{value: this.mailSubject, disabled: true}, Validators.required],
     });
   }
 
