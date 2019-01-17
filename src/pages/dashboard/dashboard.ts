@@ -23,6 +23,15 @@ export class DashboardPage {
   constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,
               private  ds: DataService) {
     this.user = this.ds.getUser();
+    this.ds.getLoginError().subscribe( () => {
+      this.storage.remove('my_token').then( () => {
+        this.navCtrl.setRoot(DashboardPage);
+        this.ds.logout();
+        this.navCtrl.popAll();
+        }
+      );
+
+    });
   }
 
   ionViewWillEnter() {
