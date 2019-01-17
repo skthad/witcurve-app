@@ -19,8 +19,18 @@ export class TMeetingRequestsPage {
   ReceivedRes: any;
   sentRes: any;
   constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+    this.getMessages();
+    this.teacherService.getOutboxMeetingRequests().subscribe((res) => {
+      if (res) {
+        this.sentRes = res;
+        console.log('outbox meeting req res', this.sentRes);
+      }
+    });
+  }
+
+  getMessages() {
     this.teacherService.getMeetingRequestMessageThreads().subscribe((res) => {
-      if(res) {
+      if (res) {
         this.ReceivedRes = res;
         console.log('inbox meeting req res', this.ReceivedRes);
         this.ReceivedRes.content.forEach((element) => {
@@ -32,40 +42,28 @@ export class TMeetingRequestsPage {
         });
       }
     });
-    this.teacherService.getOutboxMeetingRequests().subscribe((res) => {
-      if(res) {
-        this.sentRes = res;
-        console.log('outbox meeting req res', this.sentRes);
-      }
-    });
   }
 
   approve(threadId) {
     this.teacherService.approveMeetingRequest(threadId).subscribe((res) => {
       if (res) {
         console.log('approval res', res);
-        this.teacherService.getMeetingRequestMessageThreads().subscribe((res) => {
-          if(res) {
-            this.ReceivedRes = res;
-            console.log('inbox meeting req res', this.ReceivedRes);
-          }
-        });
       }
-    })
+    });
+    setTimeout(()=> {
+      this.getMessages();
+    }, 1500);
   }
-  
+
   decline(threadId) {
     this.teacherService.declineMeetingRequest(threadId).subscribe((res) => {
       if (res) {
         console.log('approval res', res);
-        this.teacherService.getMeetingRequestMessageThreads().subscribe((res) => {
-          if(res) {
-            this.ReceivedRes = res;
-            console.log('inbox meeting req res', this.ReceivedRes);
-          }
-        });
       }
-    })
+    });
+    setTimeout(()=> {
+      this.getMessages();
+    }, 1500);
   }
   ionViewDidLoad() {
     console.log('ionViewDidLoad TMeetingRequestsPage');

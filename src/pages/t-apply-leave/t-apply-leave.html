@@ -1,0 +1,72 @@
+<!--
+  Generated template for the TApplyLeavePage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+    <ion-navbar color="teacher-primary">
+      <!-- <ion-buttons left>
+            <button ion-button icon-only menuToggle>
+              <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+            </button>
+          </ion-buttons> -->
+      <ion-title align-title="left" class="text-left">
+        Leave Letter
+      </ion-title>
+    </ion-navbar>
+  
+  </ion-header>
+  
+  
+  <ion-content padding>
+    <div class="leave-heading">
+      <p>
+        Writing leave letter for "{{staffName}}".
+      </p>
+    </div>
+    <ion-list>
+      <ion-item>
+        <ion-label>From</ion-label>
+        <ion-datetime displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="fromDateChanged($event)" [(ngModel)]="fromDate"></ion-datetime>
+      </ion-item>
+  
+      <ion-item>
+        <ion-label>To</ion-label>
+        <ion-datetime displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="toDateChanged($event)" [(ngModel)]="toDate"></ion-datetime>
+      </ion-item>
+  
+      <ion-item>
+        <p *ngIf="workingDays">
+          Applying leave for a total of {{workingDays}} working days.
+        </p>
+      </ion-item>
+  
+      <!--<ion-list no-lines *ngIf="toDate>=fromDate">
+        <ion-item>
+          <p>
+            Your child will be missing {{missingContent}}.
+          </p>
+        </ion-item>
+  
+        <ion-item>
+          <ion-label>I Understand</ion-label>
+          <ion-checkbox [(ngModel)]="iUnderstand"></ion-checkbox>
+        </ion-item>
+  
+      </ion-list>-->
+    </ion-list>
+  
+    
+  </ion-content>
+  
+  
+  
+  <ion-footer class="text-center footer">
+  
+    <ion-toolbar>
+      <ion-title (click)="goToNext()">NEXT</ion-title>
+    </ion-toolbar>
+  </ion-footer>
+  

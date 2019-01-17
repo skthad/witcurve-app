@@ -1,8 +1,8 @@
 import { TeacherService } from './../../srvices/teacher.service';
-import {Component, ElementRef, ViewChild} from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import * as moment from 'moment';
-import {DataService} from "../../srvices/data.service";
+import { DataService } from "../../srvices/data.service";
 import { elementAt } from 'rxjs/operator/elementAt';
 
 /**
@@ -23,13 +23,14 @@ export class TCalendarPage {
   selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
   startOfWeek = moment(this.currentDate).startOf('week').toDate();
   viewType = "upcoming";
-  upcomingEvents : any;
-  dailyEvents: any[];
+  upcomingEvents: any;
+  dailyEvents1: any[];
+  dailyEvents2: any[];
   user;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
-              private ds: DataService,
-              private teacherService: TeacherService) {
+    private ds: DataService,
+    private teacherService: TeacherService) {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
     console.log(this.selDate);
     this.user = this.ds.getUser();
@@ -57,7 +58,8 @@ export class TCalendarPage {
       this.getDailyEvent();
     } else {
       this.getUpcomingEvents();
-      this.dailyEvents = null;
+      this.dailyEvents1 = null;
+      this.dailyEvents2 = null;
     }
   }
 
@@ -73,7 +75,8 @@ export class TCalendarPage {
     } else if (this.viewType === 'calendar' && event.direction === 4) {
       this.viewType = 'upcoming';
       this.getUpcomingEvents();
-      this.dailyEvents = null;
+      this.dailyEvents1 = null;
+      this.dailyEvents2 = null;
     }
   }
 
@@ -111,7 +114,7 @@ export class TCalendarPage {
     return Array.from(this.upcomingEvents.entries());
   }
 
-  getDailyEvent(date? ) {
+  getDailyEvent(date?) {
     let todaysDate;
     if (!date) {
       todaysDate = new Date().toLocaleDateString('sv-SE');
@@ -121,16 +124,13 @@ export class TCalendarPage {
 
     this.teacherService.getAssignmentByStaffOnGivenDate(todaysDate)
       .subscribe((data) => {
-        this.dailyEvents = data;
+        this.dailyEvents1 = data;
       }, (error) => {
 
       });
-      this.teacherService.getTestsByStaffOnGivenDate(todaysDate)
+    this.teacherService.getTestsByStaffOnGivenDate(todaysDate)
       .subscribe((data) => {
-        this.dailyEvents = data;
-        data.forEach((element) => {
-          this.dailyEvents.push(element);
-        });
+        this.dailyEvents2 = data;
       }, (error) => {
 
       });

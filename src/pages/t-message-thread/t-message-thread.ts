@@ -41,11 +41,12 @@ export class TMessageThreadPage {
       }
     });
   }
-  replyToMail(fromUserName) {
+  replyToMail(fromUserName, subject) {
       let myModal = this.modalCtrl.create(TReplyMailPage, { 
         threadId: this.threadId,
         replyToUserId: this.fromUserId,
-        fromUserName: fromUserName
+        fromUserName: fromUserName,
+        subject: subject
       });
       // { cssClass: "modal-wrapper" }
       myModal.present();

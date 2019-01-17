@@ -1,3 +1,4 @@
+import { DataService } from './data.service';
 import { environment } from './../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
@@ -13,20 +14,32 @@ import { TGlobalProvider } from '../providers/t-global/t-global';
 @Injectable()
 export class TeacherService {
 
-    serverUrl = environment.API_URL;
-    teacherId: number;
-    teacherUserId: number;
-    termId = 1;
-    date =  moment().format("DD/MM/YYYY");
-    date2 = moment().format("YYYY-MM-DD");
-    dateAWeekFromNow = moment().add(7, 'days').format("YYYY-MM-DD");
+  serverUrl = environment.API_URL;
+  teacherId: number;
+  teacherUserId: number;
+  termId = 1;
+  date = moment().format("DD/MM/YYYY");
+  date2 = moment().format("YYYY-MM-DD");
+  // date2 = '2019-01-18';
+  dateAWeekFromNow = moment().add(7, 'days').format("YYYY-MM-DD");
+  user: any;
 
-  constructor(private http: HttpClient,  public tGlobal: TGlobalProvider) {
+  constructor(private http: HttpClient, public tGlobal: TGlobalProvider,
+    private ds: DataService) {
     console.log('Hello TeacherService Provider');
-    this.teacherId = this.tGlobal.teacherId;
-    // this.tGlobal.teacherId = 2;
-    this.teacherUserId = this.tGlobal.teacherUserId;
+    this.user = this.ds.getUser();
+    console.log('this . user', this.user);
+    if(this.user) {
+      if (this.user['loginType'] === 'Teacher') {
+        this.teacherId = this.user['staffId'];
+        this.teacherUserId = this.user['userId'];
+        // this.teacherUserId = 4;
+      }
+    }
+    // this.teacherId = 4;
+    this.tGlobal.teacherId = this.teacherId;
     // this.teacherUserId = 6;
+    this.tGlobal.teacherUserId = this.teacherUserId;
     console.log(`teacher id is set to ${this.teacherId}`);
   }
 
@@ -35,7 +48,7 @@ export class TeacherService {
     const serviceUrl = `${this.serverUrl}/api/staff/${id}`;
     return this.http.get(serviceUrl);
   }
-  
+
   //staff details by username
   getStaffDetailsByUserName(userName) {
     const serviceUrl = `${this.serverUrl}/api/staff/username/${userName}`;
@@ -51,7 +64,7 @@ export class TeacherService {
     const serviceUrl = `${this.serverUrl}/api/student/${id}`
     return this.http.get(serviceUrl);
   }
-  
+
   getClassTeacherByTeacherId() {
     const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.tGlobal.teacherId}`;
     return this.http.get(serviceUrl);
@@ -71,12 +84,12 @@ export class TeacherService {
   authenticateWithoutOTP() {
     const serviceUrl = `${this.serverUrl}/api/authenticate`;
     return this.http.post(serviceUrl, {
-      "username":"staff",
-      "password":"witcurve"
+      "username": "staff",
+      "password": "witcurve"
     });
   }
 
-// get student list by class id
+  // get student list by class id
   getStudentsByStandardId(id) {
     const serviceUrl = `${this.serverUrl}/api/student-standard/standard/${id}`;
     return this.http.get<any[]>(serviceUrl);
@@ -85,8 +98,8 @@ export class TeacherService {
   dailyUpdateService(dairyNote) {
     console.log(dairyNote);
     const url = `${this.serverUrl}/api/event`;
-    return this.http.post( url, [dairyNote]);
-  } 
+    return this.http.post(url, [dairyNote]);
+  }
 
   //check teacher posted events for date
   getAllEventsOnGivenDateForStaff() {
@@ -123,7 +136,7 @@ export class TeacherService {
     const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox?type=SUBJECT_NOTE`;
     return this.http.get<any[]>(serviceUrl);
   }
-  
+
   getMeetingRequestMessageThreads() {
     const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox?type=MEETING_REQUEST`;
     return this.http.get<any[]>(serviceUrl);
@@ -138,12 +151,12 @@ export class TeacherService {
     const serviceUrl = `${this.serverUrl}/api/message-thread`;
     return this.http.post(serviceUrl, messageBody);
   }
-  
+
   createSubjectNoteMessageThread(messageBody) {
     const serviceUrl = `${this.serverUrl}/api/message-thread`;
     return this.http.post(serviceUrl, messageBody);
   }
-  
+
   createMeetingRequestMessageThread(messageBody) {
     const serviceUrl = `${this.serverUrl}/api/message-thread`;
     return this.http.post(serviceUrl, messageBody);
@@ -152,17 +165,17 @@ export class TeacherService {
   readMessageThread(id) {
     console.log(`read api message id ${id}`);
     const serviceUrl = `${this.serverUrl}/api/message-thread/read/message/${id}`;
-    return this.http.patch(serviceUrl , {});
+    return this.http.patch(serviceUrl, {});
   }
 
   approveMeetingRequest(id) {
     const serviceUrl = `${this.serverUrl}/api/message-thread/thread-approval/${id}?status=APPROVED`;
-    return this.http.patch(serviceUrl , {});
+    return this.http.patch(serviceUrl, {});
   }
-  
+
   declineMeetingRequest(id) {
     const serviceUrl = `${this.serverUrl}/api/message-thread/thread-approval/${id}?status=DECLINED`;
-    return this.http.patch(serviceUrl , {});
+    return this.http.patch(serviceUrl, {});
   }
 
 
@@ -173,43 +186,49 @@ export class TeacherService {
 
   getAWeekAssignmentsForStaff() {
     const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=ASSIGNMENT&termId=${this.termId}`;
-    return this.http.get<any[]>(serviceUrl);    
+    return this.http.get<any[]>(serviceUrl);
   }
 
   getAWeekTestsForStaff() {
     const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=TEST&termId=${this.termId}`;
-    return this.http.get<any[]>(serviceUrl);    
-  }
-  
-  getOutboxSubjectNotes() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/outbox?type=SUBJECT_NOTE` ;
-    return this.http.get<any[]>(serviceUrl);    
-  }
-  
-  getOutboxMeetingRequests() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/outbox?type=MEETING_REQUEST` ;
     return this.http.get<any[]>(serviceUrl);
   }
-  
+
+  getOutboxSubjectNotes() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/outbox?type=SUBJECT_NOTE`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
+  getOutboxMeetingRequests() {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/outbox?type=MEETING_REQUEST`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
   // getAnnouncementsTestAndAssignmentByStaff
   getTestByStaffToday() {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=TEST&termId=${this.termId}` ;
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=TEST&termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
-  
+
   getAssignmentByStaffToday() {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=ASSIGNMENT&termId=${this.termId}` ;
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=ASSIGNMENT&termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   // getAnnouncementsTestAndAssignmentByStaff
   getAssignmentByStaffOnGivenDate(date) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=ASSIGNMENT&termId=${this.termId}` ;
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=ASSIGNMENT&termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   getTestsByStaffOnGivenDate(date) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=TEST&termId=${this.termId}` ;
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=TEST&termId=${this.termId}`;
     return this.http.get<any[]>(serviceUrl);
+  }
+
+  // /api/leave-application
+  createStaffLeaveApplication (leaveApplicationBody) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application`;
+    return this.http.post(serviceUrl, leaveApplicationBody);
   }
 }

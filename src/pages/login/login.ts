@@ -4,13 +4,13 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { RequestOtpPage } from '../request-otp/request-otp';
 import { TeachersHomepagePage } from '../teachers-homepage/teachers-homepage';
-import {SelectRolePage} from "../select-role/select-role";
-import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
-import {DataService} from "../../srvices/data.service";
-import {ParentService} from "../../srvices/parent.service";
+import { SelectRolePage } from "../select-role/select-role";
+import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
+import { DataService } from "../../srvices/data.service";
+import { ParentService } from "../../srvices/parent.service";
 import { TGlobalProvider } from '../../providers/t-global/t-global';
-import {Storage} from "@ionic/storage";
-import {PasswordLoginPage} from "../password-login/password-login";
+import { Storage } from "@ionic/storage";
+import { PasswordLoginPage } from "../password-login/password-login";
 
 /**
  * Generated class for the LoginPage page.
@@ -34,10 +34,10 @@ export class LoginPage {
   isClicked: boolean = false;
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService,
-              private parentService: ParentService,
-              private teacherService: TeacherService,
-              private storage: Storage,
-              public tGlobal: TGlobalProvider) {
+    private parentService: ParentService,
+    private teacherService: TeacherService,
+    private storage: Storage,
+    public tGlobal: TGlobalProvider) {
     this.loginType = this.navParams.get('loginType');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
     this.loginType == 'Teacher' ? this.isTeacher = true : this.isTeacher = false;
@@ -52,7 +52,7 @@ export class LoginPage {
 
   getUserInfo() {
     console.log('clicked');
-    if (this.id && this.termsAccepted)  {
+    if (this.id && this.termsAccepted) {
       // this.ds.setAdmissionId(this.id);
       this.error = null;
       if (!this.isClicked) {
@@ -64,7 +64,7 @@ export class LoginPage {
               let mobileNumbers = data['registeredMobileNumber'];
               let userName = data['userName'];
               let userId = data['userId'];
-              let studentId= data['id'];
+              let studentId = data['id'];
               let firstName = data['firstName'];
               let middleName = data['middleName'];
               let lastName = data['lastName'];
@@ -87,56 +87,63 @@ export class LoginPage {
               };
               this.ds.setAdmissionId(data['userName']);
 
-            this.ds.setUser(user);
-            if (data['hasPassword']){
-             this.navCtrl.push(PasswordLoginPage, {loginType: this.loginType})
-            } else {
-              this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
-            }
-          }, (error) => {
+              this.ds.setUser(user);
+              if (data['hasPassword']) {
+                this.navCtrl.push(PasswordLoginPage, { loginType: this.loginType })
+              } else {
+                this.navCtrl.push(RequestOtpPage, { loginType: this.loginType });
+              }
+            }, (error) => {
               this.isClicked = false;
             });
-      }
-      else if (this.isTeacher) {
-        console.log('clicked');
-      //   let data = {
-      //     "id_token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyNjgiLCJhdXRoIjoiUk9MRV9HVUFSRElBTiIsImV4cCI6MTU0NzExOTUxN30.gIbksAEzYc8fLoHmSJgGRwMlELo1JpjS81vWjgktk9CrOzjc8rgUvO-WQ3UMowbafPF_TCtryxP3xcKP7F6GHQ"
-      // };
-      // this.storage.set('my_token', data['id_token']);
-      // this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
-        // this.navCtrl.push(TabsTeacherPage);
-        this.teacherService.getStaffDetailsByUserName(this.id)
-          .subscribe( (data) => {
-            this.isClicked = false;
-            this.tGlobal.teacherDataPrimary = data;
-            // this.tGlobal.teacherId =  4;
-            this.tGlobal.teacherId = data['id'];
-            this.tGlobal.teacherUserId = data['userId'];
-            console.log(this.tGlobal.teacherDataPrimary, this.tGlobal.teacherId, this.tGlobal.teacherUserId);
-            let primaryPhone = data['primaryPhone'];
-            let secondaryPhone = data['secondaryPhone'];
-            let userName = data['userName'];
-            let staffId = data['id'];
-            let userId= data['userId'];
-            let user = {
-              userName: userName,
-              primaryPhone: primaryPhone,
-              secondaryPhone: secondaryPhone,
-              staffId: staffId,
-              userId: userId,
-              loginType: 'Teacher'
-            };
-            this.ds.setAdmissionId(data['userName']);
+        }
+        else if (this.isTeacher) {
+          console.log('clicked');
+          //   let data = {
+          //     "id_token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ1c2VyNjgiLCJhdXRoIjoiUk9MRV9HVUFSRElBTiIsImV4cCI6MTU0NzExOTUxN30.gIbksAEzYc8fLoHmSJgGRwMlELo1JpjS81vWjgktk9CrOzjc8rgUvO-WQ3UMowbafPF_TCtryxP3xcKP7F6GHQ"
+          // };
+          // this.storage.set('my_token', data['id_token']);
+          // this.navCtrl.push(SetPasswordPage , {loginType: this.loginType});
+          // this.navCtrl.push(TabsTeacherPage);
+          this.teacherService.getStaffDetailsByUserName(this.id)
+            .subscribe((data) => {
+              this.isClicked = false;
+              this.tGlobal.teacherDataPrimary = data;
+              // this.tGlobal.teacherId =  4;
+              this.tGlobal.teacherId = data['id'];
+              this.tGlobal.teacherUserId = data['userId'];
+              console.log(this.tGlobal.teacherDataPrimary, this.tGlobal.teacherId, this.tGlobal.teacherUserId);
+              let primaryPhone = data['primaryPhone'];
+              let secondaryPhone = data['secondaryPhone'];
+              let userName = data['userName'];
+              let staffId = data['id'];
+              let firstName = data['firstName'];
+              let middleName = data['middleName'];
+              let lastName = data['lastName'];
+              let userId = data['userId'];
+              let user = {
+                userName: userName,
+                primaryPhone: primaryPhone,
+                secondaryPhone: secondaryPhone,
+                staffId: staffId,
+                firstName: firstName,
+                middleName: middleName,
+                lastName: lastName,
+                userId: userId,
+                sessionId: 1,
+                loginType: 'Teacher'
+              };
+              this.ds.setAdmissionId(data['userName']);
 
               // this.ds.setUser(user);
               // this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
 
               this.ds.setUser(user);
-            if (data['hasPassword']){
-             this.navCtrl.push(PasswordLoginPage, {loginType: this.loginType})
-            } else {
-              this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
-            }
+              if (data['hasPassword']) {
+                this.navCtrl.push(PasswordLoginPage, { loginType: this.loginType })
+              } else {
+                this.navCtrl.push(RequestOtpPage, { loginType: this.loginType });
+              }
             }, (error) => {
               this.isClicked = false;
             });
