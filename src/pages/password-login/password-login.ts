@@ -109,7 +109,7 @@ export class PasswordLoginPage {
       if (this.loginType === 'Parent') {
         setTimeout( () => {
           this.setStandardAndRollNumber();
-        }, 3000);
+        }, 1000);
       }
       if (this.loginType === 'Parent') {
         this.navCtrl.push(TabsPage, {loginType: this.loginType});

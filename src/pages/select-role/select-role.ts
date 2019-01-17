@@ -15,11 +15,7 @@ export class SelectRolePage {
 
   constructor(public navCtrl: NavController,
               private ds: DataService) {
-    this.ds.getLoginError().subscribe( () => {
-      this.navCtrl.setRoot(SelectRolePage);
-      this.ds.logout();
-      this.navCtrl.popAll();
-    });
+
   }
 
   redirectToLogin() {
