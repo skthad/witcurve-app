@@ -130,7 +130,7 @@ export class RequestOtpPage {
       if (this.loginType === 'Parent') {
         setTimeout( () => {
           this.setStandardAndRollNumber();
-        }, 3000);
+        }, 1000);
       }
       if (this.ds.getUser()['hasPassword']) {
         this.navCtrl.push(TabsPage, {loginType: this.loginType});

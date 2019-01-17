@@ -17,6 +17,8 @@ import {DataService} from "../srvices/data.service";
 import { TProfilePage } from '../pages/t-profile/t-profile';
 import {ScreenOrientation} from "@ionic-native/screen-orientation";
 import {MeetingRequestPage} from "../pages/parent-mail/meeting-request/meeting-request";
+import {Storage} from "@ionic/storage";
+import {SelectRolePage} from "../pages/select-role/select-role";
 
 @Component({
   templateUrl: 'app.html'
@@ -51,6 +53,7 @@ export class MyApp {
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
               private dataService: DataService,
               private screenOrientation: ScreenOrientation,
+              private storage: Storage,
               private schoolMailService: SchoolMailService) {
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
@@ -108,5 +111,13 @@ export class MyApp {
         this.nav.push(MeetingRequestPage);
         break;
     }
+  }
+
+  logout() {
+    this.storage.remove('my_token').then( () => {
+      this.dataService.logout();
+      this.nav.setRoot(DashboardPage);
+      this.nav.popAll();
+    });
   }
 }
