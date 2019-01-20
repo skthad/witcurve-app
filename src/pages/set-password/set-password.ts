@@ -1,8 +1,9 @@
-import {IonicPage, NavController, NavParams, Platform, ToastController} from "ionic-angular";
-import {Component} from "@angular/core";
+import {IonicPage, Navbar, NavController, NavParams, Platform, ToastController} from "ionic-angular";
+import {Component, ViewChild} from "@angular/core";
 import {TabsPage} from "../tabs/tabs";
 import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
 import {ParentService} from "../../srvices/parent.service";
+import {DashboardPage} from "../dashboard/dashboard";
 
 @IonicPage()
 @Component({
@@ -10,6 +11,7 @@ import {ParentService} from "../../srvices/parent.service";
   templateUrl: 'set-password.html',
 })
 export class SetPasswordPage {
+  @ViewChild(Navbar) navbar: Navbar;
   showPass: boolean = false;
   showRePass: boolean = false;
   pwd;
@@ -32,6 +34,15 @@ export class SetPasswordPage {
       this.pwdMatch = false;
     }
   }
+
+  ionViewDidEnter() {
+    this.navbar.backButtonClick = (e: UIEvent) => {
+      // Print this event to the console
+      console.log(e);
+
+      // Navigate to another page
+      this.navCtrl.push(DashboardPage);
+    }  }
 
   setPassword() {
     if (this.pwdMatch) {
@@ -75,7 +86,14 @@ export class SetPasswordPage {
   }
 
   backButtonClick() {
-    this.navCtrl.popToRoot();
+    if (this.loginType == 'Parent') {
+      this.navCtrl.push(TabsPage);
+      this.navCtrl.setRoot(TabsPage);
+    } else if (this.loginType == 'Teacher') {
+      this.navCtrl.push(TabsTeacherPage);
+      this.navCtrl.setRoot(TabsTeacherPage);
+    }
+
   }
 
   ionViewWillLeave() {
