@@ -96,6 +96,14 @@ export class DataService {
     }
   }
 
+  setLoginType(loginType) {
+    this.localStorage.store('login-type', loginType);
+  }
+
+  getLoginType() {
+    return this.localStorage.retrieve('login-type');
+  }
+
   setTeachersForParentMail(data) {
     this.localStorage.store('teacher-mail', data);
   }
