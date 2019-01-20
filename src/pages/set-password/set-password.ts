@@ -1,7 +1,8 @@
-import {IonicPage, NavController, NavParams, Platform} from "ionic-angular";
+import {IonicPage, NavController, NavParams, Platform, ToastController} from "ionic-angular";
 import {Component} from "@angular/core";
 import {TabsPage} from "../tabs/tabs";
 import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
+import {ParentService} from "../../srvices/parent.service";
 
 @IonicPage()
 @Component({
@@ -18,6 +19,8 @@ export class SetPasswordPage {
   unregisterBackButtonAction: any;
 
   constructor(private navCtrl: NavController, public navParams: NavParams,
+              private parentService: ParentService,
+              private toastCtrl: ToastController,
               private platform: Platform) {
     this.loginType = this.navParams.get('loginType');
   }
@@ -28,6 +31,33 @@ export class SetPasswordPage {
     } else {
       this.pwdMatch = false;
     }
+  }
+
+  setPassword() {
+    if (this.pwdMatch) {
+      if (this.pwd && this.pwd.length > 5) {
+        this.parentService.setPassword(this.pwd)
+          .subscribe((data) => {
+            this.showToast('Password has been set successfully');
+            this.goToTabsPage();
+          }, (error) => {
+
+          });
+      } else {
+        this.showToast('Password must have minimum 6 characters');
+      }
+    } else {
+      this.showToast('Entered Passwords did not match');
+    }
+  }
+
+  showToast(msg) {
+     let toast = this.toastCtrl.create({
+        message: msg,
+        duration: 3000,
+        position: 'top'
+      });
+      toast.present();
   }
 
 
