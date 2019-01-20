@@ -14,4 +14,17 @@ page-t-profile {
         display: flex;
         justify-content: space-between;
     }
+
+
+  .std-label {
+    color: color($colors, teacher-primary);
+  }
+
+  .button-md {
+    background-color: color($colors, teacher-primary);
+  }
+
+  .button-ios {
+    background-color: color($colors, teacher-primary);
+  }
 }

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
 import { TPasswordResetPage } from '../t-password-reset/t-password-reset';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TProfilePage page.
@@ -28,25 +29,24 @@ export class TProfilePage {
   teacherName: string;
   emailId: string;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
-    this.getTeacher();
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService) {
+    this.teacherData = this.ds.getUser();
+    this.getUserDetails();
   }
 
-  getTeacher() {
-    this.teacherService.getStaffDetails(1).subscribe((res) => {
-      this.teacherData = res;
-      console.log(res);
-      this.firstName = this.teacherData.firstName;
-      this.middleName = this.teacherData.middleName ;
-      this.lastName = this.teacherData.lastName ;
-      this.mobileNumber_1 = this.teacherData.primaryPhone ;
-      this.dateOfBirth = this.teacherData.dateOfBirth ;
-      this.address1 = this.teacherData.address1;
-      this.address2 = this.teacherData.address2;
-      this.address3 = this.teacherData.city;
-      this.teacherName = `${this.firstName} ${this.middleName} ${this.lastName}`;
-    })
+  getUserDetails() {
+    this.firstName = this.teacherData.firstName;
+    this.middleName = this.teacherData.middleName ;
+    this.lastName = this.teacherData.lastName ;
+    this.mobileNumber_1 = this.teacherData.primaryPhone ;
+    this.dateOfBirth = this.teacherData.dateOfBirth ;
+    this.address1 = this.teacherData.address1;
+    this.address2 = this.teacherData.address2;
+    this.address3 = this.teacherData.city;
+    this.teacherName = `${this.firstName} ${this.middleName} ${this.lastName}`;
   }
+
   ionViewDidLoad() {
     console.log('ionViewDidLoad ProfilePage');
   }

@@ -42,7 +42,7 @@ export class InterceptorProvider implements HttpInterceptor {
             if (error.status === 500) {
               let alert = this.alertCtrl.create({
                 title: 'Server Error',
-                message: 'server error, Please try again later',
+                message: 'Server error, Please try again later',
                 buttons: ['OK']
               });
               alert.present();
