@@ -10,6 +10,7 @@ export class DataService {
   serverUrl = environment.API_URL;
   addmisionId;
   private user;
+  private userObject= new Subject<any>();
   private loginError = new Subject<any>();
   private studentsInfo = new Subject<any>();
 
@@ -20,6 +21,7 @@ export class DataService {
   setUser(user) {
     this.user = user;
     this.localStorage.store('user-info', user);
+    this.userObject.next(user);
   }
 
   setUserDetails(data) {
@@ -62,6 +64,10 @@ export class DataService {
     return this.user;
   }
 
+  getUserObject() {
+    return this.userObject.asObservable();
+  }
+
   setLLoginError(error) {
     console.log(error);
     this.loginError.next(error);
@@ -88,6 +94,14 @@ export class DataService {
     if (this.getMobile()) {
       this.localStorage.clear('mobile-no');
     }
+  }
+
+  setLoginType(loginType) {
+    this.localStorage.store('login-type', loginType);
+  }
+
+  getLoginType() {
+    return this.localStorage.retrieve('login-type');
   }
 
   setTeachersForParentMail(data) {

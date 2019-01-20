@@ -96,4 +96,20 @@ page-request-otp {
   .text-input-ios {
     text-align: center;
   }
+
+
+  .otp-login {
+    box-sizing: border-box;
+    border: 1px solid  color($colors, schoolDefaultColor);
+    color: color($colors, schoolDefaultColor);
+    border-radius: 4px;
+    padding: 2px 8px;
+    width: fit-content;
+    margin: 40px auto 0 auto;
+  }
+
+  .login-otp-box {
+    width: 100%;
+    margin-top: 20%;
+  }
 }

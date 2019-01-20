@@ -1,7 +1,9 @@
-import {IonicPage, NavController, NavParams} from "ionic-angular";
-import {Component} from "@angular/core";
+import {IonicPage, Navbar, NavController, NavParams, Platform, ToastController} from "ionic-angular";
+import {Component, ViewChild} from "@angular/core";
 import {TabsPage} from "../tabs/tabs";
 import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
+import {ParentService} from "../../srvices/parent.service";
+import {DashboardPage} from "../dashboard/dashboard";
 
 @IonicPage()
 @Component({
@@ -9,14 +11,19 @@ import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
   templateUrl: 'set-password.html',
 })
 export class SetPasswordPage {
+  @ViewChild(Navbar) navbar: Navbar;
   showPass: boolean = false;
   showRePass: boolean = false;
   pwd;
   repwd;
   pwdMatch = false;
   loginType: any;
+  unregisterBackButtonAction: any;
 
-  constructor(private navCtrl: NavController, public navParams: NavParams) {
+  constructor(private navCtrl: NavController, public navParams: NavParams,
+              private parentService: ParentService,
+              private toastCtrl: ToastController,
+              private platform: Platform) {
     this.loginType = this.navParams.get('loginType');
   }
 
@@ -28,11 +35,78 @@ export class SetPasswordPage {
     }
   }
 
+  ionViewDidEnter() {
+    this.navbar.backButtonClick = (e: UIEvent) => {
+      // Print this event to the console
+      console.log(e);
+
+      // Navigate to another page
+      this.navCtrl.push(DashboardPage);
+    }  }
+
+  setPassword() {
+    if (this.pwdMatch) {
+      if (this.pwd && this.pwd.length > 5) {
+        this.parentService.setPassword(this.pwd)
+          .subscribe((data) => {
+            this.showToast('Password has been set successfully');
+            this.goToTabsPage();
+          }, (error) => {
+
+          });
+      } else {
+        this.showToast('Password must have minimum 6 characters');
+      }
+    } else {
+      this.showToast('Entered Passwords did not match');
+    }
+  }
+
+  showToast(msg) {
+     let toast = this.toastCtrl.create({
+        message: msg,
+        duration: 3000,
+        position: 'top'
+      });
+      toast.present();
+  }
+
+
+  ionViewWillEnter() {
+    this.initializeBackButtonCustomHandler();
+  }
+
+  initializeBackButtonCustomHandler() {
+    this.unregisterBackButtonAction = this.platform.registerBackButtonAction((event) => {
+      console.log('Prevent Back Button Page Change');
+
+      // this.goBack();
+      this.backButtonClick();
+    }, 101); // Priority 101 will override back button handling (we set in app.component.ts) as it is bigger then priority 100 configured in app.component.ts file */
+  }
+
+  backButtonClick() {
+    if (this.loginType == 'Parent') {
+      this.navCtrl.push(TabsPage);
+      this.navCtrl.setRoot(TabsPage);
+    } else if (this.loginType == 'Teacher') {
+      this.navCtrl.push(TabsTeacherPage);
+      this.navCtrl.setRoot(TabsTeacherPage);
+    }
+
+  }
+
+  ionViewWillLeave() {
+    this.unregisterBackButtonAction && this.unregisterBackButtonAction();
+  }
+
   goToTabsPage() {
     if (this.loginType == 'Parent') {
       this.navCtrl.push(TabsPage);
+      this.navCtrl.setRoot(TabsPage);
     } else if (this.loginType == 'Teacher') {
       this.navCtrl.push(TabsTeacherPage);
+      this.navCtrl.setRoot(TabsTeacherPage);
     }
     
   }

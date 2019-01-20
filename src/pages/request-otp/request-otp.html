@@ -28,6 +28,12 @@
           </ion-list>
         </div>
       </div>
+      <div *ngIf="hasPassword" class="login-otp-box">
+        <div (click)="loginUsingPassword()" class="text-center otp-login">
+          <ion-icon name="md-arrow-back"></ion-icon>
+          LOGIN USING PASSWORD
+        </div>
+      </div>
     </div>
 
     <div class="container text-center otp-div" *ngIf="isOtpSent">

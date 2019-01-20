@@ -7,7 +7,7 @@
   <div class="container">
     <login-logo></login-logo>
     <div class="slides-div">
-      <ion-slides #slides (ionSlideDidChange)="slideChanged()" >
+      <ion-slides #slides (ionSlideDidChange)="slideChanged()" [initialSlide]="currentSlideIndex"  >
         <ion-slide>
           <img  (click)="redirectToLogin()" class="avatar-image" src="./assets/imgs/student.svg">
           <p class="login-type-text">PARENT</p>

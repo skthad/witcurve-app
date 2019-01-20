@@ -6,6 +6,7 @@ import {DataService} from "../../srvices/data.service";
 import {Storage} from "@ionic/storage";
 import {ParentService} from "../../srvices/parent.service";
 import {TabsPage} from "../tabs/tabs";
+import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -40,6 +41,7 @@ export class RequestOtpPage {
 
   otpForm: FormGroup;
   loginType: any;
+  hasPassword;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
@@ -58,6 +60,7 @@ export class RequestOtpPage {
     this.secondsDisplay = null;
     this.showSpinner = false;
     this.loginType = this.navParams.get('loginType');
+    this.hasPassword = this.ds.getUser()['hasPassword'];
   }
 
   ionViewWillEnter() {
@@ -133,7 +136,13 @@ export class RequestOtpPage {
         }, 1000);
       }
       if (this.ds.getUser()['hasPassword']) {
-        this.navCtrl.push(TabsPage, {loginType: this.loginType});
+        if (this.loginType === 'Parent') {
+          this.navCtrl.push(TabsPage, {loginType: this.loginType});
+          this.navCtrl.setRoot(TabsPage);
+        } else {
+          this.navCtrl.push(TabsTeacherPage, {loginType: this.loginType});
+          this.navCtrl.setRoot(TabsTeacherPage);
+        }
       } else {
         this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
       }
@@ -246,6 +255,11 @@ export class RequestOtpPage {
       }
     }
 
+  }
+
+
+  loginUsingPassword() {
+    this.navCtrl.pop();
   }
 
   formatMobileNum(mobileNum) {

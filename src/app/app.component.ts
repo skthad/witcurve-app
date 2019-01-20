@@ -50,6 +50,7 @@ export class MyApp {
     }
   ];
   userId;
+  user;
   @ViewChild('content') nav;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
@@ -67,8 +68,26 @@ export class MyApp {
       }
     });
 
-    this.userName = 'User Middle Name';
-    this.classDetails = 'X-A';
+    this.dataService.getUserObject().subscribe( (data) => {
+      this.setUserDetails(data);
+    });
+    if (this.dataService.getUser()) {
+      let data = this.dataService.getUser();
+      this.setUserDetails(data);
+    }
+
+  }
+
+  setUserDetails(data) {
+    this.user = data;
+    this.userName = this.user['firstName'];
+    if (this.user['middleName']) {
+      this.userName += ' ' + this.user['middleName'];
+    }
+    if (this.user['lastName']) {
+      this.userName += ' ' + this.user['lastName'];
+    }
+    this.classDetails = this.user['grade'] + '-' + this.user['section'];
   }
 
   getMailCounts() {

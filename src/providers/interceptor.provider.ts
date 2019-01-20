@@ -12,6 +12,7 @@ import {DataService} from "../srvices/data.service";
 export class InterceptorProvider implements HttpInterceptor {
 
   constructor(private storage: Storage, private alertCtrl: AlertController,
+              private toastCtrl: ToastController,
               private ds: DataService ) { }
 
   // Intercepts all HTTP requests!
@@ -26,16 +27,33 @@ export class InterceptorProvider implements HttpInterceptor {
           catchError(error => {
             // Perhaps display an error for specific status codes here already?
             let msg = error.message;
-            if (error.status === 401) {
+            if (error.status === 401 && !(error.url.indexOf('/api/authenticate') > -1)) {
               this.ds.setLLoginError(error);
               this.ds.clearMobileDetails();
             }
-            let alert = this.alertCtrl.create({
+            if (error.status === 400) {
+              let toast = this.toastCtrl.create({
+                message: error['error']['Error Message'],
+                duration: 3000,
+                position: 'top'
+              });
+              toast.present();
+            }
+            if (error.status === 500) {
+              let alert = this.alertCtrl.create({
+                title: 'Server Error',
+                message: 'Server error, Please try again later',
+                buttons: ['OK']
+              });
+              alert.present();
+
+            }
+            /*let alert = this.alertCtrl.create({
               title: error.name,
               message: msg,
               buttons: ['OK']
             });
-            alert.present();
+            alert.present();*/
 
             // Pass the error to the caller of the function
             return _throw(error);

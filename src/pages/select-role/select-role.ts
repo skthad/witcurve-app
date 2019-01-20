@@ -3,6 +3,7 @@ import {Component, ViewChild} from "@angular/core";
 import {LoginPage} from "../login/login";
 import { Slides } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
+import {log} from "util";
 
 @IonicPage()
 @Component({
@@ -15,7 +16,16 @@ export class SelectRolePage {
 
   constructor(public navCtrl: NavController,
               private ds: DataService) {
+      this.setSlides();
+  }
 
+  setSlides() {
+    let loginType = this.ds.getLoginType();
+    if (loginType === 'Parent') {
+      this.currentSlideIndex = 0;
+    } else if (loginType === 'Teacher') {
+      this.currentSlideIndex = 1;
+    }
   }
 
   redirectToLogin() {

@@ -29,4 +29,22 @@ export class ParentService {
     const serviceUrl = `${this.serverUrl}/api/course-teacher/standard/${id}`;
     return this.http.get(serviceUrl);
   }
+
+  changePassword(currentPassword, newPassword) {
+    let passwordBody = {
+      currentPassword: currentPassword,
+      newPassword: newPassword
+    };
+    const serviceUrl = `${this.serverUrl}/api/account/change-password`;
+    return this.http.post(serviceUrl, passwordBody);
+  }
+
+
+  setPassword(newPassword) {
+    let passwordBody = {
+      newPassword: newPassword
+    };
+    const serviceUrl = `${this.serverUrl}/api/account/set-password`;
+    return this.http.post(serviceUrl, passwordBody);
+  }
 }
