@@ -128,6 +128,10 @@ export class LoginPage {
             let address2 = data['address2'];
             let dateOfBirth = data['dateOfBirth'];
             let city = data['city'];
+            let hasPassword;
+            if (data['hasPassword']) {
+              hasPassword = data['hasPassword'];
+            }
             let user = {
               userName: userName,
               firstName: firstName,
@@ -142,6 +146,7 @@ export class LoginPage {
               staffId: staffId,
               userId: userId,
               sessionId: 1, //todo
+              hasPassword: hasPassword,
               loginType: 'Teacher'
             };
             this.ds.setAdmissionId(data['userName']);
