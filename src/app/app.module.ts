@@ -66,6 +66,7 @@ import { TMeetingRequestsPage } from '../pages/t-meeting-requests/t-meeting-requ
 import { TNoticeBoardPage } from '../pages/t-notice-board/t-notice-board';
 import { TCalendarPage } from '../pages/t-calandar/t-calendar';
 import { TPasswordResetPage } from '../pages/t-password-reset/t-password-reset';
+import {PasswordResetPage} from "../pages/password-reset/password-reset";
 
 
 
@@ -112,6 +113,7 @@ const components = [MyApp,
   TNoticeBoardPage,
   TCalendarPage,
   TPasswordResetPage,
+  PasswordResetPage,
   TProfilePage];
 
 @NgModule({
