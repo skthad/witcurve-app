@@ -41,6 +41,7 @@ export class RequestOtpPage {
 
   otpForm: FormGroup;
   loginType: any;
+  hasPassword;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
@@ -59,6 +60,7 @@ export class RequestOtpPage {
     this.secondsDisplay = null;
     this.showSpinner = false;
     this.loginType = this.navParams.get('loginType');
+    this.hasPassword = this.ds.getUser()['hasPassword'];
   }
 
   ionViewWillEnter() {
@@ -253,6 +255,11 @@ export class RequestOtpPage {
       }
     }
 
+  }
+
+
+  loginUsingPassword() {
+    this.navCtrl.pop();
   }
 
   formatMobileNum(mobileNum) {
