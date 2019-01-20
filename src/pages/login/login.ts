@@ -41,6 +41,7 @@ export class LoginPage {
     this.loginType = this.navParams.get('loginType');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
     this.loginType == 'Teacher' ? this.isTeacher = true : this.isTeacher = false;
+    this.ds.setLoginType(this.loginType);
   }
 
   ionViewWillEnter() {
