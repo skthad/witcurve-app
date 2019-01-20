@@ -1,4 +1,4 @@
-import {IonicPage, NavController, NavParams} from "ionic-angular";
+import {IonicPage, NavController, NavParams, Platform} from "ionic-angular";
 import {Component} from "@angular/core";
 import {TabsPage} from "../tabs/tabs";
 import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
@@ -15,8 +15,10 @@ export class SetPasswordPage {
   repwd;
   pwdMatch = false;
   loginType: any;
+  unregisterBackButtonAction: any;
 
-  constructor(private navCtrl: NavController, public navParams: NavParams) {
+  constructor(private navCtrl: NavController, public navParams: NavParams,
+              private platform: Platform) {
     this.loginType = this.navParams.get('loginType');
   }
 
@@ -26,6 +28,28 @@ export class SetPasswordPage {
     } else {
       this.pwdMatch = false;
     }
+  }
+
+
+  ionViewWillEnter() {
+    this.initializeBackButtonCustomHandler();
+  }
+
+  initializeBackButtonCustomHandler() {
+    this.unregisterBackButtonAction = this.platform.registerBackButtonAction((event) => {
+      console.log('Prevent Back Button Page Change');
+
+      // this.goBack();
+      this.backButtonClick();
+    }, 101); // Priority 101 will override back button handling (we set in app.component.ts) as it is bigger then priority 100 configured in app.component.ts file */
+  }
+
+  backButtonClick() {
+    this.navCtrl.popToRoot();
+  }
+
+  ionViewWillLeave() {
+    this.unregisterBackButtonAction && this.unregisterBackButtonAction();
   }
 
   goToTabsPage() {
