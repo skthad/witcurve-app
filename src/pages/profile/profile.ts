@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {PasswordResetPage} from "../password-reset/password-reset";
 
 /**
  * Generated class for the ProfilePage page.
@@ -46,6 +47,11 @@ export class ProfilePage {
     this.getUserContext();
   }
 
+  ionViewWillLeave() {
+    this.addresses = [];
+    this.mobileNos = [];
+  }
+
   getGuardians() {
     this.schoolMailService.getGuardiansByStudentId(this.user['studentId'])
       .subscribe( (data) => {
@@ -71,8 +77,8 @@ export class ProfilePage {
           if (this.student['address2']) {
             this.addresses.push(this.student['address2']);
           }
-          if (this.student['address3']) {
-            this.addresses.push(this.student['address3']);
+          if (this.student['city']) {
+            this.addresses.push(this.student['city']);
           }
         }
       }, (error) => {
@@ -90,12 +96,16 @@ export class ProfilePage {
     }
     this.classAndSection  =this.user['grade'] + ', ' + this.user['section'];
     this.dateOfBirth = this.user['dateOfBirth'];
-    this.addmissionId = this.ds.getAdmissionId();
+    this.addmissionId = this.user['admissionId'];
     this.mobileNos.push(this.user['mobileNumbers'])
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad ProfilePage');
+  }
+
+  managePasswords() {
+    this.navCtrl.push(PasswordResetPage)
   }
 
 }
