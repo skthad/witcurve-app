@@ -141,6 +141,7 @@ export class LoginPage {
               secondaryPhone: secondaryPhone,
               staffId: staffId,
               userId: userId,
+              sessionId: 1, //todo
               loginType: 'Teacher'
             };
             this.ds.setAdmissionId(data['userName']);
