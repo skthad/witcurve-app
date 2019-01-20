@@ -10,6 +10,7 @@ export class DataService {
   serverUrl = environment.API_URL;
   addmisionId;
   private user;
+  private userObject= new Subject<any>();
   private loginError = new Subject<any>();
   private studentsInfo = new Subject<any>();
 
@@ -20,6 +21,7 @@ export class DataService {
   setUser(user) {
     this.user = user;
     this.localStorage.store('user-info', user);
+    this.userObject.next(user);
   }
 
   setUserDetails(data) {
@@ -60,6 +62,10 @@ export class DataService {
     }
 
     return this.user;
+  }
+
+  getUserObject() {
+    return this.userObject.asObservable();
   }
 
   setLLoginError(error) {
