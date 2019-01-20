@@ -1,5 +1,5 @@
 import {Component, HostListener, ViewChild} from '@angular/core';
-import {Content, ModalController, NavController} from 'ionic-angular';
+import {Content, MenuController, ModalController, NavController} from 'ionic-angular';
 import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
 import {ParentDiaryService} from "../../srvices/parent-diary.service";
 import * as moment from 'moment';
@@ -19,12 +19,15 @@ export class HomePage {
 
   constructor(public navCtrl: NavController,
               public modalCtrl : ModalController,
+              private menuCtrl: MenuController,
               public pds: ParentDiaryService) {
 
   }
 
   ionViewWillEnter() {
     this.getDiaryData();
+    this.menuCtrl.enable(false, 'teacherMenu');
+    this.menuCtrl.enable(true, 'parentMenu');
   }
 
   getDiaryData() {
