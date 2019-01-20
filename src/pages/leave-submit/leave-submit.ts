@@ -91,12 +91,6 @@ export class LeaveSubmitPage {
         .subscribe((data) => {
           this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length() - 3));
         }, (error) => {
-          let toast = this.toastCtrl.create({
-            message: error['error']['Error Message'],
-            duration: 3000,
-            position: 'top'
-          });
-          toast.present();
         });
     }
   }
