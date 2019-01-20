@@ -1,6 +1,7 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {AlertController, IonicPage, NavController, NavParams, ToastController} from 'ionic-angular';
+import {ParentService} from "../../srvices/parent.service";
 
 /**
  * Generated class for the TPasswordResetPage page.
@@ -15,10 +16,13 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
   templateUrl: 't-password-reset.html',
 })
 export class TPasswordResetPage {
-  confirmNewPassword: any;
+  confirmNewPassword = '';
   newPassword: any;
-  oldPassword: any;
-  constructor(public navCtrl: NavController, public navParams: NavParams, private teacherService: TeacherService) {
+  oldPassword = '';
+  constructor(public navCtrl: NavController, public navParams: NavParams, private teacherService: TeacherService,
+              private toastCtrl: ToastController,
+              private alertCtrl: AlertController,
+              private parentService: ParentService) {
   }
 
   ionViewDidLoad() {
@@ -27,6 +31,37 @@ export class TPasswordResetPage {
 
   changePassword() {
     console.log('change');
+    if (this.newPassword && this.newPassword.length <6) {
+      this.showToast('Password must have 6 characters.');
+      return;
+    }
+    if (this.confirmNewPassword !== this.newPassword) {
+      this.showToast('Password did not match');
+      return;
+    } this.parentService.changePassword(this.oldPassword, this.newPassword)
+      .subscribe( (data) => {
+        let alert = this.alertCtrl.create({
+          title: 'Success',
+          message: 'Password has been changed successfully',
+          buttons: ['OK']
+        });
+        alert.present();
+        alert.onDidDismiss( (data) => {
+          this.navCtrl.pop();
+        })
+      }, (error) => {
+
+      });
+
+  }
+
+  showToast(msg) {
+    let toast = this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'top'
+    });
+    toast.present();
   }
 
   onChange() {
