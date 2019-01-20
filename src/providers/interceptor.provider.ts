@@ -26,7 +26,7 @@ export class InterceptorProvider implements HttpInterceptor {
           catchError(error => {
             // Perhaps display an error for specific status codes here already?
             let msg = error.message;
-            if (error.status === 401) {
+            if (error.status === 401 && !(error.url.indexOf('/api/authenticate') > -1)) {
               this.ds.setLLoginError(error);
               this.ds.clearMobileDetails();
             }
