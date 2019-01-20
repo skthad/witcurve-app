@@ -31,8 +31,10 @@ export class SetPasswordPage {
   goToTabsPage() {
     if (this.loginType == 'Parent') {
       this.navCtrl.push(TabsPage);
+      this.navCtrl.setRoot(TabsPage);
     } else if (this.loginType == 'Teacher') {
       this.navCtrl.push(TabsTeacherPage);
+      this.navCtrl.setRoot(TabsTeacherPage);
     }
     
   }
