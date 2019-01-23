@@ -2,14 +2,26 @@
 page-teachers-homepage {
     .announcement-item{
         ion-card {
-            border-top: 2px solid green;
+            border-left: 2px solid green;
         }
     }
     .test-item {
         ion-card {
-            border-top: 2px solid red;
+            border-left: 2px solid red;
         }
     }
+
+  .card-md, .card-ios {
+    margin: 10px 0;
+    width: 100%;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+  }
+
+  .card-header-md, .card-header-ios {
+    color: #000000;
+    font-size: 12px;
+
+  }
     .noclass-message{
         text-align: center;
     }
@@ -67,7 +79,7 @@ page-teachers-homepage {
             justify-content: center;
             button {
                 margin-bottom: 5px;
-                font-size: 12;
+                font-size: 12px;
                 ion-icon {
                     padding-right: 5px;
                 }
