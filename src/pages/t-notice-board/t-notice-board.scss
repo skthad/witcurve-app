@@ -1,3 +1,55 @@
+$font-size: 12px;
+$line-height: 1.5;
+$lines-to-show: 3;
 page-t-notice-board {
 
+  ion-content {
+    background-color: white !important;
+  }
+
+  .notice-detail-div {
+    padding: 0 10px;
+    margin: 0;
+
+    .notice-detail-inner-div {
+      border-bottom: 1px solid #eee;
+    }
+  }
+
+  .std-label {
+    height: $font-size * $line-height;
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    color: color($colors, teacher-primary);
+    font-weight: bold;
+  }
+
+  .std-text {
+    height: $font-size * $line-height * $lines-to-show;
+    font-size: $font-size;
+    line-height: $line-height;
+    -webkit-line-clamp: $lines-to-show;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+  }
+
+  .avatar-image {
+    width: 95%;
+    margin-top: 15px;
+  }
+
+  .posted-label {
+    text-align: right;
+    margin: 2px;
+    margin-right: 12px;
+    font-size: 12px;
+    color: gray;
+  }
 }

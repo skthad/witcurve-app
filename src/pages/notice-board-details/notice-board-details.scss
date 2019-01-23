@@ -4,18 +4,34 @@ $lines-to-show: 3;
 
 note-board-details {
   ion-content {
-    background-color: #eeeeee !important;
+    background-color: #eeeeee;
   }
 
   .notice-header {
     font-size: 16px;
-    color: color($colors, primary);
     margin: 10px 0 0 25px;
   }
 
   .notice-description {
     margin: 0 0 0 25px;
     white-space: pre-line;
-
   }
+
+  .teacher-primary {
+    color: color($colors, teacher-primary);
+  }
+
+  .color-primary {
+    color: color($colors, primary);
+  }
+
+  .teacher-background {
+    background-color: white;
+  }
+
+  .parent-background {
+    background-color: #eeeeee;
+  }
+
+
 }

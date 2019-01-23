@@ -1,5 +1,6 @@
 import {IonicPage, NavParams} from "ionic-angular";
 import {Component} from "@angular/core";
+import {DataService} from "../../srvices/data.service";
 
 @IonicPage()
 @Component({
@@ -8,9 +9,12 @@ import {Component} from "@angular/core";
 })
 export class NoticeBoardDetailsPage {
   noticeDetails: any;
+  user;
 
-  constructor(public navParams: NavParams) {
+  constructor(public navParams: NavParams,
+              private ds: DataService) {
     this.noticeDetails  = this.navParams.get('noticeDetails');
+    this.user = this.ds.getUser();
   }
 
   ionViewDidLoad() {

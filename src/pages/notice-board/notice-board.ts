@@ -76,7 +76,7 @@ export class NoticeBoardPage {
   }
 
   ionViewWillEnter() {
-    this.noticeService.getStudentNotices(1, 1)
+    this.noticeService.getStudentNotices(this.user['termId'], this.user['studentId'])
       .subscribe( (data) => {
         this.noticeData = data['content'];
       }, (error) => {

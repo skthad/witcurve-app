@@ -1,19 +1,19 @@
 <ion-header>
 
-  <ion-navbar>
+  <ion-navbar color = "{{user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary'}}">
     <ion-title>Notice Details</ion-title>
   </ion-navbar>
 
 </ion-header>
 
-<ion-content *ngIf="noticeDetails" padding>
+<ion-content *ngIf="noticeDetails" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-background': 'parent-background'" padding>
   <ion-grid>
     <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
       <ion-col col-8 push-2>
         <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
       </ion-col>
     </ion-row>
-    <div class="notice-header">
+    <div class="notice-header" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary'">
       {{noticeDetails.name}}
     </div>
     <div class="notice-description">
