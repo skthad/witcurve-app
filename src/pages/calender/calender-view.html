@@ -66,7 +66,7 @@
             {{upcomingMapEvents[0] | date: 'EEEE, d LLLL y'}}
           </div>
           <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index">
-            <div class="row">
+            <!--<div class="row">
               <div col-1>
 
               </div>
@@ -79,7 +79,21 @@
                 </div>
 
               </div>
-            </div>
+            </div>-->
+            <ion-card>
+              <ion-card-header>
+                <!-- <h3>Test</h3> -->
+                <div><span>{{event.name}} </span></div>
+
+                <div>
+                  {{event.description}}
+                </div>
+              </ion-card-header>
+              <!--<ion-card-content>
+                <p>{{item.description}}</p>
+                <p>Date of Test - {{ item.date }}</p>
+              </ion-card-content>-->
+            </ion-card>
 
 
           </div>
