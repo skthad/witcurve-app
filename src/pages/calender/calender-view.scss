@@ -59,6 +59,20 @@ page-calender {
     }
   }
 
+  ion-card {
+    border-left: 2px solid red;
+  }
+
+  .card-md, .card-ios {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+  }
+
+  .card-header-md, .card-header-ios {
+    color: #000000;
+    font-size: 12px;
+
+  }
+
   .detailed-event {
     [col-1] {
       -webkit-box-flex: 0;

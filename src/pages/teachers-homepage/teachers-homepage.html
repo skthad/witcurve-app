@@ -54,10 +54,10 @@
 
           <div class="diary-note text-center" *ngIf="class.description === null">
             <button class="btn-placeholder" (click)="openDiaryModal(class.standard,class.section, class.timeSlot, class.scdId)"
-              ion-button block>
+             block>
               <div class="loader" *ngIf="class.loader">
                   <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
-                </div>What happened in this class. </button>
+                </div>What happened in this class ? </button>
             <!-- <button ion-button outline (click)="openDiaryModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)"> <ion-icon name="add-circle"> </ion-icon> Diary Note</button> -->
           </div>
         </div>
@@ -67,12 +67,12 @@
             <ion-card>
                 <ion-card-header>
                   <!-- <h3>Assignment</h3> -->
-                  <p>{{item.name}}</p>
+                  <p><span>{{item.name}} {{item.type}} on {{item.date}} </span></p>
                 </ion-card-header>
-                <ion-card-content>
+                <!--<ion-card-content>
                   <p>{{item.description}}</p>
                   <p>Date of submission - {{ item.date }}</p>
-                </ion-card-content>
+                </ion-card-content>-->
               </ion-card>
         </div>
       </div>
@@ -81,12 +81,12 @@
               <ion-card>
                   <ion-card-header>
                     <!-- <h3>Test</h3> -->
-                    <p>{{item.name}}</p>
+                    <div><span>{{item.name}} {{item.type}} on {{item.date}} </span></div>
                   </ion-card-header>
-                  <ion-card-content>
+                  <!--<ion-card-content>
                     <p>{{item.description}}</p>
                     <p>Date of Test - {{ item.date }}</p>
-                  </ion-card-content>
+                  </ion-card-content>-->
                 </ion-card>
           </div>
         </div>
