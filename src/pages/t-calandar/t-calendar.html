@@ -19,9 +19,6 @@
 
 
 <ion-content  padding>
-<div class="background">
-  <div class="backopacity"></div>
-</div>
 <div (swipe) = "swipeFunction($event)" class="content-wrapper">
   <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
     <ion-segment-button value="upcoming">

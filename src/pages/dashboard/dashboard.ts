@@ -28,7 +28,6 @@ export class DashboardPage {
       this.storage.remove('my_token').then( () => {
         this.navCtrl.setRoot(DashboardPage);
         this.ds.logout();
-        this.navCtrl.popAll();
         }
       );
 

@@ -62,7 +62,7 @@ export class ApplyleavePage {
   getLeavesCount() {
     let toDate = new Date(this.toDate).toLocaleDateString('sv-SE');
     let fromDate = new Date(this.fromDate).toLocaleDateString('sv-SE');
-    this.schoolMailService.getLeaveCount( fromDate, toDate, this.user['sessionId'])
+    this.schoolMailService.getLeaveCount( fromDate, toDate, this.user['schoolInfoId'])
       .subscribe( (data) => {
         this.workingDays = data;
       }, (error) => {

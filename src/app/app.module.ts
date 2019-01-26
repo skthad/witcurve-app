@@ -69,6 +69,7 @@ import { TPasswordResetPage } from '../pages/t-password-reset/t-password-reset';
 import {PasswordResetPage} from "../pages/password-reset/password-reset";
 import { TApplyLeavePage } from '../pages/t-apply-leave/t-apply-leave';
 import { TLeaveLetterPage } from '../pages/t-leave-letter/t-leave-letter';
+import {TCreateNoticePage} from "../pages/t-create-notice/t-create-notice";
 
 
 
@@ -118,6 +119,7 @@ const components = [MyApp,
   TLeaveLetterPage,
   TPasswordResetPage,
   PasswordResetPage,
+  TCreateNoticePage,
   TProfilePage];
 
 @NgModule({
