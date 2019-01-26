@@ -70,6 +70,7 @@ export class TComposeMailPage {
       }
     ]
   };
+  courseToShow;
   teacherId: number;
   teacherUserId: any;
   courseDTOId: any;
@@ -109,6 +110,7 @@ export class TComposeMailPage {
       if(element.id == courseDTOId) {
         this.courseDTOId = courseDTOId;
         standardId = element.standard.id;
+        this.courseToShow = element;
       }
     });
     this.studentList = null;
