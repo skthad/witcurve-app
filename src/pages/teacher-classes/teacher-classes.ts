@@ -21,9 +21,18 @@ export class TeacherClassesPage {
 
   classesAssignedToTeacher: any;
   constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+
+  }
+
+  ionViewWillEnter() {
+    this.getCourseTeacherByTeacherId();
+  }
+
+  getCourseTeacherByTeacherId() {
     this.teacherService.getCourseTeacherByTeacherId().subscribe(
       (data) => {
         console.log(data[0].standard.grade, data[0].standard.section, data);
+        this.classesAssignedToTeacher = [];
         data.forEach(element => {
           this.classesAssignedToTeacher.push(
             {
@@ -38,15 +47,8 @@ export class TeacherClassesPage {
         });
         console.log(this.classesAssignedToTeacher);
       });
-    this.classesAssignedToTeacher = [
-      {
-        id:1,
-        standard: '10',
-        section: 'A',
-        subject: 'English'
-      }
-    ]
   }
+
 
   openStudentsList(classId, classStandard, classSection) {
     this.navCtrl.push(StudentsListPage, {id: classId, standard: classStandard, section: classSection});
