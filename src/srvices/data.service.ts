@@ -26,15 +26,16 @@ export class DataService {
 
   setUserDetails(data) {
     let user = this.getUser();
-    let standard = data['standard'];
+    let studentStandardDTO = data['studentStandardDTO'];
+    let standard = studentStandardDTO['standard'];
     let standardId = standard['id'];
     let grade = standard['grade'];
     let section = standard['section'];
     let classTeacherId = standard['classTeacherId'];
-    let term = standard['term'];
+    let term = data['currentTerm'];
     let termId = term['id'];
     let termStartDate = term['startDate'];
-    let session = term['session'];
+    let session = data['currentAcademicSession'];
     let sessionId = session['id'];
     let schoolInfo = session['schoolInfo'];
     let schoolInfoId = schoolInfo['id'];
@@ -51,8 +52,24 @@ export class DataService {
     user.termId = termId;
     user.termStartDate = termStartDate;
     user.sessionId = sessionId;
-    user.schoolnfoId = schoolInfoId;
+    user.schoolInfoId = schoolInfoId;
     user.schoolId = schoolId;
+    this.setUser(user);
+  }
+
+  setUserDetailsForTeacher(data) {
+    let user = this.getUser();
+    let term = data['currentTerm'];
+    let termId = term['id'];
+    let termStartDate = term['startDate'];
+    let session = data['currentAcademicSession'];
+    let sessionId = session['id'];
+    let teacherForClasses = data['staffStandards'];
+
+    user.termId = termId;
+    user.termStartDate = termStartDate;
+    user.sessionId = sessionId;
+    user.teacherForClasses = teacherForClasses;
     this.setUser(user);
   }
 
