@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
+import {TCreateNoticePage} from "../t-create-notice/t-create-notice";
 
 /**
  * Generated class for the TNoticeBoardPage page.
@@ -43,6 +44,10 @@ export class TNoticeBoardPage {
   showCompleteNotice(notice: any) {
     this.navCtrl.push(NoticeBoardDetailsPage, {noticeDetails: notice});
     console.log("On click of noticeDetails");
+  }
+
+  createNotice() {
+    this.navCtrl.push(TCreateNoticePage);
   }
 
 }

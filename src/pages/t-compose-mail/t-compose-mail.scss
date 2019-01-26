@@ -8,4 +8,16 @@ page-t-compose-mail {
     .form-group{
         text-align: center;
     }
+
+  .select-md .select-placeholder {
+    color: #000000;
+  }
+
+  .select-ios .select-placeholder {
+    color: #000000;
+  }
+
+  .all-student .item-inner .input-wrapper ion-select {
+    max-width: none;
+  }
 }

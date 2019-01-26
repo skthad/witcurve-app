@@ -8,6 +8,7 @@ import {ParentService} from "../../srvices/parent.service";
 import {RequestOtpPage} from "../request-otp/request-otp";
 import {TabsPage} from "../tabs/tabs";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
+import {SchoolMailService} from "../../srvices/school-mail.service";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -48,6 +49,7 @@ export class PasswordLoginPage {
               public navParams: NavParams,
               public formBuilder:FormBuilder,
               private parentService: ParentService,
+              private schoolMailService: SchoolMailService,
               public loadingCtrl: LoadingController, public ds: DataService) {
     this.otpForm = this.formBuilder.group({
       first: ['', Validators.required],
@@ -109,7 +111,11 @@ export class PasswordLoginPage {
       if (this.loginType === 'Parent') {
         setTimeout( () => {
           this.setStandardAndRollNumber();
-        }, 1000);
+        }, 0);
+      } else {
+        setTimeout( () => {
+          this.setUserContextForTeacher();
+        }, 0);
       }
       if (this.loginType === 'Parent') {
         this.navCtrl.push(TabsPage, {loginType: this.loginType});
@@ -128,13 +134,22 @@ export class PasswordLoginPage {
     return this.loadingCtrl.create({content: 'Loading, please wait..'});
   }
 
+  setUserContextForTeacher() {
+    this.schoolMailService.getUserContext()
+      .subscribe( (data) => {
+        this.ds.setUserDetailsForTeacher(data);
+      }, (error) => {
+
+      });
+  }
+
 
   setStandardAndRollNumber() {
     let studentId = this.ds.getUser()['studentId'];
-    this.parentService.getStudentStandardByStudentId(studentId)
+    this.schoolMailService.getUserContext()
       .subscribe( (data) => {
         this.ds.setUserDetails(data);
-        let standard = data['standard'];
+        let standard = data['studentStandardDTO']['standard'];
         let standardId = standard['id'];
         this.getTeachersList(standardId);
       }, (error) => {

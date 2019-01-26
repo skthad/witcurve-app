@@ -76,17 +76,17 @@ export class SchoolMailService {
     return this.http.get(serviceUrl);
   }
 
-  getLeaveCount(fromDate, toDate, sessionId) {
+  getLeaveCount(fromDate, toDate, schoolInfoId) {
     let isSaturdayWorking= false; //todo
-    const serviceUrl = `${this.serverUrl}/api/leave-application/leave-count/?fromDate=${fromDate}&toDate=${toDate}&sessionId=${sessionId}&isSaturdayWorking=${isSaturdayWorking}`;
+    const serviceUrl = `${this.serverUrl}/api/leave-application/leave-count/?fromDate=${fromDate}&toDate=${toDate}&schoolInfoId=${schoolInfoId}&isSaturdayWorking=${isSaturdayWorking}`;
     return this.http.get(serviceUrl);
   }
 
-  createLeaveApplication(reason: string, type: string, sessionId: number, studentId: number, guardianId: number, fromDate, toDate, description) {
+  createLeaveApplication(reason: string, type: string, schoolInfoId: number, studentId: number, guardianId: number, fromDate, toDate, description) {
     let leaveBody = {
       reason: reason,
       type: type,
-      sessionId: sessionId,
+      schoolInfoId: schoolInfoId,
       appliedStudentId: studentId,
       appliedGuardianId: guardianId,
       fromLeaveDate: fromDate,

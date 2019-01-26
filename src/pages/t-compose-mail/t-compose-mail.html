@@ -41,6 +41,12 @@
           </div>
         </ion-select>
       </ion-item>
+      <ion-item  class="all-student" *ngIf="mailType === 'SUBJECT_NOTE' && courseToShow">
+        <ion-label>Student</ion-label>
+        <ion-select disabled="{{disabled}}" placeholder="All {{courseToShow.standard.grade}}-{{courseToShow.standard.section}} Students" >
+          <ion-option value="All Students">All Students </ion-option>
+        </ion-select>
+      </ion-item>
       <ion-item *ngIf="mailType === 'PERSONAL' || mailType === 'MEETING_REQUEST'">
         <ion-label>Student</ion-label>
         <ion-select formControlName="selectedStudent" name="selectedStudent" [(ngModel)]="selectedStudent"

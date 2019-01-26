@@ -1,0 +1,60 @@
+<!--
+  Generated template for the TComposeMailPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar color="teacher-primary">
+    <!-- <ion-buttons left>
+          <button ion-button icon-only menuToggle>
+            <span name="menu" class="wit wit-group-447 color-white font-32"></span>
+          </button>
+        </ion-buttons> -->
+    <ion-title align-title="left" class="text-left">
+      Create Notice
+    </ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+
+<ion-content *ngIf="standardForClassTeacher.length > 0" padding>
+  <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
+    <ion-list>
+      <ion-item>
+        <ion-label>Class and Section</ion-label>
+        <ion-select  disabled="{{standardForClassTeacher.length === 1 ? true : false}}" formControlName="standard" name="classAndSection" [(ngModel)]="standardId"
+          #standardDetails (ionChange)="getstudentList(standardDetails.value)">
+          <div *ngFor="let course of standardForClassTeacher">
+            <ion-option required value="{{course.id}}">{{course.grade}}-{{course.section}}</ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+
+
+
+      <ion-item>
+        <ion-label color="primary" floating>Title</ion-label>
+        <ion-input required formControlName="noticeName" [(ngModel)]="name"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked> Description</ion-label>
+        <ion-textarea required maxlength="200" formControlName="noticeDescription" class="mail-textarea" name="mailBody"
+          [(ngModel)]="description"></ion-textarea>
+      </ion-item>
+    </ion-list>
+    <button ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>
+  </form>
+</ion-content>
+
+<ion-content *ngIf="standardForClassTeacher.length === 0">
+
+      <div class="no-content">
+        You are not class teacher. So, you are not eligible for adding a notice. Contact admin for more details
+      </div>
+
+
+</ion-content>
