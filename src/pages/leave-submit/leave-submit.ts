@@ -87,7 +87,7 @@ export class LeaveSubmitPage {
     } else {
       let toDate = new Date(this.toDate).toLocaleDateString('sv-SE');
       let fromDate = new Date(this.fromDate).toLocaleDateString('sv-SE');
-      this.schoolMailService.createLeaveApplication(this.leaveReason, 'STUDENT', this.user['sessionId'], this.user['studentId'], this.guardianId, fromDate, toDate, this.reasonDetails)
+      this.schoolMailService.createLeaveApplication(this.leaveReason, 'STUDENT', this.user['schoolInfoId'], this.user['studentId'], this.guardianId, fromDate, toDate, this.reasonDetails)
         .subscribe((data) => {
           this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length() - 3));
         }, (error) => {

@@ -138,7 +138,6 @@ export class MyApp {
     this.storage.remove('my_token').then( () => {
       this.dataService.logout();
       this.nav.setRoot(DashboardPage);
-      this.nav.popAll();
     });
   }
 }

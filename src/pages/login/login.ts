@@ -145,7 +145,6 @@ export class LoginPage {
               secondaryPhone: secondaryPhone,
               staffId: staffId,
               userId: userId,
-              sessionId: 1, //todo
               hasPassword: hasPassword,
               loginType: 'Teacher'
             };
