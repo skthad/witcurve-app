@@ -100,8 +100,6 @@ export class AttendancePage {
   }
 
   setTermStartDateValues() {
-    let dates = this.user.termStartDate.split('/');
-    this.termStartDate = new Date(dates[2], dates[1] - 1, dates[0]);
     this.getPreviousMonthsAttendanceData();
   }
 
@@ -124,6 +122,9 @@ export class AttendancePage {
       while (currentMonth !== this.termStartDate.getMonth())  {
         let fromDate = new Date(currentYear, currentMonth, 1);
         let toDate = new Date(currentYear, currentMonth + 1, 0);
+        if (fromDate < this.termStartDate) {
+          return
+        }
         this.monthsValue.push(this.monthNames[fromDate.getMonth()]);
         this.yearsValue.push(currentYear);
         this.daysInMonthCount.push(Math.floor((Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) ) /(1000 * 60 * 60 * 24)) + 1);
@@ -132,8 +133,11 @@ export class AttendancePage {
       }
     }
     let fromDate = this.termStartDate;//todo
-    fromDate = new Date(this.termStartDate.getFullYear(), this.termStartDate.getMonth(), this.termStartDate.getDate() + 1);
+    fromDate = new Date(this.termStartDate.getFullYear(), this.termStartDate.getMonth(), this.termStartDate.getDate());
     let toDate = new Date(currentYear, currentMonth + 1, 0);
+    if (fromDate < this.termStartDate) {
+      return
+    }
     this.monthsValue.push(this.monthNames[fromDate.getMonth()]);
     this.yearsValue.push(currentYear);
     this.daysInMonthCount.push(Math.floor((Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) ) /(1000 * 60 * 60 * 24)) + 1);
@@ -152,7 +156,7 @@ export class AttendancePage {
     let todayTime = new Date();
     let month = todayTime .getMonth() + 1;
     let year = todayTime .getFullYear();
-    if (month > 3) {
+    if (month < 4) {
       year -= 1;
     }
     return year + "-04-01";
@@ -166,9 +170,18 @@ export class AttendancePage {
       let day = date.getDate();
       fromDate = new Date(year, month, 1);
       toDate = new Date(year, month, day);
+      let dates = this.user.termStartDate.split('-');
+      this.termStartDate = new Date(dates[0], dates[1] - 1, dates[2]);
+      if (this.termStartDate > fromDate) {
+        fromDate = this.termStartDate;
+      }
       this.monthsValue.push(this.monthNames[fromDate.getMonth()]);
       this.yearsValue.push(year);
       this.daysInMonthCount.push(Math.floor((Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) ) /(1000 * 60 * 60 * 24)) + 1);
+    }
+
+    if (fromDate < this.termStartDate) {
+      return
     }
     fromDate = new Date(fromDate).toLocaleDateString('sv-SE');
     toDate = new Date(toDate).toLocaleDateString('sv-SE');
@@ -181,7 +194,7 @@ export class AttendancePage {
       }, (error) => {
         this.attendanceNetworkCount++;
       });
-    this.schoolMailService.getLeaveCount(fromDate, toDate, this.user['sessionId'])
+    this.schoolMailService.getLeaveCount(fromDate, toDate, this.user['schoolInfoId'])
       .subscribe( (data) => {
         this.workingDaysCount.push(data);
         this.leavesNetworkCount++;
