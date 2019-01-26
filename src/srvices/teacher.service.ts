@@ -17,7 +17,7 @@ export class TeacherService {
   serverUrl = environment.API_URL;
   teacherId: number;
   teacherUserId: number;
-  termId = 1;
+  termId ;
   date = moment().format("DD/MM/YYYY");
   date2 = moment().format("YYYY-MM-DD");
   // date2 = '2019-01-18';
@@ -33,6 +33,7 @@ export class TeacherService {
       if (this.user['loginType'] === 'Teacher') {
         this.teacherId = this.user['staffId'];
         this.teacherUserId = this.user['userId'];
+        this.termId = this.user['termId'];
         // this.teacherUserId = 4;
       }
     }

@@ -13,14 +13,13 @@ export class NoticeService {
   }
 
 
-  createNotice(name: string, description: string, type: string, date, eventStartTime, eventEndtime, studentId,
-               standardId, grade, academicSessionId) {
+  createNoticeByStaff(name: string, description: string, type: string, date, eventStartTime, eventEndtime, studentId,
+               standardId, grade, schoolnfoId) {
     /**
      *
      * type = STAFF_NOTICE for staff notice
      * type = NOTICE for general notice
      */
-    let id = studentId ? studentId : this.studentId;
     let event = {
       name: name,
       description: description,
@@ -28,10 +27,11 @@ export class NoticeService {
       date: date,
       eventStartTime: eventStartTime,
       eventEndtime: eventEndtime,
-      studentId: id,
+      studentId: studentId,
       standardId: standardId,
       grade: grade,
-      academicSessionId: academicSessionId
+      schoolnfoId: schoolnfoId
+
     };
     let eventArray = [];
     eventArray.push(event);
