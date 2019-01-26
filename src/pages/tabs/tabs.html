@@ -1,7 +1,7 @@
 <ion-tabs>
-  <ion-tab [root]="tab1Root" tabTitle="Diary" tabIcon="book"></ion-tab>
-  <ion-tab [root]="tab2Root" tabTitle="Calender" tabIcon="calendar"></ion-tab>
-  <ion-tab [root]="tab3Root" tabTitle="Analytics" tabIcon="aperture"></ion-tab>
-  <ion-tab [root]="tab4Root" tabTitle="Subjects" tabIcon="albums"></ion-tab>
-  <ion-tab [root]="tab5Root" tabTitle="Notice" [tabsHideOnSubPages] = "true" tabIcon="bookmarks"></ion-tab>
+  <ion-tab [root]="tab1Root" tabTitle="Diary" [tabsHideOnSubPages]="true" tabIcon="book"></ion-tab>
+  <ion-tab [root]="tab2Root" tabTitle="Calender" [tabsHideOnSubPages]="true" tabIcon="calendar"></ion-tab>
+  <ion-tab disabled="true" [root]="tab3Root" tabTitle="Analytics" [tabsHideOnSubPages]="true" tabIcon="aperture"></ion-tab>
+  <ion-tab [root]="tab4Root" tabTitle="Subjects" [tabsHideOnSubPages]="true" tabIcon="albums"></ion-tab>
+  <ion-tab [root]="tab5Root" tabTitle="Notice" [tabsHideOnSubPages]="true" tabIcon="bookmarks"></ion-tab>
 </ion-tabs>
