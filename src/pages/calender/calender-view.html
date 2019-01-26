@@ -62,7 +62,7 @@
       <div *ngFor="let upcomingMapEvents of getMapValues(); let i = index">
         <div class="event-date">
           <div class="date-area">
-            <ion-icon name="ios-calendar"></ion-icon>
+            <ion-icon name="md-calendar"></ion-icon>
             {{upcomingMapEvents[0] | date: 'EEEE, d LLLL y'}}
           </div>
           <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index">

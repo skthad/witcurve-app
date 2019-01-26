@@ -1,6 +1,6 @@
 $font-size: 13px;
 $line-height: 1.5;
-$lines-to-show: 3;
+$lines-to-show: 2;
 
 page-notice-board {
   ion-content {
@@ -8,14 +8,35 @@ page-notice-board {
   }
 
   .notice-detail-div {
-    padding: 0 10px;
-    background-color: #ffffff !important;
+    //padding: 0 10px;
     margin: 0;
-    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    position: relative;
 
     .notice-detail-inner-div {
-      border-bottom: 1px solid color($colors, light);
+      border-bottom: 1px solid rgba(0, 0, 0, 0);
+      position: relative;
+      .posted-by {
+        position: absolute;
+        bottom: 2px;
+        left: 0;
+        font-size: $font-size;
+      }
     }
+  }
+
+  ion-card {
+    border-left: 2px solid red;
+  }
+
+  .card-md, .card-ios {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+  }
+
+  .card-header-md, .card-header-ios {
+    color: #000000;
+    font-size: 12px;
+    padding: 8px 8px 8px 10px;
+
   }
 
   .std-label {
@@ -38,6 +59,7 @@ page-notice-board {
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
+    opacity: 0.64;
   }
 
   .avatar-image {
