@@ -2,6 +2,7 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angular';
 import { TGlobalProvider } from '../../providers/t-global/t-global';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TLeaveLetterPage page.
@@ -25,18 +26,20 @@ export class TLeaveLetterPage {
   leaveApplicationBody = {
     reason: '',
     type: 'STAFF',
-  	sessionId: 1,
+  	sessionId: null,
   	appliedStaffId: null,
   	fromLeaveDate: '',
     toLeaveDate:''
   };
-  constructor(public navCtrl: NavController, public navParams: NavParams, private teacherService: TeacherService, public tGlobal: TGlobalProvider, private toastCtrl: ToastController,) {
+  constructor(public navCtrl: NavController, public navParams: NavParams, private teacherService: TeacherService, public tGlobal: TGlobalProvider,
+              private ds: DataService, private toastCtrl: ToastController,) {
     this.fromDate = this.navParams.get('fromDate');
     this.toDate = this.navParams.get('toDate');
     this.staffId = this.tGlobal.teacherId;
     this.leaveApplicationBody.appliedStaffId = this.staffId;
     this.leaveApplicationBody.fromLeaveDate = this.fromDate;
     this.leaveApplicationBody.toLeaveDate = this.toDate;
+    this.leaveApplicationBody.sessionId = this.ds.getUser()['sessionId'];
   }
 
   ionViewDidLoad() {

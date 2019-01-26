@@ -1,6 +1,6 @@
 $font-size: 12px;
 $line-height: 1.5;
-$lines-to-show: 3;
+$lines-to-show: 2;
 page-t-notice-board {
 
   ion-content {
@@ -13,7 +13,29 @@ page-t-notice-board {
 
     .notice-detail-inner-div {
       border-bottom: 1px solid #eee;
+      position: relative;
+      .posted-by {
+        position: absolute;
+        bottom: 2px;
+        left: 0;
+        font-size: $font-size;
+      }
     }
+  }
+
+  ion-card {
+    border-left: 2px solid red;
+  }
+
+  .card-md, .card-ios {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+  }
+
+  .card-header-md, .card-header-ios {
+    color: #000000;
+    font-size: 12px;
+    padding: 8px 8px 8px 10px;
+
   }
 
   .std-label {
@@ -26,7 +48,6 @@ page-t-notice-board {
     text-overflow: ellipsis;
     display: -webkit-box;
     color: color($colors, teacher-primary);
-    font-weight: bold;
   }
 
   .std-text {
@@ -38,6 +59,7 @@ page-t-notice-board {
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
+    opacity: 0.64;
   }
 
   .avatar-image {
