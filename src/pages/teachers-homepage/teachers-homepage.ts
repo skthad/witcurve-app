@@ -173,6 +173,9 @@ export class TeachersHomepagePage {
   openAnnouncementModal(standardGrade, standardSection, sectionTime, scdId, standardId, courseName) {
     let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standardGrade': standardGrade, 'standardSection': standardSection, 'sectionTime': sectionTime, 'standardId': standardId, 'courseName': courseName, 'scdId': scdId });
     announcementModal.present();
+    announcementModal.onDidDismiss( (data) => {
+      this.diaryUpdatefunction();
+    })
   }
 
 
