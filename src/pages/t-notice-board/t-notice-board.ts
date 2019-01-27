@@ -28,13 +28,18 @@ export class TNoticeBoardPage {
   }
 
   ionViewWillEnter() {
+    this.user = this.ds.getUser();
+    this.getStaffNotices();
+  }
+
+  getStaffNotices() {
     this.teacherService.getStaffNotices().subscribe((data) => {
       if(data) {
         this.noticesRes = data;
         this.noticeData  =data['content'];
         console.log('staff notices -> ', data);
       }
-    })
+    });
 
   }
 
