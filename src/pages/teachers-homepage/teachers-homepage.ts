@@ -57,6 +57,7 @@ export class TeachersHomepagePage {
         this.allClassesByTeacher = res;
         // this.dayOfTheWeek = 'WEDNESDAY';
         this.allClassesByTeacher.forEach(element => {
+          this.classesToday = [];
           if (element.dayOfWeek == this.dayOfTheWeek) {
             this.classesToday.push(
               {
@@ -84,6 +85,7 @@ export class TeachersHomepagePage {
           (res) => {
             console.log('diary data today', res);
             let data = res;
+            this.dairyDataToday = [];
             if (data.length > 0) {
               data.forEach(element => {
                 this.dairyDataToday.push(

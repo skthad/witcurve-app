@@ -33,57 +33,66 @@
     <ion-calendar #calendar (onDaySelect)="onDaySelect($event)">
     </ion-calendar>
 
-    <div class="content margin-top-10">
-      <div class="title-date text-center">
-        {{selectedDate ? selectedDate : ""}}
-      </div>
+    <div class="content ">
 
-      <div class="events-container" *ngIf="dailyEvents1 && dailyEvents1.length > 0">
-        <div class="detailed-event" *ngFor=" let event of dailyEvents1; let j = index">
-          <div class="row">
+      <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
+        <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
+          <!--<div class="row">
             <div col-1>
+
             </div>
-            <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents1.length ? 'border-bottom': ''">
+            <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents.length ? 'border-bottom': ''">
               <div class="event-name">
                 {{event.name}}
               </div>
               <div class="event-description">
                 {{event.description}}
               </div>
+
             </div>
-          </div>
+          </div>-->
+          <ion-card>
+            <ion-card-header>
+              <div class="row">
+                <div col-1 [ngClass]="event.type === 'TEST' ? 'test-border': 'assignment-border'">
+                  <div class="event-name assignment-color"  *ngIf="event.type === 'ASSIGNMENT'" ><span>H.W. </span></div>
+                  <div class="event-name test-color" *ngIf="event.type === 'TEST'"  ><span>TEST </span></div>
+
+                  <div class="date-day">
+                    {{event.date | date: 'EEEE'}}
+                  </div>
+                  <div class="date-date">
+                    {{event.date | date: 'd LLL'}}
+                  </div>
+                </div >
+                <div col-11>
+                  <div class="event-name"><span>{{event.name}} </span></div>
+
+                  <div class="event-description">
+                    {{event.description}}
+                  </div>
+                </div>
+              </div>
+              <!-- <h3>Test</h3> -->
+
+            </ion-card-header>
+            <!--<ion-card-content>
+              <p>{{item.description}}</p>
+              <p>Date of Test - {{ item.date }}</p>
+            </ion-card-content>-->
+          </ion-card>
+
+
         </div>
       </div>
-
-      <div class="events-container" *ngIf="dailyEvents2 && dailyEvents2.length > 0">
-          <div class="detailed-event" *ngFor=" let event of dailyEvents2; let j = index">
-            <div class="row">
-              <div col-1>
-              </div>
-              <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents2.length ? 'border-bottom': ''">
-                <div class="event-name">
-                  {{event.name}}
-                </div>
-                <div class="event-description">
-                  {{event.description}}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
     </div>
   </div>
 
   <div (swipe) = "swipeFunction($event)" class="upcoming" *ngIf="viewType == 'upcoming' && upcomingEvents && upcomingEvents.size > 0">
     <div *ngFor="let upcomingMapEvents of getMapValues(); let i = index">
       <div class="event-date">
-        <div class="date-area">
-          <ion-icon name="ios-calendar"></ion-icon>
-          {{upcomingMapEvents[0] | date: 'EEEE, d LLLL y'}}
-        </div>
         <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index">
-          <div class="row">
+          <!--<div class="row">
             <div col-1>
 
             </div>
@@ -96,7 +105,37 @@
               </div>
 
             </div>
-          </div>
+          </div>-->
+          <ion-card>
+            <ion-card-header>
+              <div class="row">
+                <div col-1 [ngClass]="event.type === 'TEST' ? 'test-border': 'assignment-border'">
+                  <div class="event-name assignment-color"  *ngIf="event.type === 'ASSIGNMENT'" ><span>H.W. </span></div>
+                  <div class="event-name test-color" *ngIf="event.type === 'TEST'"  ><span>TEST </span></div>
+
+                  <div class="date-day">
+                   {{event.date | date: 'EEEE'}}
+                  </div>
+                  <div class="date-date">
+                    {{event.date | date: 'd LLL'}}
+                  </div>
+                </div >
+                <div col-11>
+                  <div class="event-name"><span>{{event.name}} </span></div>
+
+                  <div class="event-description">
+                    {{event.description}}
+                  </div>
+                </div>
+              </div>
+              <!-- <h3>Test</h3> -->
+
+            </ion-card-header>
+            <!--<ion-card-content>
+              <p>{{item.description}}</p>
+              <p>Date of Test - {{ item.date }}</p>
+            </ion-card-content>-->
+          </ion-card>
 
 
         </div>

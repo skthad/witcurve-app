@@ -232,4 +232,16 @@ export class TeacherService {
     const serviceUrl = `${this.serverUrl}/api/leave-application`;
     return this.http.post(serviceUrl, leaveApplicationBody);
   }
+
+  getAllEventsOnGivenDateForStaffInCalendar(date, staffId?: number) {
+
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${staffId}?eventDate=${date}&type=DAY`;
+    return this.http.get(serviceUrl);
+  }
+
+  getAllUpcomingOnGivenDateForStaff(date, staffId?: number) {
+
+    const serviceUrl = `${this.serverUrl}/api/event/staff/${staffId}?eventDate=${date}&type=UPCOMING_EVENTS`;
+    return this.http.get(serviceUrl);
+  }
 }
