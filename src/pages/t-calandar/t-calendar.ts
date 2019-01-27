@@ -24,8 +24,7 @@ export class TCalendarPage {
   startOfWeek = moment(this.currentDate).startOf('week').toDate();
   viewType = "upcoming";
   upcomingEvents: any;
-  dailyEvents1: any[];
-  dailyEvents2: any[];
+  dailyEvents: any;
   user;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
@@ -42,6 +41,7 @@ export class TCalendarPage {
 
 
   ionViewWillEnter() {
+    this.user = this.ds.getUser();
     this.getUpcomingEvents();
   }
 
@@ -58,8 +58,7 @@ export class TCalendarPage {
       this.getDailyEvent();
     } else {
       this.getUpcomingEvents();
-      this.dailyEvents1 = null;
-      this.dailyEvents2 = null;
+      this.dailyEvents = null;
     }
   }
 
@@ -75,22 +74,18 @@ export class TCalendarPage {
     } else if (this.viewType === 'calendar' && event.direction === 4) {
       this.viewType = 'upcoming';
       this.getUpcomingEvents();
-      this.dailyEvents1 = null;
-      this.dailyEvents2 = null;
+      this.dailyEvents = null;
     }
   }
 
   getUpcomingEvents() {
-    this.teacherService.getAWeekAssignmentsForStaff().subscribe((res) => {
-      if (res) {
-        this.populateUpcomingEvents(res);
-      }
-    });
-    this.teacherService.getAWeekTestsForStaff().subscribe((res) => {
-      if (res) {
-        this.populateUpcomingEvents(res);
-      }
-    });
+    let todaysDate = new Date().toLocaleDateString('sv-SE');
+    this.teacherService.getAllUpcomingOnGivenDateForStaff(todaysDate, this.user['staffId'])
+      .subscribe((data) => {
+        this.populateUpcomingEvents(data);
+      }, (error) => {
+
+      });
   }
 
   populateUpcomingEvents(datas) {
@@ -121,19 +116,12 @@ export class TCalendarPage {
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
     }
+      this.teacherService.getAllEventsOnGivenDateForStaffInCalendar(todaysDate, this.user['staffId'])
+        .subscribe((data) => {
+          this.dailyEvents = data;
+        }, (error) => {
 
-    this.teacherService.getAssignmentByStaffOnGivenDate(todaysDate)
-      .subscribe((data) => {
-        this.dailyEvents1 = data;
-      }, (error) => {
-
-      });
-    this.teacherService.getTestsByStaffOnGivenDate(todaysDate)
-      .subscribe((data) => {
-        this.dailyEvents2 = data;
-      }, (error) => {
-
-      });
+        });
   }
 
 }

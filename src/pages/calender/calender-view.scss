@@ -1,4 +1,9 @@
-$side-border-width: 16px;
+$side-border-width: 84px;
+$test-color: #f65058;
+$assignment-color: #00ab84;
+$font-size: 12px;
+$line-height: 1.5;
+$lines-to-show: 2;
 page-calender {
   ion-calendar .calendar-row ion-col.today {
     background-color: color($colors, light);
@@ -36,7 +41,7 @@ page-calender {
 
   .events-container{
     overflow-y: auto;
-    height: calc(100vh - 410px);
+    height: calc(100vh - 360px);
   }
 
   .upcoming {
@@ -60,21 +65,25 @@ page-calender {
   }
 
   ion-card {
-    border-left: 2px solid red;
+    //border-left: 2px solid red;
   }
 
   .card-md, .card-ios {
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+    border-radius: 3px;
+    margin: 25px 10px;
   }
 
   .card-header-md, .card-header-ios {
     color: #000000;
     font-size: 12px;
+    padding: 0;
 
   }
 
+
   .detailed-event {
-    text-align: center;
+    text-align: left;
     [col-1] {
       -webkit-box-flex: 0;
       -webkit-flex: 0 0 $side-border-width;
@@ -83,20 +92,20 @@ page-calender {
       width: $side-border-width;
       max-width: $side-border-width;
       padding: 0;
-      background-color: color($colors, primary);
-      border-top-left-radius: 8px;
-      border-bottom-left-radius: 8px;
+      border-left: 2px solid ;
+      border-right: 1px solid ;
+      padding: 6px 8px;
     }
 
     [col-11] {
 
       -webkit-box-flex: 0;
-      -webkit-flex: 0 0 calc(100vw - 16px);
-      -ms-flex: 0 0 calc(100vw - 16px);
-      flex: 0 0 calc(100vw - 16px);
-      width: calc(100vw - 16px);
-      max-width: calc(100vw - 16px);
-      padding: 0;
+      -webkit-flex: 0 0 calc(100% - 84px);
+      -ms-flex: 0 0 calc(100% - 84px);
+      flex: 0 0 calc(100% - 84px);
+      width: calc(100% - 84px);
+      max-width: calc(100% - 84px);
+      padding: 6px 6px 6px 18px;
     }
     .full-event {
       min-height: 100px;
@@ -105,13 +114,64 @@ page-calender {
       padding: 10px;
       text-align: left;
 
-      .event-name {
-        color: color($colors, primary);
-      }
-      .event-description {
-        padding: 2px;
-        font-size: 12px;
-      }
+
+    }
+    .event-name {
+      //color: color($colors, primary);
+      font-weight: bold;
+    }
+
+    .test-color {
+      color: $test-color;
+    }
+
+    .assignment-color {
+      color: $assignment-color;
+    }
+
+    .test-border {
+      border-color: $test-color;
+    }
+
+    .assignment-border {
+      border-color: $assignment-color ;
+    }
+
+    .date-day {
+      margin-top: 6px;
+      height: $font-size * $line-height ;
+      font-size: $font-size;
+      line-height: $line-height;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      display: -webkit-box;
+      white-space: normal;
+    }
+
+    .date-date {
+      height: $font-size * $line-height * 1;
+      font-size: $font-size;
+      line-height: $line-height;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      display: -webkit-box;
+      white-space: normal;
+    }
+    .event-description {
+      margin-top: 6px;
+      min-height: $font-size * $line-height * $lines-to-show;
+      font-size: $font-size;
+      line-height: $line-height;
+      //-webkit-line-clamp: $lines-to-show + 1;
+      -webkit-box-orient: vertical;
+      //overflow: hidden;
+      //text-overflow: ellipsis;
+      display: -webkit-box;
+      white-space: normal;
+      text-align: justify;
+
     }
 
     .border-bottom {
