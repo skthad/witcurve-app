@@ -5,12 +5,21 @@ $lines-to-show: 1;
 page-compose-mail {
   .mail-textarea{
     textarea {
-      height: 70vh;
+      height: 65vh;
     }
-    height: 70vh;
+    height: 65vh;
   }
   .form-group{
     text-align: center;
+  }
+
+  .bar-button-md[icon-only], .bar-button-ios[icon-only] {
+    margin: 0 6px;
+    padding: 0 5px;
+     ion-icon {
+      padding: 0 6px;
+      font-size: 2.4rem;
+    }
   }
 
   ion-footer {
@@ -18,7 +27,7 @@ page-compose-mail {
     padding: 3% 0;
   }
 
-  button {
+  button[type = "submit"] {
     margin: auto !important;
   }
 
