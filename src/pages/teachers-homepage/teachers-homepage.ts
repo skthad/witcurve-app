@@ -54,10 +54,10 @@ export class TeachersHomepagePage {
     this.teacherService.getScdByTeacherAndTermId().subscribe(
       (res) => {
         console.log(res);
+        this.classesToday = [];
         this.allClassesByTeacher = res;
         // this.dayOfTheWeek = 'WEDNESDAY';
         this.allClassesByTeacher.forEach(element => {
-          this.classesToday = [];
           if (element.dayOfWeek == this.dayOfTheWeek) {
             this.classesToday.push(
               {

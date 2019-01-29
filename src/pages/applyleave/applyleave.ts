@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angu
 import { LeaveSubmitPage } from '../leave-submit/leave-submit';
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {CalendarComponentOptions} from "ion2-calendar";
 
 /**
  * Generated class for the ApplyleavePage page.
@@ -24,6 +25,11 @@ export class ApplyleavePage {
   missingContent = '"Math Test", "English Quiz"';
   iUnderstand: boolean;
   user;
+  type = 'js-date';
+  dateRange: { from: string; to: string; };
+  optionsRange: CalendarComponentOptions = {
+    pickMode: 'range'
+  };
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
               private schoolMailService: SchoolMailService,
               private ds : DataService) {
@@ -68,6 +74,19 @@ export class ApplyleavePage {
       }, (error) => {
 
       });
+  }
+
+  onChange(event) {
+    this.fromDate = new Date(event.time).toLocaleDateString('sv-SE');
+    // this.fromDate = new Date(this.dateRange.from);
+    // this.toDate = new Date(this.dateRange.to);
+  }
+
+  onChangeEnd(event) {
+    this.toDate = new Date(event.time).toLocaleDateString('sv-SE');
+
+    // this.fromDate = new Date(this.dateRange.from);
+    // this.toDate = new Date(this.dateRange.to);
   }
 
   goToNext() {

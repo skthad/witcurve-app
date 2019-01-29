@@ -70,6 +70,7 @@ import {PasswordResetPage} from "../pages/password-reset/password-reset";
 import { TApplyLeavePage } from '../pages/t-apply-leave/t-apply-leave';
 import { TLeaveLetterPage } from '../pages/t-leave-letter/t-leave-letter';
 import {TCreateNoticePage} from "../pages/t-create-notice/t-create-notice";
+import {CalendarModule} from "ion2-calendar";
 
 
 
@@ -134,6 +135,7 @@ const components = [MyApp,
     HttpClientModule,
     InfiniteScrollModule,
     ParentMailPageModule,
+    CalendarModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
