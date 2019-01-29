@@ -27,8 +27,8 @@
     </ion-segment>
 
     <div class="month-view"  *ngIf="viewType == 'calendar'">
-      <ion-calendar #calendar (onDaySelect)="onDaySelect($event)">
-      </ion-calendar>
+      <ion-calendar-witcurve #calendar (onDaySelect)="onDaySelect($event)">
+      </ion-calendar-witcurve>
 
       <div class="content " (swipe) = "swipeFunction($event)" >
         <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
@@ -62,7 +62,8 @@
                     </div>
                   </div >
                   <div col-11>
-                    <div class="event-name"><span>{{event.name}} </span></div>
+                    <div *ngIf="event.type === 'TEST'" class="event-name"><span>{{event.scd.courseTeacher.course.masterSubject}} </span></div>
+                    <div *ngIf="event.type === 'ASSIGNMENT'" class="event-name"><span>{{event.courseTeacher.course.masterSubject}} </span></div>
 
                     <div class="event-description">
                       {{event.description}}
@@ -119,7 +120,8 @@
                     </div>
                   </div >
                   <div col-11>
-                    <div class="event-name"><span>{{event.name}} </span></div>
+                    <div *ngIf="event.type === 'TEST'" class="event-name"><span>{{event.scd.courseTeacher.course.masterSubject}} </span></div>
+                    <div *ngIf="event.type === 'ASSIGNMENT'" class="event-name"><span>{{event.courseTeacher.course.masterSubject}} </span></div>
 
                     <div class="event-description">
                       {{event.description}}
