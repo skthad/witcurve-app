@@ -5,6 +5,7 @@ import { TeachersAnnouncementPage } from '../teachers-announcement/teachers-anno
 import { TeacherService } from '../../srvices/teacher.service';
 import { filter } from 'rxjs/operators';
 import { AttendanceListPage } from '../attendance-list/attendance-list';
+import {DataService} from "../../srvices/data.service";
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -28,30 +29,50 @@ export class TeachersHomepagePage {
   noClassesMessage: boolean;
   testRes: any[];
   announcementsRes: any[];
+  user;
+  isTermId : boolean = false;
   constructor(
     public navCtrl: NavController, 
     public navParams: NavParams, 
     public modalCtrl: ModalController,
     public teacherService: TeacherService,
+    private ds: DataService,
     public menuCtrl: MenuController
     ) {
       this.menuCtrl.enable(true, 'teacherMenu');
       this.menuCtrl.enable(false, 'parentMenu');
+      this.ds.getUserObject().subscribe((data) => {
+        this.user = data;
+        if (!this.isTermId) {
+          if (this.user && this.user['termId']) {
+            this.isTermId = true;
+            this.getData();
+          }
+        }
+      })
     }
 
   ionViewWillEnter() {
+    this.user = this.ds.getUser();
     this.today = Date.now();
     console.log('view will enter - TeachersHomepagePage');
     this.dayOfTheWeek = this.dayOfWeek().toUpperCase();
     console.log('day od the week from function is -', this.dayOfTheWeek);
     this.classesToday = [];
+    if (this.user && this.user['termId']) {
+      this.isTermId = true;
+      this.getData();
+    }
+  }
+
+  getData() {
     this.diaryUpdatefunction();
     this.testUpdateFunction();
     this.assignmentUpdateFunction();
   }
 
   diaryUpdatefunction() {
-    this.teacherService.getScdByTeacherAndTermId().subscribe(
+    this.teacherService.getScdByTeacherAndTermId(this.user['termId']).subscribe(
       (res) => {
         console.log(res);
         this.classesToday = [];
@@ -81,7 +102,7 @@ export class TeachersHomepagePage {
         console.log(this.classesToday);
 
 
-        this.teacherService.getAllEventsOnGivenDateForStaff().subscribe(
+        this.teacherService.getAllEventsOnGivenDateForStaff(this.user['termId']).subscribe(
           (res) => {
             console.log('diary data today', res);
             let data = res;
@@ -120,7 +141,7 @@ export class TeachersHomepagePage {
   }
 
   testUpdateFunction() {
-    this.teacherService.getTestByStaffToday().subscribe((data) => {
+    this.teacherService.getTestByStaffToday(this.user['termId']).subscribe((data) => {
       if(data) {
         this.testRes = data;
       }
@@ -128,7 +149,7 @@ export class TeachersHomepagePage {
   }
 
   assignmentUpdateFunction() {
-    this.teacherService.getAssignmentByStaffToday().subscribe((data) => {
+    this.teacherService.getAssignmentByStaffToday(this.user['termId']).subscribe((data) => {
       if(data) {
         this.announcementsRes = data;
       }

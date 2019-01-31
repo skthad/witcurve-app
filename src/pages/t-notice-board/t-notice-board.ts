@@ -33,7 +33,7 @@ export class TNoticeBoardPage {
   }
 
   getStaffNotices() {
-    this.teacherService.getStaffNotices().subscribe((data) => {
+    this.teacherService.getStaffNotices(this.user['termId']).subscribe((data) => {
       if(data) {
         this.noticesRes = data;
         this.noticeData  =data['content'];
