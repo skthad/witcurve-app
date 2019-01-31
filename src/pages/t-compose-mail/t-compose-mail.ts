@@ -4,6 +4,7 @@ import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angu
 import {Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { TGlobalProvider } from '../../providers/t-global/t-global';
 import * as moment from 'moment';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TComposeMailPage page.
@@ -77,7 +78,9 @@ export class TComposeMailPage {
   reply: any;
   replyThreadId: any;
   replyToUserId: any;
-  constructor(private toastCtrl: ToastController, public tGlobal: TGlobalProvider, private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+  user;
+  constructor(private toastCtrl: ToastController, public tGlobal: TGlobalProvider,
+              private ds: DataService, private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
     // this.reply = this.navParams.get('reply');
     // this.replyThreadId = this.navParams.get('threadId');
     // this.replyToUserId = this.navParams.get('replyToUserId');
@@ -87,7 +90,8 @@ export class TComposeMailPage {
     // this.teacherUserId = 6;
     console.log(`teacher id is set to ${this.teacherId}`);
     this.today =  moment().format("YYYY-MM-DD");
-    this.teacherService.getCourseTeacherByTeacherId().subscribe((res) => {
+    this.user = this.ds.getUser();
+    this.teacherService.getCourseTeacherByTeacherId(this.user['termId']).subscribe((res) => {
       if(res) {
         this.courseList = res;
         console.log(this.courseList);

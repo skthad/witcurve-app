@@ -2,6 +2,7 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {Storage} from "@ionic/storage";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TMbAnnouncementsPage page.
@@ -20,14 +21,17 @@ export class TMbAnnouncementsPage {
   assignmentsRes: any;
   testsRes: any;
   subjectNoteRes: any;
-  constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage, public teacherService: TeacherService) {
-    this.teacherService.getAWeekAssignmentsForStaff().subscribe((res) => {
+  user;
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService, private storage: Storage, public teacherService: TeacherService) {
+    this.user = this.ds.getUser();
+    this.teacherService.getAWeekAssignmentsForStaff(this.user['termId']).subscribe((res) => {
       if (res) {
         this.assignmentsRes = res;
         console.log('assignmentsRes', this.assignmentsRes);
       }
     });
-    this.teacherService.getAWeekTestsForStaff().subscribe((res) => {
+    this.teacherService.getAWeekTestsForStaff(this.user['termId']).subscribe((res) => {
       if (res) {
         this.testsRes = res;
         console.log('testsRes', this.testsRes);

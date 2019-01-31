@@ -40,12 +40,10 @@ export class DashboardPage {
       console.log('clear clear');
       if (val && this.user) {
         if (this.user['loginType'] === 'Parent') {
-          this.navCtrl.push(TabsPage);
           this.navCtrl.setRoot(TabsPage);
         } else if (this.user['loginType'] === 'Teacher') {
           this.tGlobal.teacherId = this.user['staffId'];
           this.tGlobal.teacherUserId = this.user['userId'];
-          this.navCtrl.push(TabsTeacherPage);
           this.navCtrl.setRoot(TabsTeacherPage);
         } else {
           this.navCtrl.push(SelectRolePage);
