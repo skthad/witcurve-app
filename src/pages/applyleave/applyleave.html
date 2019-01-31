@@ -31,12 +31,12 @@
   <ion-list>
     <ion-item>
       <ion-label>From</ion-label>
-      <ion-datetime  displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="fromDateChanged($event)" [(ngModel)]="fromDate"></ion-datetime>
+      <ion-datetime disabled  displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="fromDateChanged($event)" [(ngModel)]="fromDate"></ion-datetime>
     </ion-item>
 
     <ion-item>
       <ion-label>To</ion-label>
-       <ion-datetime  displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="toDateChanged($event)" [(ngModel)]="toDate"></ion-datetime>
+       <ion-datetime disabled displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="toDateChanged($event)" [(ngModel)]="toDate"></ion-datetime>
     </ion-item>
 
     <ion-item>

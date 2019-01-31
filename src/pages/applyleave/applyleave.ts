@@ -78,12 +78,18 @@ export class ApplyleavePage {
 
   onChange(event) {
     this.fromDate = new Date(event.time).toLocaleDateString('sv-SE');
+    if (this.toDate && this.toDate >= this.fromDate) {
+      this.getLeavesCount();
+    }
     // this.fromDate = new Date(this.dateRange.from);
     // this.toDate = new Date(this.dateRange.to);
   }
 
   onChangeEnd(event) {
     this.toDate = new Date(event.time).toLocaleDateString('sv-SE');
+    if (this.toDate >= this.fromDate) {
+      this.getLeavesCount();
+    }
 
     // this.fromDate = new Date(this.dateRange.from);
     // this.toDate = new Date(this.dateRange.to);
