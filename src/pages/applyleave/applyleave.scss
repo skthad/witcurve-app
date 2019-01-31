@@ -17,4 +17,8 @@ page-applyleave {
   .footer div {
     color: #fff !important;
   }
+
+  .datetime-disabled, .item-datetime-disabled ion-label {
+    opacity: 1;
+  }
 }

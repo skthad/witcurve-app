@@ -5,11 +5,11 @@ $font-size: 12px;
 $line-height: 1.5;
 $lines-to-show: 2;
 page-t-calendar {
-  ion-calendar .calendar-row ion-col.today {
+  ion-calendar-witcurve .calendar-row ion-col.today {
     //background-color: color($colors, light);
   }
 
-  ion-calendar .calendar-row ion-col.select {
+  ion-calendar-witcurve .calendar-row ion-col.select {
     //background-color: color($colors, dark);
   }
 
