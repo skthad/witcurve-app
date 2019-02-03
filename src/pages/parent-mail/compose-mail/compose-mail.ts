@@ -23,7 +23,6 @@ export class ComposeMailPage {
   mailRecipient;
   isRecipient: boolean = false;
   messageData;
-  mailDescription = '';
   unregisterBackButtonAction: any;
   threadId;
   userId;
@@ -236,7 +235,7 @@ export class ComposeMailPage {
     if (this.threadId ) {
      this.replyMail()
     } else {
-      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailBody, this.courserTeacherDTOId, this.userId)
+      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailBody, this.teacherUserId, this.userId)
         .subscribe((data) => {
           this.presentToast();
         }, (error) => {
@@ -265,7 +264,7 @@ export class ComposeMailPage {
   }
 
   replyMail() {
-    this.schoolMailService.replyMessage(this.mailSubject, this.mailDescription, this.teacherUserId, this.threadId, this.userId )
+    this.schoolMailService.replyMessage(this.mailSubject, this.mailBody, this.teacherUserId, this.threadId, this.userId )
       .subscribe( ( data) => {
         this.presentToast(3);
       }, (error) => {
