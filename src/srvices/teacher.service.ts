@@ -128,8 +128,9 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
-  getPersonalMessageThreads() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox?type=PERSONAL`;
+  getPersonalMessageThreads(msgBoxType) {
+    // msgBoxType = inbox || outbox
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/${msgBoxType}?type=PERSONAL`;
     return this.http.get<any[]>(serviceUrl);
   }
 
