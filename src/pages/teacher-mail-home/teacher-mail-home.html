@@ -41,19 +41,19 @@
       <ion-icon  name="person" item-start></ion-icon>
       <h2>Personal Messages</h2>
       <p> This contains personal one to one messages </p>
-      <ion-badge color="secondary" item-end>{{ personalMessageUnreadCount }}</ion-badge>
+      <ion-badge *ngIf="personalMessageUnreadCount" color="secondary" item-end>{{ personalMessageUnreadCount }}</ion-badge>
     </ion-item>
     <ion-item (click)="goToPage('announcements')">
       <ion-icon  name="people" item-start></ion-icon>
       <h2>Announcements</h2>
       <p> This contains Group messages </p>
-      <ion-badge color="secondary" item-end>{{ subjectNoteUnreadCount }}</ion-badge>
+      <ion-badge *ngIf="subjectNoteUnreadCount" color="secondary" item-end>{{ subjectNoteUnreadCount }}</ion-badge>
     </ion-item>
     <ion-item (click)="goToPage('meetingRequest')">
       <ion-icon name="timer" item-start></ion-icon>
       <h2>Meeting Requests</h2>
       <p> Current Status </p>
-      <ion-badge color="secondary" item-end>{{ meetingRequestUnreadCount }}</ion-badge>
+      <ion-badge *ngIf="meetingRequestUnreadCount" color="secondary" item-end>{{ meetingRequestUnreadCount }}</ion-badge>
     </ion-item>
   </ion-list>
 
