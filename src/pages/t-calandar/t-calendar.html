@@ -51,36 +51,39 @@
 
             </div>
           </div>-->
-          <ion-card>
-            <ion-card-header>
-              <div class="row">
-                <div col-1 [ngClass]="getEventColor(event, 'border')">
-                  <div class="event-name"  [ngClass]="getEventColor(event, 'color')" ><span>{{getEventType(event)}}  </span></div>
+          <div *ngIf="showInCalendar(event)">
 
-                  <div class="date-day">
-                    {{event.date | date: 'EEEE'}}
-                  </div>
-                  <div class="date-date">
-                    {{event.date | date: 'd LLL'}}
-                  </div>
-                </div >
-                <div col-11>
-                  <div  class="event-name"><span>{{getEventHeader(event)}} </span></div>
+            <ion-card>
+              <ion-card-header>
+                <div class="row">
+                  <div col-1 [ngClass]="getEventColor(event, 'border')">
+                    <div class="event-name"  [ngClass]="getEventColor(event, 'color')" ><span>{{getEventType(event)}}  </span></div>
+
+                    <div class="date-day">
+                      {{event.date | date: 'EEEE'}}
+                    </div>
+                    <div class="date-date">
+                      {{event.date | date: 'd LLL'}}
+                    </div>
+                  </div >
+                  <div col-11>
+                    <div  class="event-name"><span>{{getEventHeader(event)}} </span></div>
 
 
-                  <div class="event-description">
-                    {{event.description}}
+                    <div class="event-description">
+                      {{event.description}}
+                    </div>
                   </div>
                 </div>
-              </div>
-              <!-- <h3>Test</h3> -->
+                <!-- <h3>Test</h3> -->
 
-            </ion-card-header>
-            <!--<ion-card-content>
-              <p>{{item.description}}</p>
-              <p>Date of Test - {{ item.date }}</p>
-            </ion-card-content>-->
-          </ion-card>
+              </ion-card-header>
+              <!--<ion-card-content>
+                <p>{{item.description}}</p>
+                <p>Date of Test - {{ item.date }}</p>
+              </ion-card-content>-->
+            </ion-card>
+          </div>
 
 
         </div>
@@ -106,36 +109,39 @@
 
             </div>
           </div>-->
-          <ion-card>
-            <ion-card-header>
-              <div class="row">
-                <div col-1 [ngClass]="getEventColor(event, 'border')">
-                  <div class="event-name"  [ngClass]="getEventColor(event, 'color')" ><span>{{getEventType(event)}}  </span></div>
+          <div *ngIf="showInCalendar(event)">
 
-                  <div class="date-day">
-                   {{event.date | date: 'EEEE'}}
-                  </div>
-                  <div class="date-date">
-                    {{event.date | date: 'd LLL'}}
-                  </div>
-                </div >
-                <div col-11>
-                  <div  class="event-name"><span>{{getEventHeader(event)}} </span></div>
+            <ion-card>
+              <ion-card-header>
+                <div class="row">
+                  <div col-1 [ngClass]="getEventColor(event, 'border')">
+                    <div class="event-name"  [ngClass]="getEventColor(event, 'color')" ><span>{{getEventType(event)}}  </span></div>
+
+                    <div class="date-day">
+                     {{event.date | date: 'EEEE'}}
+                    </div>
+                    <div class="date-date">
+                      {{event.date | date: 'd LLL'}}
+                    </div>
+                  </div >
+                  <div col-11>
+                    <div  class="event-name"><span>{{getEventHeader(event)}} </span></div>
 
 
-                  <div class="event-description">
-                    {{event.description}}
+                    <div class="event-description">
+                      {{event.description}}
+                    </div>
                   </div>
                 </div>
-              </div>
-              <!-- <h3>Test</h3> -->
+                <!-- <h3>Test</h3> -->
 
-            </ion-card-header>
-            <!--<ion-card-content>
-              <p>{{item.description}}</p>
-              <p>Date of Test - {{ item.date }}</p>
-            </ion-card-content>-->
-          </ion-card>
+              </ion-card-header>
+              <!--<ion-card-content>
+                <p>{{item.description}}</p>
+                <p>Date of Test - {{ item.date }}</p>
+              </ion-card-content>-->
+            </ion-card>
+          </div>
 
 
         </div>
