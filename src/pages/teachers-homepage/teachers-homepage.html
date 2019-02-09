@@ -38,7 +38,7 @@
     <div class="classCardWrapper" *ngIf="classesToday">
       <div class="classCardHeader">
         <span class="color-primary">
-          {{class.standard}} Class - {{class.section}} Section ( {{ class.courseName}} )
+          {{class.standard.grade}} Class - {{class.standard.section}} Section ( {{ class.courseName}} )
         </span>
         <span class="time-wrapper">
           {{ class.timeSlot[0] }}{{ class.timeSlot[1] }}:{{ class.timeSlot[2] }}{{ class.timeSlot[3] }}
@@ -46,24 +46,25 @@
       </div>
       <div class="classCardContent">
         <div class="diary-content">
-          <div class="diary-content-wrapper" *ngIf="class.description !== null">
+          <div class="diary-content-wrapper" *ngIf="class.description !== null" (click)="editDailyUpdate(class.dailyUpdate, class.standard, class.timeSlot, class.scdId)">
             <span>
               {{ class.description }}
             </span>
           </div>
 
           <div class="diary-note text-center" *ngIf="class.description === null">
-            <button class="btn-placeholder" (click)="openDiaryModal(class.standard,class.section, class.timeSlot, class.scdId)"
+            <button class="btn-placeholder" (click)="openDiaryModal(class.standard, class.timeSlot, class.scdId)"
              block>
               <div class="loader" *ngIf="class.loader">
                   <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
-                </div>What happened in this class ? </button>
+              </div>
+              What happened in this class ? </button>
             <!-- <button ion-button outline (click)="openDiaryModal(class.gsd.standard.grade,class.gsd.standard.section, class.gsd.start)"> <ion-icon name="add-circle"> </ion-icon> Diary Note</button> -->
           </div>
         </div>
       </div>
       <div class="announcements-wrapper" *ngFor="let item of announcementsRes" >
-        <div class="announcement-item" *ngIf="item.standardId == class.standardId" >
+        <div class="announcement-item" *ngIf="item.standardId == class.standard.id" >
             <ion-card>
                 <ion-card-header>
                   <!-- <h3>Assignment</h3> -->
@@ -77,7 +78,7 @@
         </div>
       </div>
       <div class="test-wrapper" *ngFor="let item of testRes" >
-          <div class="test-item" *ngIf="item.standardId == class.standardId" >
+          <div class="test-item" *ngIf="item.standardId == class.standard.id " >
               <ion-card>
                   <ion-card-header>
                     <!-- <h3>Test</h3> -->
@@ -91,10 +92,10 @@
           </div>
         </div>
       <div class="announcement-wrapper text-center">
-        <button small ion-button round outline (click)="openAttendancePage(class.scdId)">
+        <button small ion-button round outline (click)="openAttendancePage(class.standard)">
           <ion-icon name="megaphone"> </ion-icon> Attendance
         </button>
-        <button small ion-button round outline (click)="openAnnouncementModal(class.standard,class.section,class.timeSlot, class.scdId, class.standardId, class.courseName)">
+        <button small ion-button round outline (click)="openAnnouncementModal(class.standard,class.course, class.scdId, class.courseName)">
           <ion-icon name="megaphone"> </ion-icon> Announcement
         </button>
       </div>
