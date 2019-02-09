@@ -23,18 +23,18 @@
 <ion-content padding>
 
   <div class="attendance-available" *ngIf="attendanceAvailable">
-      <ion-list>
+      <ion-list *ngIf="studentList && attendanceData">
           <ion-list-header>
               <ion-label class="text-center">Student Details</ion-label>
           </ion-list-header>
           <ion-item *ngFor="let student of studentList">
-              <ion-label [ngClass]="{'student-present': student.studentPresent, 'student-absent': !student.studentPresent}">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
+              <ion-label [ngClass]="getClassForStudent(student.studentId)">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
           </ion-item>
       </ion-list>
   </div>
   <ion-list *ngIf="!attendanceAvailable" >
     <ion-list-header>
-        <ion-label class="text-center">Student Details</ion-label>
+        <ion-label class="">Attendance for {{standard.grade}} - {{standard.section}} on {{date2 | date: 'EEEE, d LLL'}}</ion-label>
     </ion-list-header>
     <ion-item>
       <ion-label>Select All</ion-label>
