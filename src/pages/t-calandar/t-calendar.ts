@@ -228,5 +228,15 @@ export class TCalendarPage {
     return eventHeader;
   }
 
+  showInCalendar(event) {
+    if (event.type === 'ATTENDANCE' ) {
+      return false;
+    }
+    if (event.type === 'DAILY_UPDATE') {
+      return false;
+    }
+    return true;
+  }
+
 
 }
