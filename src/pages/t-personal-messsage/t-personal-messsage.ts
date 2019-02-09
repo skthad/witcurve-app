@@ -33,6 +33,7 @@ export class TPersonalMesssagePage {
   }
 
   ionViewWillEnter() {
+    this.messagesData = [];
     this.getInboxMsg();
     this.getOutboxMsg();
   }
@@ -42,7 +43,9 @@ export class TPersonalMesssagePage {
       console.log('response received', res);
       if(res) {
         this.resData = res;
-        this.messagesData = this.resData.content;
+        for (let message of this.resData.content) {
+          this.messagesData.push(message);
+        }
         console.log(this.messagesData);
       }
     });
@@ -53,7 +56,9 @@ export class TPersonalMesssagePage {
       console.log('response received', res);
       if(res) {
         this.resData = res;
-        this.messagesData = this.resData.content;
+        for (let message of this.resData.content) {
+          this.messagesData.push(message);
+        }
         console.log(this.messagesData);
       }
     });

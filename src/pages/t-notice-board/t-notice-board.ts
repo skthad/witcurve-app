@@ -20,7 +20,7 @@ import {TCreateNoticePage} from "../t-create-notice/t-create-notice";
 export class TNoticeBoardPage {
   noticesRes: any;
   user;
-  noticeData = [];
+  noticeData;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService, private teacherService: TeacherService) {
@@ -33,10 +33,14 @@ export class TNoticeBoardPage {
   }
 
   getStaffNotices() {
-    this.teacherService.getStaffNotices(this.user['termId']).subscribe((data) => {
+    let startDate = this.user['termStartDate'];
+    let dates = startDate.split('-');
+    let newStartDate = new Date(dates[0], dates[1] - 1, dates[2]).toLocaleDateString('sv-SE');
+    let endDate = new Date().toLocaleDateString('sv-SE');
+    this.teacherService.getStaffNotices(newStartDate, endDate).subscribe((data) => {
       if(data) {
-        this.noticesRes = data;
-        this.noticeData  =data['content'];
+        this.noticeData = data['content'];
+        // this.noticeData  =data['content'];
         console.log('staff notices -> ', data);
       }
     });
