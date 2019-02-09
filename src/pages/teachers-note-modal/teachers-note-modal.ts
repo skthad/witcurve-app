@@ -40,15 +40,25 @@ export class TeachersNoteModalPage {
       id: null
     }
   };
+  standard;
   scdId: number;
+  data;
+  isEditing;
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController, public teacherService: TeacherService,
     public loadingCtrl: LoadingController ) {
     this.today = Date.now();
     this.date =  moment().format("YYYY-MM-DD");
-    this.standardGrade = navParams.get('standardGrade');
-    this.standardSection = navParams.get('standardSection');
+    this.standard = this.navParams.get('standard');
+    this.standardGrade = this.standard.grade;
+    this.standardSection = this.standard.section;
+
     this.sectionTime = navParams.get('sectionTime');
+    if (this.navParams.get('data')) {
+      this.data = this.navParams.get('data');
+      this.isEditing = true;
+      this.diaryContent = this.data.description;
+    }
     this.scdId = navParams.get('scdId');
   }
 
@@ -56,12 +66,26 @@ export class TeachersNoteModalPage {
     console.log('ionViewDidLoad TeachersNoteModalPage');
     console.log('today is ', moment().format("DD-MM-YYYY"));
   }
+  updateDiaryData()  {
+    this.data.description = this.diaryContent;
+    this.teacherService.updateDailyEvent(this.data)
+      .subscribe( (data) => {
+        this.loadingPage();
+      }, (error) => {
+
+      });
+  }
 
   postDiaryData() {
+    if (this.data) {
+      this.updateDiaryData();
+      return;
+    }
     this.dairyNote.name = 'Daily Update test';
     this.dairyNote.description = this.diaryContent;
     this.dairyNote.date = this.date;
     this.dairyNote.scd.id = this.scdId;
+    this.dairyNote.standardId = this.standard.id;
     // console.log()
     this.teacherService.dailyUpdateService(this.dairyNote)
     .subscribe(
