@@ -2,6 +2,7 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ViewController, ModalController, LoadingController } from 'ionic-angular';
 import * as moment from 'moment';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TeachersAnnouncementPage page.
@@ -20,7 +21,6 @@ export class TeachersAnnouncementPage {
   today: any;
   standardGrade: any;
   standardSection: any;
-  sectionTime: any;
   announcementType = 'Select Type';
   announcementContent: any;
   selectedDate: any;
@@ -31,20 +31,39 @@ export class TeachersAnnouncementPage {
   courseName: any;
   homeWorkData: any;
   noteData: any;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController,public modalCtrl: ModalController, public teacherService: TeacherService, public loadingCtrl: LoadingController) {
+  standard;
+  scdArray;
+  scdsToShow = [];
+  user;
+  error;
+  scdForTest;
+
+  course;
+  allCourseContent;
+  courseContentsToShow = [];
+  topicsVisible = false;
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService,
+              public viewCtrl: ViewController,public modalCtrl: ModalController, public teacherService: TeacherService, public loadingCtrl: LoadingController) {
+    this.user = this.ds.getUser();
     this.scdId = navParams.get('scdId');
     this.courseName = navParams.get('courseName');
-    this.standardId = navParams.get('standardId');
-    this.standardGrade = navParams.get('standardGrade');
-    this.standardSection = navParams.get('standardSection');
-    this.sectionTime = navParams.get('sectionTime');
+    this.standard = this.navParams.get('standard');
+    this.standardId = this.standard.id;
+    this.standardGrade = this.standard.grade
+    this.standardSection = this.standard.section;
+    this.course = navParams.get('course');
+    this.scdArray = this.navParams.get('scdArray');
     this.today =  moment().format("YYYY-MM-DD");
     console.log(`todays date is in announcement ${this.today}`);
   }
 
-  Announce() {
+  announce() {
+    if (this.error) {
+      return;
+    }
     if(this.announcementType === 'Test') {
-      this.testData = 	{
+      this.testData = {
         name: this.courseName,
         description: this.announcementContent,
         type: 'TEST',
@@ -57,9 +76,9 @@ export class TeachersAnnouncementPage {
         grade: null,
         academicSessionId: null,
         scd: {
-          id: this.scdId
+          id: this.scdForTest
         }
-        }
+      }
         this.announcementObject = this.testData;
     } else if (this.announcementType === 'HomeWork') {
       this.homeWorkData = {
@@ -95,12 +114,83 @@ export class TeachersAnnouncementPage {
         scd: {
           id: this.scdId
         }
-        }
+      }
         this.announcementObject = this.noteData;
     }
     console.log(this.announcementObject);
     this.postdata();
     }
+
+  selectAnnouncementType() {
+    this.selectedDate = null;
+    this.error = null;
+  }
+  checkHoliday(selectedDate) {
+    let holidays = this.user.holidayList;
+    for (let holiday of holidays) {
+      if (holiday.date === selectedDate) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  createError(errorReason) {
+    this.error = 'Selected date is ' + errorReason;
+  }
+
+  dateSelected() {
+    console.log(this.selectedDate);
+    if (!this.selectedDate) {
+      this.error = null;
+      return;
+    }
+    let holiday = this.checkHoliday(this.selectedDate);
+    if (holiday) {
+      this.error = 'Selected date is a holiday';
+      return;
+    }
+    let datesArray = this.selectedDate.split('-');
+    let date = new Date(datesArray[0], parseInt(datesArray[1]) - 1, datesArray[2]);
+    let day = date.getDay();
+    let weekDay = this.getWeekDay(day);
+    if (weekDay === 'SUNDAY') {
+      this.error = 'Selected date is sunday';
+      return;
+    }
+    if (this.announcementType === 'HomeWork') {
+      this.error = null;
+    }
+    if (this.announcementType === 'Test') {
+      this.error = null;
+      let count = 0;
+      this.scdsToShow = [];
+      for (let scd of this.scdArray) {
+        if (scd.dayOfWeek === weekDay && scd.courseTeacher.standard.id ===  this.standard.id ) {
+          this.scdsToShow.push(scd);
+        }
+      }
+      if (this.scdsToShow.length === 1) {
+        this.scdForTest = this.scdsToShow[0].id;
+      }
+      if (this.scdsToShow.length === 0) {
+        this.error = 'You have no classes on ' + this.selectedDate;
+      }
+    }
+  }
+
+  getWeekDay(dayOfWeeek) {
+    var weekday = new Array(7);
+    weekday[0] = "SUNDAY";
+    weekday[1] = "MONDAY";
+    weekday[2] = "TUESDAY";
+    weekday[3] = "WEDNESDAY";
+    weekday[4] = "THURSDAY";
+    weekday[5] = "FRIDAY";
+    weekday[6] = "SATURDAY";
+
+    return weekday[dayOfWeeek];
+  }
 
   postdata() {
     this.teacherService.dailyUpdateService(this.announcementObject)
@@ -116,6 +206,29 @@ export class TeachersAnnouncementPage {
       }
     );
   }
+
+  ionViewWillEnter() {
+    this.getCoursesByCourseId();
+  }
+  getCoursesByCourseId() {
+    this.teacherService.getCourseContentsByCourse(this.course.id)
+      .subscribe( (data) => {
+        this.allCourseContent = data;
+        this.populateCourses();
+      }, (error) => {
+
+      });
+  }
+
+  populateCourses() {
+    this.courseContentsToShow = [];
+    for (let courseContent of this.allCourseContent) {
+      if (!courseContent.parentContentId) {
+        this.courseContentsToShow.push(courseContent);
+      }
+    }
+  }
+
   
     ionViewDidLoad() {
     console.log('ionViewDidLoad TeachersAnnouncementPage');
@@ -123,7 +236,7 @@ export class TeachersAnnouncementPage {
 
   loadingPage() {
     let loading = this.loadingCtrl.create({
-      content: `${this.announcementType} Posted Successfully, Navigating back to homepage.`
+      content: `${this.announcementType} Posted Successfully on ${this.selectedDate}, Navigating back to homepage.`
     });
 
     loading.present();
