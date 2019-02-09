@@ -65,11 +65,13 @@ export class DataService {
     let session = data['currentAcademicSession'];
     let sessionId = session['id'];
     let teacherForClasses = data['staffStandards'];
+    let holidayList = data['holidayList'];
 
     user.termId = termId;
     user.termStartDate = termStartDate;
     user.sessionId = sessionId;
     user.teacherForClasses = teacherForClasses;
+    user.holidayList = holidayList;
     this.setUser(user);
   }
 

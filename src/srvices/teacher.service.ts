@@ -56,29 +56,29 @@ export class TeacherService {
     return this.http.get(serviceUrl);
   }
 
-  getStaffNotices(termId) {
-    const serviceUrl = `${this.serverUrl}/api/event/term/${termId}?staffId=${this.tGlobal.teacherId}`;
+  getStaffNotices(startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/events/notices?staffId=${this.tGlobal.teacherId}&startDate=${startDate}&endDate=${endDate}`;
     return this.http.get(serviceUrl);
   }
 
   getStudentDetails(id) {
-    const serviceUrl = `${this.serverUrl}/api/student/${id}`
+    const serviceUrl = `${this.serverUrl}/api/students/${id}`
     return this.http.get(serviceUrl);
   }
 
   getClassTeacherByTeacherId() {
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.tGlobal.teacherId}`;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/teachers/${this.tGlobal.teacherId}`;
     return this.http.get(serviceUrl);
   }
 
   getScdByTeacherAndTermId(termId) {
-    const serviceUrl = `${this.serverUrl}/api/slot-course-details/teacher/${this.tGlobal.teacherId}?termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/slot-course-details/teachers/${this.tGlobal.teacherId}?termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   // get a list of all the courses by a teacher in a given term
   getCourseTeacherByTeacherId(termId) {
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/teacher/${this.tGlobal.teacherId}?termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/teachers/${this.tGlobal.teacherId}?termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
   //Please do not use this function in final build (figure out teacher auth)
@@ -92,33 +92,38 @@ export class TeacherService {
 
   // get student list by class id
   getStudentsByStandardId(id) {
-    const serviceUrl = `${this.serverUrl}/api/student-standard/standard/${id}`;
+    const serviceUrl = `${this.serverUrl}/api/student-standard/standards/${id}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   dailyUpdateService(dairyNote) {
     console.log(dairyNote);
-    const url = `${this.serverUrl}/api/event`;
+    const url = `${this.serverUrl}/api/events`;
     return this.http.post(url, [dairyNote]);
+  }
+
+  updateDailyEvent(dairyNote) {
+    const url = `${this.serverUrl}/api/events`;
+    return this.http.put(url, [dairyNote]);
   }
 
   //check teacher posted events for date
   getAllEventsOnGivenDateForStaff(termId) {
     // {{baseUrl}}/api/event/staff/1?eventDate=28/10/2018&type=DAY&termId=1
     console.log(`%c checking for date - ${this.date2}`, 'color: blue');
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=DAY&termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=DAY&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   //create Attendance
   createAttendance(attendance) {
-    const serviceUrl = `${this.serverUrl}/api/event`;
+    const serviceUrl = `${this.serverUrl}/api/events`;
     return this.http.post(serviceUrl, attendance);
   }
 
   //get attendance
   getAttendanceForAStandardOnADate(standardId) {
-    const serviceUrl = `${this.serverUrl}/api/event/attendance?fromDate=${this.date2}&toDate=${this.date2}&standardId=${standardId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/attendance?fromDate=${this.date2}&toDate=${this.date2}&standardId=${standardId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -187,12 +192,12 @@ export class TeacherService {
   }
 
   getAWeekAssignmentsForStaff(termId) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=ASSIGNMENT&termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=ASSIGNMENT&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   getAWeekTestsForStaff(termId) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=TEST&termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=TEST&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -208,23 +213,23 @@ export class TeacherService {
 
   // getAnnouncementsTestAndAssignmentByStaff
   getTestByStaffToday(termId) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=TEST&termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=TEST&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   getAssignmentByStaffToday(termId) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=ASSIGNMENT&termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=ASSIGNMENT&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   // getAnnouncementsTestAndAssignmentByStaff
   getAssignmentByStaffOnGivenDate(date, termId) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=ASSIGNMENT&termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=ASSIGNMENT&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
   getTestsByStaffOnGivenDate(date, termId) {
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=TEST&termId=${termId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${date}&type=TEST&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -236,13 +241,24 @@ export class TeacherService {
 
   getAllEventsOnGivenDateForStaffInCalendar(date, staffId?: number) {
 
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${staffId}?eventDate=${date}&type=DAY`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${staffId}?eventDate=${date}&type=DAY`;
     return this.http.get(serviceUrl);
   }
 
   getAllUpcomingOnGivenDateForStaff(date, staffId?: number) {
 
-    const serviceUrl = `${this.serverUrl}/api/event/staff/${staffId}?eventDate=${date}&type=UPCOMING_EVENTS`;
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${staffId}?eventDate=${date}&type=UPCOMING_EVENTS`;
+    return this.http.get(serviceUrl);
+  }
+
+
+  getAllEventsOnGivenMonthForStaff(staffId, month, year) {
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${staffId}?month=${month}&year=${year}&type=MONTH`;
+    return this.http.get(serviceUrl);
+  }
+
+  getCourseContentsByCourse(courseId) {
+    const serviceUrl = `${this.serverUrl}/api/course-content/courses/${courseId}`;
     return this.http.get(serviceUrl);
   }
 }

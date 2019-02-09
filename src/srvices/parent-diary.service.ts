@@ -12,7 +12,7 @@ export class ParentDiaryService {
 
   getDiaryData(studentId, eventDate?: string) {
     const startDate = eventDate || "2018-09-19";
-    const serviceUrl = `${this.serverUrl}/api/event/student/${studentId}?eventDate=${startDate}&type=DIARY`;
+    const serviceUrl = `${this.serverUrl}/api/events/students/${studentId}?eventDate=${startDate}&type=DAY`;
     return this.http.get(serviceUrl);
   }
 }
