@@ -20,13 +20,13 @@ export class ParentService {
 
   getStudentStandardByStudentId(studentId?: number  ) {
     let id = studentId ? studentId : this.userId;
-    const serviceUrl = `${this.serverUrl}/api/student-standard/student/${id}`;
+    const serviceUrl = `${this.serverUrl}/api/student-standard/students/${id}`;
     return this.http.get(serviceUrl);
   }
 
   getCourseTeacherByStandard(standardId) {
     let id = standardId;
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/standard/${id}`;
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/standards/${id}`;
     return this.http.get(serviceUrl);
   }
 
