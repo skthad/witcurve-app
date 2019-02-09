@@ -1,6 +1,7 @@
 $side-border-width: 84px;
-$test-color: #f65058;
+$test-color: #00ab84; //f65058;
 $assignment-color: #00ab84;
+$holiday-color: #FE5131;
 $font-size: 12px;
 $line-height: 1.5;
 $lines-to-show: 2;
@@ -124,16 +125,16 @@ page-t-calendar {
       color: $test-color;
     }
 
-    .assignment-color {
-      color: $assignment-color;
+    .holiday-color {
+      color: $holiday-color;
     }
 
     .test-border {
       border-color: $test-color;
     }
 
-    .assignment-border {
-      border-color: $assignment-color ;
+    .holiday-border {
+      border-color: $holiday-color ;
     }
 
     .date-day {
