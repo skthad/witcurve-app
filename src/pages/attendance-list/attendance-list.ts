@@ -23,7 +23,8 @@ export class AttendanceListPage {
   attendanceAvailable = true;
   date2: string;
   loading: any;
-  attendanceData: any[];
+  attendanceData;
+  standard;
 
   constructor(
     public navCtrl: NavController, 
@@ -36,10 +37,11 @@ export class AttendanceListPage {
     ) {
     // this.loadingPage();
     // this.scdId = navParams.get('scdId');
-    this.scdId = 20;
+    // this.scdId = 20;
+    this.standard = this.navParams.get('standard');
     this.date2 = moment().format("YYYY-MM-DD");
     console.log(`selected scdId is ${this.scdId}`);
-    this.teacherService.getStudentsByStandardId(this.scdId).subscribe(
+    this.teacherService.getStudentsByStandardId(this.standard.id).subscribe(
       (data) => {
           console.log(data);
           data.forEach(element => {
@@ -93,12 +95,44 @@ export class AttendanceListPage {
     console.log('ionViewDidLoad AttendanceListPage');
   }
 
+  getData(res) {
+    let keysData = [];
+    let returnData = [];
+    if (res) {
+      keysData = Object.keys(res).map((key) => res[key])
+    }
+    for (let keys of keysData) {
+      for (let some of keys) {
+        returnData.push(some);
+      }
+    }
+    return returnData;
+  }
+
+  getClassForStudent(studentId) {
+    for (let student of this.attendanceData) {
+      if (student.studentId == studentId) {
+        if (student.attendanceType === 'PRESENT') {
+          return 'student-present';
+        } else if (student.attendanceType === 'ABSENT') {
+          return 'student-absent';
+        } else if (student.attendanceType === 'HALF_DAY') {
+          return 'student-present';
+        }
+      }
+    }
+    return 'student-no-data';
+
+  }
+
   getAttendance() {
-    this.teacherService.getAttendanceForAStandardOnADate(this.scdId).subscribe((res)=>{
+
+    this.teacherService.getAttendanceForAStandardOnADate(this.standard.id).subscribe((res)=>{
       console.log(res);
-      res.length === 0 ? this.attendanceAvailable = false : this.attendanceAvailable = true;
-      if(res) {
-        this.attendanceData = res;
+      let dataArray = this.getData(res);
+      dataArray.length === 0 ? this.attendanceAvailable = false : this.attendanceAvailable = true;
+      if(dataArray) {
+        this.attendanceData = dataArray;
       }
       console.log(this.attendanceAvailable);
       if(this.attendanceAvailable) {
@@ -124,7 +158,7 @@ export class AttendanceListPage {
         eventStartTime: null,
         eventEndTime: null,
         studentId: student.studentId,
-        standardId: this.scdId,
+        standardId: this.standard.id,
         staffId: null,
         grade: null,
         present: student.studentPresent,

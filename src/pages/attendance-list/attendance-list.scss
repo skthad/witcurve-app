@@ -3,9 +3,12 @@ page-attendance-list {
         text-align: center;
     }
     .student-present{
-        color: forestgreen;
+        color: #4bb543;
     }
     .student-absent{
-        color: red;
+        color: #A62122;
     }
+  .student-no-data {
+    color: #222222;
+  }
 }
