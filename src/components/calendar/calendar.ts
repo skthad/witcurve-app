@@ -3,7 +3,7 @@ import * as moment from 'moment';
 import * as _ from "lodash";
 
 @Component({
-    selector: 'ion-calendar',
+    selector: 'ion-calendar-witcurve',
     template: `
       <div class="position-relative">
         <ion-grid>

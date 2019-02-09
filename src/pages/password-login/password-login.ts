@@ -118,10 +118,8 @@ export class PasswordLoginPage {
         }, 0);
       }
       if (this.loginType === 'Parent') {
-        this.navCtrl.push(TabsPage, {loginType: this.loginType});
         this.navCtrl.setRoot(TabsPage);
       } else if (this.loginType === 'Teacher') {
-        this.navCtrl.push(TabsTeacherPage, {loginType: this.loginType});
         this.navCtrl.setRoot(TabsTeacherPage);
       }
     }, (error) => {

@@ -4,6 +4,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import * as moment from 'moment';
 import { DataService } from "../../srvices/data.service";
 import { elementAt } from 'rxjs/operator/elementAt';
+import {EventService} from "../../srvices/event.service";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -26,8 +27,11 @@ export class TCalendarPage {
   upcomingEvents: any;
   dailyEvents: any;
   user;
+  monthsData;
+  monthsMap;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
+    private eventService: EventService,
     private ds: DataService,
     private teacherService: TeacherService) {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
@@ -50,6 +54,12 @@ export class TCalendarPage {
     this.selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
     this.startOfWeek = moment(this.currentDate).startOf('week').toDate();
     this.getDailyEvent(this.currentDate);
+  }
+
+  onMonthSelect(event) {
+    console.log(event);
+    this.getMonthsData(event.year, event.month);
+
   }
 
   segmentChanged($event) {
@@ -112,16 +122,121 @@ export class TCalendarPage {
   getDailyEvent(date?) {
     let todaysDate;
     if (!date) {
+      let someDate = new Date();
       todaysDate = new Date().toLocaleDateString('sv-SE');
+      this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
-    }
+      this.dailyEvents = this.monthsMap.get(todaysDate);
+
+    }/*
       this.teacherService.getAllEventsOnGivenDateForStaffInCalendar(todaysDate, this.user['staffId'])
         .subscribe((data) => {
           this.dailyEvents = data;
         }, (error) => {
 
-        });
+        });*/
   }
+
+  getMonthsData(year, month, todayDate?) {
+    month++;
+    this.teacherService.getAllEventsOnGivenMonthForStaff(this.user['staffId'] , month, year)
+      .subscribe( (data) => {
+        this.monthsData = data;
+        this.populateMonthsData(data, todayDate);
+      }, (error) => {
+
+      });
+  }
+
+  populateMonthsData(datas, todayDate?) {
+    let map = new Map()
+    for (let data of datas) {
+      if (map.has(data['date'])) {
+        let array = map.get(data['date']);
+        array.push(data);
+        map.set(data['date'], array);
+      } else {
+        let someArray = [];
+        someArray.push(data);
+        map.set(data['date'], someArray);
+      }
+    }
+    this.monthsMap = map;
+    if (todayDate) {
+      this.dailyEvents = this.monthsMap.get(todayDate);
+    }
+
+
+  }
+
+  getEventColor(event, classType) {
+    let defaultClass = '';
+    switch (event.type) {
+      case 'TEST':
+        defaultClass =  'test-';
+        break;
+      case 'ASSIGNMENT':
+        defaultClass = 'test-';
+        break;
+      case 'HOLIDAY':
+        defaultClass = 'holiday-';
+        break;
+      case 'SCHOOL_EVENT':
+        defaultClass = 'holiday-';
+        break;
+    }
+    return defaultClass + classType;
+
+  }
+
+  getEventType(event) {
+    let eventDescription = '';
+    switch (event.type) {
+      case 'TEST':
+        eventDescription =  'TEST';
+        break;
+      case 'ASSIGNMENT':
+        eventDescription = 'H.W.';
+        break;
+      case 'HOLIDAY':
+        eventDescription = 'HOLIDAY';
+        break;
+      case 'SCHOOL_EVENT':
+        eventDescription = 'EVENT';
+        break;
+    }
+    return eventDescription;
+  }
+
+  getEventHeader(event) {
+    let eventHeader;
+    switch (event.type) {
+      case 'TEST':
+        eventHeader =  event.scd.courseTeacher.course.masterSubject;
+        break;
+      case 'ASSIGNMENT':
+        eventHeader = event.courseTeacher.course.masterSubjecT;
+        break;
+      case 'HOLIDAY':
+        eventHeader = event.name;
+        break;
+      case 'SCHOOL_EVENT':
+        eventHeader = event.name;
+        break;
+    }
+    return eventHeader;
+  }
+
+  showInCalendar(event) {
+    if (event.type === 'ATTENDANCE' ) {
+      return false;
+    }
+    if (event.type === 'DAILY_UPDATE') {
+      return false;
+    }
+    return true;
+  }
+
 
 }

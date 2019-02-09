@@ -59,7 +59,7 @@ export class LoginPage {
       if (!this.isClicked) {
         this.isClicked = true;
         if (this.isParent) {
-          this.parentService.getUserByUsername(this.id, 'students')
+          this.parentService.getUserByUsername(this.id, 'student')
             .subscribe((data) => {
               this.isClicked = false;
               let mobileNumbers = data['registeredMobileNumber'];

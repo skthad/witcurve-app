@@ -3,6 +3,7 @@ import {Content, MenuController, ModalController, NavController} from 'ionic-ang
 import {AnnouncementParent} from "../modals/announcement-parent/announcement-parent";
 import {ParentDiaryService} from "../../srvices/parent-diary.service";
 import * as moment from 'moment';
+import {DataService} from "../../srvices/data.service";
 
 @Component({
   selector: 'page-home',
@@ -16,15 +17,18 @@ export class HomePage {
   showST = false;
   lastDate;
   @ViewChild(Content) content: Content;
-
+  user;
   constructor(public navCtrl: NavController,
               public modalCtrl : ModalController,
               private menuCtrl: MenuController,
+              private ds: DataService,
               public pds: ParentDiaryService) {
+
 
   }
 
   ionViewWillEnter() {
+    this.user = this.ds.getUser();
     this.getDiaryData();
     this.menuCtrl.enable(false, 'teacherMenu');
     this.menuCtrl.enable(true, 'parentMenu');
@@ -32,7 +36,7 @@ export class HomePage {
 
   getDiaryData() {
     let date = new Date().toLocaleDateString('sv-SE');
-    this.diaryDataList = this.pds.getDiaryData(date).subscribe(
+    this.diaryDataList = this.pds.getDiaryData(this.user['studentId'], date).subscribe(
       (res) => {
         console.log(res);
         this.dd = res;

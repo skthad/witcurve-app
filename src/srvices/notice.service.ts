@@ -39,15 +39,15 @@ export class NoticeService {
     return this.http.post(serviceUrl, eventArray);
   }
 
-  getStaffNotices(term : number, staffId?: number) {
+  getStaffNotices(staffId: number, startDate, endDate ) {
     let id = staffId ? staffId : this.staffId;
-    const serviceUrl = `${this.serverUrl}/api/event/term/${term}?staffId=${id}`;
+    //give term start date and todays date as end date
+    const serviceUrl = `${this.serverUrl}/api/events/notices?staffId=${id}&startDate=${startDate}&endDate=${endDate}`;
     return this.http.get(serviceUrl);
   }
 
-  getStudentNotices(term : number, studentId?: number) {
-    let id = studentId ? studentId : this.studentId;
-    const serviceUrl = `${this.serverUrl}/api/event/term/${term}?studentId=${id}`;
+  getStudentNotices(studentId: number, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/events/notices?studentId=${studentId}&startDate=${startDate}&endDate=${endDate}`;
     return this.http.get(serviceUrl);
   }
 

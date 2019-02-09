@@ -14,18 +14,23 @@ export class EventService {
 
   getAllEventsOnGivenDateForStudent(date, studentId?: number) {
     let id = studentId ? studentId : this.studentId;
-    const serviceUrl = `${this.serverUrl}/api/event/student/${id}?eventDate=${date}&type=DAY`;
+    const serviceUrl = `${this.serverUrl}/api/events/students/${id}?eventDate=${date}&type=DAY`;
     return this.http.get(serviceUrl);
   }
 
   getAllUpcomingOnGivenDateForStudent(date, studentId?: number) {
     let id = studentId ? studentId : this.studentId;
-    const serviceUrl = `${this.serverUrl}/api/event/student/${id}?eventDate=${date}&type=UPCOMING_EVENTS`;
+    const serviceUrl = `${this.serverUrl}/api/events/students/${id}?eventDate=${date}&type=UPCOMING_EVENTS`;
     return this.http.get(serviceUrl);
   }
 
   getAttendamceForStudent(fromDate, toDate, studentId) {
-    const serviceUrl = `${this.serverUrl}/api/event/attendance?fromDate=${fromDate}&toDate=${toDate}&studentId=${studentId}`;
+    const serviceUrl = `${this.serverUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&studentId=${studentId}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getAllEventsOnGivenMonthForStudent(studentId, month, year) {
+    const serviceUrl = `${this.serverUrl}/api/events/students/${studentId}?month=${month}&year=${year}&type=MONTH`;
     return this.http.get(serviceUrl);
   }
 

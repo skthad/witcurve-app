@@ -22,14 +22,6 @@ export class TPersonalMesssagePage {
   constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
     this.today = Date.now();
     console.log(this.today);
-    this.teacherService.getPersonalMessageThreads().subscribe((res) => {
-      console.log('response received', res);
-      if(res) {
-        this.resData = res;
-        this.messagesData = this.resData.content;
-        console.log(this.messagesData);
-      }
-    });
   }
 
   openMessageThread(threadId, fromUserName, fromUserId) {
@@ -41,11 +33,32 @@ export class TPersonalMesssagePage {
   }
 
   ionViewWillEnter() {
-    this.teacherService.getPersonalMessageThreads().subscribe((res) => {
+    this.messagesData = [];
+    this.getInboxMsg();
+    this.getOutboxMsg();
+  }
+
+  getInboxMsg() {
+    this.teacherService.getPersonalMessageThreads('inbox').subscribe((res) => {
       console.log('response received', res);
       if(res) {
         this.resData = res;
-        this.messagesData = this.resData.content;
+        for (let message of this.resData.content) {
+          this.messagesData.push(message);
+        }
+        console.log(this.messagesData);
+      }
+    });
+  }
+
+  getOutboxMsg() {
+    this.teacherService.getPersonalMessageThreads('outbox').subscribe((res) => {
+      console.log('response received', res);
+      if(res) {
+        this.resData = res;
+        for (let message of this.resData.content) {
+          this.messagesData.push(message);
+        }
         console.log(this.messagesData);
       }
     });

@@ -43,6 +43,6 @@
     </div>
   </ion-card>
   <div class="diary-button text-center margin-top-10">
-    <button (click)="postDiaryData();" ion-button>Post</button>
+    <button (click)="postDiaryData()" ion-button>{{data ? 'Update' : 'Post'}}</button>
   </div>
 </ion-content>

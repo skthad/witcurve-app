@@ -6,15 +6,18 @@
 -->
 <ion-header>
 
-  <ion-navbar color="teacher-primary">
-      <ion-title align-title="left" class="text-left color-white">
-          Announcement
-        </ion-title>
+  <ion-navbar  color="teacher-primary">
     <ion-buttons left>
-      <button ion-button color="color-white" (click)="close()"> Close </button>
+      <button (click)="close()" ion-button icon-only  >
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+
     </ion-buttons>
-    
+    <ion-title align-title="left" class="text-left color-white">
+      Announcement
+    </ion-title>
   </ion-navbar>
+
 
 </ion-header>
 
@@ -29,7 +32,7 @@
 
     <ion-item>
       <ion-label>Announcement</ion-label>
-      <ion-select [(ngModel)]="announcementType">
+      <ion-select [(ngModel)]="announcementType" (ionChange) = "selectAnnouncementType()"   >
         <ion-option selected="true" value="Select Type">Select Type</ion-option>
         <ion-option value="Test">Test</ion-option>
         <ion-option value="HomeWork">Assignment</ion-option>
@@ -42,8 +45,33 @@
         <ion-label *ngIf="announcementType == 'Test'">Test Date</ion-label>
         <ion-label *ngIf="announcementType == 'HomeWork'">Submission Date</ion-label>
         <ion-datetime displayFormat="DDDD MMM D, YYYY" [min]="today" max="2020" placeholder="please select a date"
-          [(ngModel)]="selectedDate"></ion-datetime>
+          [(ngModel)]="selectedDate" (ionChange) = "dateSelected()"></ion-datetime>
       </ion-item>
+      <ion-item *ngIf="this.error" >
+        <ion-label > {{error}}</ion-label>
+      </ion-item>
+      <ion-item *ngIf="announcementType === 'Test' && selectedDate && !error">
+        <ion-label >Slot</ion-label>
+        <ion-select [(ngModel)]="scdForTest"  disabled="{{scdsToShow.length == 1 }}" >
+          <div *ngFor="let scd of scdsToShow">
+            <ion-option  value="{{scd.id}}">{{scd.gsd.start}}
+            </ion-option>
+          </div>
+        </ion-select>
+      </ion-item>
+      <ion-item (click)="topicsVisible = !topicsVisible"  *ngIf="selectedDate && !error && (announcementType == 'HomeWork' || scdForTest)">
+        <span> Topics</span>
+        <span item-end *ngFor="let courseContent of courseContentsToShow"  [ngClass]="courseContent.selected ? '' : 'remove-course'" > {{courseContent.index}}</span>
+      </ion-item>
+      <div *ngIf="topicsVisible">
+        <ion-item *ngFor="let courseContent of courseContentsToShow" [ngClass]="courseContent.selected ? 'remove-course' : ''" >
+          <ion-label >{{courseContent.index}}-{{courseContent.contentName}} </ion-label>
+          <ion-checkbox item-right [(ngModel)]="courseContent.selected"  ></ion-checkbox>
+
+        </ion-item>
+      </div>
+
+
 
       <!-- <ion-item *ngIf="selectedDate">
         <div class="seleted-date-status" *ngIf="selectedDate">
@@ -86,15 +114,30 @@
           <ion-input [(ngModel)]="inputTitle"></ion-input>
         </ion-item>
       </div> -->
+
+      <div class = "selected-course">
+        <div class="selected-course-list" *ngFor="let courseContent of courseContentsToShow" >
+            <span  *ngIf="courseContent.selected">
+              {{courseContent.contentName }}
+            </span>
+        </div>
+      </div>
       <div class="announcement-wrapper">
+
         <ion-item>
           <ion-label stacked> Body</ion-label>
           <ion-textarea maxlength="200" class="announcement-textarea" [(ngModel)]="announcementContent"></ion-textarea>
         </ion-item>
       </div>
-      <div class="announce-button text-center margin-top-10">
+      <!--<div class="announce-button text-center margin-top-10">
         <button (click)="Announce()" ion-button>Announce</button>
-      </div>
+      </div>-->
+
     </div>
   </ion-list>
 </ion-content>
+<ion-footer >
+  <ion-toolbar  color = "teacher-primary">
+    <ion-title (click)="announce()">ANNOUNCE</ion-title>
+  </ion-toolbar>
+</ion-footer>

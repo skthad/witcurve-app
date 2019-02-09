@@ -3,6 +3,7 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { StudentsListPage } from '../students-list/students-list';
+import {DataService} from "../../srvices/data.service";
 
 
 /**
@@ -18,18 +19,20 @@ import { StudentsListPage } from '../students-list/students-list';
   templateUrl: 'teacher-classes.html',
 })
 export class TeacherClassesPage {
-
+user;
   classesAssignedToTeacher: any;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+  constructor(public navCtrl: NavController,
+              private ds: DataService, public navParams: NavParams, public teacherService: TeacherService) {
 
   }
 
   ionViewWillEnter() {
+    this.user = this.ds.getUser();
     this.getCourseTeacherByTeacherId();
   }
 
   getCourseTeacherByTeacherId() {
-    this.teacherService.getCourseTeacherByTeacherId().subscribe(
+    this.teacherService.getCourseTeacherByTeacherId(this.user['termId']).subscribe(
       (data) => {
         console.log(data[0].standard.grade, data[0].standard.section, data);
         this.classesAssignedToTeacher = [];

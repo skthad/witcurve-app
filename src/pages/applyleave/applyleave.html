@@ -19,15 +19,24 @@
       Writing leave letter for "{{studentName}}".
     </p>
   </div>
+  <div>
+    <ion-calendar [(ngModel)]="dateRange"
+                  [options]="optionsRange"
+                  (onSelectStart)="onChange($event)"
+                  (onSelectEnd)="onChangeEnd($event)"
+                  [type]="type"
+                  [format]="'YYYY-MM-DD'">
+    </ion-calendar>
+  </div>
   <ion-list>
     <ion-item>
       <ion-label>From</ion-label>
-      <ion-datetime displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="fromDateChanged($event)" [(ngModel)]="fromDate"></ion-datetime>
+      <ion-datetime disabled  displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="fromDateChanged($event)" [(ngModel)]="fromDate"></ion-datetime>
     </ion-item>
 
     <ion-item>
       <ion-label>To</ion-label>
-      <ion-datetime displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="toDateChanged($event)" [(ngModel)]="toDate"></ion-datetime>
+       <ion-datetime disabled displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="toDateChanged($event)" [(ngModel)]="toDate"></ion-datetime>
     </ion-item>
 
     <ion-item>
