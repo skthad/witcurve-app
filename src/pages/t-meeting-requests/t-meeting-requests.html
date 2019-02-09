@@ -41,7 +41,7 @@
             <p><b>{{message.messageDTOs[0].subject}}</b></p>
             <p>{{message.messageDTOs[0].body}}</p>
             <p>Meeting Date - {{message.meetingDate}}</p>
-            <p>Meeting Time - {{message.meetingTime.slice(0,3)}}:{{message.meetingTime.slice(3,5)}}</p>
+            <p>Meeting Time - {{message.meetingTime.slice(0,2)}}:{{message.meetingTime.slice(2,4)}}</p>
           </ion-card-content>
           <ion-row>
               <ion-col *ngIf="!message.status" >
@@ -79,7 +79,7 @@
               <p><b>{{message.messageDTOs[0].subject}}</b></p>
               <p>{{message.messageDTOs[0].body}}</p>
               <p>Meeting Date - {{message.meetingDate}}</p>
-              <p>Meeting Time - {{message.meetingTime.slice(0,3)}}:{{message.meetingTime.slice(3,5)}}</p>
+              <p>Meeting Time - {{message.meetingTime.slice(0,2)}}:{{message.meetingTime.slice(2,4)}}</p>
           </ion-card-content>
           <ion-row>
               <ion-col *ngIf="message.approved">

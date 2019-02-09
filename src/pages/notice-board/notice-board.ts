@@ -63,7 +63,7 @@ export class NoticeBoardPage {
     },
   ];*/
 
-  noticeData = [];
+  noticeData ;
   user;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -81,7 +81,11 @@ export class NoticeBoardPage {
   }
 
   getStudentNotices() {
-    this.noticeService.getStudentNotices(this.user['termId'], this.user['studentId'])
+    let startDate = this.user['termStartDate'];
+    let dates = startDate.split('-');
+    let newStartDate = new Date(dates[0], dates[1] - 1, dates[2]).toLocaleDateString('sv-SE');
+    let endDate = new Date().toLocaleDateString('sv-SE');
+    this.noticeService.getStudentNotices(this.user['studentId'], newStartDate, endDate)
       .subscribe( (data) => {
         this.noticeData = data['content'];
       }, (error) => {
