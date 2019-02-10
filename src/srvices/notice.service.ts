@@ -35,7 +35,7 @@ export class NoticeService {
     };
     let eventArray = [];
     eventArray.push(event);
-    const serviceUrl = `${this.serverUrl}/api/event`;
+    const serviceUrl = `${this.serverUrl}/api/events`;
     return this.http.post(serviceUrl, eventArray);
   }
 

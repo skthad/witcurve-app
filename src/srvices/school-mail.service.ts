@@ -71,8 +71,8 @@ export class SchoolMailService {
   }
 
 
-  getLeaveApplicationsForStudent(studentId, sessionId) {
-    const serviceUrl = `${this.serverUrl}/api/leave-application/students/${studentId}?sessionId=${sessionId}`;
+  getLeaveApplicationsForStudent(studentId, fromDate, toDate) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application?studentId=${studentId}&fromDate=${fromDate}&toDate=${toDate}`;
     return this.http.get(serviceUrl);
   }
 
@@ -98,7 +98,7 @@ export class SchoolMailService {
   }
 
   getGuardiansByStudentId(studentId) {
-    const serviceUrl = `${this.serverUrl}/api/guardians/student/${studentId}`;
+    const serviceUrl = `${this.serverUrl}/api/guardians/students/${studentId}`;
     return this.http.get(serviceUrl);
   }
 
