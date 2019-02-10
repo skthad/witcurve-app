@@ -24,12 +24,14 @@
   <ion-list>
     <div class="message-wrapper" *ngIf="messagesData">
       <div class="message" *ngFor="let message of messagesData">
-      <ion-item [ngClass]="message.read ? 'read' : 'unread'" (click)="openMessageThread(message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
-        <ion-avatar item-start class="avatar-wrapper">
-          <h2 class="name-alpha">{{ message.messageDTOs[0].fromUserName[0] }}</h2>
-        </ion-avatar>
-        <h2 class="name">{{ message.messageDTOs[0].fromUserName }}</h2>
+      <ion-item [ngClass]="!message.read && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== user['userId'] ? 'unread' : 'read'" (click)="openMessageThread(message, message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
+        <h2 class="name">{{ message.messageDTOs[0].fromUserName }} <span class = "arrow-area">
+          <span name="menu" class="wit  font-16" [ngClass]="getArrowType(message)" ></span>
+
+          <!--{{getArrowType(message)}}-->
+        </span></h2>
         <p class="subject">{{ message.messageDTOs[0].subject}}</p>
+
         <!-- <ion-note class="time" *ngIf="message.lastModifiedDate - today"  item-end>{{ message.messageDTOs[0].createdDate }}</ion-note> -->
         <!-- <ion-note class="time" item-end>{{ message.messageDTOs[0].createdDate | date:['shortTime'] }}</ion-note> -->
       </ion-item>
