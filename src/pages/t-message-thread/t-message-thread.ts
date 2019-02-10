@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
 import { TComposeMailPage } from '../t-compose-mail/t-compose-mail';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TMessageThreadPage page.
@@ -22,21 +23,20 @@ export class TMessageThreadPage {
   apiRes_messageDTOs: any;
   fromUserName: any;
   fromUserId: any;
+  user;
 
-  constructor(public modalCtrl: ModalController, public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+  constructor(public modalCtrl: ModalController, public navCtrl: NavController,
+              private ds: DataService, public navParams: NavParams, public teacherService: TeacherService) {
+    this.user = this.ds.getUser();
     this.threadId = navParams.get('threadId');
     this.fromUserName = navParams.get('fromUserName');
     this.fromUserId = navParams.get('fromUserId');
-    this.teacherService.getMessageThreadById(this.threadId).subscribe((res) => {
-      if(res) {
-        this.apiRes = res;
-        this.apiRes_messageDTOs = this.apiRes.messageDTOs;
-        this.apiRes_messageDTOs.forEach( (element) => {
-          if(element.read == false) {
-            this.teacherService.readMessageThread(element.id).subscribe((res) => {
-              console.log(res);
-            });
-          }
+    this.apiRes = this.navParams.get('thread');
+    this.apiRes_messageDTOs = this.apiRes.messageDTOs;
+    this.apiRes_messageDTOs.forEach( (element) => {
+      if(element.read == false && element.toUserId === this.user['userId']) {
+        this.teacherService.readMessageThread(element.id).subscribe((res) => {
+          console.log(res);
         });
       }
     });
@@ -46,7 +46,8 @@ export class TMessageThreadPage {
         threadId: this.threadId,
         replyToUserId: this.fromUserId,
         fromUserName: fromUserName,
-        subject: subject
+        subject: subject,
+        thread: this.apiRes
       });
       // { cssClass: "modal-wrapper" }
       myModal.present();
@@ -57,19 +58,6 @@ export class TMessageThreadPage {
   }
 
   ionViewWillEnter() {
-    this.teacherService.getMessageThreadById(this.threadId).subscribe((res) => {
-      if(res) {
-        this.apiRes = res;
-        this.apiRes_messageDTOs = this.apiRes.messageDTOs;
-        this.apiRes_messageDTOs.forEach( (element) => {
-          if(element.read == false) {
-            this.teacherService.readMessageThread(element.id).subscribe((res) => {
-              console.log(res);
-            });
-          }
-        });
-      }
-    });
   }
 
 }

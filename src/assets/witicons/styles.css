@@ -37,7 +37,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
+/*
 .wit-megaphone-1:before {
   content: "\62";
 }
@@ -46,7 +46,21 @@
 }
 .wit-megaphone-1-1:before {
   content: "\63";
-}
+}*/
 .wit-group-447:before {
-  content: "\64";
+  content: "\79";
+}
+.wit-mail-innout:before {
+  content: "\67";
+}
+.wit-mail-in:before {
+  content: "\61";
+}
+
+.wit-mail-out:before {
+content: "\6c";
+}
+
+.wit-announce:before {
+  content: "\62";
 }

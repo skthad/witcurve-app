@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {ComposeMailPage} from "../parent-mail/compose-mail/compose-mail";
 import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
+import {TeacherService} from "../../srvices/teacher.service";
 
 /**
  * Generated class for the SubjectDetailPage page.
@@ -19,10 +20,24 @@ export class SubjectDetailPage {
   subjectName;
   teachers;
   firstTeacher;
+  courseId;
+  courseContents;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController,
+              private teacherService: TeacherService,
+              public navParams: NavParams) {
     this.teachers = this.navParams.get('teacher' );
     this.firstTeacher = this.teachers[0];
+    this.courseId = this.firstTeacher.course.id;
+  }
+
+  ionViewWillEnter()  {
+    this.teacherService.getCourseContentsByCourse(this.courseId)
+      .subscribe( (data) => {
+        this.courseContents = data;
+      }, (error) => {
+
+      });
   }
 
   ionViewDidLoad() {

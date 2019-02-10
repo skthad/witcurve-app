@@ -114,8 +114,11 @@ export class HomePage {
         diaryData: [{pId: pId, data: [data[0]]}]
       });
       for (let i = 1; i < data.length; i++) {
+        if (data[i].type !== 'DAILY_UPDATE') {
+          continue;
+        }
         if (date == data[i].date) {
-          if (data[i].scd.gsd.id === pId) {
+          if (data[i].scd && data[i].scd.gsd && data[i].scd.gsd.id === pId) {
             pd[index].diaryData[subIndex].data.push(data[i]);
           } else {
             pd[index].diaryData.push({pId: data[0].scd ? data[0].scd.gsd.id : data[0].id, data: [data[i]]});

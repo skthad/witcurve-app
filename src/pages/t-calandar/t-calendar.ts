@@ -229,13 +229,10 @@ export class TCalendarPage {
   }
 
   showInCalendar(event) {
-    if (event.type === 'ATTENDANCE' ) {
-      return false;
+    if (event.type === 'TEST' || event.type === 'ASSIGNMENT' || event.type === 'HOLIDAY' || event.type === 'SCHOOL_EVENT' ) {
+      return true;
     }
-    if (event.type === 'DAILY_UPDATE') {
-      return false;
-    }
-    return true;
+    return false;
   }
 
 
