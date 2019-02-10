@@ -69,13 +69,31 @@ export class LeaveletterPage {
   }
 
   getLeaveApplication() {
-    this.schoolMailService.getLeaveApplicationsForStudent(this.user['studentId'], this.user['sessionId'])
+    let teraDates = this.user['termStartDate'].split('-');
+    let termStartDate = new Date(teraDates[0], parseInt(teraDates[1]) - 1, teraDates[2] ).toLocaleDateString('sv-SE');
+    let toDate = new Date().toLocaleDateString('sv-SE');
+    this.schoolMailService.getLeaveApplicationsForStudent(this.user['studentId'],termStartDate, toDate)
       .subscribe( (data) => {
-        this.submittedLetters = data;
+
+        this.submittedLetters = this.processData(data);
         this.populateOpenedView();
       }, (error) => {
 
       })
+  }
+
+  processData(res) {
+    let keysData = [];
+    let returnData = [];
+    if (res) {
+      keysData = Object.keys(res).map((key) => res[key])
+    }
+    for (let keys of keysData) {
+      for (let some of keys) {
+        returnData.push(some);
+      }
+    }
+    return returnData;
   }
 
   toggleView(i) {
