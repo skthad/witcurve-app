@@ -34,6 +34,7 @@ export class TReplyMailPage {
   teacherId: any;
   teacherUserId: any;
   subject: any;
+  thread;
   constructor(public navCtrl: NavController, public navParams: NavParams,public tGlobal: TGlobalProvider, private formBuilder: FormBuilder, public teacherService: TeacherService, private toastCtrl: ToastController) {
     this.teacherId = this.tGlobal.teacherId;
     this.teacherUserId = this.tGlobal.teacherUserId;
@@ -41,6 +42,7 @@ export class TReplyMailPage {
     this.replyToUserId = this.navParams.get('replyToUserId');
     this.receiverUserName = this.navParams.get('fromUserName');
     this.subject = this.navParams.get('subject');
+    this.thread = this.navParams.get('thread');
     this.mailSubject = `RE: ${this.subject}`;
     this.replyObj = this.formBuilder.group({
       mailBody: ['', Validators.required],
@@ -54,7 +56,7 @@ export class TReplyMailPage {
 
   mailForm() {
     this.replyMessageBody.body = this.mailBody;
-    this.replyMessageBody.subject = this.replyObj.value.mailSubject;
+    this.replyMessageBody.subject = this.subject;
     this.replyMessageBody.fromUserId = this.teacherUserId;
     this.replyMessageBody.toUserId = this.replyToUserId;
     this.replyMessageBody.messageThreadId = this.threadId;
