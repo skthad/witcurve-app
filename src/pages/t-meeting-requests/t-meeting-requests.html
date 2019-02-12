@@ -32,7 +32,7 @@
 
 <ion-content padding>
     <div class="message-wrapper" *ngIf="requestType == 'received' && ReceivedRes">
-        <div class="message" *ngFor="let message of ReceivedRes.content">
+        <div class="message" *ngFor="let message of ReceivedRes.content; let i= index">
         <ion-card>
             <ion-card-header>
               {{message.messageDTOs[0].fromUserName}}
@@ -44,12 +44,13 @@
             <p>Meeting Time - {{message.meetingTime.slice(0,2)}}:{{message.meetingTime.slice(2,4)}}</p>
           </ion-card-content>
           <ion-row>
-              <ion-col *ngIf="!message.status" >
-                  <button ion-button icon-start clear small (click)="approve(message.id)">
+              <ion-col *ngIf="message.status === 'PENDING'" >
+                <ion-spinner *ngIf="message.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
+                  <button *ngIf="!message.approveWait" ion-button icon-start clear small (click)="approve(message, i)">
                       <ion-icon name="checkmark"></ion-icon>
                     <div>Approve</div>
                   </button>
-                  <button ion-button icon-start clear small (click)="decline(message.id)">
+                  <button *ngIf="!message.approveWait" ion-button icon-start clear small (click)="decline(message, i)">
                       <ion-icon name="close"></ion-icon>
                     <div>Decline</div>
                   </button>

@@ -34,36 +34,39 @@ export class TMeetingRequestsPage {
         this.ReceivedRes = res;
         console.log('inbox meeting req res', this.ReceivedRes);
         this.ReceivedRes.content.forEach((element) => {
-          this.teacherService.readMessageThread(element.messageDTOs[0].id).subscribe((res) => {
-            if (res) {
-              console.log(res);
-            }
-          })
+          if (!element.read) {
+            this.teacherService.readMessageThread(element.messageDTOs[0].id).subscribe((res) => {
+              if (res) {
+                console.log(res);
+              }
+            })
+          }
         });
       }
     });
   }
 
-  approve(threadId) {
+  approve(message, index) {
+    this.ReceivedRes.content[index].approveWait= true;
+      let threadId = message.id
     this.teacherService.approveMeetingRequest(threadId).subscribe((res) => {
+      this.getMessages();
       if (res) {
         console.log('approval res', res);
       }
     });
-    setTimeout(()=> {
-      this.getMessages();
-    }, 1500);
   }
 
-  decline(threadId) {
+  decline(message, index) {
+    this.ReceivedRes.content[index].approveWait= true;
+    let threadId = message.id
+
     this.teacherService.declineMeetingRequest(threadId).subscribe((res) => {
+      this.getMessages();
       if (res) {
         console.log('approval res', res);
       }
     });
-    setTimeout(()=> {
-      this.getMessages();
-    }, 1500);
   }
   ionViewDidLoad() {
     console.log('ionViewDidLoad TMeetingRequestsPage');
