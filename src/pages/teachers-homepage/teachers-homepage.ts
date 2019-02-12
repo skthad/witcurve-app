@@ -32,6 +32,7 @@ export class TeachersHomepagePage {
   user;
   scdArray;
   isTermId : boolean = false;
+  isHolidayToday;
   constructor(
     public navCtrl: NavController, 
     public navParams: NavParams, 
@@ -64,10 +65,27 @@ export class TeachersHomepagePage {
       this.isTermId = true;
       this.getData();
     }
+
+
   }
 
   getData() {
-    this.diaryUpdatefunction();
+    let holidayList = this.user['holidayList'];
+    let today = new Date().toLocaleDateString('sv-SE');
+    for (let holiday of holidayList) {
+      if (holiday.date == today) {
+        this.isHolidayToday = true;
+      }
+    }
+    if (!this.isHolidayToday) {
+      if (this.ds.getSlotCourseDetails()) {
+        this.allClassesByTeacher = this.ds.getSlotCourseDetails();
+        this.populateTodaysSlots();
+        this.diaryUpdatefunction();
+      } else {
+        this.getSlotCourseDetails();
+      }
+    }
     // this.testUpdateFunction();
     // this.assignmentUpdateFunction();
   }
@@ -84,38 +102,45 @@ export class TeachersHomepagePage {
     }
   }
 
-  diaryUpdatefunction() {
-    this.teacherService.getScdByTeacherAndTermId(this.user['termId']).subscribe(
+  populateTodaysSlots() {
+
+    this.allClassesByTeacher.forEach(element => {
+      if (element.dayOfWeek == this.dayOfTheWeek) {
+        this.classesToday.push(
+          {
+            scdId: element.id,
+            standard: element.courseTeacher.standard,
+            course: element.courseTeacher.course,
+            courseName: element.courseTeacher.course.masterSubject,
+            timeSlot: element.gsd.start,
+            description: null,
+            loader: true
+          }
+        );
+      }
+    });
+
+
+  }
+
+  getSlotCourseDetails() {
+    this.teacherService.getScdByTeacherAndTermId(this.user['termId'])
+      .subscribe(
       (res) => {
         console.log(res);
         this.classesToday = [];
         this.allClassesByTeacher = res;
+        this.ds.setSlotCourseDetails(this.allClassesByTeacher);
         this.scdArray = res;
-        // this.dayOfTheWeek = 'WEDNESDAY';
-        // this.dayOfTheWeek = 'FRIDAY'; //todo
-        this.allClassesByTeacher.forEach(element => {
-          if (element.dayOfWeek == this.dayOfTheWeek) {
-            this.classesToday.push(
-              {
-                scdId: element.id,
-                standard: element.courseTeacher.standard,
-                course: element.courseTeacher.course,
-                courseName: element.courseTeacher.course.masterSubject,
-                timeSlot: element.gsd.start,
-                description: null,
-                loader: true
-              }
-            );
-          }
-        });
-        if(this.classesToday.length === 0) {
-          this.noClassesMessage = true;
-        } else {
-          this.noClassesMessage = false;
-        }
-        console.log(this.classesToday);
+        this.populateTodaysSlots();
+        this.diaryUpdatefunction();
+      }, (error) => {
 
+    });
 
+  }
+
+  diaryUpdatefunction() {
         this.teacherService.getAllEventsOnGivenDateForStaff(this.user['termId']).subscribe(
           (res) => {
             console.log('diary data today', res);
@@ -125,6 +150,11 @@ export class TeachersHomepagePage {
               if (data.type === 'DAILY_UPDATE') {
                 this.dairyDataToday.push(data);
               }
+            }
+            if(this.classesToday.length === 0) {
+              this.noClassesMessage = true;
+            } else {
+              this.noClassesMessage = false;
             }
 
             this.populateDailyUpdateData();
@@ -158,8 +188,6 @@ export class TeachersHomepagePage {
             console.log('%c classesToday updated is - ', 'color:red', this.classesToday);
           }
         );
-      }
-    );
   }
 
   testUpdateFunction() {
@@ -229,7 +257,7 @@ export class TeachersHomepagePage {
     let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standard': standard, scdArray: this.scdArray, 'course': course, 'courseName': courseName, 'scdId': scdId });
     announcementModal.present();
     announcementModal.onDidDismiss( (data) => {
-      this.diaryUpdatefunction();
+      // this.diaryUpdatefunction();
     })
   }
 

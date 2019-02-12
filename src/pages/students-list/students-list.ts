@@ -30,18 +30,19 @@ export class StudentsListPage {
         data.forEach(element => {
           this.studentListByClassId.push(
             {
-              studentId: element.id,
+              studentId: element.student.id,
               studentRoll: element.rollNo,
               studentFirstName: element.student.firstName,
-              studentLastName: element.student.lastName
+              studentLastName: element.student.lastName,
+              student: element.student
             }
           )
         });
       });
   }
 
-  studentProfile(studentId) {
-    this.navCtrl.push(StudentProfilePage, { studentId: studentId });
+  studentProfile(student) {
+    this.navCtrl.push(StudentProfilePage, { student: student });
   }
 
   // ionViewWillEnter() {

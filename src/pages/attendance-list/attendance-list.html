@@ -8,9 +8,7 @@
 
   <ion-navbar color="teacher-primary">
     <ion-buttons left>
-      <button ion-button icon-only navPop>
-        <ion-icon name="arrow-back"></ion-icon>
-      </button>
+
     </ion-buttons>
     <ion-title align-title="left" class="text-left">
       Attendance
@@ -25,7 +23,7 @@
   <div class="attendance-available" *ngIf="attendanceAvailable">
       <ion-list *ngIf="studentList && attendanceData">
           <ion-list-header>
-              <ion-label class="text-center">Student Details</ion-label>
+              <ion-label class="text-center">Student Details {{standard.grade}} - {{standard.section}}</ion-label>
           </ion-list-header>
           <ion-item *ngFor="let student of studentList">
               <ion-label [ngClass]="getClassForStudent(student.studentId)">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>

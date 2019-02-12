@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {EventService} from "../../srvices/event.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {Constants} from "../../environments/constants";
 
 /**
  * Generated class for the AttendancePage page.
@@ -208,10 +209,13 @@ export class AttendancePage {
     if (this.networkCount === this.attendanceNetworkCount && this.networkCount === this.leavesNetworkCount) {
       for ( let i = 0; i < this.attendanceData.length; i++) {
         let present = 0;
-        for ( let j = 0; j < this.attendanceData[i].length; j++) {
-          if (this.attendanceData[i][j].present) {
-            present++;
+        for ( let j = 0; j < this.attendanceData[i][this.user['studentId']].length; j++) {
+          if (this.attendanceData[i][this.user['studentId']][j].attendanceType === 'PRESENT'){
+            present += Constants.PRESENT;
           }
+           else if (this.attendanceData[i][this.user['studentId']][j].attendanceType === 'HALF_DAY') {
+             present += Constants.HALF_DAY
+           }
         }
         this.monthPresentCount.push(present);
       }
