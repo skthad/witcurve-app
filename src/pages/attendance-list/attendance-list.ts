@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ViewController ,ModalController, LoadingController, ToastController} from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
 import moment  from 'moment';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the AttendanceListPage page.
@@ -25,6 +26,8 @@ export class AttendanceListPage {
   loading: any;
   attendanceData;
   standard;
+  user;
+  standardForClassTeacher=  [];
 
   constructor(
     public navCtrl: NavController, 
@@ -33,29 +36,50 @@ export class AttendanceListPage {
     public modalCtrl: ModalController, 
     public teacherService: TeacherService,
     public loadingCtrl: LoadingController,
+    private ds: DataService,
     private toastCtrl: ToastController,
     ) {
     // this.loadingPage();
     // this.scdId = navParams.get('scdId');
     // this.scdId = 20;
-    this.standard = this.navParams.get('standard');
+    this.user = this.ds.getUser();
+    this.getStandardForClassTeacher();
+      // this.standard = this.navParams.get('standard');
     this.date2 = moment().format("YYYY-MM-DD");
     console.log(`selected scdId is ${this.scdId}`);
-    this.teacherService.getStudentsByStandardId(this.standard.id).subscribe(
+
+  }
+
+  getStandardForClassTeacher() {
+    let teacherForClasses = this.user['teacherForClasses'];
+    for (let i = 0; i < teacherForClasses.length; i++) {
+      if (teacherForClasses[i].classTeacherId === this.user['staffId']) {
+        this.standardForClassTeacher.push(teacherForClasses[i]);
+      }
+    }
+    if (this.standardForClassTeacher.length > 0 ) {
+      this.getStudentsData(this.standardForClassTeacher[0]);
+    }
+
+  }
+
+  getStudentsData(standard) {
+    this.standard = standard;
+    this.teacherService.getStudentsByStandardId(standard.id).subscribe(
       (data) => {
-          console.log(data);
-          data.forEach(element => {
-            this.studentList.push(
-              {
-                studentId: element.student.id,
-                studentRoll: element.rollNo,
-                studentFirstName: element.student.firstName,
-                studentLastName: element.student.lastName,
-                studentPresent: false
-              }
-            )
-          });
-          this.getAttendance();
+        console.log(data);
+        data.forEach(element => {
+          this.studentList.push(
+            {
+              studentId: element.student.id,
+              studentRoll: element.rollNo,
+              studentFirstName: element.student.firstName,
+              studentLastName: element.student.lastName,
+              studentPresent: false
+            }
+          )
+        });
+        this.getAttendance();
       }
     );
   }
