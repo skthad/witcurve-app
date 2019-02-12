@@ -78,6 +78,18 @@ export class DataService {
     this.setUser(user);
   }
 
+  setSlotCourseDetails(data) {
+    this.localStorage.store('slot-course-details', data)
+  }
+
+  getSlotCourseDetails() {
+    return this.localStorage.retrieve('slot-course-details');
+  }
+
+  clearSlotCourseDetails() {
+    this.localStorage.clear('slot-course-details');
+  }
+
   getUser() {
     if (!this.user) {
       this.user = this.localStorage.retrieve('user-info');
@@ -177,6 +189,7 @@ export class DataService {
     this.clearUser();
     this.clearTeacherForParentMail();
     this.clearMobileDetails();
+    this.clearSlotCourseDetails();
   }
 
   presentToast(message) {
