@@ -22,7 +22,7 @@
     <platform name="android">
         <allow-intent href="market:*" />
         <icon src="resources/android/icon/wc-appicon.png" />
-        <splash src="resources/android/splash/nalanda-splash.png" />
+        <splash src="resources/android/splash/splash.png" />
     </platform>
     <platform name="ios">
         <allow-intent href="itms:*" />
