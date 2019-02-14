@@ -4,6 +4,8 @@ import {DataService} from "../../srvices/data.service";
 import {EventService} from "../../srvices/event.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {Constants} from "../../environments/constants";
+import * as moment from 'moment';
+import {TeacherService} from "../../srvices/teacher.service";
 
 /**
  * Generated class for the AttendancePage page.
@@ -18,74 +20,22 @@ import {Constants} from "../../environments/constants";
   templateUrl: 'attendance.html',
 })
 export class AttendancePage {
-  studentName = 'Mahendra';
-  month = 'September';
-  totalNumberOfDays = 30;
-  holidays = 8;
-  workingDays = 22;
-  absentDays = 2;
-  classesAttended = this.workingDays - this.absentDays;
-  selectedMonthData = {
-    'days':[
-      {
-        'date': 'Monday, 1',
-        'attendance': true,
-        'leaveStatus': false
-      },
-      {
-        'date': 'Tuesday, 2',
-        'attendance': false,
-        'leaveStatus': false
-      },
-      {
-        'date': 'Wednesday, 3',
-        'attendance': true,
-        'leaveStatus': false
-      }
-    ]
-  };
-  pieChartDatas =[];
-  pieChartData = {
-    chartType: 'PieChart',
-    dataTable: [
-      ['Day', 'Count'],
-      ['Holidays', this.holidays],
-      ['Working Days', this.workingDays],
-      ['Absent Days', this.absentDays]
-    ],
-    options: {
-      width: '100%',
-      'pieSliceText': 'value',
-     },
-  };
+  completeData;
   user;
   myDate;
-  minDate;
-  maxDate;
-  monthValues;
   termStartDate;
-  workingDaysCount  = [];
-  attendanceData = [];
-  networkCount = 0;
-  leavesNetworkCount = 0;
-  attendanceNetworkCount = 0;
-  monthPresentCount = [];
-  monthsValue = [];
-  yearsValue = [];
   daysInMonthCount  =[];
-  monthNames = ["January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December" ];
   holidayCount=  [];
-  leaveCount = [];
   showContent = [];
+  dateRangeArray = [];
+  presentArray;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private teacherService: TeacherService,
               private schoolMailService: SchoolMailService,
               private eventService: EventService) {
     this.myDate = new Date();
-    this.maxDate =this.getMaxDate();
-    this.minDate = this.getMinDate();
     this.user = this.ds.getUser();
 
 
@@ -96,53 +46,129 @@ export class AttendancePage {
   }
 
   ionViewWillEnter() {
-    this.getAttendanceData();
-    this.setTermStartDateValues();
+    this.getCompleteAttendance();
   }
 
-  setTermStartDateValues() {
-    this.getPreviousMonthsAttendanceData();
-  }
-
-  getPreviousMonthsAttendanceData() {
-    let currentMonth = this.myDate.getMonth();
-    let currentYear = this.myDate.getFullYear();
-    currentMonth -= 1;
-    while ( currentMonth >=0 && currentMonth !== this.termStartDate.getMonth() ) {
-      let fromDate = new Date(currentYear, currentMonth, 1);
-       let toDate = new Date(currentYear, currentMonth + 1, 0);
-       this.monthsValue.push(this.monthNames[fromDate.getMonth()]);
-      this.yearsValue.push(currentYear);
-      this.daysInMonthCount.push(Math.floor((Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) ) /(1000 * 60 * 60 * 24)) + 1);
-      this.getAttendanceData(fromDate, toDate);
-      currentMonth -= 1;
+  getCompleteAttendance() {
+    // fromDate = new Date(year, month, 1);
+    let toDate = new Date().toLocaleDateString('sv-SE');
+    let dates = this.user.termStartDate.split('-');
+    this.termStartDate = new Date(dates[0], dates[1] - 1, dates[2]);
+    let fromDate = this.termStartDate.toLocaleDateString('sv-SE');
+    if (this.user.loginType === 'Parent') {
+      this.attendanceForStudent(fromDate, toDate);
+    } else {
+      this.attendanceForTeacher(fromDate, toDate);
     }
-    if (currentMonth === -1) {
-      currentMonth = 11;
-      currentYear -= 1;
-      while (currentMonth !== this.termStartDate.getMonth())  {
-        let fromDate = new Date(currentYear, currentMonth, 1);
-        let toDate = new Date(currentYear, currentMonth + 1, 0);
-        if (fromDate < this.termStartDate) {
-          return
+
+    this.calculateHolidays(fromDate, toDate);
+  }
+  attendanceForTeacher(fromDate, toDate) {
+    this.teacherService.getAttendanceForStaff(fromDate, toDate, this.user['staffId'])
+      .subscribe( (data) => {
+        this.completeData = data[this.user['staffId']];
+        this.calculateAttendance();
+      }, (error) => {
+
+      });
+  }
+
+  attendanceForStudent(fromDate, toDate) {
+    this.eventService.getAttendamceForStudent(fromDate, toDate, this.user['studentId'])
+      .subscribe( (data) => {
+        this.completeData = data[this.user['studentId']];
+        this.calculateAttendance();
+      }, (error) => {
+
+      });
+  }
+
+
+  calculateAttendance() {
+    this.presentArray = new Array(this.dateRangeArray.length);
+    for (let j = 0; j< this.dateRangeArray.length; j++) {
+      let present = 0;
+      for ( let i = 0 ; i< this.completeData.length; i++) {
+        let dataDateMonth = moment(this.completeData[i].date).month();
+        let monthDate = moment(this.dateRangeArray[j]).month();
+        if (dataDateMonth == monthDate) {
+          if (this.completeData[i].attendanceType === 'PRESENT') {
+            present += Constants.PRESENT;
+          } else if (this.completeData[i].attendanceType === 'HALF_DAY')  {
+            present += Constants.HALF_DAY;
+          } else if (this.completeData[i].attendanceType === 'ABSENT') {
+            present += Constants.ABSENT;
+          }
         }
-        this.monthsValue.push(this.monthNames[fromDate.getMonth()]);
-        this.yearsValue.push(currentYear);
-        this.daysInMonthCount.push(Math.floor((Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) ) /(1000 * 60 * 60 * 24)) + 1);
-        this.getAttendanceData(fromDate, toDate);
-        currentMonth -= 1;
+      }
+      this.presentArray[j] = present;
+      this.showContent[0] = true;
+    }
+  }
+
+  isHoliday(i) {
+    for (let day of this.user['holidayList']) {
+      if (moment(i).format('YYYY-MM-DD') === day.date) {
+        return true;
       }
     }
-    let fromDate = this.termStartDate;//todo
-    fromDate = new Date(this.termStartDate.getFullYear(), this.termStartDate.getMonth(), this.termStartDate.getDate());
-    let toDate = new Date(currentYear, currentMonth + 1, 0);
-    if (fromDate < this.termStartDate) {
-      return
+    return false;
+  }
+
+  calculateHolidays(fromDate, toDate) {
+    let dateRange = this.dateRange(fromDate, toDate);
+    this.dateRangeArray = dateRange;
+    if (dateRange.length === 1) {
+      var dateStart = moment(fromDate);
+      var dateEnd = moment(toDate);
+      this.populateData(dateStart, dateEnd);
+    } else {
+      var dateStart = moment(fromDate);
+      let endDate = moment(dateStart).endOf('month');
+      this.populateData(dateStart, endDate);
+      for (let p = 1; p < dateRange.length - 1; p++) {
+        dateStart = moment(dateRange[p]);
+        endDate = moment(dateStart).endOf('month');
+        this.populateData(dateStart, endDate);
+      }
+      dateStart = moment(dateRange[dateRange.length - 1]);
+      endDate = moment(toDate);
+      this.populateData(dateStart, endDate);
     }
-    this.monthsValue.push(this.monthNames[fromDate.getMonth()]);
-    this.yearsValue.push(currentYear);
-    this.daysInMonthCount.push(Math.floor((Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) ) /(1000 * 60 * 60 * 24)) + 1);
-    this.getAttendanceData(fromDate, toDate);
+  }
+
+  populateData(dateStart, dateEnd) {
+    let holidays = 0;
+    let days = 0;
+    for (let i = dateStart; i <=dateEnd; i=i.add(1, 'd')) {
+      days++;
+      if (i.day() === 0 || this.isHoliday(i)) {
+        holidays++;
+      }
+    }
+    this.daysInMonthCount.push(days);
+    this.holidayCount.push(holidays);
+  }
+
+
+
+  dateRange(startDate, endDate) {
+    var start      = startDate.split('-');
+    var end        = endDate.split('-');
+    var startYear  = parseInt(start[0]);
+    var endYear    = parseInt(end[0]);
+    var dates      = [];
+
+    for(var i = startYear; i <= endYear; i++) {
+      var endMonth = i != endYear ? 11 : parseInt(end[1]) - 1;
+      var startMon = i === startYear ? parseInt(start[1])-1 : 0;
+      for(var j = startMon; j <= endMonth; j = j > 12 ? j % 12 || 11 : j+1) {
+        var month = j+1;
+        var displayMonth = month < 10 ? '0'+month : month;
+        dates.push([i, displayMonth, '01'].join('-'));
+      }
+    }
+    return dates;
   }
 
   getMaxDate() {
@@ -163,110 +189,32 @@ export class AttendancePage {
     return year + "-04-01";
   }
 
-  getAttendanceData(fromDate? , toDate?) {
-    if (!fromDate || !toDate) {
-      let date = new Date();
-      let month = date.getMonth();
-      let year= date.getFullYear();
-      let day = date.getDate();
-      fromDate = new Date(year, month, 1);
-      toDate = new Date(year, month, day);
-      let dates = this.user.termStartDate.split('-');
-      this.termStartDate = new Date(dates[0], dates[1] - 1, dates[2]);
-      if (this.termStartDate > fromDate) {
-        fromDate = this.termStartDate;
-      }
-      this.monthsValue.push(this.monthNames[fromDate.getMonth()]);
-      this.yearsValue.push(year);
-      this.daysInMonthCount.push(Math.floor((Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) - Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) ) /(1000 * 60 * 60 * 24)) + 1);
-    }
-
-    if (fromDate < this.termStartDate) {
-      return
-    }
-    fromDate = new Date(fromDate).toLocaleDateString('sv-SE');
-    toDate = new Date(toDate).toLocaleDateString('sv-SE');
-    this.networkCount ++;
-    this.eventService.getAttendamceForStudent(fromDate, toDate, this.user['studentId'] )
-      .subscribe( (data) => {
-        this.attendanceData.push(data);
-        this.attendanceNetworkCount++;
-        this.populateDate();
-      }, (error) => {
-        this.attendanceNetworkCount++;
-      });
-    this.schoolMailService.getLeaveCount(fromDate, toDate, this.user['schoolInfoId'])
-      .subscribe( (data) => {
-        this.workingDaysCount.push(data);
-        this.leavesNetworkCount++;
-        this.populateDate();
-      }, (error) => {
-        this.leavesNetworkCount++;
-      })
-  }
-
-  populateDate() {
-    if (this.networkCount === this.attendanceNetworkCount && this.networkCount === this.leavesNetworkCount) {
-      for ( let i = 0; i < this.attendanceData.length; i++) {
-        let present = 0;
-        for ( let j = 0; j < this.attendanceData[i][this.user['studentId']].length; j++) {
-          if (this.attendanceData[i][this.user['studentId']][j].attendanceType === 'PRESENT'){
-            present += Constants.PRESENT;
-          }
-           else if (this.attendanceData[i][this.user['studentId']][j].attendanceType === 'HALF_DAY') {
-             present += Constants.HALF_DAY
-           }
-        }
-        this.monthPresentCount.push(present);
-      }
-      this.getHolidaysCount();
-    }
-  }
-
-  getHolidaysCount() {
-    for (let i= 0; i < this.monthPresentCount.length; i++) {
-        this.holidayCount.push(this.daysInMonthCount[i] - this.workingDaysCount[i]);
-        this.leaveCount.push(this.workingDaysCount[i] - this.monthPresentCount[i]);
-        this.showContent.push(false);
-       let pieChartData = {
-        chartType: 'PieChart',
-        dataTable: [
-          ['Day', 'Count'],
-          ['Holidays', this.holidayCount[i]],
-          ['Present', this.monthPresentCount[i]],
-          ['Absent', this.leaveCount[i]]
-        ],
-        options: {
-          width: '100%',
-          'pieSliceText': 'value',
-          backgroundColor: '#efefef'
-        },
-      };
-       this.pieChartDatas.push(pieChartData);
-    }
-    this.showContent[0] = true;
-  }
-
-  attendanceMonthChanged() {
-    let dateStrings  = this.myDate.split('-');
 
 
-
-   console.log(this.myDate);
-   let fromDate = new Date(dateStrings[0], dateStrings[1], 1);
-
-   if (this.myDate <= this.maxDate ) {
-     console.log(true);
-   }
-   let toDate = new Date(dateStrings[0], dateStrings[1], 1);
-  }
 
   getMonthsData(i): string {
-    return this.monthsValue[i] + ' ' + this.yearsValue[i];
+    let some = this.dateRangeArray.length- 1- i;
+    return moment(this.dateRangeArray[some]).format('MMMM') + ' ' + moment(this.dateRangeArray[some]).format('YYYY');
+  }
+
+  getWorkingDaysCount(i) {
+    let some = this.dateRangeArray.length- 1- i;
+    return (this.daysInMonthCount[some] - this.holidayCount[some]);
+  }
+
+  getPresentCount(i) {
+    let some = this.dateRangeArray.length- 1- i;
+    return this.presentArray[some]
+  }
+
+  getAbsentCount(i) {
+    let some = this.dateRangeArray.length- 1- i;
+    return ( this.daysInMonthCount[some] -this.presentArray[some] - this.holidayCount[some]);
   }
 
   getPresentData(i): string {
-    return this.monthPresentCount[i] + '/' + this.workingDaysCount[i] + ' present';
+    let some = this.dateRangeArray.length- 1- i;
+    return this.presentArray[some] + '/' + (this.daysInMonthCount[some] - this.holidayCount[some]) + ' present';
   }
 
   toggleMonthView(i) {
