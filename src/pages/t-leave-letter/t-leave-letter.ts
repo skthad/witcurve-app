@@ -26,7 +26,7 @@ export class TLeaveLetterPage {
   leaveApplicationBody = {
     reason: '',
     type: 'STAFF',
-  	sessionId: null,
+  	schoolInfoId: null,
   	appliedStaffId: null,
   	fromLeaveDate: '',
     toLeaveDate:''
@@ -39,7 +39,7 @@ export class TLeaveLetterPage {
     this.leaveApplicationBody.appliedStaffId = this.staffId;
     this.leaveApplicationBody.fromLeaveDate = this.fromDate;
     this.leaveApplicationBody.toLeaveDate = this.toDate;
-    this.leaveApplicationBody.sessionId = this.ds.getUser()['sessionId'];
+    this.leaveApplicationBody.schoolInfoId = this.ds.getUser()['schoolInfoId'];
   }
 
   ionViewDidLoad() {
