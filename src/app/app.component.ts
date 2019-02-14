@@ -33,9 +33,10 @@ export class MyApp {
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
   leaveletterPage: any = LeaveletterPage;
-  tApplyLeavePage: any = TApplyLeavePage;
+  tApplyLeavePage: any = LeaveletterPage;
   tProfilePage: any = TProfilePage;
   tStudentsAttendance: any = AttendanceListPage;
+  teachersAttendance: any = AttendancePage;
   showSchoolToggle: boolean = false;
 
   messages = [{
