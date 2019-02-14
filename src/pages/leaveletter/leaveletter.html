@@ -6,8 +6,15 @@
 -->
 <ion-header>
 
-  <ion-navbar>
-    <ion-title>Leave Letter</ion-title>
+  <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}" >
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      Leave Letter
+    </ion-title>
   </ion-navbar>
 
 </ion-header>
@@ -16,12 +23,12 @@
 <ion-content padding>
   <div class="leave_letter_wrapper">
     <div class="write_letter_button text-center">
-      <button ion-button full (click)="goToOtherPage(applyleavePage)">WRITE NEW</button>
+      <button ion-button full [ngClass] = "user.loginType === 'Teacher' ? 'button-teacher': ''" (click)="goToOtherPage(applyleavePage)">WRITE NEW</button>
     </div>
     <div class="submitted-letters">
       <ion-list>
         <ion-list-header>
-            <div class="std-label">Submited For Approval</div>
+            <div class="std-label" [ngClass] = "user.loginType === 'Teacher' ? 'std-label-teacher': ''">Submited For Approval</div>
         </ion-list-header>
         <ion-item-group *ngIf="submittedLetters && submittedLetters.length > 0">
           <div *ngFor="let submitLetter of submittedLetters; let i = index;" (click)="toggleView(i)" >

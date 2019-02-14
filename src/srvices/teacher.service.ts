@@ -127,6 +127,11 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
+  getAttendanceForStaff(fromDate, toDate, staffId) {
+    const serviceUrl = `${this.serverUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${staffId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
   // mailbox services
   inboxUnreadMessageCount() {
     const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox/count`;
@@ -237,6 +242,11 @@ export class TeacherService {
   createStaffLeaveApplication (leaveApplicationBody) {
     const serviceUrl = `${this.serverUrl}/api/leave-application`;
     return this.http.post(serviceUrl, leaveApplicationBody);
+  }
+
+  getStaffLeaveApplication(staffId, fromDate, toDate) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application?staffId=${staffId}&fromDate=${fromDate}&toDate=${toDate}`;
+    return this.http.get(serviceUrl);
   }
 
   getAllEventsOnGivenDateForStaffInCalendar(date, staffId?: number) {

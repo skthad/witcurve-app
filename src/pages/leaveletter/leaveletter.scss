@@ -82,4 +82,12 @@ page-leaveletter {
     line-height: 1.19;
   }
 
+  .button-teacher {
+    background-color: color($colors, teacher-primary);
+  }
+
+  .std-label-teacher {
+    color: color($colors, teacher-primary);
+  }
+
 }

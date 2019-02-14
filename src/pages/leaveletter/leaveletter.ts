@@ -4,6 +4,8 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { ApplyleavePage } from '../applyleave/applyleave';
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {DataService} from "../../srvices/data.service";
+import {TeacherService} from "../../srvices/teacher.service";
+import {TApplyLeavePage} from "../t-apply-leave/t-apply-leave";
 
 /**
  * Generated class for the LeaveletterPage page.
@@ -56,6 +58,7 @@ export class LeaveletterPage {
   user;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private schoolMailService: SchoolMailService,
+              private teacherService: TeacherService,
               private ds: DataService) {
     this.user = this.ds.getUser();
   }
@@ -72,28 +75,34 @@ export class LeaveletterPage {
     let teraDates = this.user['termStartDate'].split('-');
     let termStartDate = new Date(teraDates[0], parseInt(teraDates[1]) - 1, teraDates[2] ).toLocaleDateString('sv-SE');
     let toDate = new Date().toLocaleDateString('sv-SE');
-    this.schoolMailService.getLeaveApplicationsForStudent(this.user['studentId'],termStartDate, toDate)
+    if (this.user.loginType === 'Parent') {
+      this.leaveApplicationForStudent(termStartDate, toDate);
+    } else {
+      this.leaveApplicationForTeacher(termStartDate, toDate);
+    }
+
+  }
+
+  leaveApplicationForTeacher(termStartDate, toDate) {
+    this.teacherService.getStaffLeaveApplication(this.user['staffId'],termStartDate, toDate)
       .subscribe( (data) => {
 
-        this.submittedLetters = this.processData(data);
+        this.submittedLetters = data[this.user['staffId']];
         this.populateOpenedView();
       }, (error) => {
 
       })
   }
 
-  processData(res) {
-    let keysData = [];
-    let returnData = [];
-    if (res) {
-      keysData = Object.keys(res).map((key) => res[key])
-    }
-    for (let keys of keysData) {
-      for (let some of keys) {
-        returnData.push(some);
-      }
-    }
-    return returnData;
+  leaveApplicationForStudent(termStartDate, toDate) {
+    this.schoolMailService.getLeaveApplicationsForStudent(this.user['studentId'],termStartDate, toDate)
+      .subscribe( (data) => {
+
+        this.submittedLetters = data[this.user['studentId']];
+        this.populateOpenedView();
+      }, (error) => {
+
+      })
   }
 
   toggleView(i) {
@@ -113,6 +122,10 @@ export class LeaveletterPage {
   }
 
   goToOtherPage(otherPage) {
-    this.navCtrl.push(otherPage);
+    if (this.user.loginType === 'Parent') {
+      this.navCtrl.push(otherPage);
+    } else {
+      this.navCtrl.push(TApplyLeavePage);
+    }
   }
 }
