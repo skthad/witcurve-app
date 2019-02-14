@@ -38,8 +38,8 @@
                   {{submitLetter.fromLeaveDate}}
                 </div>
                 <div col-5 class = "acknowledgement">
-                  <div class = "pending" *ngIf="!submitLetter.approved"> Pending</div>
-                  <div  class="acknowledged-right" *ngIf="submitLetter.approved">Acknowledged </div>
+                  <div class = "pending" *ngIf="submitLetter.status === 'PENDING'"> Pending</div>
+                  <div  class="acknowledged-right" *ngIf="submitLetter.status === 'APPROVED'">Acknowledged </div>
                 </div>
               </div>
               <div *ngIf="getView(i)">
