@@ -27,6 +27,7 @@ export class AttendanceListPage {
   attendanceData;
   standard;
   user;
+  standardId;
   standardForClassTeacher=  [];
 
   constructor(
@@ -59,8 +60,18 @@ export class AttendanceListPage {
     }
     if (this.standardForClassTeacher.length > 0 ) {
       this.getStudentsData(this.standardForClassTeacher[0]);
+      this.standardId = this.standardForClassTeacher[0].id;
     }
 
+  }
+
+  changeClass() {
+    for (let i = 0; i< this.standardForClassTeacher.length; i++) {
+      if (this.standardId === this.standardForClassTeacher[i].id) {
+        this.standard = this.standardForClassTeacher[i];
+        this.getStudentsData(this.standardForClassTeacher[i]);
+      }
+    }
   }
 
   getStudentsData(standard) {
