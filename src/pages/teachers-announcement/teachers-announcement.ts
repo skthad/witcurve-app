@@ -170,12 +170,13 @@ export class TeachersAnnouncementPage {
           this.scdsToShow.push(scd);
         }
       }
-      if (this.scdsToShow.length === 1) {
-        this.scdForTest = this.scdsToShow[0].id;
-      }
       if (this.scdsToShow.length === 0) {
         this.error = 'You have no classes on ' + this.selectedDate;
       }
+      if (this.scdsToShow.length === 1) {
+        this.scdForTest = this.scdsToShow[0].id;
+      }
+
     }
   }
 
