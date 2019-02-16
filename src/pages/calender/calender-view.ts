@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import * as moment from 'moment';
 import {EventService} from "../../srvices/event.service";
 import {DataService} from "../../srvices/data.service";
+import {Subject} from "rxjs";
 
 /**
  * Generated class for the CalenderPage page.
@@ -27,6 +28,8 @@ export class CalenderPage {
   user;
   monthsMap;
   monthsData;
+  examsData;
+  wait;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -43,13 +46,21 @@ export class CalenderPage {
 
   ionViewWillEnter() {
     this.getUpcomingEvents();
+    this.getExams();
   }
+
 
   onDaySelect(event) {
     this.currentDate = new Date(event.year + '-' + (event.month + 1) + '-' + event.date);
     this.selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
     this.startOfWeek = moment(this.currentDate).startOf('week').toDate();
     this.getDailyEvent(this.currentDate);
+  }
+
+  onMonthSelect(event) {
+    console.log(event);
+    this.getMonthsData(event.year, event.month);
+
   }
 
   segmentChanged($event) {
@@ -70,11 +81,8 @@ export class CalenderPage {
     console.log(event.direction);
     if (this.viewType === 'upcoming' && event.direction === 2) {
       this.viewType = 'calendar';
-      this.getDailyEvent();
     } else if (this.viewType === 'calendar' && event.direction === 4) {
       this.viewType = 'upcoming';
-      this.getUpcomingEvents();
-      this.dailyEvents = null;
     }
   }
 
@@ -114,23 +122,38 @@ export class CalenderPage {
   getDailyEvent(date? ) {
     let todaysDate;
     if (!date) {
+      this.wait = true;
       let someDate = new Date();
       todaysDate = new Date().toLocaleDateString('sv-SE');
       this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
-      this.dailyEvents = this.monthsMap.get(todaysDate);
+      if (this.monthsMap) {
+        this.dailyEvents = this.monthsMap.get(todaysDate);
+      }  else {
+        this.wait = true;
+        let timer = setInterval( () => {
+          if (this.monthsMap) {
+            this.wait = false;
+            this.dailyEvents = this.monthsMap.get(todaysDate);
+            clearInterval(timer);
+          }
+        }, 100);
+      }
 
     }
   }
 
   getMonthsData(year, month, todayDate?) {
     month++;
+    this.monthsMap = null;
     this.eventService.getAllEventsOnGivenMonthForStudent(this.user['studentId'] , month, year)
       .subscribe( (data) => {
         this.monthsData = data;
+        this.wait = false;
         this.populateMonthsData(data, todayDate);
       }, (error) => {
+        this.wait = false;
 
       });
   }
@@ -218,6 +241,17 @@ export class CalenderPage {
       return true;
     }
     return false;
+  }
+
+  getExams() {
+
+    //todo
+    this.eventService.getExamBySchoolInfoAndGrade(this.user['schoolInfoId'], this.user['grade'], '2018-01-01' , '2019-01-01')
+      .subscribe( (data) => {
+        this.examsData = data;
+      }, (error) => {
+
+      })
   }
 
 }

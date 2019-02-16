@@ -27,10 +27,13 @@
     </ion-segment>
 
     <div class="month-view"  *ngIf="viewType == 'calendar'">
-      <ion-calendar-witcurve #calendar (onDaySelect)="onDaySelect($event)">
+      <ion-calendar-witcurve #calendar (onDaySelect)="onDaySelect($event)" (onMonthSelect)="onMonthSelect($event)">
       </ion-calendar-witcurve>
 
       <div class="content " (swipe) = "swipeFunction($event)" >
+        <div  *ngIf="wait" class = "spinner-wrapper">
+          <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+        </div>
         <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
           <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
             <!--<div class="row">

@@ -34,7 +34,9 @@
     </ion-calendar-witcurve>
 
     <div class="content ">
-
+      <div  *ngIf="wait" class = "spinner-wrapper">
+        <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+      </div>
       <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
         <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
           <!--<div class="row">
