@@ -211,6 +211,15 @@ export class DirectMessagesPage {
     // this.messageData = this.receivedMessageData;
   }
 
+  swipeFunction(event) {
+    console.log(event.direction);
+    if (this.isReceived  && event.direction === 2) {
+      this.toggle('sent');
+    } else if (!this.isReceived && event.direction === 4) {
+      this.toggle('receive')
+    }
+  }
+
   ionViewWillEnter() {
     this.getInboxMsgs();
     this.getOutboxMsgs();

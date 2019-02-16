@@ -20,8 +20,10 @@ export class TPersonalMesssagePage {
   messagesData: any;
   resData: any;
   today: any;
-  count = 0;
   user;
+  viewType = 'received';
+  receivedMessageData = [];
+  sentMessageData  = [];
   constructor(public navCtrl: NavController,
               private ds: DataService,
               public navParams: NavParams, public teacherService: TeacherService) {
@@ -39,59 +41,64 @@ export class TPersonalMesssagePage {
   }
 
   ionViewWillEnter() {
-    this.messagesData = [];
-    this.count =0;
+    this.viewType = 'received';
     this.getInboxMsg();
     this.getOutboxMsg();
+  }
+
+  swipeFunction(event) {
+    console.log(event.direction);
+    if (this.viewType === 'received' && event.direction === 2) {
+      this.viewType = 'sent';
+    } else if (this.viewType === 'sent' && event.direction === 4) {
+      this.viewType = 'received';
+    }
+  }
+
+  segmentChanged($event) {
+
+    if ($event.value === 'received') {
+      this.messagesData = this.receivedMessageData;
+    } else {
+      this.messagesData = this.sentMessageData;
+    }
   }
 
   getInboxMsg() {
     this.teacherService.getPersonalMessageThreads('inbox').subscribe((res) => {
       console.log('response received', res);
-      this.count++;
+      this.receivedMessageData = [];
       if(res) {
         this.resData = res;
         for (let message of this.resData.content) {
-          this.messagesData.push(message);
+          this.receivedMessageData.push(message);
         }
-        if (this.count == 2) {
-          this.sortData();
-        }
+        this.messagesData = this.receivedMessageData;
+
         console.log(this.messagesData);
       }
     }, (error) => {
-      this.count++;
-      if (this.count == 2) {
-        this.sortData();
-      }
+
     });
   }
 
 
-  sortData() {
-    this.messagesData.sort((a, b) => (a.lastModifiedDate < b.lastModifiedDate) ? 1 : -1)
 
-  }
 
   getOutboxMsg() {
     this.teacherService.getPersonalMessageThreads('outbox').subscribe((res) => {
       console.log('response received', res);
-      this.count++;
+      this.sentMessageData = [];
       if(res) {
         this.resData = res;
         for (let message of this.resData.content) {
-          this.messagesData.push(message);
+          this.sentMessageData.push(message);
         }
-        if (this.count == 2) {
-          this.sortData();
-        }
+
         console.log(this.messagesData);
       }
     }, (error) => {
-      this.count++;
-      if (this.count == 2) {
-        this.sortData();
-      }
+
     });
   }
 
