@@ -6,7 +6,7 @@
 -->
 <ion-header>
 
-    <ion-navbar color="teacher-primary">
+    <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}">
         <!-- <ion-buttons left>
           <button ion-button icon-only menuToggle>
             <span name="menu" class="wit wit-group-447 color-white font-32"></span>
@@ -17,7 +17,7 @@
         </ion-title>
       </ion-navbar>
       <ion-toolbar no-border-top>
-          <ion-segment [(ngModel)]="requestType">
+          <ion-segment (swipe)  = "swipeFunction($event)" [(ngModel)]="requestType">
             <ion-segment-button value="received">
               Received
             </ion-segment-button>
@@ -31,7 +31,7 @@
 
 
 <ion-content padding>
-    <div class="message-wrapper" *ngIf="requestType == 'received' && ReceivedRes">
+    <div (swipe)  = "swipeFunction($event)" class="message-wrapper" *ngIf="requestType == 'received' && ReceivedRes">
         <div class="message" *ngFor="let message of ReceivedRes.content; let i= index">
         <ion-card>
             <ion-card-header>
@@ -70,7 +70,7 @@
       </div>
     </div>
 
-    <div class="message-wrapper" *ngIf="requestType == 'sent' && sentRes">
+    <div class="message-wrapper"  (swipe)  = "swipeFunction($event)" *ngIf="requestType == 'sent' && sentRes">
         <div class="message" *ngFor="let message of sentRes.content">
         <ion-card>
             <ion-card-header>
@@ -83,12 +83,15 @@
               <p>Meeting Time - {{message.meetingTime.slice(0,2)}}:{{message.meetingTime.slice(2,4)}}</p>
           </ion-card-content>
           <ion-row>
-              <ion-col *ngIf="message.approved">
+              <ion-col *ngIf="message.status === 'APPROVED'">
                   <p> <ion-icon name="checkmark"></ion-icon> Approved</p>
                 </ion-col>
-                <ion-col *ngIf="!message.approved">
+                <ion-col *ngIf="message.status === 'PENDING'">
                   <p> <ion-icon name="time"></ion-icon>Awaiting Approval</p>
                 </ion-col>
+            <ion-col *ngIf="message.status === 'DECLINED'">
+              <p> <ion-icon name="close"></ion-icon> Declined</p>
+            </ion-col>
             <ion-col center text-center>
                 <ion-note>
                     sent on {{message.createdDate.slice(0,10) }}
@@ -98,5 +101,8 @@
         </ion-card>
       </div>
     </div>
+  <ion-fab *ngIf="user.loginType === 'Parent'" right bottom>
+    <button ion-fab color="danger" (click)="composeNewRequest()"><ion-icon name="add"></ion-icon></button>
+  </ion-fab>
 
 </ion-content>
