@@ -127,6 +127,11 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
+  getAttendanceForStaff(fromDate, toDate, staffId) {
+    const serviceUrl = `${this.serverUrl}/api/events/attendance?fromDate=${fromDate}&toDate=${toDate}&staffId=${staffId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
   // mailbox services
   inboxUnreadMessageCount() {
     const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox/count`;
@@ -144,8 +149,8 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
-  getMeetingRequestMessageThreads() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/inbox?type=MEETING_REQUEST`;
+  getMeetingRequestMessageThreads(userId) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${userId}/inbox?type=MEETING_REQUEST`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -206,8 +211,8 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
-  getOutboxMeetingRequests() {
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/outbox?type=MEETING_REQUEST`;
+  getOutboxMeetingRequests(userId) {
+    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${userId}/outbox?type=MEETING_REQUEST`;
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -237,6 +242,21 @@ export class TeacherService {
   createStaffLeaveApplication (leaveApplicationBody) {
     const serviceUrl = `${this.serverUrl}/api/leave-application`;
     return this.http.post(serviceUrl, leaveApplicationBody);
+  }
+
+  getStaffLeaveApplication(staffId, fromDate, toDate) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application?staffId=${staffId}&fromDate=${fromDate}&toDate=${toDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getLeaveApplicationForAllStudentInStandard(fromDate, toDate, standardId) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application?fromDate=${fromDate}&toDate=${toDate}&standardId=${standardId}`;
+    return this.http.get(serviceUrl);
+  }
+
+  approveLeaveApplication(applicationId, staffId, statusType) {
+    const serviceUrl = `${this.serverUrl}/api/leave-application/${applicationId}?staffId=${staffId}&status=${statusType}`;
+    return this.http.patch(serviceUrl, {});
   }
 
   getAllEventsOnGivenDateForStaffInCalendar(date, staffId?: number) {

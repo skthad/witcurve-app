@@ -6,8 +6,15 @@
 -->
 <ion-header>
 
-  <ion-navbar>
-    <ion-title>Leave Letter</ion-title>
+  <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}" >
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      Leave Letter
+    </ion-title>
   </ion-navbar>
 
 </ion-header>
@@ -16,13 +23,21 @@
 <ion-content padding>
   <div class="leave_letter_wrapper">
     <div class="write_letter_button text-center">
-      <button ion-button full (click)="goToOtherPage(applyleavePage)">WRITE NEW</button>
+      <button ion-button full [ngClass] = "user.loginType === 'Teacher' ? 'button-teacher': ''" (click)="goToOtherPage(applyleavePage)">WRITE NEW</button>
     </div>
     <div class="submitted-letters">
       <ion-list>
-        <ion-list-header>
-            <div class="std-label">Submited For Approval</div>
+        <ion-list-header *ngIf="user.loginType === 'Parent'">
+            <div class="std-label" [ngClass] = "user.loginType === 'Teacher' ? 'std-label-teacher': ''">Submited For Approval</div>
         </ion-list-header>
+        <ion-segment *ngIf="user.loginType === 'Teacher'" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+          <ion-segment-button value="submitted">
+            Submitted
+          </ion-segment-button>
+          <ion-segment-button value="received">
+            Received
+          </ion-segment-button>
+        </ion-segment>
         <ion-item-group *ngIf="submittedLetters && submittedLetters.length > 0">
           <div *ngFor="let submitLetter of submittedLetters; let i = index;" (click)="toggleView(i)" >
             <div class="leave-letter">
@@ -31,15 +46,17 @@
                   {{submitLetter.fromLeaveDate}}
                 </div>
                 <div col-5 class = "acknowledgement">
-                  <div class = "pending" *ngIf="!submitLetter.approved"> Pending</div>
-                  <div  class="acknowledged-right" *ngIf="submitLetter.approved">Acknowledged </div>
+                  <div class = "pending" *ngIf="submitLetter.status === 'PENDING'"> Pending</div>
+                  <div  class="acknowledged-right" *ngIf="submitLetter.status === 'APPROVED'">Acknowledged </div>
                 </div>
               </div>
               <div *ngIf="getView(i)">
                 <div class="border-bottom">
                 </div>
                 <div class="leave-subject">
-                  Subject: Leave application of {{user.firstName}}
+                  Subject: Leave application of
+                  <span *ngIf="user.loginType === 'Parent' || viewType === 'received'">{{submitLetter.studentName}} </span>
+                  <span *ngIf="user.loginType === 'Teacher' && viewType === 'submitted'"> {{ submitLetter.staffName}}</span>
                 </div>
                 <div class="leave-dear">
                   Dear Teacher/Admin ,
@@ -49,14 +66,25 @@
                   roll no-{{user.rollNo}} is a student of class/sec {{user.standardId}} . Due to {{submitLetter.reason}}
                   that is {{submitLetter.description}}, my ward will be missing the school .
                   Therefore, i request you to consider our situation and grant
-                  leave for  {{submitLetter.days}} day<span *ngIf="submitLetter.days > 1">s </span> from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} .
+                  leave for  {{submitLetter.numLeaveDays}} day<span *ngIf="submitLetter.numLeaveDays > 1">s </span> from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} .
                 </div>
                 <div class="leave-dear">
                   Thanking you,
                 </div>
                 <div class="leave-body">
-                  {{submitLetter.createdBy}}
+                  <span *ngIf="user.loginType === 'Parent' || viewType === 'received'">{{submitLetter.studentName}} </span>
+                  <span *ngIf="user.loginType === 'Teacher' && viewType === 'submitted'"> {{ submitLetter.staffName}}</span>
                 </div>
+
+                <ion-row *ngIf="submitLetter.status === 'PENDING' && viewType === 'received'">
+                  <ion-col  >
+                    <ion-spinner *ngIf="submitLetter.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
+                    <button *ngIf="!submitLetter.approveWait" ion-button icon-start clear small (click)="approve(submitLetter, i)">
+                      <ion-icon name="checkmark"></ion-icon>
+                      <div>Acknowledge</div>
+                    </button>
+                  </ion-col>
+                </ion-row>
               </div>
             </div>
 

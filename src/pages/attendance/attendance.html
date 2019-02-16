@@ -1,8 +1,8 @@
 <ion-header>
-  <ion-navbar>
+  <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}" >
     <ion-buttons left>
       <button ion-button icon-only menuToggle>
-        <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+        <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'"></span>
       </button>
     </ion-buttons>
     <ion-title>
@@ -13,21 +13,30 @@
 
 
 <ion-content padding>
-  <div style="margin-top: 5%" *ngIf="pieChartDatas && pieChartDatas.length > 0">
-    <div *ngFor=" let month of monthPresentCount; let i = index" >
+  <div style="margin-top: 5%" *ngIf="presentArray && presentArray.length > 0">
+    <div *ngFor=" let month of presentArray; let i = index" >
       <div class="month-box" (click)="toggleMonthView(i)">
         <div class="row" >
           <div col-6 class = "months-value">
             {{getMonthsData(i)}}
           </div>
           <div col-6 class = "attendance-value">
-            {{getPresentData(i)}}
+            <ion-icon *ngIf="!showContent[i]" name="arrow-dropdown"></ion-icon>
+            <ion-icon *ngIf="showContent[i]" name="arrow-dropup"></ion-icon>
           </div>
         </div>
         <div *ngIf="showContent[i]">
           <div class="border-line"> </div>
-          <div>
-            <google-chart [data]="pieChartDatas[i]"></google-chart>
+          <div class="align-right">
+            <div >
+              number of days Present = {{getPresentCount(i)}}
+            </div>
+            <div >
+              number of days Absent = {{getAbsentCount(i)}}
+            </div>
+            <div >
+              number of working Days = {{getWorkingDaysCount(i)}}
+            </div>
           </div>
         </div>
       </div>

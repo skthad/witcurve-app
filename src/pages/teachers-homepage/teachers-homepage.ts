@@ -216,7 +216,7 @@ export class TeachersHomepagePage {
     myModal.present();
     myModal.onDidDismiss( (data) => {
       console.log('diary modal closed -', data);
-      this.classesToday = [];
+      // this.classesToday = [];
       this.diaryUpdatefunction();
     });
   }
@@ -226,7 +226,7 @@ export class TeachersHomepagePage {
     myModal.present();
     myModal.onDidDismiss( (data) => {
       console.log('diary modal closed -', data);
-      this.classesToday = [];
+      // this.classesToday = [];
       this.diaryUpdatefunction();
     });
   }
@@ -257,7 +257,7 @@ export class TeachersHomepagePage {
     let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standard': standard, scdArray: this.scdArray, 'course': course, 'courseName': courseName, 'scdId': scdId });
     announcementModal.present();
     announcementModal.onDidDismiss( (data) => {
-      // this.diaryUpdatefunction();
+      // this.getData();
     })
   }
 

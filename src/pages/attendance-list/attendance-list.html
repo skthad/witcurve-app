@@ -11,7 +11,7 @@
 
     </ion-buttons>
     <ion-title align-title="left" class="text-left">
-      Attendance
+      Student's Attendance
     </ion-title>
   </ion-navbar>
 
@@ -19,6 +19,20 @@
 
 
 <ion-content padding>
+  <div class="no-class" *ngIf="standardForClassTeacher.length === 0">
+    It seems you are not a class teacher. Contact admin for more info.
+
+  </div>
+  <div *ngIf="standardForClassTeacher.length > 1">
+    <ion-item  class="all-student" >
+      <ion-label>Select Your class</ion-label>
+      <ion-select  >
+        <div *ngFor="let class of standardForClassTeacher" [(ngModel)]="standardId" (ionChange) = changeClass()>
+        <ion-option value="{{class.id}}">{{class.grade}} - {{class.section}} </ion-option>
+        </div>
+      </ion-select>
+    </ion-item>
+  </div>
 
   <div class="attendance-available" *ngIf="attendanceAvailable">
       <ion-list *ngIf="studentList && attendanceData">

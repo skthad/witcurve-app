@@ -1,6 +1,8 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, Content } from 'ionic-angular';
+import {DataService} from "../../srvices/data.service";
+import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
 
 /**
  * Generated class for the TMeetingRequestsPage page.
@@ -18,9 +20,21 @@ export class TMeetingRequestsPage {
   requestType = 'received';
   ReceivedRes: any;
   sentRes: any;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
-    this.getMessages();
-    this.teacherService.getOutboxMeetingRequests().subscribe((res) => {
+  user;
+  constructor(public navCtrl: NavController,
+              private ds: DataService,
+              public navParams: NavParams, public teacherService: TeacherService) {
+    this.user = this.ds.getUser();
+
+  }
+
+  ionViewWillEnter() {
+    this.getReceivedMessages();
+    this.getSentMessages();
+
+  }
+  getSentMessages() {
+    this.teacherService.getOutboxMeetingRequests(this.user['userId']).subscribe((res) => {
       if (res) {
         this.sentRes = res;
         console.log('outbox meeting req res', this.sentRes);
@@ -28,8 +42,16 @@ export class TMeetingRequestsPage {
     });
   }
 
-  getMessages() {
-    this.teacherService.getMeetingRequestMessageThreads().subscribe((res) => {
+  swipeFunction(event) {
+    console.log(event.direction);
+    if (this.requestType === 'received' && event.direction === 2) {
+      this.requestType = 'sent';
+    } else if (this.requestType === 'sent' && event.direction === 4) {
+      this.requestType = 'received';
+    }
+  }
+  getReceivedMessages() {
+    this.teacherService.getMeetingRequestMessageThreads(this.user['userId']).subscribe((res) => {
       if (res) {
         this.ReceivedRes = res;
         console.log('inbox meeting req res', this.ReceivedRes);
@@ -50,7 +72,7 @@ export class TMeetingRequestsPage {
     this.ReceivedRes.content[index].approveWait= true;
       let threadId = message.id
     this.teacherService.approveMeetingRequest(threadId).subscribe((res) => {
-      this.getMessages();
+      this.getReceivedMessages();
       if (res) {
         console.log('approval res', res);
       }
@@ -62,7 +84,7 @@ export class TMeetingRequestsPage {
     let threadId = message.id
 
     this.teacherService.declineMeetingRequest(threadId).subscribe((res) => {
-      this.getMessages();
+      this.getReceivedMessages();
       if (res) {
         console.log('approval res', res);
       }
@@ -70,6 +92,10 @@ export class TMeetingRequestsPage {
   }
   ionViewDidLoad() {
     console.log('ionViewDidLoad TMeetingRequestsPage');
+  }
+
+  composeNewRequest() {
+    this.navCtrl.push(MeetingRequestPage);
   }
 
 }

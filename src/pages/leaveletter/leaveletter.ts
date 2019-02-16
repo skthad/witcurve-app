@@ -4,6 +4,9 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { ApplyleavePage } from '../applyleave/applyleave';
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {DataService} from "../../srvices/data.service";
+import {TeacherService} from "../../srvices/teacher.service";
+import {TApplyLeavePage} from "../t-apply-leave/t-apply-leave";
+import * as moment from 'moment';
 
 /**
  * Generated class for the LeaveletterPage page.
@@ -54,8 +57,14 @@ export class LeaveletterPage {
   opened = [];
   applyleavePage:any = ApplyleavePage;
   user;
+  viewType;
+  submittedLettersForTeacher;
+  receivedLetterForTeacher;
+  standardForClassTeacher = [];
+  ifDisableClick =  false;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private schoolMailService: SchoolMailService,
+              private teacherService: TeacherService,
               private ds: DataService) {
     this.user = this.ds.getUser();
   }
@@ -72,47 +81,128 @@ export class LeaveletterPage {
     let teraDates = this.user['termStartDate'].split('-');
     let termStartDate = new Date(teraDates[0], parseInt(teraDates[1]) - 1, teraDates[2] ).toLocaleDateString('sv-SE');
     let toDate = new Date().toLocaleDateString('sv-SE');
+    this.viewType = 'submitted';
+    if (this.user.loginType === 'Parent') {
+      this.leaveApplicationForStudent(termStartDate, toDate);
+    } else {
+      this.leaveApplicationForTeacher(termStartDate, toDate);
+      this.getStandardForClassTeacher(termStartDate, toDate);
+    }
+  }
+
+
+  getStandardForClassTeacher(fromDate, toDate) {
+    let teacherForClasses = this.user['teacherForClasses'];
+    for (let i = 0; i < teacherForClasses.length; i++) {
+      if (teacherForClasses[i].classTeacherId === this.user['staffId']) {
+        this.standardForClassTeacher.push(teacherForClasses[i]);
+      }
+    }
+    this.receivedLetterForTeacher = [];
+    if (this.standardForClassTeacher.length > 0 ) {
+      for (let standard of this.standardForClassTeacher) {
+        this.getLeaveApplicationForClass(standard, fromDate, toDate);
+
+      }
+    }
+  }
+
+  getLeaveApplicationForClass(standard, fromDate, toDate) {
+    this.teacherService.getLeaveApplicationForAllStudentInStandard(fromDate, toDate, standard.id)
+      .subscribe( (data) => {
+        let response = data;
+        let valuesData = Object.keys(response).map((key) => response[key]);
+          for (let values of valuesData) {
+            for (let value of values) {
+              this.receivedLetterForTeacher.push(value);
+            }
+          }
+        }, (error) => {
+
+      });
+  }
+  segmentChanged($event) {
+    if ($event.value === 'submitted') {
+      this.populateOpenedView(false);
+    } else {
+      this.populateOpenedView(true);
+    }
+  }
+
+  leaveApplicationForTeacher(termStartDate, toDate) {
+    this.teacherService.getStaffLeaveApplication(this.user['staffId'],termStartDate, toDate)
+      .subscribe( (data) => {
+
+        this.submittedLettersForTeacher = data[this.user['staffId']];
+        this.populateOpenedView(false);
+      }, (error) => {
+
+      })
+  }
+
+  leaveApplicationForStudent(termStartDate, toDate) {
     this.schoolMailService.getLeaveApplicationsForStudent(this.user['studentId'],termStartDate, toDate)
       .subscribe( (data) => {
 
-        this.submittedLetters = this.processData(data);
+        this.submittedLetters = data[this.user['studentId']];
         this.populateOpenedView();
       }, (error) => {
 
       })
   }
 
-  processData(res) {
-    let keysData = [];
-    let returnData = [];
-    if (res) {
-      keysData = Object.keys(res).map((key) => res[key])
-    }
-    for (let keys of keysData) {
-      for (let some of keys) {
-        returnData.push(some);
-      }
-    }
-    return returnData;
-  }
-
   toggleView(i) {
-    this.opened[i] = !this.opened[i];
+    if (!this.ifDisableClick) {
+      this.opened[i] = !this.opened[i];
+    }
   }
 
   getView(i) {
     return this.opened[i];
   }
 
-  populateOpenedView() {
+  populateOpenedView(ifReceived?) {
+    if (this.user.loginType === 'Teacher') {
+      if (ifReceived) {
+
+        this.submittedLetters = this.receivedLetterForTeacher;
+        this.submittedLetters.sort((a, b) => (moment(a.fromLeaveDate) < moment(b.fromLeaveDate) ? 1 : -1));
+
+      } else {
+        this.submittedLetters = this.submittedLettersForTeacher;
+      }
+    }
     let open: boolean;
     for (let submit of this.submittedLetters) {
       open = false;
       this.opened.push(open);
     }
+    this.opened[0] = true;
   }
 
   goToOtherPage(otherPage) {
-    this.navCtrl.push(otherPage);
+    if (this.user.loginType === 'Parent') {
+      this.navCtrl.push(otherPage);
+    } else {
+      this.navCtrl.push(TApplyLeavePage);
+    }
+  }
+
+  approve(message, index) {
+    this.ifDisableClick = true;
+    this.submittedLetters[index].approveWait= true;
+    let applicationId = message.id
+    this.teacherService.approveLeaveApplication(applicationId, this.user['staffId'], 'APPROVED').
+    subscribe((res) => {
+      this.ifDisableClick = false;
+      this.submittedLetters[index].approveWait= false;
+      this.submittedLetters[index].status ='APPROVED';
+      if (res) {
+        console.log('approval res', res);
+      }
+    }, (error) => {
+      this.ifDisableClick = true;
+      this.submittedLetters[index].approveWait= false;
+    });
   }
 }

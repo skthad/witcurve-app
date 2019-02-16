@@ -29,6 +29,7 @@ export class TCalendarPage {
   user;
   monthsData;
   monthsMap;
+  wait;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
     private eventService: EventService,
@@ -122,29 +123,37 @@ export class TCalendarPage {
   getDailyEvent(date?) {
     let todaysDate;
     if (!date) {
+      this.wait = true;
       let someDate = new Date();
       todaysDate = new Date().toLocaleDateString('sv-SE');
       this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
-      this.dailyEvents = this.monthsMap.get(todaysDate);
+      if (this.monthsMap) {
+        this.dailyEvents = this.monthsMap.get(todaysDate);
+      }  else {
+        this.wait = true;
+        let timer = setInterval( () => {
+          if (this.monthsMap) {
+            this.wait = false;
+            this.dailyEvents = this.monthsMap.get(todaysDate);
+            clearInterval(timer);
+          }
+        }, 100);
+      }
 
-    }/*
-      this.teacherService.getAllEventsOnGivenDateForStaffInCalendar(todaysDate, this.user['staffId'])
-        .subscribe((data) => {
-          this.dailyEvents = data;
-        }, (error) => {
-
-        });*/
+    }
   }
-
   getMonthsData(year, month, todayDate?) {
     month++;
+    this.monthsMap = null;
     this.teacherService.getAllEventsOnGivenMonthForStaff(this.user['staffId'] , month, year)
       .subscribe( (data) => {
+        this.wait = false;
         this.monthsData = data;
         this.populateMonthsData(data, todayDate);
       }, (error) => {
+        this.wait = false;
 
       });
   }

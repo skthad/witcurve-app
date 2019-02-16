@@ -21,6 +21,7 @@ import { TApplyLeavePage } from '../pages/t-apply-leave/t-apply-leave';
 import {Storage} from "@ionic/storage";
 import {SelectRolePage} from "../pages/select-role/select-role";
 import {AttendanceListPage} from "../pages/attendance-list/attendance-list";
+import {TMeetingRequestsPage} from "../pages/t-meeting-requests/t-meeting-requests";
 
 @Component({
   templateUrl: 'app.html'
@@ -33,9 +34,10 @@ export class MyApp {
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
   leaveletterPage: any = LeaveletterPage;
-  tApplyLeavePage: any = TApplyLeavePage;
+  tApplyLeavePage: any = LeaveletterPage;
   tProfilePage: any = TProfilePage;
   tStudentsAttendance: any = AttendanceListPage;
+  teachersAttendance: any = AttendancePage;
   showSchoolToggle: boolean = false;
 
   messages = [{
@@ -131,7 +133,7 @@ export class MyApp {
         this.nav.push(GroupMessagesPage);
         break;
       case 'Meeting Request':
-        this.nav.push(MeetingRequestPage);
+        this.nav.push(TMeetingRequestsPage);
         break;
     }
   }

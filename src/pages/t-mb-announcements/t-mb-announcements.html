@@ -17,7 +17,7 @@
         </ion-title>
       </ion-navbar>
       <ion-toolbar no-border-top>
-          <ion-segment [(ngModel)]="apps">
+          <ion-segment (swipe) = "swipeFunction($event)" [(ngModel)]="apps">
             <ion-segment-button value="subjectNote">
               Subject Note
             </ion-segment-button>
@@ -34,7 +34,7 @@
 
 
 <ion-content padding>
-    <div class="message-wrapper" *ngIf="apps == 'assignments' && assignmentsRes">
+    <div (swipe) = "swipeFunction($event)" class="message-wrapper" *ngIf="apps == 'assignments' && assignmentsRes">
         <div class="message" *ngFor="let message of assignmentsRes">
         <ion-card>
             <ion-card-header>
@@ -55,7 +55,7 @@
       </div>
     </div>
 
-    <div class="message-wrapper" *ngIf="apps == 'test' && testsRes">
+    <div (swipe) = "swipeFunction($event)" class="message-wrapper" *ngIf="apps == 'test' && testsRes">
         <div class="message" *ngFor="let message of testsRes">
         <ion-card>
             <ion-card-header>
@@ -76,7 +76,7 @@
       </div>
     </div>
 
-    <div class="message-wrapper"  *ngIf="apps == 'subjectNote' && subjectNoteRes" >
+    <div (swipe) = "swipeFunction($event)" class="message-wrapper"  *ngIf="apps == 'subjectNote' && subjectNoteRes" >
         <div class="message" *ngFor="let message of subjectNoteRes.content">
         <ion-card>
             <ion-card-header>

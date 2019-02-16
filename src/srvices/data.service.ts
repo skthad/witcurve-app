@@ -41,6 +41,7 @@ export class DataService {
     let schoolInfoId = schoolInfo['id'];
     let school = schoolInfo['school'];
     let schoolId = school['id'];
+    let holidayList = data['holidayList'];
 
 
     let rollNo = data['rollNo'];
@@ -54,6 +55,7 @@ export class DataService {
     user.sessionId = sessionId;
     user.schoolInfoId = schoolInfoId;
     user.schoolId = schoolId;
+    user.holidayList = holidayList;
     this.setUser(user);
   }
 
