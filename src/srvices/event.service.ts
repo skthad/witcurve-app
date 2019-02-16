@@ -34,4 +34,9 @@ export class EventService {
     return this.http.get(serviceUrl);
   }
 
+  getExamBySchoolInfoAndGrade(schoolInfoId, grade, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/exams/school-info/${schoolInfoId}/grades/${grade}?startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
 }
