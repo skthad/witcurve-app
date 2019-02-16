@@ -20,13 +20,22 @@
 </ion-header>
 
 
-<ion-content padding>
-  <ion-list>
+<ion-content    padding>
+  <ion-segment (swipe)  = "swipeFunction($event)" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+    <ion-segment-button value="received">
+      Received
+    </ion-segment-button>
+    <ion-segment-button value="sent">
+      Sent
+    </ion-segment-button>
+  </ion-segment>
+
+  <ion-list (swipe)  = "swipeFunction($event)" style="height: 100%;">
     <div class="message-wrapper" *ngIf="messagesData">
       <div class="message" *ngFor="let message of messagesData">
       <ion-item [ngClass]="!message.read && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== user['userId'] ? 'unread' : 'read'" (click)="openMessageThread(message, message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
         <h2 class="name">{{ message.messageDTOs[0].fromUserName }} <span class = "arrow-area">
-          <span name="menu" class="wit  font-16" [ngClass]="getArrowType(message)" ></span>
+          <!--<span name="menu" class="wit  font-16" [ngClass]="getArrowType(message)" ></span>-->
 
           <!--{{getArrowType(message)}}-->
         </span></h2>
