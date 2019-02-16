@@ -49,6 +49,21 @@ export class TMbAnnouncementsPage {
     console.log('ionViewDidLoad TMbAnnouncementsPage');
   }
 
+  swipeFunction(event) {
+    console.log(event.direction);
+    if (this.apps === 'subjectNote' && event.direction === 2) {
+      this.apps = 'assignments';
+    } else if (this.apps === 'assignments' ) {
+      if ( event.direction === 2){
+        this.apps = 'test';
+      } else if (event.direction === 4) {
+        this.apps = 'subjectNote';
+      }
+    } else if (this.apps === 'test' && event.direction === 4) {
+      this.apps= 'assignments';
+    }
+  }
+
   showAnnouncements() {
     
   }
