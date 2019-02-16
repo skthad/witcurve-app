@@ -27,9 +27,17 @@
     </div>
     <div class="submitted-letters">
       <ion-list>
-        <ion-list-header>
+        <ion-list-header *ngIf="user.loginType === 'Parent'">
             <div class="std-label" [ngClass] = "user.loginType === 'Teacher' ? 'std-label-teacher': ''">Submited For Approval</div>
         </ion-list-header>
+        <ion-segment *ngIf="user.loginType === 'Teacher'" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+          <ion-segment-button value="submitted">
+            Submitted
+          </ion-segment-button>
+          <ion-segment-button value="received">
+            Received
+          </ion-segment-button>
+        </ion-segment>
         <ion-item-group *ngIf="submittedLetters && submittedLetters.length > 0">
           <div *ngFor="let submitLetter of submittedLetters; let i = index;" (click)="toggleView(i)" >
             <div class="leave-letter">
@@ -46,7 +54,9 @@
                 <div class="border-bottom">
                 </div>
                 <div class="leave-subject">
-                  Subject: Leave application of {{user.firstName}}
+                  Subject: Leave application of
+                  <span *ngIf="user.loginType === 'Parent' || viewType === 'received'">{{submitLetter.studentName}} </span>
+                  <span *ngIf="user.loginType === 'Teacher' && viewType === 'submitted'"> {{ submitLetter.staffName}}</span>
                 </div>
                 <div class="leave-dear">
                   Dear Teacher/Admin ,
@@ -56,14 +66,25 @@
                   roll no-{{user.rollNo}} is a student of class/sec {{user.standardId}} . Due to {{submitLetter.reason}}
                   that is {{submitLetter.description}}, my ward will be missing the school .
                   Therefore, i request you to consider our situation and grant
-                  leave for  {{submitLetter.days}} day<span *ngIf="submitLetter.days > 1">s </span> from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} .
+                  leave for  {{submitLetter.numLeaveDays}} day<span *ngIf="submitLetter.numLeaveDays > 1">s </span> from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} .
                 </div>
                 <div class="leave-dear">
                   Thanking you,
                 </div>
                 <div class="leave-body">
-                  {{submitLetter.createdBy}}
+                  <span *ngIf="user.loginType === 'Parent' || viewType === 'received'">{{submitLetter.studentName}} </span>
+                  <span *ngIf="user.loginType === 'Teacher' && viewType === 'submitted'"> {{ submitLetter.staffName}}</span>
                 </div>
+
+                <ion-row *ngIf="submitLetter.status === 'PENDING' && viewType === 'received'">
+                  <ion-col  >
+                    <ion-spinner *ngIf="submitLetter.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
+                    <button *ngIf="!submitLetter.approveWait" ion-button icon-start clear small (click)="approve(submitLetter, i)">
+                      <ion-icon name="checkmark"></ion-icon>
+                      <div>Acknowledge</div>
+                    </button>
+                  </ion-col>
+                </ion-row>
               </div>
             </div>
 
