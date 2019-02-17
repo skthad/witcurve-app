@@ -39,4 +39,18 @@ export class EventService {
     return this.http.get(serviceUrl);
   }
 
+  getExamCourseDetailsOnDayForStudent(studentId, eventDate) {
+    const serviceUrl = `${this.serverUrl}/api/exam-course-details/students/${studentId}?eventDate=${eventDate}&type=DAY`;
+    return this.http.get(serviceUrl);
+  }
+
+  getExamCourseDetailsOnAMonthForStudent(studentId, month, year) {
+    const serviceUrl = `${this.serverUrl}/api/exam-course-details/students/${studentId}?month=${month}&year=${year}&type=MONTH`;
+    return this.http.get(serviceUrl);
+  }
+
+  getUpcomingExamCourseDetailsForStudent(studentId, eventDate) {
+    const serviceUrl = `${this.serverUrl}/api/exam-course-details/students/${studentId}?eventDate=${eventDate}&type=UPCOMING_EVENTS`;
+    return this.http.get(serviceUrl);
+  }
 }
