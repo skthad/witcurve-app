@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}" >
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      Detailed Attendance
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding>
+  <div style="margin-top: 5%" >
+    <div >
+      <div class="month-box" >
+        <div *ngFor=" let data of completeMonthDates; let i = index">
+          <div>
+            {{data }} = {{getAttendanceValue(i)}}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</ion-content>
+
+
+
+<!--<div class="card-div">
+  <div class="chart-wrapper">
+    <google-chart [data]="pieChartData"></google-chart>
+  </div>
+  <div class="summary-line">
+    <p>{{ studentName }} is present for {{ classesAttended }} out {{ workingDays }} total working days in {{ month }}</p>
+  </div>
+</div>
+<div>
+  <ion-item>
+    <div class="std-label">Daily Information</div>
+  </ion-item>
+  <div>
+    <div *ngFor="let day of selectedMonthData.days">
+      <div class="day-summary-wrapper">
+        <p class="date-wrapper">{{ day.date }}</p>
+        <div class="day-attendance">
+          <p [style.color]="day.attendance ? 'black' : 'red' ">
+            <span *ngIf="day.attendance">Present</span>
+            <span *ngIf="!day.attendance">Absent</span>
+          </p>
+        </div>
+        <button ion-button small class="apply-leave-btn margin-left-5" *ngIf="!day.leaveStatus&&!day.attendance">Apply Leave</button>
+      </div>
+    </div>
+  </div>
+</div>-->

@@ -15,17 +15,17 @@
 <ion-content padding>
   <div style="margin-top: 5%" *ngIf="presentArray && presentArray.length > 0">
     <div *ngFor=" let month of presentArray; let i = index" >
-      <div class="month-box" (click)="toggleMonthView(i)">
+      <div class="month-box" (click)="openDetailedAttendance(i)">
         <div class="row" >
           <div col-6 class = "months-value">
             {{getMonthsData(i)}}
           </div>
           <div col-6 class = "attendance-value">
-            <ion-icon *ngIf="!showContent[i]" name="arrow-dropdown"></ion-icon>
-            <ion-icon *ngIf="showContent[i]" name="arrow-dropup"></ion-icon>
+            <!--<ion-icon *ngIf="!showContent[i]" name="arrow-dropdown"></ion-icon>-->
+            <ion-icon  name="arrow-dropup"></ion-icon>
           </div>
         </div>
-        <div *ngIf="showContent[i]">
+        <div >
           <div class="border-line"> </div>
           <div class="align-right">
             <div >
