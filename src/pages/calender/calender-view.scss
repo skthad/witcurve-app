@@ -31,6 +31,8 @@ page-calender {
 
   .content {
     padding-bottom: 100px;
+    //min-height: 100vh;
+    //flex: 1 1 auto;
   }
 
   .calendar-header-col {
@@ -195,5 +197,15 @@ page-calender {
 
   .spinner-wrapper {
     text-align: center;
+  }
+
+  .no-event-wrapper {
+    display: flex;
+    height: -webkit-fill-available;
+    padding-bottom: 132px;
+  }
+
+  .no-event {
+    margin: auto;
   }
 }

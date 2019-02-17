@@ -34,6 +34,11 @@
         <div  *ngIf="wait" class = "spinner-wrapper">
           <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
         </div>
+        <div *ngIf="!wait && !dailyEvents" class = "no-event-wrapper">
+          <div class = "no-event">
+              "No events posted yet, classes as per timetable."
+            </div>
+        </div>
         <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
           <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
             <!--<div class="row">

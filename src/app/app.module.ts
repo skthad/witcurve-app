@@ -71,6 +71,7 @@ import { TApplyLeavePage } from '../pages/t-apply-leave/t-apply-leave';
 import { TLeaveLetterPage } from '../pages/t-leave-letter/t-leave-letter';
 import {TCreateNoticePage} from "../pages/t-create-notice/t-create-notice";
 import {CalendarModule} from "ion2-calendar";
+import {AttendanceDetailsPage} from "../pages/attendance-details/attendance-details";
 
 
 
@@ -78,6 +79,7 @@ const components = [MyApp,
   DashboardPage,
   AnnouncementParent,
   LoginPage,
+  AttendanceDetailsPage,
   RequestOtpPage,
   HomePage,
   Calendar,

@@ -63,10 +63,11 @@
                 </div>
                 <div  class="leave-body">
                   I would like to inform you that my ward ,{{user.firstName}} :
-                  roll no-{{user.rollNo}} is a student of class/sec {{user.standardId}} . Due to {{submitLetter.reason}}
+                  roll no-{{submitLetter.rollNo}} is a student of class/sec- {{user.grade}}/{{user.section}} . Due to {{submitLetter.reason}}
                   that is {{submitLetter.description}}, my ward will be missing the school .
                   Therefore, i request you to consider our situation and grant
-                  leave for  {{submitLetter.numLeaveDays}} day<span *ngIf="submitLetter.numLeaveDays > 1">s </span> from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} .
+                  leave for  {{submitLetter.numLeaveDays}} day<span *ngIf="submitLetter.numLeaveDays > 1">s  from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} . </span>
+                  <span *ngIf="submitLetter.numLeaveDays === 1"> on {{submitLetter.fromLeaveDate}}</span>
                 </div>
                 <div class="leave-dear">
                   Thanking you,
