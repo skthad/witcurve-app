@@ -6,6 +6,7 @@ import {SchoolMailService} from "../../srvices/school-mail.service";
 import {Constants} from "../../environments/constants";
 import * as moment from 'moment';
 import {TeacherService} from "../../srvices/teacher.service";
+import {AttendanceDetailsPage} from "../attendance-details/attendance-details";
 
 /**
  * Generated class for the AttendancePage page.
@@ -29,6 +30,8 @@ export class AttendancePage {
   showContent = [];
   dateRangeArray = [];
   presentArray;
+  fromDate;
+  toDate;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -55,6 +58,8 @@ export class AttendancePage {
     let dates = this.user.termStartDate.split('-');
     this.termStartDate = new Date(dates[0], dates[1] - 1, dates[2]);
     let fromDate = this.termStartDate.toLocaleDateString('sv-SE');
+    this.fromDate = fromDate;
+    this.toDate = toDate;
     if (this.user.loginType === 'Parent') {
       this.attendanceForStudent(fromDate, toDate);
     } else {
@@ -219,6 +224,18 @@ export class AttendancePage {
 
   toggleMonthView(i) {
     this.showContent[i] = !this.showContent[i];
+  }
+
+  openDetailedAttendance(i) {
+    let some = this.dateRangeArray.length- 1- i;
+    this.navCtrl.push(AttendanceDetailsPage, {
+      dateRange: this.dateRangeArray[some],
+      completeData: this.completeData,
+      fromDate: this.fromDate,
+      toDate: this.toDate,
+      length: this.dateRangeArray.length,
+      index: some
+    });
   }
 
 }

@@ -313,6 +313,12 @@ ion-app {
   }
 }
 
+ion-app .toolbar-background {
+  background-color: #ffffff;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+
 .modal-wrapper {
   left: 0;
   top: 0;

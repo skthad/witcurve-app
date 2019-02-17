@@ -1,0 +1,45 @@
+page-attendance-details {
+    .chart-wrapper {
+        margin: -15px;
+    }
+    .day-summary-wrapper{
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        .date-wrapper{
+            width: 50%;
+        }
+    }
+
+  .month-box {
+    margin: 3.5% 7.5%;
+    padding: 3%;
+    background-color: #efefef;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.16);
+
+    .attendance-value {
+      text-align: right;
+    }
+
+    .months-value {
+      font-weight: bold;
+    }
+  }
+
+  .border-line {
+    height: 1px;
+    width: 100%;
+    border-bottom: 1px solid lightgrey;
+  }
+
+  [col-6] {
+    padding: 0 0 5px 0;
+  }
+
+  .align-right {
+    text-align: right;
+    font-size: 14px;
+    line-height: 21px;
+    margin-top: 5px;
+  }
+}
