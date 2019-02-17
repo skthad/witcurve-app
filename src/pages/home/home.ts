@@ -4,6 +4,8 @@ import {AnnouncementParent} from "../modals/announcement-parent/announcement-par
 import {ParentDiaryService} from "../../srvices/parent-diary.service";
 import * as moment from 'moment';
 import {DataService} from "../../srvices/data.service";
+import {EventService} from "../../srvices/event.service";
+import {forkJoin} from "rxjs/observable/forkJoin";
 
 @Component({
   selector: 'page-home',
@@ -18,25 +20,34 @@ export class HomePage {
   lastDate;
   @ViewChild(Content) content: Content;
   user;
+  examsData;
+  today;
+  wait = false;
+  loadMore = true;
+
   constructor(public navCtrl: NavController,
-              public modalCtrl : ModalController,
+              public modalCtrl: ModalController,
               private menuCtrl: MenuController,
               private ds: DataService,
+              private eventService: EventService,
               public pds: ParentDiaryService) {
 
 
+    this.menuCtrl.enable(false, 'teacherMenu');
+    this.menuCtrl.enable(true, 'parentMenu');
+    let date = new Date();
+    this.today = moment(date);
   }
 
   ionViewWillEnter() {
     this.user = this.ds.getUser();
-    this.getDiaryData();
-    this.menuCtrl.enable(false, 'teacherMenu');
-    this.menuCtrl.enable(true, 'parentMenu');
+    // this.getDiaryData();
+    this.getExamCourseDetails();
   }
 
   getDiaryData() {
     let date = new Date().toLocaleDateString('sv-SE');
-    this.diaryDataList = this.pds.getDiaryData(this.user['studentId'], date).subscribe(
+    this.diaryDataList = this.pds.getDiaryData(this.user['studentId'], '2019-01-12').subscribe(
       (res) => {
         console.log(res);
         this.dd = res;
@@ -65,7 +76,7 @@ export class HomePage {
 
   @HostListener('window:scroll', ['$event'])
   scrollHandler(event) {
-    if (event.target.scrollTop/event.target.scrollHeight > 0.2) {
+    if (event.target.scrollTop / event.target.scrollHeight > 0.2) {
       this.showST = true;
     } else {
       this.showST = false;
@@ -82,6 +93,14 @@ export class HomePage {
 
   onScroll() {
     console.log('scrolled!!');
+  }
+
+  onScrollDown() {
+    // this.getExamCourseDetails();
+  }
+
+  onScrollUp() {
+    console.log('up');
   }
 
   scrollToTop() {
@@ -105,19 +124,29 @@ export class HomePage {
     let pd = [];
     let index = 0;
     let subIndex = 0;
+    let pId;
+    let p = 0;
+    let date;
+    for (let res of  data) {
+      p++;
+      if (res.type === 'DAILY_UPDATE') {
+        date = res.date;
+        pId = res.scd ? res.scd.gsd.id : res.id;
+        pd.push({
+          date: date,
+          formattedDate: moment(date).format("dddd, Do MMMM YYYY"),
+          diaryData: [{pId: pId, data: [res]}]
+        });
+        break;
+      }
+    }
     if (data.length > 0) {
-      let date = data[0].date;
-      let pId = data[0].scd ? data[0].scd.gsd.id : data[0].id;
-      pd.push({
-        date: date,
-        formattedDate: moment(date).format("dddd, Do MMMM YYYY"),
-        diaryData: [{pId: pId, data: [data[0]]}]
-      });
-      for (let i = 1; i < data.length; i++) {
+
+      for (let i = p; i < data.length; i++) {
         if (data[i].type !== 'DAILY_UPDATE') {
           continue;
         }
-        if (date == data[i].date) {
+        if (data[i].date) {
           if (data[i].scd && data[i].scd.gsd && data[i].scd.gsd.id === pId) {
             pd[index].diaryData[subIndex].data.push(data[i]);
           } else {
@@ -142,4 +171,65 @@ export class HomePage {
     return pd;
   }
 
+  getExamCourseDetails() {
+    if (!this.loadMore) {
+      return;
+    }
+    let sessionStartDate = this.user['sessionStartDate'];
+    if (moment(sessionStartDate) > this.today) {
+      this.loadMore = false;
+    }
+    let date = moment(this.today).format('YYYY-MM-DD');
+
+    this.today = moment(this.today).subtract(7, 'd');
+
+    this.wait = true;
+
+    forkJoin(
+      this.pds.getDiaryDataForWeek(this.user['studentId'], date)
+      // this.eventService.getExamCourseDetailsOnDayForStudent(this.user['studentId'], '2019-01-14')
+    )
+      .subscribe(([res1]) => {
+        this.dd = res1;
+        // this.examsData = res2;
+        // for (let data of this.examsData) {
+        //   this.dd.push(data);
+        // }
+        this.wait = false;
+        let mappedData = this.getMappedData(res1);
+        let valuesData = mappedData.keys();
+        mappedData.forEach((value, keys) => {
+          this.lastDate = this.processData(value);
+          if (this.lastDate.length > 0) {
+            this.processedData.push(this.lastDate[0]);
+          }
+        })
+
+        // this.processedData = this.lastDate;
+
+
+      }, (error) => {
+
+      });
+  }
+
+  getMappedData(datas) {
+
+    let map = new Map();
+    for (let data of datas) {
+      if (map.get(data.date)) {
+        let someArray = map.get(data.date);
+        someArray.push(data);
+        map.set(data.date, someArray);
+      } else {
+        let array = [];
+        array.push(data);
+        map.set(data.date, array);
+
+      }
+
+    }
+    return map;
+
+  }
 }
