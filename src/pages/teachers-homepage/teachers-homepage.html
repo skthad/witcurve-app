@@ -55,8 +55,8 @@
             </span>
           </div>
 
-          <div class="diary-note text-center" *ngIf="class.description === null">
-            <button class="btn-placeholder" (click)="openDiaryModal(class.standard, class.timeSlot, class.scdId)"
+          <div class="diary-note text-center" (click)="openDiaryModal(class.standard, class.timeSlot, class.scdId)" *ngIf="class.description === null">
+            <button class="btn-placeholder"
              block>
               <div class="loader" *ngIf="class.loader">
                   <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
