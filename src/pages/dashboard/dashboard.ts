@@ -26,7 +26,7 @@ export class DashboardPage {
     this.user = this.ds.getUser();
     this.ds.getLoginError().subscribe( () => {
       this.storage.remove('my_token').then( () => {
-        this.navCtrl.setRoot(DashboardPage);
+        this.navCtrl.setRoot(SelectRolePage);
         this.ds.logout();
         }
       );

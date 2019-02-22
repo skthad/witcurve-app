@@ -141,7 +141,7 @@ export class MyApp {
   logout() {
     this.storage.remove('my_token').then( () => {
       this.dataService.logout();
-      this.nav.setRoot(DashboardPage);
+      this.nav.setRoot(SelectRolePage);
     });
   }
 }
