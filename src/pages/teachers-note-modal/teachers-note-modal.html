@@ -7,12 +7,18 @@
 <ion-header>
 
   <ion-navbar color="teacher-primary">
+    <ion-buttons left>
+      <button (click)="close()" ion-button icon-only  >
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+
+    </ion-buttons>
     <ion-title align-title="left" class="text-left color-white">
         Diary Note
       </ion-title>
-  <ion-buttons left>
+  <!--<ion-buttons left>
     <button ion-button color="color-white" (click)="close()"> Close </button>
-  </ion-buttons>
+  </ion-buttons>-->
   
 </ion-navbar>
 
