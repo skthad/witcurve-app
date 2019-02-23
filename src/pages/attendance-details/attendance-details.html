@@ -13,15 +13,15 @@
 
 
 <ion-content padding>
-  <div style="margin-top: 5%" >
+  <div  >
     <div >
-      <div class="month-box" >
-        <div *ngFor=" let data of completeMonthDates; let i = index">
-          <div>
+      <ion-list  >
+        <button text-uppercase ion-item *ngFor=" let data of completeMonthDates; let i = index">
+          <span>
             {{data }} = {{getAttendanceValue(i)}}
-          </div>
-        </div>
-      </div>
+          </span>
+        </button>
+      </ion-list>
 
     </div>
   </div>
