@@ -36,10 +36,12 @@ export class SubjectsPage {
   teachersList;
   teacherMap;
   teacherMapWithId;
+  user;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService) {
-    this.teachersList = JSON.parse(this.ds.getTeachersForParentMail());
+    this.user = this.ds.getUser();
+    this.teachersList = this.user.studentCourses;
     this.populateTeacher();
 
   }

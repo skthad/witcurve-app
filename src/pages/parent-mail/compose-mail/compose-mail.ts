@@ -94,7 +94,7 @@ export class ComposeMailPage {
     }
     this.tabBarElement = document.querySelector('ion-tabs .tabbar');
     this.user = this.ds.getUser();
-    this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
+    this.mailRecipients = this.user.studentCourses;
     this.populateTeacher();
     if (this.threadId) {
       this.mailObj = this.formBuilder.group({
@@ -172,7 +172,7 @@ export class ComposeMailPage {
     }
     if (!this.threadId) {
       // this.getStudentStandard();
-      this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
+      this.mailRecipients = this.user.studentCourses;
     }
     this.initializeBackButtonCustomHandler();
   }

@@ -1,5 +1,10 @@
-<ion-header class="header">
-  <ion-navbar>
+<ion-header class="header" [ngClass]="addingUser ? 'text-left': ''" >
+  <ion-navbar >
+    <ion-buttons *ngIf="addingUser" left>
+      <button (click)="close()" ion-button icon-only  >
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+    </ion-buttons>
     <ion-title>WITCURVE INSTITUTES</ion-title>
   </ion-navbar>
 </ion-header>
@@ -12,13 +17,13 @@
           <img  (click)="redirectToLogin()" class="avatar-image" src="./assets/imgs/student.svg">
           <p class="login-type-text">PARENT</p>
         </ion-slide>
-        <ion-slide>
+        <ion-slide *ngIf="!addingUser">
           <img  (click)="redirectToLogin()" class="avatar-image" src="./assets/imgs/teacher.svg">
           <p class="login-type-text">TEACHER</p>
         </ion-slide>
       </ion-slides>
-      <ion-icon ios="ios-arrow-back" md="md-arrow-back" class="btnPrev" [hidden]="currentSlideIndex == 0" (click)="prev()"></ion-icon>
-      <ion-icon ios="ios-arrow-forward" md="md-arrow-forward" class="btnNext" [hidden]="currentSlideIndex == 1" (click)="next()"></ion-icon>
+      <ion-icon *ngIf="!addingUser" ios="ios-arrow-back" md="md-arrow-back" class="btnPrev" [hidden]="currentSlideIndex == 0" (click)="prev()"></ion-icon>
+      <ion-icon *ngIf="!addingUser" ios="ios-arrow-forward" md="md-arrow-forward" class="btnNext" [hidden]="currentSlideIndex == 1" (click)="next()"></ion-icon>
     </div>
 
   </div>

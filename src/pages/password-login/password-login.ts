@@ -105,26 +105,22 @@ export class PasswordLoginPage {
     this.isClicked = true;
     this.ds.validateWithPassword(this.password).subscribe((data) => {
       this.isClicked = false;
-      this.storage.set('my_token', data['id_token']);
-      console.log(this.storage.get('my_token'));
+      this.storage.set('my_token', data['id_token']).then( () => {
+        if (this.loginType === 'Parent') {
+            this.setStandardAndRollNumber();
+          this.navCtrl.setRoot(TabsPage);
+        } else {
+            this.setUserContextForTeacher();
+          this.navCtrl.setRoot(TabsTeacherPage);
+
+        }
+      });
       this.isClicked= false;
-      if (this.loginType === 'Parent') {
-        setTimeout( () => {
-          this.setStandardAndRollNumber();
-        }, 0);
-      } else {
-        setTimeout( () => {
-          this.setUserContextForTeacher();
-        }, 0);
-      }
-      if (this.loginType === 'Parent') {
-        this.navCtrl.setRoot(TabsPage);
-      } else if (this.loginType === 'Teacher') {
-        this.navCtrl.setRoot(TabsTeacherPage);
-      }
+
+
     }, (error) => {
       this.isClicked = false;
-      this.ds.presentToast('Wrong credentials');
+      // this.ds.presentToast('Wrong credentials');
     });
   }
 
@@ -147,23 +143,12 @@ export class PasswordLoginPage {
     this.schoolMailService.getUserContext()
       .subscribe( (data) => {
         this.ds.setUserDetails(data);
-        let standard = data['studentStandardDTO']['standard'];
-        let standardId = standard['id'];
-        this.getTeachersList(standardId);
       }, (error) => {
 
       });
   }
 
-  getTeachersList(standardId) {
-    this.parentService.getCourseTeacherByStandard(standardId)
-      .subscribe( (data) => {
-        let some = data;
-        this.ds.setTeachersForParentMail(JSON.stringify(some));
-      }, (error) => {
 
-      });
-  }
 
   startTimer(): void {
     let time =  1;

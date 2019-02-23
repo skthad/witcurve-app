@@ -129,29 +129,24 @@ export class RequestOtpPage {
     let otp = '' + this.otps.join('');
     this.isClicked = true;
     this.ds.validateOTPForParent(otp).subscribe((data) => {
-      this.storage.set('my_token', data['id_token']);
-      console.log(this.storage.get('my_token'));
-      this.isClicked= false;
-      if (this.loginType === 'Parent') {
-        setTimeout( () => {
-          this.setStandardAndRollNumber();
-        }, 0);
-      } else {
-        setTimeout( () => {
-          this.setUserContextForTeacher();
-        }, 0);
-      }
-      if (this.ds.getUser()['hasPassword']) {
+      this.storage.set('my_token', data['id_token']).then( () => {
         if (this.loginType === 'Parent') {
-          this.navCtrl.push(TabsPage, {loginType: this.loginType});
-          this.navCtrl.setRoot(TabsPage);
+          this.setStandardAndRollNumber();
         } else {
-          this.navCtrl.push(TabsTeacherPage, {loginType: this.loginType});
-          this.navCtrl.setRoot(TabsTeacherPage);
+          this.setUserContextForTeacher();
         }
-      } else {
-        this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
-      }
+        if (this.ds.getUser()['hasPassword']) {
+          if (this.loginType === 'Parent') {
+            this.navCtrl.setRoot(TabsPage);
+          } else {
+            this.navCtrl.setRoot(TabsTeacherPage);
+          }
+        } else {
+          this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
+        }
+      });
+      this.isClicked= false;
+
     }, (error) => {
       this.isClicked=false;
       this.ds.presentToast('Please Enter Correct OTP');
@@ -162,9 +157,6 @@ export class RequestOtpPage {
     this.schoolMailService.getUserContext()
       .subscribe( (data) => {
         this.ds.setUserDetails(data);
-        let standard = data['studentStandardDTO']['standard'];
-        let standardId = standard['id'];
-        this.getTeachersList(standardId);
       }, (error) => {
 
       });
@@ -179,15 +171,7 @@ export class RequestOtpPage {
       });
   }
 
-  getTeachersList(standardId) {
-    this.parentService.getCourseTeacherByStandard(standardId)
-      .subscribe( (data) => {
-        let some = data;
-        this.ds.setTeachersForParentMail(JSON.stringify(some));
-      }, (error) => {
 
-      });
-  }
 
   startTimer(): void {
     let time =  1;

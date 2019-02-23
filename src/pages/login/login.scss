@@ -61,6 +61,13 @@ page-login {
     }
   }
 
+  .list-ios > .item-block:first-child {
+    border-top: none;
+  }
+  .list-ios > .item-block:last-child, .list-ios > .item-wrapper:last-child .item-block {
+    border-bottom: none;
+  }
+
   .terms {
     text-decoration: underline;
   }
