@@ -10,7 +10,7 @@ import {DataService} from "../srvices/data.service";
 
 @Injectable()
 export class InterceptorProvider implements HttpInterceptor {
-
+  isConnected: Observable<boolean>;
   constructor(private storage: Storage, private alertCtrl: AlertController,
               private toastCtrl: ToastController,
               private ds: DataService ) { }
@@ -23,6 +23,7 @@ export class InterceptorProvider implements HttpInterceptor {
     return Observable.fromPromise(promise)
       .mergeMap(token => {
         let clonedReq = this.addToken(request, token);
+
         return next.handle(clonedReq).pipe(
           catchError(error => {
             // Perhaps display an error for specific status codes here already?
@@ -40,42 +41,62 @@ export class InterceptorProvider implements HttpInterceptor {
               toast.present();
             }
             if (error.status === 500) {
-              let alert = this.alertCtrl.create({
-                title: 'Server Error',
-                message: 'Server error, Please try again later',
-                buttons: ['OK']
-              });
-              alert.present();
-
+              this.showAlert('Server Error', 'Server error, Please try again later');
             }
-            /*let alert = this.alertCtrl.create({
-              title: error.name,
-              message: msg,
-              buttons: ['OK']
-            });
-            alert.present();*/
-
-            // Pass the error to the caller of the function
             return _throw(error);
           })
-        );
+        ).timeout(60000).catch(err => {
+          console.log(err);
+          this.showAlert('Server Error', 'Server is not responding, please try again later');
+          return Observable.throw(err);
+        });
       });
+  }
+
+  showAlert(title,  message) {
+    let alert = this.alertCtrl.create({
+      title: title,
+      message: message,
+      buttons: ['OK']
+    });
+    alert.present();
+
+  }
+
+  checkInterNet() {
+    this.isConnected = Observable.merge(
+      Observable.of(navigator.onLine),
+      Observable.fromEvent(window, 'online').map(() => true),
+      Observable.fromEvent(window, 'offline').map(() => false));
+    return this.isConnected.subscribe( (data) => {
+      //console.log(data);
+      return data;
+    });
   }
 
   // Adds the token to your headers if it exists
   private addToken(request: HttpRequest<any>, token: any) {
-    if (token) {
-      let clone: HttpRequest<any>;
-      clone = request.clone({
-        setHeaders: {
-          Accept: `application/json`,
-          'Content-Type': `application/json`,
-          Authorization: `Bearer ${token}`
-        }
-      });
-      return clone;
-    }
+    let flag = false;
+    this.checkInterNet();
+    this.isConnected.subscribe((flag1) => {
+      flag = flag1;
+    });
+    if (flag) {
+      if (token) {
+        let clone: HttpRequest<any>;
+        clone = request.clone({
+          setHeaders: {
+            Accept: `application/json`,
+            'Content-Type': `application/json`,
+            Authorization: `Bearer ${token}`
+          }
+        });
+        return clone;
+      }
 
-    return request;
+      return request;
+    } else {
+      this.showAlert('No Internet', 'Please check your internet and try again.');
+    }
   }
 }
