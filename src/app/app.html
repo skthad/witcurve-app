@@ -12,8 +12,10 @@
         <div class="user-buttons">
           <ion-row justify-content-around>
             <button ion-button color="backg" menuToggle small (click)="goToOtherPage(profilePage)"> VIEW PROFILE</button>
-            <button ion-button color="backg" menuToggle small>
+            <button *ngIf="map && getMapSize() == 1"  (click)="addNewUser()" ion-button color="backg" menuToggle small>
               <ion-icon name="add"> </ion-icon> ADD STUDENT</button>
+            <button *ngIf="map && getMapSize() > 1"  (click)="switchUser()"  ion-button color="backg" menuToggle small>
+              SWITCH STUDENT</button>
           </ion-row>
         </div>
       </div>
