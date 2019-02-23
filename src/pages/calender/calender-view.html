@@ -30,7 +30,12 @@
       <ion-calendar-witcurve #calendar (onDaySelect)="onDaySelect($event)" (onMonthSelect)="onMonthSelect($event)">
       </ion-calendar-witcurve>
 
-      <div class="content " (swipe) = "swipeFunction($event)" >
+
+
+      <div class="content margin-top-10" (swipe) = "swipeFunction($event)" >
+        <div class="title-date text-center">
+          {{selectedDate ? selectedDate : ""}}
+        </div>
         <div  *ngIf="wait" class = "spinner-wrapper">
           <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
         </div>

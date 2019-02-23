@@ -30,6 +30,7 @@ export class CalenderPage {
   monthsData;
   examsData;
   wait;
+  monthEvent;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -59,6 +60,7 @@ export class CalenderPage {
 
   onMonthSelect(event) {
     console.log(event);
+    this.monthEvent = event;
     this.getMonthsData(event.year, event.month);
 
   }
@@ -119,15 +121,23 @@ export class CalenderPage {
     return Array.from(this.upcomingEvents.entries());
   }
 
+  getTodaysData(date) {
+
+    let someDate = date;
+    let todaysDate = date.toLocaleDateString('sv-SE');
+    this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
+  }
+
   getDailyEvent(date? ) {
     let todaysDate;
     if (!date) {
       this.wait = true;
-      let someDate = new Date();
-      todaysDate = new Date().toLocaleDateString('sv-SE');
-      this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
+      this.getTodaysData(new Date());
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
+      if (this.monthEvent &&  (parseInt(todaysDate.split('-')[1]) - 1 != this.monthEvent.month)) {
+        this.getTodaysData(date);
+      } else
       if (this.monthsMap) {
         this.dailyEvents = this.monthsMap.get(todaysDate);
       }  else {
@@ -162,6 +172,9 @@ export class CalenderPage {
   populateMonthsData(datas, todayDate?) {
     let map = new Map()
     for (let data of datas) {
+      if (!this.showInCalendar(data)) {
+        continue;
+      }
       if (map.has(data['date'])) {
         let array = map.get(data['date']);
         array.push(data);
@@ -173,6 +186,7 @@ export class CalenderPage {
       }
     }
     this.monthsMap = map;
+    this.ds.setMonthsData(this.monthsMap);
     if (todayDate) {
       this.dailyEvents = this.monthsMap.get(todayDate);
     }
