@@ -4,6 +4,8 @@ import {Subject} from 'rxjs/Subject';
 import {HttpClient} from "@angular/common/http";
 import {environment} from "../environments/environment";
 import {ToastController} from "ionic-angular";
+import {Storage} from "@ionic/storage";
+import {LZStringService} from "ng-lz-string";
 
 @Injectable()
 export class DataService {
@@ -13,8 +15,13 @@ export class DataService {
   private userObject= new Subject<any>();
   private loginError = new Subject<any>();
   private studentsInfo = new Subject<any>();
+  private loggedUsers = new Subject<any>();
+  private switchUserMap = new Map();
 
-  constructor(public localStorage: LocalStorageService, private http: HttpClient, public toastCtrl: ToastController) {
+  constructor(public localStorage: LocalStorageService,
+              private storage: Storage,
+              private lz: LZStringService,
+              private http: HttpClient, public toastCtrl: ToastController) {
 
   }
 
@@ -42,7 +49,9 @@ export class DataService {
     let school = schoolInfo['school'];
     let schoolId = school['id'];
     let holidayList = data['holidayList'];
+    let studentCourses = data['studentCourses'];
     let sessionStartDate = data['currentSessionStartDate'];
+    this.addmisionId = data['currentUser']['login'];
 
 
     let rollNo = data['rollNo'];
@@ -58,7 +67,41 @@ export class DataService {
     user.schoolId = schoolId;
     user.holidayList = holidayList;
     user.sessionStartDate = sessionStartDate;
+    user.studentCourses = studentCourses;
+    user.admissionId = this.addmisionId;
     this.setUser(user);
+    this.saveUserDetailsForswitching();
+  }
+
+  private saveUserDetailsForswitching() {
+    this.storage.get('my_token').then((val) => {
+
+      let user = this.user;
+      user.token = val;
+      this.switchUserMap = this.getSavedUsersForSwitching();
+      this.switchUserMap.set(this.addmisionId, user);
+      this.localStorage.store('users-for-switch', this.lz.compress(JSON.stringify(Array.from(this.switchUserMap.entries()))));
+      this.loggedUsers.next(this.switchUserMap);
+
+
+    });
+  }
+
+  getSavedUsersAtMainComponent()  {
+    return this.loggedUsers.asObservable();
+  }
+
+  switchUser(user) {
+    user.token = null;
+    this.addmisionId = user.admissionId;
+    this.setUser(user);
+  }
+
+  getSavedUsersForSwitching() {
+    if (this.localStorage.retrieve('users-for-switch')) {
+      return new Map(JSON.parse(this.lz.decompress(this.localStorage.retrieve('users-for-switch'))));
+    }
+    return new Map();
   }
 
   setUserDetailsForTeacher(data) {
@@ -146,15 +189,8 @@ export class DataService {
     this.localStorage.store('teacher-mail', data);
   }
 
-  clearTeacherForParentMail() {
-    if (this.getTeachersForParentMail()) {
-      this.localStorage.clear('teacher-mail');
-    }
-  }
 
-  getTeachersForParentMail() {
-    return this.localStorage.retrieve('teacher-mail');
-  }
+
 
   setCurrentStudent(studentInfo) {
     this.studentsInfo.next(studentInfo);
@@ -191,7 +227,6 @@ export class DataService {
   logout() {
     this.studentsInfo = new Subject<any>();
     this.clearUser();
-    this.clearTeacherForParentMail();
     this.clearMobileDetails();
     this.clearSlotCourseDetails();
   }
