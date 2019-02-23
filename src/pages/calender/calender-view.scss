@@ -7,11 +7,11 @@ $line-height: 1.5;
 $lines-to-show: 2;
 page-calender {
   ion-calendar-witcurve .calendar-row ion-col.today {
-    background-color: color($colors, light);
+    //background-color: color($colors, light);
   }
 
   ion-calendar-witcurve .calendar-row ion-col.select {
-    background-color: color($colors, dark);
+    //background-color: color($colors, dark);
   }
 
   .title-date {
@@ -202,7 +202,7 @@ page-calender {
   .no-event-wrapper {
     display: flex;
     height: -webkit-fill-available;
-    padding-bottom: 132px;
+    padding-bottom: 170px;
   }
 
   .no-event {
