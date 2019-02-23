@@ -1,0 +1,31 @@
+<div class="modal-wrapper-switch">
+  <div *ngIf="usersArray && usersArray.length > 0">
+    <div *ngFor="let user of usersArray" (click)="switchUser(user)" >
+      <div class = "user-wrapper">
+        <div class="circle-wrapper">
+          <div class = "circle-content">
+
+          </div>
+        </div>
+      </div>
+      <div class="user-wrapper">
+        <div class="user-name" [ngClass]="user.admissionId === currentUser.admissionId ? 'green': 'red'" >
+          <span *ngIf="user.firstName">{{user.firstName}} </span>
+          <span *ngIf="user.middleName">{{user.middleName}} </span>
+          <span *ngIf="user.lastName">{{user.lastName}}</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class = "new-user">
+
+    <button   (click)="closeModal()" ion-button color="backg"  small>
+      <ion-icon name="arrow-back"> </ion-icon> BACK</button>
+    <button   (click)="addNewUser()" ion-button color="backg"  small>
+      <ion-icon name="add"> </ion-icon> ADD STUDENT</button>
+
+  </div>
+</div>

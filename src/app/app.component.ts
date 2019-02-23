@@ -22,6 +22,7 @@ import {Storage} from "@ionic/storage";
 import {SelectRolePage} from "../pages/select-role/select-role";
 import {AttendanceListPage} from "../pages/attendance-list/attendance-list";
 import {TMeetingRequestsPage} from "../pages/t-meeting-requests/t-meeting-requests";
+import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
 
 @Component({
   templateUrl: 'app.html'
@@ -55,6 +56,7 @@ export class MyApp {
   ];
   userId;
   user;
+  map;
   @ViewChild('content') nav;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
@@ -71,6 +73,10 @@ export class MyApp {
         this.screenOrientation.lock(this.screenOrientation.ORIENTATIONS.PORTRAIT);
       }
     });
+    this.map = this.dataService.getSavedUsersForSwitching();
+    this.dataService.getSavedUsersAtMainComponent().subscribe( (data) => {
+      this.map = data;
+    });
 
     this.dataService.getUserObject().subscribe( (data) => {
       this.setUserDetails(data);
@@ -80,6 +86,10 @@ export class MyApp {
       this.setUserDetails(data);
     }
 
+  }
+
+  getMapSize() {
+    return this.map.size;
   }
 
   setUserDetails(data) {
@@ -136,6 +146,14 @@ export class MyApp {
         this.nav.push(TMeetingRequestsPage);
         break;
     }
+  }
+
+  addNewUser() {
+    this.nav.push(SelectRolePage, {addingUser: true});
+  }
+
+  switchUser() {
+    this.nav.push(SwitchUserPage);
   }
 
   logout() {
