@@ -40,6 +40,7 @@
     "ionic-angular": "3.9.2",
     "ionicons": "3.0.0",
     "moment": "^2.24.0",
+    "ng-lz-string": "^1.5.3",
     "ng2-google-charts": "^3.4.0",
     "ngx-infinite-scroll": "0.8.4",
     "ngx-webstorage": "^2.0.1",

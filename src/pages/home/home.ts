@@ -40,6 +40,9 @@ export class HomePage {
   }
 
   ionViewWillEnter() {
+
+    this.menuCtrl.enable(false, 'teacherMenu');
+    this.menuCtrl.enable(true, 'parentMenu');
     this.user = this.ds.getUser();
     // this.getDiaryData();
     this.getExamCourseDetails();
@@ -171,12 +174,18 @@ export class HomePage {
     return pd;
   }
 
+  ionViewWillLeave() {
+    this.processedData = [];
+    this.today = moment(new Date());
+
+  }
+
   getExamCourseDetails() {
     if (!this.loadMore) {
       return;
     }
     let sessionStartDate = this.user['sessionStartDate'];
-    if (moment(sessionStartDate) > this.today) {
+    if (sessionStartDate && (moment(sessionStartDate) > this.today)) {
       this.loadMore = false;
     }
     let date = moment(this.today).format('YYYY-MM-DD');
