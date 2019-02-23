@@ -16,6 +16,7 @@ export class DataService {
   private loginError = new Subject<any>();
   private studentsInfo = new Subject<any>();
   private loggedUsers = new Subject<any>();
+  private monthsData = new Subject<any>();
   private switchUserMap = new Map();
 
   constructor(public localStorage: LocalStorageService,
@@ -243,5 +244,13 @@ export class DataService {
     });
 
     toast.present();
+  }
+
+  setMonthsData(data) {
+    this.monthsData.next(data);
+  }
+
+  getMonthsDataAsObservable() {
+    return this.monthsData.asObservable();
   }
 }
