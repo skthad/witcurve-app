@@ -23,7 +23,8 @@ export class TPersonalMesssagePage {
   user;
   viewType = 'received';
   receivedMessageData = [];
-  sentMessageData  = [];
+  sentMessageData = [];
+
   constructor(public navCtrl: NavController,
               private ds: DataService,
               public navParams: NavParams, public teacherService: TeacherService) {
@@ -33,14 +34,26 @@ export class TPersonalMesssagePage {
   }
 
   openMessageThread(thread, threadId, fromUserName, fromUserId) {
-    this.navCtrl.push(TMessageThreadPage , {thread, threadId, fromUserName, fromUserId});
+    this.navCtrl.push(TMessageThreadPage, {thread, threadId, fromUserName, fromUserId});
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad TPersonalMesssagePage');
   }
 
-  ionViewWillEnter() {
+  getClass(messages) {
+    if (this.viewType == 'received')
+      for (var i = messages.length - 1; i >= 0; i--) {
+        if (messages[i].toUserId === this.user['userId'] && !messages[i].read) {
+          return 'unread';
+        }
+      }
+  }
+
+// <ion-item [ngClass]="!message.read && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== user['userId'] ? 'unread' : 'read'" (click)="openMessageThread(message, message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
+
+
+    ionViewWillEnter() {
     this.viewType = 'received';
     this.getInboxMsg();
     this.getOutboxMsg();

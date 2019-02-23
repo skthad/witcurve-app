@@ -115,6 +115,7 @@ export class MyApp {
           } else {
             this.messages[1].notes = 0;
           }
+          this.messages[2].notes = data['MEETING_REQUEST'];
         }, (error) => {
 
         });

@@ -26,6 +26,9 @@ export class MailDataPage {
   this.messageData = this.navParams.get('msgData');
   this.msgType = this.navParams.get('msgType');
   this.userId = this.ds.getUser()['userId'];
+  if (this.msgType=== 'direct') {
+    this.readMsgThread();
+  }
   }
 
   ionViewDidEnter() {
@@ -50,27 +53,22 @@ export class MailDataPage {
     content = {
       open : true
     };
-    this.readMsgThread(this.messageData.messageDTOs.length - 1);
     this.openedMail.push(content)
   }
 
-  readMsgThread(i) {
-
-    if ( !this.messageData.messageDTOs[i].read && this.userId !== this.messageData.messageDTOs[i].fromUserId) {
-      this.schoolMailService.readMessageThread(this.messageData.messageDTOs[i].id)
-        .subscribe( (data) => {
-          console.log(525);
-        }, (error) => {
-            console.log(222);
-        });
+  readMsgThread() {
+    for (let i = 0; i< this.messageData.messageDTOs.length; i++) {
+      if (!this.messageData.messageDTOs[i].read && this.userId !== this.messageData.messageDTOs[i].fromUserId) {
+        this.schoolMailService.readMessageThread(this.messageData.messageDTOs[i].id)
+          .subscribe((data) => {
+          }, (error) => {
+          });
+      }
     }
   }
 
   toggleOpenedMail(i) {
   this.openedMail[i].open = !this.openedMail[i].open;
-  if (this.openedMail[i].open ) {
-    this.readMsgThread(i);
-  }
   }
 
   ionViewDidLoad() {
