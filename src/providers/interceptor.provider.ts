@@ -23,33 +23,36 @@ export class InterceptorProvider implements HttpInterceptor {
     return Observable.fromPromise(promise)
       .mergeMap(token => {
         let clonedReq = this.addToken(request, token);
-
-        return next.handle(clonedReq).pipe(
-          catchError(error => {
-            // Perhaps display an error for specific status codes here already?
-            let msg = error.message;
-            if (error.status === 401 && !(error.url.indexOf('/api/authenticate') > -1)) {
-              this.ds.setLLoginError(error);
-              this.ds.clearMobileDetails();
+        if (clonedReq) {
+          return next.handle(clonedReq).pipe(
+            catchError(error => {
+              // Perhaps display an error for specific status codes here already?
+              let msg = error.message;
+              if (error.status === 401 && !(error.url.indexOf('/api/authenticate') > -1)) {
+                this.ds.setLLoginError(error);
+                this.ds.clearMobileDetails();
+              }
+              if (error.status === 400) {
+                let toast = this.toastCtrl.create({
+                  message: error['error']['Error Message'],
+                  duration: 3000,
+                  position: 'top'
+                });
+                toast.present();
+              }
+              if (error.status === 500) {
+                this.showAlert('Server Error', 'Server error, Please try again later');
+              }
+              return _throw(error);
+            })
+          ).timeout(30000).catch(err => {
+            console.log(err);
+            if (!err.status) {
+              this.showAlert('Server Error', 'Server is not responding, please try again later');
             }
-            if (error.status === 400) {
-              let toast = this.toastCtrl.create({
-                message: error['error']['Error Message'],
-                duration: 3000,
-                position: 'top'
-              });
-              toast.present();
-            }
-            if (error.status === 500) {
-              this.showAlert('Server Error', 'Server error, Please try again later');
-            }
-            return _throw(error);
-          })
-        ).timeout(60000).catch(err => {
-          console.log(err);
-          this.showAlert('Server Error', 'Server is not responding, please try again later');
-          return Observable.throw(err);
-        });
+            return Observable.throw(err);
+          });
+        }
       });
   }
 
