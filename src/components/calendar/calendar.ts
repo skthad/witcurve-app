@@ -1,6 +1,7 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import * as moment from 'moment';
 import * as _ from "lodash";
+import {DataService} from "../../srvices/data.service";
 
 @Component({
     selector: 'ion-calendar-witcurve',
@@ -12,7 +13,7 @@ import * as _ from "lodash";
                     <ion-icon ios="ios-arrow-back" md="md-arrow-back"></ion-icon>
                 </ion-col>
                 <ion-col col-auto>
-                    <div>{{displayYear}} - {{displayMonth + 1 | monthName:lang}}</div>
+                    <div>{{displayMonth + 1 | monthName:lang}} {{displayYear}}</div>
                 </ion-col>
                 <ion-col col-auto (click)="forward()">
                     <ion-icon ios="ios-arrow-forward" md="md-arrow-forward"></ion-icon>
@@ -64,10 +65,25 @@ export class Calendar {
     lastSelect: number = 0; // Record the last clicked location
 
     weekHead: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    monthsData;
 
-    constructor() {
+    constructor(private ds: DataService) {
       this.today();
       this.createMonth(this.displayYear, this.displayMonth);
+      this.ds.getMonthsDataAsObservable()
+        .subscribe( (data) => {
+          this.monthsData = data;
+          this.setEvents();
+        })
+    }
+
+    setEvents() {
+      for (var i = 0; i< this.dateArray.length; i++) {
+        if (this.monthsData.has(moment(this.dateArray[i]).format('YYYY-MM-DD'))) {
+          this.dateArray[i].hasEvent = true;
+        }
+
+      }
     }
 
     ngOnChanges() {

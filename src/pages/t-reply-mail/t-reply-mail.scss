@@ -2,4 +2,13 @@ page-t-reply-mail {
     .form-group{
         text-align: center;
     }
+
+  .bar-button-md[icon-only], .bar-button-ios[icon-only] {
+    margin: 0 6px;
+    padding: 0 5px;
+    ion-icon {
+      padding: 0 6px;
+      font-size: 2.4rem;
+    }
+  }
 }

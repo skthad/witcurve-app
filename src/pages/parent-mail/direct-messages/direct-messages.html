@@ -34,17 +34,17 @@
           <div col-11 >
             <div class="row">
               <div *ngIf="isReceived" col-9 text-uppercase class="std-label">
-                {{message.messageDTOs[message.messageDTOs.length - 1].createdBy}}
+                {{inboxCreatedBy(message.messageDTOs)}}
               </div>
               <div *ngIf="!isReceived" col-9 text-uppercase class="std-label">
-                {{message.messageDTOs[message.messageDTOs.length - 1].lastModifiedBy}}
+                {{outboxCreatedBy(message.messageDTOs)}}
               </div>
               <div col-3 class="object-date">
-                {{message.messageDTOs[message.messageDTOs.length - 1].createdDate | date : 'E, d LLL'}}
+                {{message.messageDTOs[message.messageDTOs.length - 1].lastModifiedDate | date : 'E, d LLL'}}
               </div>
             </div>
             <div class="std-title">
-              {{message.messageDTOs[message.messageDTOs.length - 1].subject}} <span *ngIf="message.messageDTOs.length  > 1"> ({{message.messageDTOs.length}})</span>
+              {{message.messageDTOs[0].subject}} <span *ngIf="message.messageDTOs.length  > 1"> ({{message.messageDTOs.length}})</span>
             </div>
             <div class="std-text">
               {{message.messageDTOs[message.messageDTOs.length - 1].body}}

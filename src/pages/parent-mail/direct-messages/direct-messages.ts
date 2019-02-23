@@ -245,6 +245,22 @@ export class DirectMessagesPage {
       });
   }
 
+  inboxCreatedBy(messageDTO) {
+    for (var i = messageDTO.length-1; i>=0; i-- ) {
+      if (messageDTO[i].toUserId === this.user['userId']) {
+        return messageDTO[i].fromUserName;
+      }
+    }
+  }
+
+  outboxCreatedBy(messageDTO) {
+    for (var i = messageDTO.length-1; i>=0; i-- ) {
+      if (messageDTO[i].fromUserId === this.user['userId']) {
+        return messageDTO[i].toUserName;
+      }
+    }
+  }
+
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
   }

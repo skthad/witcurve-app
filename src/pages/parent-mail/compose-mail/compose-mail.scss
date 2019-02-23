@@ -12,6 +12,9 @@ page-compose-mail {
   .form-group{
     text-align: center;
   }
+  .text-input[disabled] {
+    opacity: 1;
+  }
 
   .bar-button-md[icon-only], .bar-button-ios[icon-only] {
     margin: 0 6px;

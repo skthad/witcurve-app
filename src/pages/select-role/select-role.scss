@@ -2,9 +2,15 @@ select-role {
   .back-button.show-back-button {
     display: none;
   }
-
-  .header div {
+  .header {
     text-align: center;
+  }
+
+  .text-left {
+    text-align: left;
+  }
+  .header div {
+    //text-align: center;
     color: color($colors, schoolDefaultColor);
     font-size: 16px;
   }
@@ -69,5 +75,17 @@ select-role {
 
   .footer div {
     color: #fff !important;
+  }
+
+
+
+  .bar-button-md[icon-only], .bar-button-ios[icon-only] {
+    margin: 0 6px;
+    padding: 0 5px;
+    ion-icon {
+      padding: 0 6px;
+      font-size: 2.4rem;
+      color: color($colors, primary);
+    }
   }
 }

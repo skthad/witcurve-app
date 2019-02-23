@@ -79,7 +79,7 @@ export class MeetingRequestPage {
     }
     this.tabBarElement = document.querySelector('ion-tabs .tabbar');
     this.user = this.ds.getUser();
-    this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
+    this.mailRecipients = this.user.studentCourses;
     this.populateTeacher();
     this.today =  moment().format("YYYY-MM-DD");
     this.mailObj = this.formBuilder.group({

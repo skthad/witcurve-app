@@ -1,0 +1,44 @@
+switch-user {
+  .modal-wrapper-switch {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: gray;
+    //opacity: 0.1;
+  }
+
+  .user-wrapper {
+    //margin-top: 5px;
+    display: flex;
+  }
+
+  .circle-wrapper {
+    margin: auto;
+    margin-top: 15px;
+    width: 100px;
+    height: 100px;
+    box-sizing: border-box;
+    border: 2px solid black;
+    background-color: #4e4c4c;
+    border-radius: 50%;
+    opacity: 1;
+  }
+
+  .user-name {
+    margin: auto;
+    margin-top: 5px;
+    opacity: 1;
+  }
+  .new-user {
+    margin: auto;
+    margin-top: 15px;
+    text-align: center;
+    opacity: 1;
+  }
+  .green {
+    color: green;
+  }
+  .red {
+    color: red;
+  }
+}

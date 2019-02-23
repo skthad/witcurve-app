@@ -33,7 +33,7 @@
   <ion-list (swipe)  = "swipeFunction($event)" style="height: 100%;">
     <div class="message-wrapper" *ngIf="messagesData">
       <div class="message" *ngFor="let message of messagesData">
-      <ion-item [ngClass]="!message.read && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== user['userId'] ? 'unread' : 'read'" (click)="openMessageThread(message, message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
+      <ion-item [ngClass]="getClass(message.messageDTOs)" (click)="openMessageThread(message, message.id , message.messageDTOs[0].fromUserName, message.messageDTOs[0].fromUserId)" >
         <h2 class="name">{{ message.messageDTOs[0].fromUserName }} <span class = "arrow-area">
           <!--<span name="menu" class="wit  font-16" [ngClass]="getArrowType(message)" ></span>-->
 

@@ -27,7 +27,7 @@ page-group-messages {
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
-    padding: 5px 0;
+    padding: 5px 10px;
   }
 
   .std-text {
@@ -38,7 +38,7 @@ page-group-messages {
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
-    padding: 5px 0;
+    padding: 5px 10px;
     color: gray;
   }
 
@@ -51,6 +51,7 @@ page-group-messages {
     //overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
+    padding: 0 10px;
   }
 
   .avatar-image {

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {ModalController, NavController, NavParams, Platform, ToastController} from 'ionic-angular';
+import {AlertController, ModalController, NavController, NavParams, Platform, ToastController} from 'ionic-angular';
 import {DiscardPopupPage} from "../discard-popup/discard-popup";
 import {SchoolMailService} from "../../../srvices/school-mail.service";
 import {DataService} from "../../../srvices/data.service";
@@ -60,15 +60,18 @@ export class ComposeMailPage {
   teacherMap;
   teacherNameArray = [];
   teacherMapWithId;
+  mailSubjectDisabled = false;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private platform: Platform,
               private schoolMailService: SchoolMailService,
               private ds: DataService,
               private formBuilder: FormBuilder,
+              private alertCtrl: AlertController,
               private toastCtrl: ToastController,
               private modalCtrl: ModalController) {
     if (this.navParams.get('title')) {
-      this.mailSubject = this.navParams.get('title');
+      this.mailSubject = 'Re: ' + this.navParams.get('title');
+      this.mailSubjectDisabled = true;
     }
     if ( this.navParams.get('recipient')) {
       this.mailRecipient = this.navParams.get('recipient');
@@ -94,7 +97,7 @@ export class ComposeMailPage {
     }
     this.tabBarElement = document.querySelector('ion-tabs .tabbar');
     this.user = this.ds.getUser();
-    this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
+    this.mailRecipients = this.user.studentCourses;
     this.populateTeacher();
     if (this.threadId) {
       this.mailObj = this.formBuilder.group({
@@ -172,7 +175,7 @@ export class ComposeMailPage {
     }
     if (!this.threadId) {
       // this.getStudentStandard();
-      this.mailRecipients = JSON.parse(this.ds.getTeachersForParentMail());
+      this.mailRecipients = this.user.studentCourses;
     }
     this.initializeBackButtonCustomHandler();
   }
@@ -220,7 +223,28 @@ export class ComposeMailPage {
 
 
   discardMail() {
-   let modalRef = this.modalCtrl.create(DiscardPopupPage);
+    let alert = this.alertCtrl.create({
+      title: 'Discard?',
+      message: 'Do you want to discard the Email?',
+      buttons: [{
+        text: 'CONTINUE',
+        handler: () => {
+          console.log('Confirm Cancel');
+        }
+      },
+        {
+          text: 'DISCARD',
+          cssClass: 'red-color-button',
+          handler: () => {
+            this.navCtrl.pop();
+          }
+        }
+      ]
+    });
+    alert.present();
+
+
+   /*let modalRef = this.modalCtrl.create(DiscardPopupPage);
    modalRef.present();
    modalRef.onDidDismiss( (data) => {
      if (data && data.data) {
@@ -228,7 +252,7 @@ export class ComposeMailPage {
           this.navCtrl.pop();
         }
      }
-   } );
+   } );*/
   }
 
   sendMail() {

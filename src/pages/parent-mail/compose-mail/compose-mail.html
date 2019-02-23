@@ -49,7 +49,7 @@
 
       <ion-item>
         <ion-label color="primary" floating>Subject</ion-label>
-        <ion-input required formControlName="mailSubject" name="mailSubject" [(ngModel)]="mailSubject"></ion-input>
+        <ion-input disabled ="{{mailSubjectDisabled}}" required formControlName="mailSubject" name="mailSubject" [(ngModel)]="mailSubject"></ion-input>
       </ion-item>
       <ion-item>
         <ion-label stacked> Body</ion-label>

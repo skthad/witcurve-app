@@ -199,7 +199,7 @@ export class AttendancePage {
 
   getMonthsData(i): string {
     let some = this.dateRangeArray.length- 1- i;
-    return moment(this.dateRangeArray[some]).format('MMMM') + ' ' + moment(this.dateRangeArray[some]).format('YYYY');
+    return moment(this.dateRangeArray[some]).format('MMM') + ' ' + moment(this.dateRangeArray[some]).format('YYYY');
   }
 
   getWorkingDaysCount(i) {

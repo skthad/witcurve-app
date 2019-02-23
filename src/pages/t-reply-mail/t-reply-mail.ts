@@ -68,6 +68,10 @@ export class TReplyMailPage {
       }
     })
   }
+
+  discardMail() {
+    this.navCtrl.pop();
+  }
   presentToast() {
     let toast = this.toastCtrl.create({
       message: 'Reply was sent successfully',

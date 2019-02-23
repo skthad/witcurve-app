@@ -72,6 +72,8 @@ import { TLeaveLetterPage } from '../pages/t-leave-letter/t-leave-letter';
 import {TCreateNoticePage} from "../pages/t-create-notice/t-create-notice";
 import {CalendarModule} from "ion2-calendar";
 import {AttendanceDetailsPage} from "../pages/attendance-details/attendance-details";
+import {LZStringModule, LZStringService} from "ng-lz-string";
+import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
 
 
 
@@ -123,6 +125,7 @@ const components = [MyApp,
   TPasswordResetPage,
   PasswordResetPage,
   TCreateNoticePage,
+  SwitchUserPage,
   TProfilePage];
 
 @NgModule({
@@ -138,6 +141,7 @@ const components = [MyApp,
     InfiniteScrollModule,
     ParentMailPageModule,
     CalendarModule,
+    LZStringModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
@@ -164,6 +168,7 @@ const components = [MyApp,
     EventService,
     ScreenOrientation,
     HttpClient,
+    LZStringService,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},
     TGlobalProvider,

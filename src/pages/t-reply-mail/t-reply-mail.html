@@ -6,17 +6,12 @@
 -->
 <ion-header>
 
-  <ion-navbar color="teacher-primary">
-    <!-- <ion-buttons left>
-        <button ion-button icon-only menuToggle>
-          <span name="menu" class="wit wit-group-447 color-white font-32"></span>
-        </button>
-      </ion-buttons> -->
-
+  <ion-navbar hideBackButton  color="teacher-primary" >
     <ion-buttons left>
-      <button navPop ion-button icon-start clear>
-        <ion-icon name="close"></ion-icon>
+      <button (click)="discardMail()"  ion-button icon-only  >
+        <ion-icon name="ios-close-circle-outline"></ion-icon>
       </button>
+
     </ion-buttons>
 
     <!-- <ion-buttons right>
