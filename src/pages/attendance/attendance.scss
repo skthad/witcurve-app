@@ -1,4 +1,8 @@
+$border-radius: 2px;
 page-attendance {
+  .scroll-content, .item, .item-md, .item-ios {
+    background-color: #fbfbfb;
+  }
     .chart-wrapper {
         margin: -15px;
     }
@@ -21,9 +25,12 @@ page-attendance {
       text-align: right;
     }
 
-    .months-value {
-      font-weight: bold;
-    }
+
+  }
+  .months-value {
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 4px;
   }
 
   .border-line {
@@ -41,5 +48,41 @@ page-attendance {
     font-size: 14px;
     line-height: 21px;
     margin-top: 5px;
+  }
+
+  [col-3] {
+    padding: 3px 0;
+    border: 1px solid black;
+    font-size: 12px;
+    text-align: center;
+    background-color: white;
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 27%;
+    -ms-flex: 0 0 27%;
+    flex: 0 0 27%;
+    width: 27%;
+    max-width: 27%;
+  }
+
+  .arrow {
+    padding-left: 9%;
+    position: relative;
+    top: 5px;
+    ion-icon {
+     font-size: 32px;
+     line-height: 16px;
+     color: #dddddd;
+    }
+  }
+  .first-area {
+    border-bottom-left-radius:$border-radius;
+    border-top-left-radius: $border-radius;
+    border-right: none;
+  }
+
+  .last-area {
+    border-left: none;
+    border-bottom-right-radius: $border-radius;
+    border-top-right-radius: $border-radius;
   }
 }
