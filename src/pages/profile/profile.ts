@@ -61,29 +61,16 @@ export class ProfilePage {
   }
 
   getUserContext() {
-    this.schoolMailService.getUserContext()
-      .subscribe( (data) => {
-        if (data && data['currentUser']) {
-          this.currentUser= data['currentUser'];
-          if (this.currentUser['email']) {
-            this.email = this.currentUser['email'];
-          }
-        }
-        if (data && data['studentStandardDTO'] && data['studentStandardDTO']['student']) {
-          this.student = data['studentStandardDTO']['student'];
-          if (this.student['address1']) {
-            this.addresses.push(this.student['address1']);
-          }
-          if (this.student['address2']) {
-            this.addresses.push(this.student['address2']);
-          }
-          if (this.student['city']) {
-            this.addresses.push(this.student['city']);
-          }
-        }
-      }, (error) => {
-
-      });
+    this.student = this.user.student;
+    if (this.student['address1']) {
+      this.addresses.push(this.student['address1']);
+    }
+    if (this.student['address2']) {
+      this.addresses.push(this.student['address2']);
+    }
+    if (this.student['city']) {
+      this.addresses.push(this.student['city']);
+    }
   }
 
   generateUserDetails() {
@@ -97,7 +84,8 @@ export class ProfilePage {
     this.classAndSection  =this.user['grade'] + ', ' + this.user['section'];
     this.dateOfBirth = this.user['dateOfBirth'];
     this.addmissionId = this.user['admissionId'];
-    this.mobileNos.push(this.user['mobileNumbers'])
+    this.mobileNos.push(this.user['mobileNumbers']);
+    this.email = this.user.email;
   }
 
   ionViewDidLoad() {

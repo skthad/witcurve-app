@@ -120,6 +120,9 @@ export class PasswordLoginPage {
 
     }, (error) => {
       this.isClicked = false;
+      if (error.status === 401) {
+        this.ds.presentToast('Wrong Password Entered');
+      }
       // this.ds.presentToast('Wrong credentials');
     });
   }
