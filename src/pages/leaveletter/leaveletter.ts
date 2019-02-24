@@ -62,11 +62,15 @@ export class LeaveletterPage {
   receivedLetterForTeacher;
   standardForClassTeacher = [];
   ifDisableClick =  false;
+  private received = false;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private schoolMailService: SchoolMailService,
               private teacherService: TeacherService,
               private ds: DataService) {
     this.user = this.ds.getUser();
+    if (this.navParams.get('received')) {
+      this.received = this.navParams.get('received');
+    }
   }
 
   ionViewDidLoad() {
@@ -82,11 +86,12 @@ export class LeaveletterPage {
     let termStartDate = new Date(teraDates[0], parseInt(teraDates[1]) - 1, teraDates[2] ).toLocaleDateString('sv-SE');
     let toDate = new Date().toLocaleDateString('sv-SE');
     this.viewType = 'submitted';
-    if (this.user.loginType === 'Parent') {
+    if (this.received) {
+      this.getStandardForClassTeacher(termStartDate, toDate);
+    } else  if (this.user.loginType === 'Parent') {
       this.leaveApplicationForStudent(termStartDate, toDate);
     } else {
       this.leaveApplicationForTeacher(termStartDate, toDate);
-      this.getStandardForClassTeacher(termStartDate, toDate);
     }
   }
 
@@ -102,7 +107,6 @@ export class LeaveletterPage {
     if (this.standardForClassTeacher.length > 0 ) {
       for (let standard of this.standardForClassTeacher) {
         this.getLeaveApplicationForClass(standard, fromDate, toDate);
-
       }
     }
   }
@@ -115,19 +119,14 @@ export class LeaveletterPage {
           for (let values of valuesData) {
             for (let value of values) {
               this.receivedLetterForTeacher.push(value);
+              this.submittedLetters = this.receivedLetterForTeacher
             }
           }
         }, (error) => {
 
       });
   }
-  segmentChanged($event) {
-    if ($event.value === 'submitted') {
-      this.populateOpenedView(false);
-    } else {
-      this.populateOpenedView(true);
-    }
-  }
+
 
   leaveApplicationForTeacher(termStartDate, toDate) {
     this.teacherService.getStaffLeaveApplication(this.user['staffId'],termStartDate, toDate)

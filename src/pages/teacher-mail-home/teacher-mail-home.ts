@@ -5,6 +5,8 @@ import { TPersonalMesssagePage } from '../t-personal-messsage/t-personal-messsag
 import { TComposeMailPage } from '../t-compose-mail/t-compose-mail';
 import { TMbAnnouncementsPage } from '../t-mb-announcements/t-mb-announcements';
 import { TMeetingRequestsPage } from '../t-meeting-requests/t-meeting-requests';
+import {LeaveletterPage} from "../leaveletter/leaveletter";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TeacherMailHomePage page.
@@ -23,6 +25,8 @@ export class TeacherMailHomePage {
   personalMessageUnreadCount: any;
   subjectNoteUnreadCount: any;
   meetingRequestUnreadCount: any;
+  user;
+  standardForClassTeacher = [];
 
   goToPage(requestType) {
     if(requestType == 'personalMessage') {
@@ -31,10 +35,18 @@ export class TeacherMailHomePage {
       this.navCtrl.push(TMbAnnouncementsPage);
     } else if (requestType == 'meetingRequest') {
       this.navCtrl.push(TMeetingRequestsPage);
+    }else if (requestType == 'studentLeave') {
+      if (this.standardForClassTeacher.length > 0) {
+        this.navCtrl.push(LeaveletterPage, {
+          received: true
+        });
+      }
     }
   }
     
-  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService, public teacherService: TeacherService) {
+    this.user = this.ds.getUser();
     this.teacherService.inboxUnreadMessageCount().subscribe((res) => {
       console.log(res);
       if(res) {
@@ -51,6 +63,17 @@ export class TeacherMailHomePage {
     
   }
 
+
+  getStandardForClassTeacher() {
+    this.standardForClassTeacher = [];
+    let teacherForClasses = this.user['teacherForClasses'];
+    for (let i = 0; i < teacherForClasses.length; i++) {
+      if (teacherForClasses[i].classTeacherId === this.user['staffId']) {
+        this.standardForClassTeacher.push(teacherForClasses[i]);
+      }
+    }
+  }
+
   composeMail() {
     this.navCtrl.push(TComposeMailPage);
   }
@@ -59,6 +82,8 @@ export class TeacherMailHomePage {
   }
 
   ionViewWillEnter() {
+    this.user = this.ds.getUser();
+    this.getStandardForClassTeacher();
     this.teacherService.inboxUnreadMessageCount().subscribe((res) => {
       console.log(res);
       if(res) {

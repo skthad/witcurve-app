@@ -36,6 +36,7 @@ export class DataService {
     let user = this.getUser();
     let studentStandardDTO = data['studentStandardDTO'];
     let standard = studentStandardDTO['standard'];
+    let student = studentStandardDTO['student'];
     let standardId = standard['id'];
     let grade = standard['grade'];
     let section = standard['section'];
@@ -53,6 +54,7 @@ export class DataService {
     let studentCourses = data['studentCourses'];
     let sessionStartDate = data['currentSessionStartDate'];
     this.addmisionId = data['currentUser']['login'];
+    let email = data['currentUser']['email'];
 
 
     let rollNo = data['rollNo'];
@@ -70,6 +72,8 @@ export class DataService {
     user.sessionStartDate = sessionStartDate;
     user.studentCourses = studentCourses;
     user.admissionId = this.addmisionId;
+    user.email=  email;
+    user.student = student;
     this.setUser(user);
     this.saveUserDetailsForswitching();
   }
