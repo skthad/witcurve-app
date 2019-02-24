@@ -199,7 +199,7 @@ export class AttendancePage {
 
   getMonthsData(i): string {
     let some = this.dateRangeArray.length- 1- i;
-    return moment(this.dateRangeArray[some]).format('MMM') + ' ' + moment(this.dateRangeArray[some]).format('YYYY');
+    return moment(this.dateRangeArray[some]).format('MMMM') + ' ' + moment(this.dateRangeArray[some]).format('YYYY');
   }
 
   getWorkingDaysCount(i) {
@@ -217,6 +217,10 @@ export class AttendancePage {
     return ( this.daysInMonthCount[some] -this.presentArray[some] - this.holidayCount[some]);
   }
 
+  getHolidayCount(i) {
+    let some = this.dateRangeArray.length- 1- i;
+    return (this.holidayCount[some]);
+  }
   getPresentData(i): string {
     let some = this.dateRangeArray.length- 1- i;
     return this.presentArray[some] + '/' + (this.daysInMonthCount[some] - this.holidayCount[some]) + ' present';

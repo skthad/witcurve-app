@@ -218,7 +218,7 @@ export class HomePage {
 
 
       }, (error) => {
-
+        this.wait = false;
       });
   }
 

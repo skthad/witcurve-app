@@ -13,36 +13,27 @@
 
 
 <ion-content padding>
-  <div style="margin-top: 5%" *ngIf="presentArray && presentArray.length > 0">
-    <div *ngFor=" let month of presentArray; let i = index" >
-      <div class="month-box" (click)="openDetailedAttendance(i)">
-        <div class="row" >
-          <div col-6 class = "months-value">
-            {{getMonthsData(i)}}
-          </div>
-          <div col-6 class = "attendance-value">
-            <!--<ion-icon *ngIf="!showContent[i]" name="arrow-dropdown"></ion-icon>-->
-            <ion-icon  name="arrow-dropup"></ion-icon>
-          </div>
+  <ion-list  *ngIf="presentArray && presentArray.length > 0">
+    <button text-uppercase ion-item  *ngFor=" let month of presentArray; let i = index" (click)="openDetailedAttendance(i)" >
+      <div class = "months-value">
+         {{getMonthsData(i)}}
+      </div>
+      <div class="row">
+        <div col-3 class = "first-area">
+        {{getPresentCount(i)}} Present
         </div>
-        <div >
-          <div class="border-line"> </div>
-          <div class="align-right">
-            <div >
-              number of days Present = {{getPresentCount(i)}}
-            </div>
-            <div >
-              number of days Absent = {{getAbsentCount(i)}}
-            </div>
-            <div >
-              number of working Days = {{getWorkingDaysCount(i)}}
-            </div>
-          </div>
+        <div col-3>
+          {{getAbsentCount(i)}} Absent
+        </div>
+        <div col-3 class="last-area">
+        {{getHolidayCount(i)}} Holiday(s)
+        </div>
+        <div class = "arrow">
+          <ion-icon size="large" name="ios-arrow-forward"></ion-icon>
         </div>
       </div>
-
-    </div>
-  </div>
+    </button>
+  </ion-list>
 </ion-content>
 
 

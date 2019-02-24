@@ -20,7 +20,7 @@ export class LeaveSubmitPage {
   toDate:any;
   leaveReason: any;
   reasonDetails: string;
-  studentName: '';
+  studentName = '';
   user;
   guardians;
   guardianId;
@@ -71,14 +71,6 @@ export class LeaveSubmitPage {
     } else if (!(this.reasonDetails && this.reasonDetails.length > 0)) {
       let toast = this.toastCtrl.create({
         message: 'Please select Reason details',
-        duration: 3000,
-        position: 'top'
-      });
-      toast.present();
-      return;
-    } else if (!this.guardianId) {
-      let toast = this.toastCtrl.create({
-        message: 'Please select guardian',
         duration: 3000,
         position: 'top'
       });
