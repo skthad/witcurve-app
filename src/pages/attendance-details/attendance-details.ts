@@ -77,7 +77,7 @@ export class AttendanceDetailsPage {
   getAttendanceValue(i) {
 
     let date = this.completeMonthDatesFormat[i];
-    let newDate = moment(this.completeMonthDates[i]);
+    let newDate = moment(this.completeMonthDates[i] + '-' + date.split('-')[0]);
     if (newDate.day() === 0) {
       return 'SUNDAY';
     }  if (this.isHoliday(date)) {
