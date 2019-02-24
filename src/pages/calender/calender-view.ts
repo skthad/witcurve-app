@@ -135,7 +135,7 @@ export class CalenderPage {
       this.getTodaysData(new Date());
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
-      if (this.monthEvent &&  ((parseInt(todaysDate.split('-')[1]) - 1 != this.monthEvent.month)) || (parseInt(todaysDate.split('-')[0])  != this.monthEvent.year)) {
+      if (this.monthEvent &&  (((parseInt(todaysDate.split('-')[1]) - 1 != this.monthEvent.month)) || (parseInt(todaysDate.split('-')[0])  != this.monthEvent.year))) {
         this.getTodaysData(date);
       } else
       if (this.monthsMap) {
