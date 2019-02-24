@@ -11,6 +11,7 @@ import {DataService} from "../srvices/data.service";
 @Injectable()
 export class InterceptorProvider implements HttpInterceptor {
   isConnected: Observable<boolean>;
+  private modalOpen = false;
   constructor(private storage: Storage, private alertCtrl: AlertController,
               private toastCtrl: ToastController,
               private ds: DataService ) { }
@@ -43,15 +44,12 @@ export class InterceptorProvider implements HttpInterceptor {
               if (error.status === 500) {
                 this.showAlert('Server Error', 'Server error, Please try again later');
               }
+              if (!error.status) {
+                this.showAlert('Server Error', 'Server is not responding, please try again later');
+              }
               return _throw(error);
             })
-          ).timeout(30000).catch(err => {
-            console.log(err);
-            if (!err.status) {
-              this.showAlert('Server Error', 'Server is not responding, please try again later');
-            }
-            return Observable.throw(err);
-          });
+          ).timeout(30000)
         }
       });
   }
@@ -62,7 +60,13 @@ export class InterceptorProvider implements HttpInterceptor {
       message: message,
       buttons: ['OK']
     });
-    alert.present();
+    if (!this.modalOpen) {
+      alert.present();
+      this.modalOpen = true;
+    }
+    alert.onDidDismiss( () => {
+      this.modalOpen = false;
+    });
 
   }
 
