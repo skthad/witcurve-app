@@ -50,10 +50,10 @@ export class TeachersAnnouncementPage {
     this.courseName = navParams.get('courseName');
     this.standard = this.navParams.get('standard');
     this.standardId = this.standard.id;
-    this.standardGrade = this.standard.grade
+    this.standardGrade = this.standard.grade;
     this.standardSection = this.standard.section;
     this.course = navParams.get('course');
-    this.scdArray = this.navParams.get('scdArray');
+    this.scdArray = this.ds.getSlotCourseDetails();
     this.today =  moment().format("YYYY-MM-DD");
     console.log(`todays date is in announcement ${this.today}`);
   }
