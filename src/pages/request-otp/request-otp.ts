@@ -63,6 +63,7 @@ export class RequestOtpPage {
     this.showSpinner = false;
     this.loginType = this.navParams.get('loginType');
     this.hasPassword = this.ds.getUser()['hasPassword'];
+    // this.otp1.setFocus();
   }
 
   ionViewWillEnter() {
@@ -116,9 +117,16 @@ export class RequestOtpPage {
     this.ds.getOTPForParent(this.mobileNo).subscribe((data) => {
       this.isOtpSent = true;
       this.isClicked = false;
+      setTimeout( () => {
+        this.selectFirstBox()
+      }, 0);
     }, (error) => {
       this.isClicked = false;
     });
+  }
+
+  selectFirstBox() {
+    this.otp1.setFocus();
   }
 
   getLoader() {
