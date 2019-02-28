@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angular';
 import { SchoolMailService } from '../../srvices/school-mail.service';
 import { DataService } from '../../srvices/data.service';
+import {CalendarComponentOptions} from "ion2-calendar";
 
 /**
  * Generated class for the TApplyLeavePage page.
@@ -24,6 +25,11 @@ export class TApplyLeavePage {
   missingContent = '"Math Test", "English Quiz"';
   iUnderstand: boolean;
   user;
+  type = 'js-date';
+  dateRange: { from: string; to: string; };
+  optionsRange: CalendarComponentOptions = {
+    pickMode: 'range'
+  };
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
     private schoolMailService: SchoolMailService,
     private ds: DataService) {
@@ -50,6 +56,28 @@ export class TApplyLeavePage {
       this.toDate = event;
     }
     this.getLeavesCount();
+  }
+
+  onChange(event) {
+    this.fromDate = new Date(event.time).toLocaleDateString('sv-SE');
+    if (this.toDate && this.toDate >= this.fromDate) {
+      this.getLeavesCount();
+    } else {
+      this.toDate = null;
+      this.workingDays = 0;
+    }
+    // this.fromDate = new Date(this.dateRange.from);
+    // this.toDate = new Date(this.dateRange.to);
+  }
+
+  onChangeEnd(event) {
+    this.toDate = new Date(event.time).toLocaleDateString('sv-SE');
+    if (this.toDate >= this.fromDate) {
+      this.getLeavesCount();
+    } else {
+      this.fromDate = null;
+      this.workingDays = 0;
+    }
   }
 
   toDateChanged(event) {

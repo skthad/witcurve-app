@@ -80,6 +80,9 @@ export class ApplyleavePage {
     this.fromDate = new Date(event.time).toLocaleDateString('sv-SE');
     if (this.toDate && this.toDate >= this.fromDate) {
       this.getLeavesCount();
+    } else {
+      this.toDate = null;
+      this.workingDays = 0;
     }
     // this.fromDate = new Date(this.dateRange.from);
     // this.toDate = new Date(this.dateRange.to);
@@ -89,6 +92,9 @@ export class ApplyleavePage {
     this.toDate = new Date(event.time).toLocaleDateString('sv-SE');
     if (this.toDate >= this.fromDate) {
       this.getLeavesCount();
+    } else {
+      this.fromDate = null;
+      this.workingDays = 0;
     }
 
     // this.fromDate = new Date(this.dateRange.from);
