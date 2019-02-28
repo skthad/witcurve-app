@@ -74,6 +74,7 @@ import {CalendarModule} from "ion2-calendar";
 import {AttendanceDetailsPage} from "../pages/attendance-details/attendance-details";
 import {LZStringModule, LZStringService} from "ng-lz-string";
 import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
+import IonicStepperModule from "ionic-stepper";
 
 
 
@@ -142,6 +143,7 @@ const components = [MyApp,
     ParentMailPageModule,
     CalendarModule,
     LZStringModule,
+    IonicStepperModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
