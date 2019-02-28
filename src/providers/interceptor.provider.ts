@@ -50,6 +50,13 @@ export class InterceptorProvider implements HttpInterceptor {
               return _throw(error);
             })
           ).timeout(30000)
+        } else {
+          let error = {
+            status: 90,
+            message: 'no internet'
+          };
+          // return Observable.empty<Response>();
+          return _throw(error);
         }
       });
   }
