@@ -90,6 +90,7 @@ export class AttendanceListPage {
             }
           )
         });
+        this.studentList.sort((n1,n2) => parseInt(n1.studentRoll) - parseInt(n2.studentRoll));
         this.getAttendance();
       }
     );

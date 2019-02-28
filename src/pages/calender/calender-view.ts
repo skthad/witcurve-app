@@ -4,6 +4,7 @@ import * as moment from 'moment';
 import {EventService} from "../../srvices/event.service";
 import {DataService} from "../../srvices/data.service";
 import {Subject} from "rxjs";
+import {forkJoin} from "rxjs/observable/forkJoin";
 
 /**
  * Generated class for the CalenderPage page.
@@ -91,12 +92,20 @@ export class CalenderPage {
   getUpcomingEvents() {
     if (this.user['loginType'] === 'Parent') {
       let todaysDate = new Date().toLocaleDateString('sv-SE');
-      this.eventService.getAllUpcomingOnGivenDateForStudent(todaysDate, this.user['studentId'])
+      forkJoin(
+        this.eventService.getAllUpcomingOnGivenDateForStudent(todaysDate, this.user['studentId']),
+        this.eventService.getUpcomingExamCourseDetailsForStudent(this.user['studentId'], todaysDate)
+      ).subscribe( ([res1, res2]) => {
+        this.populateUpcomingEvents(res1);
+      }, (error) => {
+
+      });
+      /*this.eventService.getAllUpcomingOnGivenDateForStudent(todaysDate, this.user['studentId'])
         .subscribe((data) => {
           this.populateUpcomingEvents(data);
         }, (error) => {
 
-        });
+        });*/
     }
   }
 
@@ -157,6 +166,18 @@ export class CalenderPage {
   getMonthsData(year, month, todayDate?) {
     month++;
     this.monthsMap = null;
+    forkJoin(
+      this.eventService.getAllEventsOnGivenMonthForStudent(this.user['studentId'] , month, year),
+      this.eventService.getExamCourseDetailsOnAMonthForStudent(this.user['studentId'], month, year)
+    ).subscribe( ([res1, res2]) => {
+      this.monthsData = res1;
+      this.wait = false;
+      this.populateMonthsData(res1, todayDate);
+    }, (error) => {
+      this.wait = false;
+
+    });
+   /*
     this.eventService.getAllEventsOnGivenMonthForStudent(this.user['studentId'] , month, year)
       .subscribe( (data) => {
         this.monthsData = data;
@@ -165,7 +186,7 @@ export class CalenderPage {
       }, (error) => {
         this.wait = false;
 
-      });
+      });*/
   }
 
 

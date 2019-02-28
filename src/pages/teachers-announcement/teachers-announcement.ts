@@ -21,7 +21,7 @@ export class TeachersAnnouncementPage {
   today: any;
   standardGrade: any;
   standardSection: any;
-  announcementType = 'Select Type';
+  announcementType = 'Test';
   announcementContent: any;
   selectedDate: any;
   announcementObject: any;
