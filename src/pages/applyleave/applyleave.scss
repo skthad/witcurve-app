@@ -21,4 +21,26 @@ page-applyleave {
   .datetime-disabled, .item-datetime-disabled ion-label {
     opacity: 1;
   }
+
+  ion-calendar-month .primary .between button.days-btn {
+    p{
+      color: black;
+    }
+    background-color: transparent;
+    border: 1px solid black;
+  }
+
+  ion-calendar-month .primary .days .on-selected, ion-calendar-month .primary .startSelection button.days-btn, ion-calendar-month .primary .endSelection button.days-btn {
+    background-color: color($colors, primary);
+  }
+  ion-calendar-month .primary .days .today p {
+    font-weight: normal;
+  }
+
+  ion-calendar-month .primary .endSelection:after {
+     background-color: color($colors, primary);
+  }
+  ion-calendar-month .primary .startSelection:after {
+    background-color: color($colors, primary);
+  }
 }

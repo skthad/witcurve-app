@@ -26,17 +26,31 @@
         Writing leave letter for "{{staffName}}".
       </p>
     </div>
+    <div>
+      <ion-calendar [(ngModel)]="dateRange"
+                    [options]="optionsRange"
+                    (onSelectStart)="onChange($event)"
+                    (onSelectEnd)="onChangeEnd($event)"
+                    [type]="type"
+                    [format]="'YYYY-MM-DD'">
+      </ion-calendar>
+    </div>
     <ion-list>
-      <ion-item>
-        <ion-label>From</ion-label>
-        <ion-datetime displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="fromDateChanged($event)" [(ngModel)]="fromDate"></ion-datetime>
-      </ion-item>
-  
-      <ion-item>
-        <ion-label>To</ion-label>
-        <ion-datetime displayFormat="DDDD, DD MMM YYYY" pickerFormat="DD  MMM  YYYY" (ngModelChange)="toDateChanged($event)" [(ngModel)]="toDate"></ion-datetime>
-      </ion-item>
-  
+      <ion-row>
+        <ion-col col-6>
+          <ion-item>
+            <ion-label>From</ion-label>
+            <ion-datetime disabled  displayFormat="DD MMM" pickerFormat="DD  MMM  YYYY" (ngModelChange)="fromDateChanged($event)" [(ngModel)]="fromDate"></ion-datetime>
+          </ion-item>
+        </ion-col>
+        <ion-col col-6>
+          <ion-item>
+            <ion-label>To</ion-label>
+            <ion-datetime disabled displayFormat="DD MMM" pickerFormat="DD  MMM  YYYY" (ngModelChange)="toDateChanged($event)" [(ngModel)]="toDate"></ion-datetime>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+
       <ion-item>
         <p *ngIf="workingDays">
           Applying leave for a total of {{workingDays}} working days.
@@ -69,4 +83,3 @@
       <ion-title (click)="goToNext()">NEXT</ion-title>
     </ion-toolbar>
   </ion-footer>
-  
