@@ -43,6 +43,7 @@ page-t-calendar {
   .events-container{
     overflow-y: auto;
     height: calc(100vh - 360px);
+    padding-bottom: 50px;
   }
 
   .upcoming {
@@ -52,7 +53,7 @@ page-t-calendar {
   }
 
   .content {
-    padding-bottom: 100px;
+    //padding-bottom: 100px;
   }
 
   .segment-md .segment-button {
@@ -191,7 +192,8 @@ page-t-calendar {
   .no-event-wrapper {
     display: flex;
     height: -webkit-fill-available;
-    padding-bottom: 170px;  }
+    padding-bottom: 300px;
+  }
 
   .no-event {
     margin: auto;

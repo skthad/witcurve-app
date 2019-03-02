@@ -45,6 +45,7 @@ export class DataService {
     let termId = term['id'];
     let termStartDate = term['startDate'];
     let session = data['currentAcademicSession'];
+    let termEndDate = data['currentTermEndDate'];
     let sessionId = session['id'];
     let schoolInfo = session['schoolInfo'];
     let schoolInfoId = schoolInfo['id'];
@@ -65,6 +66,7 @@ export class DataService {
     user.classTeacherId = classTeacherId;
     user.termId = termId;
     user.termStartDate = termStartDate;
+    user.termEndDate = termEndDate;
     user.sessionId = sessionId;
     user.schoolInfoId = schoolInfoId;
     user.schoolId = schoolId;
@@ -115,6 +117,7 @@ export class DataService {
     let termId = term['id'];
     let termStartDate = term['startDate'];
     let session = data['currentAcademicSession'];
+    let termEndDate = data['currentTermEndDate'];
     let sessionId = session['id'];
     let schoolInfo = session['schoolInfo'];
     let schoolInfoId = schoolInfo['id'];
@@ -123,6 +126,7 @@ export class DataService {
 
     user.termId = termId;
     user.termStartDate = termStartDate;
+    user.termEndDate = termEndDate;
     user.sessionId = sessionId;
     user.teacherForClasses = teacherForClasses;
     user.holidayList = holidayList;
@@ -240,7 +244,7 @@ export class DataService {
     let toast = this.toastCtrl.create({
       message: message,
       duration: 3000,
-      position: 'bottom'
+      position: 'top'
     });
 
     toast.onDidDismiss(() => {

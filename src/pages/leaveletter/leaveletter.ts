@@ -84,7 +84,7 @@ export class LeaveletterPage {
   getLeaveApplication() {
     let teraDates = this.user['termStartDate'].split('-');
     let termStartDate = new Date(teraDates[0], parseInt(teraDates[1]) - 1, teraDates[2] ).toLocaleDateString('sv-SE');
-    let toDate = new Date().toLocaleDateString('sv-SE');
+    let toDate = this.user['termEndDate'];
     this.viewType = 'submitted';
     if (this.received) {
       this.getStandardForClassTeacher(termStartDate, toDate);
