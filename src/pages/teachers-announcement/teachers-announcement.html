@@ -53,7 +53,7 @@
         <ion-label >Slot</ion-label>
         <ion-select [(ngModel)]="scdForTest"  disabled="{{scdsToShow.length == 1 }}" >
           <div *ngFor="let scd of scdsToShow">
-            <ion-option  value="{{scd.id}}">{{scd.gsd.start}}
+            <ion-option  value="{{scd.id}}">{{scd.gsd.start.slice(0,2)}}:{{scd.gsd.start.slice(2,4)}} - {{scd.gsd.end}}
             </ion-option>
           </div>
         </ion-select>
