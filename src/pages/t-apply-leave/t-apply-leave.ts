@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angular';
 import { SchoolMailService } from '../../srvices/school-mail.service';
 import { DataService } from '../../srvices/data.service';
-import {CalendarComponentOptions} from "ion2-calendar";
+import {CalendarComponentOptions, CalendarModalOptions} from "ion2-calendar";
 
 /**
  * Generated class for the TApplyLeavePage page.

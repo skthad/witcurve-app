@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ViewController, ModalController, LoadingController } from 'ionic-angular';
 import * as moment from 'moment';
 import {DataService} from "../../srvices/data.service";
+import {CalendarComponentOptions, CalendarModal, CalendarModalOptions, CalendarResult} from "ion2-calendar";
 
 /**
  * Generated class for the TeachersAnnouncementPage page.
@@ -56,10 +57,22 @@ export class TeachersAnnouncementPage {
     this.scdArray = this.ds.getSlotCourseDetails();
     this.today =  moment().format("YYYY-MM-DD");
     console.log(`todays date is in announcement ${this.today}`);
+    this.formatSCD();
+  }
+
+  formatSCD() {
+    for (let scd of this.scdArray) {
+      let slotEndTime  = moment(scd.gsd.start.slice(0,2) + ';' + scd.gsd.start.slice(2, 4), 'HH:mm').add(scd.gsd.duration, 'minutes').format('hh:mm');
+      scd.gsd.end = slotEndTime;
+    }
   }
 
   announce() {
     if (this.error) {
+      return;
+    }
+    if (!this.announcementContent) {
+      this.ds.presentToast('There is no content in the ' + this.announcementType);
       return;
     }
     if(this.announcementType === 'Test') {
@@ -178,6 +191,25 @@ export class TeachersAnnouncementPage {
       }
 
     }
+  }
+
+  openCalendar() {
+    const options: CalendarModalOptions = {
+      title: 'select date',
+      closeLabel: 'close',
+      closeIcon : true,
+      doneIcon: true,
+      disableWeeks: [0]
+    };
+    let myCalendar =  this.modalCtrl.create(CalendarModal, {
+      options: options
+    });
+
+    myCalendar.present();
+
+    myCalendar.onDidDismiss((date: CalendarResult, type: string) => {
+      console.log(date);
+    })
   }
 
   getWeekDay(dayOfWeeek) {
