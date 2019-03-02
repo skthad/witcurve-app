@@ -108,6 +108,7 @@ export class TeachersHomepagePage {
       if (element.dayOfWeek == this.dayOfTheWeek) {
         this.classesToday.push(
           {
+            courseTeacher: element.courseTeacher,
             scdId: element.id,
             standard: element.courseTeacher.standard,
             course: element.courseTeacher.course,
@@ -253,8 +254,12 @@ export class TeachersHomepagePage {
   //   this.sectionTime = navParams.get('sectionTime');
 
   // class.standard,class.section,class.timeSlot, class.scdId, class.standardId, class.courseName
-  openAnnouncementModal(standard, course, scdId, courseName) {
-    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { 'standard': standard, scdArray: this.scdArray, 'course': course, 'courseName': courseName, 'scdId': scdId });
+  openAnnouncementModal(standard, course, scdId, courseName, scd) {
+    let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { standard: standard,
+      courseTeacher: scd.courseTeacher,
+      course: course,
+      courseName: courseName,
+      scdId: scdId });
     announcementModal.present();
     announcementModal.onDidDismiss( (data) => {
       // this.getData();

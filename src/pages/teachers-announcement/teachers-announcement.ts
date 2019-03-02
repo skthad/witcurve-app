@@ -43,11 +43,13 @@ export class TeachersAnnouncementPage {
   allCourseContent;
   courseContentsToShow = [];
   topicsVisible = false;
+  courseTeacher;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               public viewCtrl: ViewController,public modalCtrl: ModalController, public teacherService: TeacherService, public loadingCtrl: LoadingController) {
     this.user = this.ds.getUser();
     this.scdId = navParams.get('scdId');
+    this.courseTeacher = this.navParams.get('courseTeacher');
     this.courseName = navParams.get('courseName');
     this.standard = this.navParams.get('standard');
     this.standardId = this.standard.id;
@@ -106,8 +108,8 @@ export class TeachersAnnouncementPage {
         staffId: null,
         grade: null,
         academicSessionId: null,
-        scd: {
-          id: this.scdId
+        courseTeacher: {
+          id: this.courseTeacher.id
         }
         }
         this.announcementObject = this.homeWorkData;
