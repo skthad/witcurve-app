@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, ViewController, LoadingController } from 'ionic-angular';
 import * as moment from 'moment';
 import { stringify } from 'querystring';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TeachersNoteModalPage page.
@@ -45,7 +46,9 @@ export class TeachersNoteModalPage {
   data;
   isEditing;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams, public viewCtrl: ViewController, public teacherService: TeacherService,
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService,
+              public viewCtrl: ViewController, public teacherService: TeacherService,
     public loadingCtrl: LoadingController ) {
     this.today = Date.now();
     this.date =  moment().format("YYYY-MM-DD");
@@ -77,6 +80,10 @@ export class TeachersNoteModalPage {
   }
 
   postDiaryData() {
+    if (!this.diaryContent ) {
+      this.ds.presentToast('The diary update cannot be empty');
+      return
+    }
     if (this.data) {
       this.updateDiaryData();
       return;
