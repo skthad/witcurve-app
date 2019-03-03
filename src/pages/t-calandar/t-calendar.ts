@@ -5,6 +5,7 @@ import * as moment from 'moment';
 import { DataService } from "../../srvices/data.service";
 import { elementAt } from 'rxjs/operator/elementAt';
 import {EventService} from "../../srvices/event.service";
+import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -119,7 +120,16 @@ export class TCalendarPage {
   }
 
   getMapValues() {
-    return Array.from(this.upcomingEvents.entries());
+    if (this.upcomingEvents && this.upcomingEvents.size > 0) {
+      return Array.from(this.upcomingEvents.entries());
+    }
+    return Array.from(new Map().entries());
+  }
+
+  addNewEvent() {
+    let scds = this.ds.getSlotCourseDetails();
+    this.navCtrl.push(TeachersAddEventPage, {date: this.currentDate,
+    scds: scds});
   }
 
   getTodaysData(date) {
@@ -238,7 +248,7 @@ export class TCalendarPage {
         eventHeader =  event.scd.courseTeacher.course.masterSubject;
         break;
       case 'ASSIGNMENT':
-        eventHeader = event.courseTeacher.course.masterSubjecT;
+        eventHeader = event.courseTeacher.course.masterSubject;
         break;
       case 'HOLIDAY':
         eventHeader = event.name;
