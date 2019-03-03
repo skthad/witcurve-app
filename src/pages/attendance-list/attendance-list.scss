@@ -16,4 +16,15 @@ page-attendance-list {
     text-align: center;
     margin: 2%;
   }
+
+  .col {
+    padding: 10px;
+  }
+  .item-select .label-md, .item-select .label-ios {
+    color: black;
+  }
+
+  .attendance-available .list .label.text-center {
+    margin: 4px;
+  }
 }
