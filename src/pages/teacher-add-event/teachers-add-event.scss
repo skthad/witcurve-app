@@ -1,0 +1,227 @@
+@import "../../theme/variables.scss";
+$steps-height: 50px;
+$steps-border-radius: 30px;
+page-teachers-add-event {
+    .sectionId{
+        color: color($colors, teacher-primary);
+    }
+    .color-white{
+        color: color($colors, white);
+    }
+
+  .toolbar-title, .back-button, .back-button-icon {
+    color: color($colors, demo-theme-1);
+  }
+
+  .mat-tab-body-content {
+    display: flex;
+    height: -webkit-fill-available;
+    flex-direction: column;
+  }
+
+  .space-for-footer {
+    flex-grow: 0;
+    padding: 30px;
+    //opacity: 0;
+    color:  color($colors, demo-theme-1-16-opacity);
+    background-color:  color($colors, demo-theme-1-16-opacity);
+
+  }
+  .header-title-wrapper {
+    flex-grow: 0;
+    border: 1px solid color($colors, demo-theme-1);
+    margin: 4% 4% 0 4%;
+    padding: 2%;
+    color:  color($colors, demo-theme-1)
+  }
+
+  .mat-tab-header {
+    display: none;
+  }
+
+  .steps {
+    margin: auto;
+  }
+  .steps-wrapper {
+    flex-grow: 0;
+    padding: 15px 0;
+    margin: 40px 0 0 0;
+    //height: $steps-height;
+    //display: flex;
+    //vertical-align: middle;
+    color:  color($colors, demo-theme-1);
+    background-color: color($colors, demo-theme-1-33-opacity);
+    border-top-left-radius: $steps-border-radius;
+    border-top-right-radius: $steps-border-radius;
+  }
+
+  .content-box {
+    border: 1px solid color($colors, demo-theme-1);
+    display: inline-block;
+    padding: 2px 2px 2px 4px;
+    margin: 4px 0 0 0;
+    border-radius: 4px;
+
+    .cross-region {
+      padding: 4px;
+    }
+  }
+
+  .mat-content-wrapper-checkbox {
+    //height: 80vh;
+    flex-grow: 1;
+    background-color: color($colors, demo-theme-1-16-opacity);
+    .item-md, .item-ios {
+      color:  color($colors, demo-theme-1);
+      background-color: color($colors, demo-theme-1-16-opacity);
+      padding-left: 0px;
+    }
+    .item-md.item-block .item-inner, .item-ios.item-block .item-inner {
+      padding-right: 0px;
+      border-bottom: none;
+    }
+    .item-md.item-input.item-input-has-focus .item-inner, .item-inner.item-input.input-has-focus .item-inner,
+    .item-ios.item-input.item-input-has-focus .item-inner, .item-inner.item-input.input-has-focus .item-inner {
+      border-bottom: none;
+      box-shadow: none;
+    }
+    .checkbox-md .checkbox-icon, .checkbox-ios .checkbox-icon {
+      border-color: color($colors, demo-theme-1);
+      border-width: 1px;
+      height: 24px;
+      width: 24px;
+      border-radius: 4px;
+      //background-color: color($colors, demo-theme-1-16-opacity);
+    }
+    .item.item-md .checkbox-md, .item.item-ios .checkbox-ios {
+      margin: 0;
+      padding: 8px;
+      background-color: color($colors, demo-theme-1-16-opacity);;
+    }
+    .checkbox-checked .checkbox-inner {
+      position: absolute;
+      top: 5px;
+      left: 8px;
+      height: 11px;
+      width: 5px;
+    }
+  }
+
+  .mat-content-wrapper {
+    //height: 80vh;
+    flex-grow: 1;
+    background-color: color($colors, demo-theme-1-16-opacity);
+
+    .list-md .item-block .item-inner, .list-ios .item-block .item-inner {
+      border-color: color($colors, demo-theme-1-33-opacity);
+    }
+
+    .label {
+      margin: 0;
+      padding: 8px 0;
+      display: inline;
+    }
+    .item.item-md .checkbox-md, .item.item-ios .checkbox-ios {
+      margin: 0;
+      padding: 8px;
+    }
+    .item-md, .item-ios {
+      color:  color($colors, demo-theme-1);
+      background-color: color($colors, demo-theme-1-16-opacity);
+      padding-left: 16px;
+    }
+
+    .disable {
+      color: gray;
+    }
+
+    .data-header {
+      display: block;
+      .ion-ios-arrow-forward {
+        position: relative;
+        right: 4px;
+        top: 8px;
+        font-size: 2.4rem;
+      }
+    }
+
+    .disable .data-details {
+      color: gray;
+      opacity: 0.64;
+    }
+
+    .data-details {
+      color: color($colors, demo-theme-1-64-opacity);
+      display: block;
+      font-size: 12px;
+    }
+  }
+
+
+  .footer-add-event-wrapper {
+    position: fixed;
+    border: 1px solid  color($colors, demo-theme-1);
+    border-radius: 4px;
+    bottom: 16px;
+    left: 8%;
+    right: 8%;
+    background-color: color($colors, demo-theme-1-16-opacity);
+  }
+
+
+  .footer-add-event {
+    padding: 16px;
+    text-align: center;
+    color: color($colors, demo-theme-1);
+    font-weight: bold;
+  }
+
+    .announcement-textarea{
+        textarea {
+            height: 200px;
+        }
+        height: 200px;
+      margin: 16px 32px;
+      border: 1px solid;
+      border-radius: 4px;
+      background-color: white;
+    }
+
+  .select-disabled, .item-select-disabled ion-label {
+    opacity: 1;
+  }
+
+  .selected-course {
+    margin: 4%;
+  }
+
+  .selected-course-list {
+    display: inline;
+  }
+
+  .remove-course {
+    display: none;
+  }
+
+  .bar-button-md[icon-only], .bar-button-ios[icon-only] {
+    margin: 0 6px;
+    padding: 0 5px;
+    ion-icon {
+      padding: 0 6px;
+      font-size: 2.4rem;
+    }
+  }
+
+
+  ion-footer {
+    .toolbar-background {
+      //background-color: color($colors, schoolDefaultColor);
+      //opacity: 1;
+
+    }
+    .toolbar-title {
+      color: white;
+      text-align: center;
+    }
+  }
+}
