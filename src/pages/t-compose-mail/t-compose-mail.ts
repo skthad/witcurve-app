@@ -91,7 +91,7 @@ export class TComposeMailPage {
     console.log(`teacher id is set to ${this.teacherId}`);
     this.today =  moment().format("YYYY-MM-DD");
     this.user = this.ds.getUser();
-    this.teacherService.getCourseTeacherByTeacherId(this.user['termId']).subscribe((res) => {
+    this.teacherService.getCourseTeacherByTeacherId(this.user['staffId'], this.user['termId']).subscribe((res) => {
       if(res) {
         this.courseList = res;
         console.log(this.courseList);
