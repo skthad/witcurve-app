@@ -1,0 +1,159 @@
+<!--
+  Generated template for the TeachersAnnouncementPage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar  class="color-demo-theme-1">
+    <!--<ion-buttons left>
+      <button (click)="close()" ion-button icon-only  >
+        <ion-icon name="arrow-back"></ion-icon>
+      </button>
+
+    </ion-buttons>-->
+    <ion-title align-title="left" class="text-left color-demo-theme-1">
+      {{getHeader()}}
+    </ion-title>
+  </ion-navbar>
+
+
+</ion-header>
+
+
+<ion-content padding>
+  <mat-tab-group [selectedIndex]="selectedIndex">
+    <mat-tab >
+      <div class="header-title-wrapper">
+        Please select a event type to add on {{testDate}}
+      </div>
+      <div class="steps-wrapper text-center">
+        <div class = "steps">
+          STEP 1/4
+        </div>
+      </div>
+      <div class="mat-content-wrapper">
+        <div>
+          <ion-list  >
+            <button  ion-item *ngFor=" let data of testTypes; let i = index" (click)="selectClass(data)" [ngClass]="getClass(data)"  >
+              <span class="data-header">
+              {{data}}
+                <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
+              </span>
+              <span class="data-details" >
+                          Comment about assignment goes here, ask Sai Chand.
+              </span>
+            </button>
+          </ion-list>
+        </div>
+      </div>
+    </mat-tab>
+    <mat-tab >
+      <div class="header-title-wrapper">
+        Please select a section to add {{announcementType}} on {{testDate}}</div>
+      <div class="steps-wrapper text-center">
+        <div class = "steps">
+          STEP 2/4
+        </div>
+      </div>
+      <div class="mat-content-wrapper">
+        <div>
+          <ion-list *ngIf="announcementType === testTypes[0] && classesAssignedToTeacher && classesAssignedToTeacher.length > 0"  >
+            <button  ion-item *ngFor=" let data of classesAssignedToTeacher; let i = index" (click)="selectContents(data)" >
+              <span class="data-header">
+              {{data.standard.grade}}- {{data.standard.section}}
+                <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
+              </span>
+              <span class="data-details" >
+                          {{data.course.masterSubject}}
+              </span>
+            </button>
+          </ion-list>
+          <ion-list *ngIf="announcementType === testTypes[1] && scdsToShow.length > 0"  >
+            <button  ion-item *ngFor=" let data of scdsToShow; let i = index" (click)="selectContents(data)"  >
+              <span class="data-header">
+              {{data.courseTeacher.standard.grade}}- {{data.courseTeacher.standard.section}}
+                <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
+              </span>
+              <span class="data-details" >
+                        {{data.courseTeacher.course.masterSubject}}, {{data.gsd.start.slice(0, 2)}}:{{data.gsd.start.slice(2, 4)}}-{{data.gsd.end}}
+              </span>
+            </button>
+          </ion-list>
+        </div>
+      </div>
+    </mat-tab>
+    <mat-tab >
+      <div class="header-title-wrapper" *ngIf="courseTeacher && course && courseTeacher.standard">
+        You are posting a(n) {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.masterSubject}}
+      </div>
+      <div class="steps-wrapper text-center">
+        <div class = "steps">
+          STEP 3/4
+        </div>
+      </div>
+      <div class="mat-content-wrapper-checkbox">
+        <div *ngIf="courseContentsToShow && courseContentsToShow.length > 0">
+          <ion-item  *ngFor=" let data of courseContentsToShow; let i = index" >
+              <ion-label >{{data.index}}-{{data.contentName}} </ion-label>
+              <ion-checkbox item-left [(ngModel)]="data.selected"  ></ion-checkbox>
+          </ion-item>
+        </div>
+        <div *ngIf="courseContentsToShow && courseContentsToShow.length == 0">
+          <ion-item  >
+            <div style="text-align: center; padding: 16px" >There is no content to choose in the database</div>
+          </ion-item>
+        </div>
+        <div class="footer-add-event-wrapper" (click)="addDescription()">
+          <div class="footer-add-event">
+            NEXT
+          </div>
+
+        </div>
+      </div>
+      <div class="space-for-footer">
+        op
+      </div>
+    </mat-tab>
+    <mat-tab >
+      <div class="header-title-wrapper" *ngIf="courseTeacher && course && courseTeacher.standard">
+        You are posting a(n) {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.masterSubject}}
+      </div>
+      <div class="header-title-wrapper" *ngIf="courseContentsToShow && courseContentsToShow.length > 0">
+        <span *ngFor="let data of courseContentsToShow; let i = index">
+          <span  class="content-box" *ngIf="data.selected" > {{data.index}}.{{data.contentName}}
+            <span class="cross-region" (click)="removeContent(i)" style="padding: 4px"><ion-icon name="close-circle"></ion-icon></span>
+          </span>
+        </span>
+        <span class="disable" *ngIf="getErrorForNoContent()">
+          There is no content for the {{announcementType}}
+        </span>
+      </div>
+      <div class="steps-wrapper text-center">
+        <div class = "steps">
+          STEP 4/4
+        </div>
+      </div>
+      <div class="mat-content-wrapper-checkbox">
+        <div >
+
+          <ion-item>
+            <!--<ion-label > Body</ion-label>-->
+            <ion-textarea maxlength="200" placeholder="Your message here." class="announcement-textarea" [(ngModel)]="announcementContent"></ion-textarea>
+          </ion-item>
+
+          <div class="footer-add-event-wrapper" (click)="announce()">
+            <div class="footer-add-event">
+              SUBMIT
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="space-for-footer">
+        op
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</ion-content>
