@@ -75,6 +75,11 @@ import {AttendanceDetailsPage} from "../pages/attendance-details/attendance-deta
 import {LZStringModule, LZStringService} from "ng-lz-string";
 import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
 import IonicStepperModule from "ionic-stepper";
+import {TeachersAddEventPage} from "../pages/teacher-add-event/teachers-add-event";
+import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import { MatButtonModule, MatCardModule, MatTabsModule, MatChipsModule, MatIconModule, MatToolbarModule, MatDatepickerModule, MatFormFieldModule, MatNativeDateModule } from "@angular/material";
+
+
 
 
 
@@ -126,6 +131,7 @@ const components = [MyApp,
   TPasswordResetPage,
   PasswordResetPage,
   TCreateNoticePage,
+  TeachersAddEventPage,
   SwitchUserPage,
   TProfilePage];
 
@@ -135,6 +141,16 @@ const components = [MyApp,
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
+    MatButtonModule,
+    MatCardModule,
+    MatTabsModule,
+    MatChipsModule,
+    MatIconModule,
+    MatToolbarModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatNativeDateModule,
     RoundProgressModule,
     Ng2GoogleChartsModule,
     Ng2Webstorage,
