@@ -394,7 +394,11 @@ export class TeachersAddEventPage {
     loading.present();
 
     setTimeout(() => {
-      this.navCtrl.pop();
+      this.navCtrl.pop().then(
+        () => {
+          this.navParams.get('resolve')(true);
+        }
+      );
     }, 1000);
 
     setTimeout(() => {

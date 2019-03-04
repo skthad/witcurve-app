@@ -6,6 +6,7 @@ import { DataService } from "../../srvices/data.service";
 import { elementAt } from 'rxjs/operator/elementAt';
 import {EventService} from "../../srvices/event.service";
 import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
+import {TReplyMailPage} from "../t-reply-mail/t-reply-mail";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -32,6 +33,8 @@ export class TCalendarPage {
   monthsMap;
   wait;
   monthEvent;
+  lastMonth;
+  lastYear;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
     private eventService: EventService,
@@ -128,8 +131,16 @@ export class TCalendarPage {
 
   addNewEvent() {
     let scds = this.ds.getSlotCourseDetails();
-    this.navCtrl.push(TeachersAddEventPage, {date: this.currentDate,
-    scds: scds});
+
+    new Promise((resolve, reject) => {
+      this.navCtrl.push(TeachersAddEventPage, {date: this.currentDate,
+        resolve: resolve,
+        scds: scds});
+    }).then( data => {
+      if(data) {
+        this.getMonthsData(this.lastYear, this.lastMonth,  moment(this.currentDate).format('YYYY-MM-DD'));
+      }// this.blogList.push(data);
+    });
   }
 
   getTodaysData(date) {
@@ -164,6 +175,8 @@ export class TCalendarPage {
     }
   }
   getMonthsData(year, month, todayDate?) {
+    this.lastMonth = month;
+    this.lastYear = year;
     month++;
     this.monthsMap = null;
     this.teacherService.getAllEventsOnGivenMonthForStaff(this.user['staffId'] , month, year)
