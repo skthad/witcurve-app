@@ -259,7 +259,7 @@ export class CalenderPage {
         eventHeader =  event.scd.courseTeacher.course.masterSubject;
         break;
       case 'ASSIGNMENT':
-        eventHeader = event.courseTeacher.course.masterSubjecT;
+        eventHeader = event.courseTeacher.course.masterSubject;
         break;
       case 'HOLIDAY':
         eventHeader = event.name;

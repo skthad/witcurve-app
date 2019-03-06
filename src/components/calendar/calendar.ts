@@ -29,7 +29,7 @@ import {DataService} from "../../srvices/data.service";
                 *ngFor="let day of week;let j = index"
                 [ngClass]="[day.isThisMonth?'this-month':'not-this-month',day.isToday?'today':'',day.isSelect?'select':'']">
                     {{day.date}}
-                    <span class="eventBlip" *ngIf="day.hasEvent"></span>
+                    <span class="eventBlip" [ngClass]="day.class" *ngIf="day.hasEvent"></span>
                 </ion-col>
             </ion-row>
     
@@ -81,6 +81,15 @@ export class Calendar {
       for (var i = 0; i< this.dateArray.length; i++) {
         if (this.monthsData.has(moment(this.dateArray[i]).format('YYYY-MM-DD'))) {
           this.dateArray[i].hasEvent = true;
+          let array = this.monthsData.get(moment(this.dateArray[i]).format('YYYY-MM-DD'));
+          for (let data of array) {
+            if (data.type === 'HOLIDAY' ||  data.type === 'SCHOOL_EVENT') {
+              this.dateArray[i].class = 'holiday-blip';
+              break;
+            } else {
+              this.dateArray[i].class = 'test-blip';
+            }
+          }
         }
 
       }
@@ -335,4 +344,5 @@ interface dateObj {
     isToday?: boolean,
     isSelect?: boolean,
     hasEvent?: boolean,
+    class?: string
 }

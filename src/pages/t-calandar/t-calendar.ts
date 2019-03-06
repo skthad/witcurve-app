@@ -5,6 +5,8 @@ import * as moment from 'moment';
 import { DataService } from "../../srvices/data.service";
 import { elementAt } from 'rxjs/operator/elementAt';
 import {EventService} from "../../srvices/event.service";
+import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
+import {TReplyMailPage} from "../t-reply-mail/t-reply-mail";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -31,6 +33,8 @@ export class TCalendarPage {
   monthsMap;
   wait;
   monthEvent;
+  lastMonth;
+  lastYear;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
     private eventService: EventService,
@@ -119,7 +123,24 @@ export class TCalendarPage {
   }
 
   getMapValues() {
-    return Array.from(this.upcomingEvents.entries());
+    if (this.upcomingEvents && this.upcomingEvents.size > 0) {
+      return Array.from(this.upcomingEvents.entries());
+    }
+    return Array.from(new Map().entries());
+  }
+
+  addNewEvent() {
+    let scds = this.ds.getSlotCourseDetails();
+
+    new Promise((resolve, reject) => {
+      this.navCtrl.push(TeachersAddEventPage, {date: this.currentDate,
+        resolve: resolve,
+        scds: scds});
+    }).then( data => {
+      if(data) {
+        this.getMonthsData(this.lastYear, this.lastMonth,  moment(this.currentDate).format('YYYY-MM-DD'));
+      }// this.blogList.push(data);
+    });
   }
 
   getTodaysData(date) {
@@ -154,6 +175,8 @@ export class TCalendarPage {
     }
   }
   getMonthsData(year, month, todayDate?) {
+    this.lastMonth = month;
+    this.lastYear = year;
     month++;
     this.monthsMap = null;
     this.teacherService.getAllEventsOnGivenMonthForStaff(this.user['staffId'] , month, year)
@@ -235,10 +258,10 @@ export class TCalendarPage {
     let eventHeader;
     switch (event.type) {
       case 'TEST':
-        eventHeader =  event.scd.courseTeacher.course.masterSubject;
+        eventHeader = event.scd.courseTeacher.standard.grade + '-' + event.scd.courseTeacher.standard.section + ', ' +  event.scd.courseTeacher.course.masterSubject;
         break;
       case 'ASSIGNMENT':
-        eventHeader = event.courseTeacher.course.masterSubjecT;
+        eventHeader = event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.masterSubject;
         break;
       case 'HOLIDAY':
         eventHeader = event.name;

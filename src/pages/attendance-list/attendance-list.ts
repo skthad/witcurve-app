@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams, ViewController ,ModalController, L
 import { TeacherService } from '../../srvices/teacher.service';
 import moment  from 'moment';
 import {DataService} from "../../srvices/data.service";
+import {forkJoin} from "rxjs/observable/forkJoin";
 
 /**
  * Generated class for the AttendanceListPage page.
@@ -29,6 +30,11 @@ export class AttendanceListPage {
   user;
   standardId;
   standardForClassTeacher=  [];
+  dateToday: Date;
+  showDate: Date;
+  wait = false;
+  viewType = 'all';
+  absent = false;
 
   constructor(
     public navCtrl: NavController, 
@@ -44,11 +50,30 @@ export class AttendanceListPage {
     // this.scdId = navParams.get('scdId');
     // this.scdId = 20;
     this.user = this.ds.getUser();
+    this.showDate = new Date();
     this.getStandardForClassTeacher();
+    this.dateToday = new Date();
+
       // this.standard = this.navParams.get('standard');
     this.date2 = moment().format("YYYY-MM-DD");
     console.log(`selected scdId is ${this.scdId}`);
 
+  }
+  segmentChanged($event) {
+    if ($event.value === 'absent') {
+      this.absent = true;
+    } else {
+      this.absent = false;
+    }
+  }
+
+  swipeFunction(event) {
+    console.log(event.direction);
+    if (this.viewType === 'all' && event.direction === 2) {
+      this.viewType = 'absent';
+    } else if (this.viewType === 'absent' && event.direction === 4) {
+      this.viewType = 'all';
+    }
   }
 
   getStandardForClassTeacher() {
@@ -65,6 +90,19 @@ export class AttendanceListPage {
 
   }
 
+  back() {
+    this.showDate = new Date(this.showDate.getFullYear(), this.showDate.getMonth(), this.showDate.getDate() - 1);
+    this.getAttendance();
+  }
+
+  forward() {
+    if (moment(this.showDate).format('YYYY-MM-DD') !== moment(this.dateToday).format('YYYY-MM-DD')) {
+      this.showDate = new Date(this.showDate.getFullYear(), this.showDate.getMonth(), this.showDate.getDate() + 1);
+      this.getAttendance();
+    }
+
+  }
+
   changeClass() {
     for (let i = 0; i< this.standardForClassTeacher.length; i++) {
       if (this.standardId === this.standardForClassTeacher[i].id) {
@@ -75,25 +113,30 @@ export class AttendanceListPage {
   }
 
   getStudentsData(standard) {
+    this.wait  = true;
+    let date = this.showDate.toLocaleDateString('sv-SE');
     this.standard = standard;
-    this.teacherService.getStudentsByStandardId(standard.id).subscribe(
-      (data) => {
-        console.log(data);
-        data.forEach(element => {
-          this.studentList.push(
-            {
-              studentId: element.student.id,
-              studentRoll: element.rollNo,
-              studentFirstName: element.student.firstName,
-              studentLastName: element.student.lastName,
-              studentPresent: false
-            }
-          )
-        });
-        this.studentList.sort((n1,n2) => parseInt(n1.studentRoll) - parseInt(n2.studentRoll));
-        this.getAttendance();
-      }
-    );
+    forkJoin(this.teacherService.getStudentsByStandardId(standard.id),
+      this.teacherService.getAttendanceForAStandardOnADate(this.standard.id, date)
+      ).subscribe( ([data, res2]) => {
+        this.wait = false;
+      data.forEach(element => {
+        this.studentList.push(
+          {
+            studentId: element.student.id,
+            studentRoll: element.rollNo,
+            studentFirstName: element.student.firstName,
+            studentLastName: element.student.lastName,
+            studentPresent: 'PRESENT'
+          }
+        )
+      });
+      this.studentList.sort((n1,n2) => parseInt(n1.studentRoll) - parseInt(n2.studentRoll));
+      this.populateAttendance(res2);
+    }, (error) => {
+        this.wait = false;
+
+    });
   }
 
   selectAllToggle() {
@@ -112,7 +155,7 @@ export class AttendanceListPage {
   }
 
   checkAll() {
-    if(this.studentList.filter(this.checkIfPresent).length < this.studentList.length) {
+   /* if(this.studentList.filter(this.checkIfPresent).length < this.studentList.length) {
       this.allPresent = false;
       console.log(' all present is false  --present count is ----', this.studentList.filter(this.checkIfPresent).length);
     } else if(this.studentList.filter(this.checkIfPresent).length === this.studentList.length) {
@@ -120,7 +163,7 @@ export class AttendanceListPage {
       console.log(' all present is true  --present count is ----', this.studentList.filter(this.checkIfPresent).length);
     }
     console.log('checkall');
-    console.log(this.studentList);
+    console.log(this.studentList);*/
   }
 
   checkIfPresent(student) {
@@ -131,57 +174,33 @@ export class AttendanceListPage {
     console.log('ionViewDidLoad AttendanceListPage');
   }
 
-  getData(res) {
-    let keysData = [];
-    let returnData = [];
-    if (res) {
-      keysData = Object.keys(res).map((key) => res[key])
+  populateAttendance(res) {
+    let date = this.showDate.toLocaleDateString('sv-SE');
+    let dataArray = Object.keys(res).map((key) => res[key]);
+    dataArray.length === 0 ? this.attendanceAvailable = false : this.attendanceAvailable = true;
+    if (date !== this.date2) {
+      this.attendanceAvailable = true;
     }
-    for (let keys of keysData) {
-      for (let some of keys) {
-        returnData.push(some);
-      }
-    }
-    return returnData;
+    this.attendanceData = res;
   }
 
   getClassForStudent(studentId) {
-    for (let student of this.attendanceData) {
-      if (student.studentId == studentId) {
-        if (student.attendanceType === 'PRESENT') {
-          return 'student-present';
-        } else if (student.attendanceType === 'ABSENT') {
-          return 'student-absent';
-        } else if (student.attendanceType === 'HALF_DAY') {
-          return 'student-present';
-        }
+    if(this.attendanceData && this.attendanceData[studentId] && this.attendanceData[studentId][0]) {
+      if (this.attendanceData[studentId][0].attendanceType === 'PRESENT') {
+        return 'student-present';
+      } else if (this.attendanceData[studentId][0].attendanceType === 'ABSENT') {
+        return 'student-absent';
+      } else if (this.attendanceData[studentId][0].attendanceType === 'HALF_DAY') {
+        return 'student-present';
       }
     }
     return 'student-no-data';
-
   }
 
   getAttendance() {
-
-    this.teacherService.getAttendanceForAStandardOnADate(this.standard.id).subscribe((res)=>{
-      console.log(res);
-      let dataArray = this.getData(res);
-      dataArray.length === 0 ? this.attendanceAvailable = false : this.attendanceAvailable = true;
-      if(dataArray) {
-        this.attendanceData = dataArray;
-      }
-      console.log(this.attendanceAvailable);
-      // this.attendanceAvailable = false;
-      if(this.attendanceAvailable) {
-        this.attendanceData.forEach((student_a) => {
-          this.studentList.forEach(student_b => {
-            if(student_b.studentId === student_a.studentId) {
-              student_b.studentPresent = student_a.present;
-            }
-          })
-        })
-      }
-      console.log(this.studentList);
+  let date = this.showDate.toLocaleDateString('sv-SE');
+    this.teacherService.getAttendanceForAStandardOnADate(this.standard.id, date).subscribe((res)=>{
+       this.populateAttendance(res);
     });
   }
 
@@ -200,7 +219,7 @@ export class AttendanceListPage {
         staffId: null,
         grade: null,
         // present: student.studentPresent,
-        attendanceType: student.studentPresent ? 'PRESENT' : 'ABSENT',
+        attendanceType: student.studentPresent,
         academicSessionId: null,
       }
       // if (student.studentPresent) {

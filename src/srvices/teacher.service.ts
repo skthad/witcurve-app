@@ -77,8 +77,8 @@ export class TeacherService {
   }
 
   // get a list of all the courses by a teacher in a given term
-  getCourseTeacherByTeacherId(termId) {
-    const serviceUrl = `${this.serverUrl}/api/course-teacher/teachers/${this.tGlobal.teacherId}?termId=${termId}`;
+  getCourseTeacherByTeacherId(staffId, termId) {
+    const serviceUrl = `${this.serverUrl}/api/course-teacher/teachers/${staffId}?termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
   //Please do not use this function in final build (figure out teacher auth)
@@ -122,8 +122,8 @@ export class TeacherService {
   }
 
   //get attendance
-  getAttendanceForAStandardOnADate(standardId) {
-    const serviceUrl = `${this.serverUrl}/api/events/attendance?fromDate=${this.date2}&toDate=${this.date2}&standardId=${standardId}`;
+  getAttendanceForAStandardOnADate(standardId, date) {
+    const serviceUrl = `${this.serverUrl}/api/events/attendance?fromDate=${date}&toDate=${date}&standardId=${standardId}`;
     return this.http.get<any[]>(serviceUrl);
   }
 

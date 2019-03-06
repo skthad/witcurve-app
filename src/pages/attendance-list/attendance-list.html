@@ -34,27 +34,57 @@
     </ion-item>
   </div>
 
+  <ion-row justify-content-center>
+    <ion-col col-auto (click)="back()">
+      <ion-icon ios="ios-arrow-back" md="ios-arrow-back"></ion-icon>
+    </ion-col>
+    <ion-col col-auto>
+      <div>{{showDate | date: 'd MMM'}}</div>
+    </ion-col>
+    <ion-col col-auto (click)="forward()">
+      <ion-icon ios="ios-arrow-forward" md="ios-arrow-forward"></ion-icon>
+    </ion-col>
+  </ion-row>
+  <div class="text-center" *ngIf="wait">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
   <div class="attendance-available" *ngIf="attendanceAvailable">
       <ion-list *ngIf="studentList && attendanceData">
-          <ion-list-header>
-              <ion-label class="text-center">Student Details {{standard.grade}} - {{standard.section}}</ion-label>
-          </ion-list-header>
-          <ion-item *ngFor="let student of studentList">
-              <ion-label [ngClass]="getClassForStudent(student.studentId)">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
-          </ion-item>
+          <ion-label class="text-center">
+              Student Details {{standard.grade}} - {{standard.section}}
+          </ion-label>
+        <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+          <ion-segment-button value="all">
+            ALL
+          </ion-segment-button>
+          <ion-segment-button value="absent">
+            Absent
+          </ion-segment-button>
+        </ion-segment>
+        <div style="height: 100vh;" (swipe) = "swipeFunction($event)">
+          <div  *ngFor="let student of studentList">
+            <ion-item  *ngIf="!absent || (attendanceData[student.studentId] && attendanceData[student.studentId][0] && attendanceData[student.studentId][0].attendanceType === 'ABSENT')">
+                <ion-label [ngClass]="getClassForStudent(student.studentId)">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
+            </ion-item>
+          </div>
+        </div>
       </ion-list>
   </div>
   <ion-list *ngIf="!attendanceAvailable" >
     <ion-list-header>
-        <ion-label class="">Attendance for {{standard.grade}} - {{standard.section}} on {{date2 | date: 'EEEE, d LLL'}}</ion-label>
+        <ion-label class="text-center">Attendance for {{standard.grade}} - {{standard.section}}</ion-label>
     </ion-list-header>
-    <ion-item>
-      <ion-label>Select All</ion-label>
-      <ion-checkbox color="secondary" [(ngModel)]="allPresent" (click)="selectAllToggle()"></ion-checkbox>
-    </ion-item>
+    <!--<ion-item>-->
+      <!--<ion-label>Select All</ion-label>-->
+      <!--<ion-checkbox color="secondary" [(ngModel)]="allPresent" (click)="selectAllToggle()"></ion-checkbox>-->
+    <!--</ion-item>-->
     <ion-item *ngFor="let student of studentList">
       <ion-label>{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
-      <ion-checkbox color="secondary" (click)="checkAll()" [(ngModel)]="student.studentPresent"></ion-checkbox>
+      <ion-select interface="popover" color="secondary" [(ngModel)]="student.studentPresent">
+        <ion-option value="PRESENT">PRESENT</ion-option>
+        <ion-option value="ABSENT">ABSENT</ion-option>
+        <ion-option value="HALF_DAY">HALF DAY</ion-option>
+      </ion-select>
     </ion-item>
   </ion-list>
 </ion-content>

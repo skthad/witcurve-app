@@ -32,7 +32,7 @@ user;
   }
 
   getCourseTeacherByTeacherId() {
-    this.teacherService.getCourseTeacherByTeacherId(this.user['termId']).subscribe(
+    this.teacherService.getCourseTeacherByTeacherId(this.user['staffId'], this.user['termId']).subscribe(
       (data) => {
         console.log(data[0].standard.grade, data[0].standard.section, data);
         this.classesAssignedToTeacher = [];

@@ -133,6 +133,10 @@ ion-app {
     .color-primary {
         color: color($colors, primary);
     }
+
+  .color-demo-theme-1 {
+    color: color($colors, demo-theme-1);
+  }
     ion-avatar {
         .avatar-image {
             width: 30%;

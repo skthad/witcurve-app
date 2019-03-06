@@ -37,8 +37,14 @@
       <div class="title-date text-center">
         {{selectedDate ? selectedDate : ""}}
       </div>
+      <div *ngIf="wait" class = " button-width text-center" (click)="addNewEvent()">
+        <button ion-button full [ngClass] = "user.loginType === 'Teacher' ? 'button-teacher': ''" >ADD EVENT</button>
+      </div>
       <div  *ngIf="wait" class = "spinner-wrapper">
         <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+      </div>
+      <div *ngIf="!wait && !dailyEvents" class = " button-width text-center" (click)="addNewEvent()">
+        <button ion-button full [ngClass] = "user.loginType === 'Teacher' ? 'button-teacher': ''" >ADD EVENT</button>
       </div>
       <div *ngIf="!wait && !dailyEvents" class = "no-event-wrapper">
         <div class = "no-event">
@@ -46,6 +52,9 @@
         </div>
       </div>
       <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
+        <div class = " button-width text-center" (click)="addNewEvent()">
+          <button ion-button full [ngClass] = "user.loginType === 'Teacher' ? 'button-teacher': ''" >ADD EVENT</button>
+        </div>
         <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
           <!--<div class="row">
             <div col-1>
@@ -101,7 +110,10 @@
     </div>
   </div>
 
-  <div (swipe) = "swipeFunction($event)" class="upcoming" *ngIf="viewType == 'upcoming' && upcomingEvents && upcomingEvents.size > 0">
+  <div (swipe) = "swipeFunction($event)" class="upcoming" *ngIf="viewType == 'upcoming' ">
+    <div  *ngIf="!upcomingEvents" class = "spinner-wrapper">
+      <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+    </div>
     <div *ngFor="let upcomingMapEvents of getMapValues(); let i = index">
       <div class="event-date">
         <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index" >
