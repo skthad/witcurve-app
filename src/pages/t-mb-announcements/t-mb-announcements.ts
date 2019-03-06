@@ -22,10 +22,13 @@ export class TMbAnnouncementsPage {
   testsRes: any;
   subjectNoteRes: any;
   user;
+  wait;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService, private storage: Storage, public teacherService: TeacherService) {
     this.user = this.ds.getUser();
+    this.wait = true;
     this.teacherService.getAWeekAssignmentsForStaff(this.user['termId']).subscribe((res) => {
+      this.wait = false;
       if (res) {
         this.assignmentsRes = res;
         console.log('assignmentsRes', this.assignmentsRes);
