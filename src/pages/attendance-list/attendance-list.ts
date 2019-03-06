@@ -67,6 +67,15 @@ export class AttendanceListPage {
     }
   }
 
+  swipeFunction(event) {
+    console.log(event.direction);
+    if (this.viewType === 'all' && event.direction === 2) {
+      this.viewType = 'absent';
+    } else if (this.viewType === 'absent' && event.direction === 4) {
+      this.viewType = 'all';
+    }
+  }
+
   getStandardForClassTeacher() {
     let teacherForClasses = this.user['teacherForClasses'];
     for (let i = 0; i < teacherForClasses.length; i++) {
