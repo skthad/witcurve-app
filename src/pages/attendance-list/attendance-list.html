@@ -61,10 +61,12 @@
             Absent
           </ion-segment-button>
         </ion-segment>
-        <div  *ngFor="let student of studentList">
-          <ion-item  *ngIf="!absent || (attendanceData[student.studentId] && attendanceData[student.studentId][0] && attendanceData[student.studentId][0].attendanceType === 'ABSENT')">
-              <ion-label [ngClass]="getClassForStudent(student.studentId)">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
-          </ion-item>
+        <div style="height: 100vh;" (swipe) = "swipeFunction($event)">
+          <div  *ngFor="let student of studentList">
+            <ion-item  *ngIf="!absent || (attendanceData[student.studentId] && attendanceData[student.studentId][0] && attendanceData[student.studentId][0].attendanceType === 'ABSENT')">
+                <ion-label [ngClass]="getClassForStudent(student.studentId)">{{student.studentRoll}} - {{student.studentFirstName}} {{student.studentLastName}}</ion-label>
+            </ion-item>
+          </div>
         </div>
       </ion-list>
   </div>
