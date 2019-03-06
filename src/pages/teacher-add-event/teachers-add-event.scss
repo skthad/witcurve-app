@@ -13,6 +13,14 @@ page-teachers-add-event {
     color: color($colors, demo-theme-1);
   }
 
+  .border-line {
+    height: 1px;
+    width: 100%;
+    position: absolute;
+    bottom: 1px;
+    background-color: color($colors, demo-theme-1-64-opacity);
+  }
+
   .mat-tab-body-content {
     display: flex;
     height: -webkit-fill-available;
@@ -49,6 +57,7 @@ page-teachers-add-event {
     font-weight: bold;
   }
   .steps-wrapper {
+    position: relative;
     flex-grow: 0;
     padding: 15px 0;
     margin: 40px 0 0 0;
@@ -77,7 +86,7 @@ page-teachers-add-event {
     //height: 80vh;
     flex-grow: 1;
     background-color: color($colors, demo-theme-1-16-opacity);
-    border-top: 1px solid color($colors, demo-theme-1-64-opacity);
+    //border-top: 1px solid color($colors, demo-theme-1-64-opacity);
     .item-md, .item-ios {
       color:  color($colors, demo-theme-1);
       background-color: color($colors, demo-theme-1-16-opacity);
@@ -129,7 +138,7 @@ page-teachers-add-event {
     //height: 80vh;
     flex-grow: 1;
     background-color: color($colors, demo-theme-1-16-opacity);
-    border-top: 1px solid color($colors, demo-theme-1);
+    //border-top: 1px solid color($colors, demo-theme-1);
     .list-md .item-block .item-inner, .list-ios .item-block .item-inner {
       border-color: color($colors, demo-theme-1-64-opacity);
     }
@@ -177,7 +186,7 @@ page-teachers-add-event {
 
 
   .footer-add-event-wrapper {
-    position: fixed;
+    position: absolute;
     border: 1px solid  color($colors, demo-theme-1);
     border-radius: 4px;
     bottom: 16px;
@@ -192,6 +201,10 @@ page-teachers-add-event {
     text-align: center;
     color: color($colors, demo-theme-1);
     font-weight: bold;
+  }
+
+  ion-footer {
+    background-color: color($colors, demo-theme-1-16-opacity);
   }
 
   textarea.announcement-textarea::placeholder {
