@@ -26,7 +26,7 @@
   <mat-tab-group [selectedIndex]="selectedIndex">
     <mat-tab >
       <div class="header-title-wrapper">
-        Please select a event type to add on {{testDate}}
+        {{getHeaderForTestSelection()}}
       </div>
       <div class="steps-wrapper text-center">
         <div class = "steps">
@@ -42,7 +42,8 @@
                 <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
               </span>
               <span class="data-details" >
-                          Comment about assignment goes here, ask Sai Chand.
+
+                {{testDetails[i]}}
               </span>
             </button>
           </ion-list>
@@ -86,7 +87,7 @@
     </mat-tab>
     <mat-tab >
       <div class="header-title-wrapper" *ngIf="courseTeacher && course && courseTeacher.standard">
-        You are posting a(n) {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.masterSubject}}
+        You are posting {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.masterSubject}}
       </div>
       <div class="steps-wrapper text-center">
         <div class = "steps">
@@ -96,7 +97,7 @@
       <div class="mat-content-wrapper-checkbox">
         <div *ngIf="courseContentsToShow && courseContentsToShow.length > 0">
           <ion-item  *ngFor=" let data of courseContentsToShow; let i = index" >
-              <ion-label >{{data.index}}-{{data.contentName}} </ion-label>
+              <ion-label >{{data.index}}.{{data.contentName}} </ion-label>
               <ion-checkbox item-left [(ngModel)]="data.selected"  ></ion-checkbox>
           </ion-item>
         </div>
@@ -123,7 +124,9 @@
       <div class="header-title-wrapper" *ngIf="courseContentsToShow && courseContentsToShow.length > 0">
         <span *ngFor="let data of courseContentsToShow; let i = index">
           <span  class="content-box" *ngIf="data.selected" > {{data.index}}.{{data.contentName}}
-            <span class="cross-region" (click)="removeContent(i)" style="padding: 4px"><ion-icon name="close-circle"></ion-icon></span>
+            <span class="cross-region" (click)="removeContent(i)" style="padding: 4px; position: relative; top: 2px;">
+              <ion-icon name="close-circle"></ion-icon>
+            </span>
           </span>
         </span>
         <span class="disable" *ngIf="getErrorForNoContent()">

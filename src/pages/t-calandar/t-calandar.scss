@@ -184,7 +184,6 @@ page-t-calendar {
       //text-overflow: ellipsis;
       display: -webkit-box;
       white-space: normal;
-      text-align: justify;
 
     }
 
@@ -201,6 +200,7 @@ page-t-calendar {
     display: flex;
     height: -webkit-fill-available;
     padding-bottom: 350px;
+    flex-direction: column;
   }
 
   .no-event {

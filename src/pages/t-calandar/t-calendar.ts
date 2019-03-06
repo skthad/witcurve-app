@@ -258,10 +258,10 @@ export class TCalendarPage {
     let eventHeader;
     switch (event.type) {
       case 'TEST':
-        eventHeader =  event.scd.courseTeacher.course.masterSubject;
+        eventHeader = event.scd.courseTeacher.standard.grade + '-' + event.scd.courseTeacher.standard.section + ', ' +  event.scd.courseTeacher.course.masterSubject;
         break;
       case 'ASSIGNMENT':
-        eventHeader = event.courseTeacher.course.masterSubject;
+        eventHeader = event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.masterSubject;
         break;
       case 'HOLIDAY':
         eventHeader = event.name;
