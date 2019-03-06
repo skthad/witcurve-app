@@ -121,18 +121,6 @@
       <div class="header-title-wrapper" *ngIf="courseTeacher && course && courseTeacher.standard">
         You are posting a(n) {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.masterSubject}}
       </div>
-      <div class="header-title-wrapper" *ngIf="courseContentsToShow && courseContentsToShow.length > 0">
-        <span *ngFor="let data of courseContentsToShow; let i = index">
-          <span  class="content-box" *ngIf="data.selected" > {{data.index}}.{{data.contentName}}
-            <span class="cross-region" (click)="removeContent(i)" style="padding: 4px; position: relative; top: 2px;">
-              <ion-icon name="close-circle"></ion-icon>
-            </span>
-          </span>
-        </span>
-        <span class="disable" *ngIf="getErrorForNoContent()">
-          There is no content for the {{announcementType}}
-        </span>
-      </div>
       <div class="steps-wrapper text-center">
         <div class = "steps">
           STEP 4/4
@@ -141,9 +129,15 @@
       <div class="mat-content-wrapper-checkbox">
         <div >
 
-          <ion-item>
+          <ion-item class="textarea-wrapper">
             <!--<ion-label > Body</ion-label>-->
-            <ion-textarea maxlength="200" placeholder="Your message here." class="announcement-textarea" [(ngModel)]="announcementContent"></ion-textarea>
+            <textarea maxlength="96" placeholder="Your message here." class="announcement-textarea" [(ngModel)]="announcementContent"></textarea>
+          <ion-item *ngIf="announcementContent" float-right class="text-right">
+            {{announcementContent.length}}/96 characters
+          </ion-item>
+            <ion-item *ngIf="!announcementContent" float-right class="text-right">
+              0/96 characters
+            </ion-item>
           </ion-item>
 
           <div class="footer-add-event-wrapper" (click)="announce()">
