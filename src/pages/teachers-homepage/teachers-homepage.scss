@@ -29,9 +29,9 @@ page-teachers-homepage {
         stroke: rgb(230, 222, 222);
       }
     .classCardWrapper {
-        min-height: 110px;
+        //min-height: 110px;
         padding: 5px 15px;
-        border-bottom: 1px solid #716c6c;
+        //border-bottom: 1px solid #716c6c;
         .classCardContent {
             .diary-content {
                 background-color: #d3d3d3;
@@ -63,6 +63,11 @@ page-teachers-homepage {
     }
     .class-broadcast-wrapper {
         .diary-note {
+          background-color: color($colors, demo-theme-1-33-opacity);
+          .btn-placeholder {
+            background-color: color($colors, demo-theme-1-33-opacity);
+            color: color($colors, demo-theme-1-64-opacity);
+          }
             button {
                 height: 40px;
                 ion-icon {

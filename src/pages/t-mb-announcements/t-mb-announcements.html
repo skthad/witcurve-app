@@ -34,6 +34,9 @@
 
 
 <ion-content padding>
+  <div class="loader text-center" *ngIf="wait">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
     <div (swipe) = "swipeFunction($event)" class="message-wrapper" *ngIf="apps == 'assignments' && assignmentsRes">
         <div class="message" *ngFor="let message of assignmentsRes">
         <ion-card>
