@@ -55,12 +55,15 @@ export class TeachersAddEventPage {
   topicsVisible = false;
   courseTeacher;
   selectedIndex = 0;
-  testTypes = ["Assignment", "Class Test"];
+  testTypes = ["Home Work", "Class Test"];
+  testDetails = ["Selected Date will be submission date", "Selected date will be test date"];
   testDate;
   testDay;
   classesAssignedToTeacher;
   date;
   scd;
+  isHoliday;
+  isPastDay;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private loadingCtrl: LoadingController,
@@ -79,7 +82,13 @@ export class TeachersAddEventPage {
       }
     }
     this.getCourseTeacherByTeacherId();
+    if (this.date.getDay() === 0 || (this.checkHoliday(moment(this.date).format('YYYY-MM-DD')))) {
+      this.isHoliday = true
+    }
 
+    if (moment(this.date).format('YYYY-MM-DD') < moment().format('YYYY-MM-DD')) {
+      this.isPastDay = true;
+    }
   }
 
   ionViewWillEnter() {
@@ -143,6 +152,10 @@ export class TeachersAddEventPage {
   }
 
   getClass(data) {
+
+    if (this.isHoliday || this.isPastDay) {
+      return 'disable';
+    }
     if (data === this.testTypes[1]) {
       if (this.scdsToShow.length === 0) {
         return 'disable';
@@ -150,7 +163,20 @@ export class TeachersAddEventPage {
     }
   }
 
+  getHeaderForTestSelection() {
+    if (this.isHoliday) {
+      return 'Selected date is holiday.'
+    }
+    if (this.isPastDay) {
+      return 'Events cannot be posted on past dates';
+    }
+    return 'Please select an event type to add on ' +  this.testDate;
+  }
+
   selectClass(data) {
+    if (this.isHoliday || this.isPastDay) {
+      return;
+    }
     if (this.scdsToShow.length === 0 && data === this.testTypes[1]) {
       return;
     }
@@ -172,21 +198,7 @@ export class TeachersAddEventPage {
   }
 
   getHeader() {
-    let header;
-    switch (this.selectedIndex) {
-      case 0:
-        header = 'Add Event';
-        break;
-      case 1:
-        header = 'Select Class';
-        break;
-      case 2:
-        header = 'Select Contents for ' + this.announcementType;
-        break;
-      case 3:
-        header = 'Post ' + this.announcementType;
-        break;
-    }
+    let header = 'Add Event';
     return header;
   }
 
