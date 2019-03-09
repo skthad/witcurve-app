@@ -84,7 +84,8 @@ page-teachers-add-event {
 
   .mat-content-wrapper-checkbox {
     //height: 80vh;
-    flex-grow: 1;
+    flex-grow: 0;
+    height: 100vh;
     background-color: color($colors, demo-theme-1-16-opacity);
     //border-top: 1px solid color($colors, demo-theme-1-64-opacity);
     .item-md, .item-ios {
