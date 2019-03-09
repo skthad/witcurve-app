@@ -13,7 +13,7 @@ export class SwitchUserPage {
   public badge: any;
   public count = 0;
   isParent: boolean = false;
-  userMap;
+  availableUserArray;
   usersArray = [];
   currentUser;
 
@@ -23,15 +23,15 @@ export class SwitchUserPage {
                private storage : Storage,
                public viewCtrl: ViewController) {
 
-    this.userMap = this.ds.getSavedUsersForSwitching();
+    this.usersArray = this.ds.getSavedUsersForSwitching();
     this.currentUser = this.ds.getUser();
-    this.populateLoggedUsers();
   }
 
   populateLoggedUsers(){
-    this.userMap.forEach((value, keys) => {
+    /*for (let user)
+    this.availableUserArray.forEach((value, keys) => {
       this.usersArray.push(value);
-    })
+    });*/
   }
   switchUser(user) {
     this.storage.set('my_token', user.token).then( () => {
