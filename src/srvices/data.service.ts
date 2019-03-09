@@ -6,7 +6,6 @@ import {environment} from "../environments/environment";
 import {ToastController} from "ionic-angular";
 import {Storage} from "@ionic/storage";
 import {LZStringService} from "ng-lz-string";
-import { LinkedList } from 'linked-list-typescript';
 import * as util from 'util' // has no default export
 import { inspect } from 'util'
 
