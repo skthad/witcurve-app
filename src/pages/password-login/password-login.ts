@@ -70,10 +70,10 @@ export class PasswordLoginPage {
 
   populateUserAndPhone() {
     if (this.loginType === 'Parent') {
-      let user = this.ds.getUser();
+      let user = this.ds.getLoggingUser();
       this.mobileNos.push(user['mobileNumbers']);
     } else  {
-      let user = this.ds.getUser();
+      let user = this.ds.getLoggingUser();
       if (user['primaryPhone']) {
         this.mobileNos.push(user['primaryPhone']);
       }
@@ -142,7 +142,6 @@ export class PasswordLoginPage {
 
 
   setStandardAndRollNumber() {
-    let studentId = this.ds.getUser()['studentId'];
     this.schoolMailService.getUserContext()
       .subscribe( (data) => {
         this.ds.setUserDetails(data);

@@ -43,6 +43,7 @@ export class RequestOtpPage {
   otpForm: FormGroup;
   loginType: any;
   hasPassword;
+  addingUser;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
@@ -62,7 +63,8 @@ export class RequestOtpPage {
     this.secondsDisplay = null;
     this.showSpinner = false;
     this.loginType = this.navParams.get('loginType');
-    this.hasPassword = this.ds.getUser()['hasPassword'];
+    this.hasPassword = this.ds.getLoggingUser()['hasPassword'];
+    this.addingUser = this.navParams.get('addingUser');
     // this.otp1.setFocus();
   }
 
@@ -72,10 +74,10 @@ export class RequestOtpPage {
 
   populateUserAndPhone() {
     if (this.loginType === 'Parent') {
-      let user = this.ds.getUser();
+      let user = this.ds.getLoggingUser();
       this.mobileNos.push(user['mobileNumbers']);
     } else  {
-      let user = this.ds.getUser();
+      let user = this.ds.getLoggingUser();
       console.log('get user data -> ', user);
       if (user['primaryPhone']) {
         this.mobileNos.push(user['primaryPhone']);
@@ -143,7 +145,7 @@ export class RequestOtpPage {
         } else {
           this.setUserContextForTeacher();
         }
-        if (this.ds.getUser()['hasPassword']) {
+        if (this.ds.getLoggingUser()['hasPassword']) {
           if (this.loginType === 'Parent') {
             this.navCtrl.setRoot(TabsPage);
           } else {
