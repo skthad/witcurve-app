@@ -23,7 +23,7 @@ import {TReplyMailPage} from "../t-reply-mail/t-reply-mail";
 export class TCalendarPage {
   currentDate = new Date();
   selDate: any;
-  selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
+  selectedDate = moment(this.currentDate).format('dddd, Do MMMM');
   startOfWeek = moment(this.currentDate).startOf('week').toDate();
   viewType = "upcoming";
   upcomingEvents: any;

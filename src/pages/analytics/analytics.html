@@ -13,5 +13,43 @@
 
 
 <ion-content padding>
+  <ion-scroll scrollX="true" class="scroll-horizontal">
+    <ng-container  >
+      <div class="subject" [ngClass]="!currentActive ? 'active': ''"  (click)="changeSubject(0)" >
+        All
+      </div>
+    </ng-container>
+    <ng-container>
+      <div *ngFor="let subject of subjects; let i = index" class="subject" [ngClass]="currentActive === i+1 ? 'active': ''"  (click)="changeSubject(i+1)" >
+        {{subject}}
+      </div>
+    </ng-container>
+  </ion-scroll>
+
+  <div *ngIf="!currentActive">
+    <div *ngFor="let columnChart of columnCharts">
+      <google-chart [data]="columnChart"></google-chart>
+    </div>
+  </div>
+  <div *ngIf="currentActive">
+    <ion-segment [(ngModel)]="viewType" color="primary" >
+      <ion-segment-button value="columnChart">
+        Bar Graph
+      </ion-segment-button>
+      <ion-segment-button value="lineChart">
+        Line Graph
+      </ion-segment-button>
+    </ion-segment>
+    <div *ngIf="viewType == 'columnChart'">
+    <google-chart [data]="columnChartTest"></google-chart>
+    <google-chart [data]="columnChartExam"></google-chart>
+    </div>
+    <div *ngIf="viewType == 'lineChart'">
+      <google-chart [data]="columnLineChartTest"></google-chart>
+      <google-chart [data]="columnLineChartExam"></google-chart>
+
+    </div>
+  </div>
+
 
 </ion-content>
