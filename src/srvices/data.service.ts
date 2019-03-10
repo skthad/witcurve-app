@@ -6,7 +6,6 @@ import {environment} from "../environments/environment";
 import {ToastController} from "ionic-angular";
 import {Storage} from "@ionic/storage";
 import {LZStringService} from "ng-lz-string";
-import { LinkedList } from 'linked-list-typescript';
 import * as util from 'util' // has no default export
 import { inspect } from 'util'
 
@@ -20,7 +19,8 @@ export class DataService {
   private studentsInfo = new Subject<any>();
   private loggedUsers = new Subject<any>();
   private monthsData = new Subject<any>();
-  private switchUserMap = new Map();
+  private monthsExamData = new Subject<any>();
+  private switchUserArray;
 
   constructor(public localStorage: LocalStorageService,
               private storage: Storage,
@@ -35,8 +35,16 @@ export class DataService {
     this.userObject.next(user);
   }
 
+  setLoggingUser(user) {
+    this.localStorage.store('user-part-info', user);
+  }
+
+  getLoggingUser() {
+    return this.localStorage.retrieve('user-part-info');
+  }
+
   setUserDetails(data) {
-    let user = this.getUser();
+    let user = this.getLoggingUser();
     let studentStandardDTO = data['studentStandardDTO'];
     let standard = studentStandardDTO['standard'];
     let student = studentStandardDTO['student'];
@@ -80,6 +88,7 @@ export class DataService {
     user.email=  email;
     user.student = student;
     this.setUser(user);
+    this.setLoggingUser(user);
     this.saveUserDetailsForswitching();
   }
 
@@ -88,13 +97,31 @@ export class DataService {
 
       let user = this.user;
       user.token = val;
-      this.switchUserMap = this.getSavedUsersForSwitching();
-      this.switchUserMap.set(this.addmisionId, user);
-      this.localStorage.store('users-for-switch', this.lz.compress(JSON.stringify(Array.from(this.switchUserMap.entries()))));
-      this.loggedUsers.next(this.switchUserMap);
-
-
+      this.switchUserArray = this.getSavedUsersForSwitching();
+      this.switchUserArray.push(user);
+      this.setUserDetailsForSwitch(this.switchUserArray);
     });
+  }
+
+  setUserDetailsForSwitch(userArray) {
+    let map = new Map();
+    let arrays = [];
+    for (let user of userArray) {
+      if (map.has(user.admissionId)) {
+        continue;
+      } else {
+        map.set(user.admissionId, user);
+        arrays.push(user);
+      }
+    }
+    this.localStorage.store('users-for-switch', this.lz.compress(JSON.stringify(arrays)));
+    this.loggedUsers.next(arrays);
+  }
+
+  clearSwitchUserDetails() {
+    if (this.getSavedUsersForSwitching()) {
+      this.localStorage.clear('users-for-switch');
+    }
   }
 
   getSavedUsersAtMainComponent()  {
@@ -109,13 +136,13 @@ export class DataService {
 
   getSavedUsersForSwitching() {
     if (this.localStorage.retrieve('users-for-switch')) {
-      return new Map(JSON.parse(this.lz.decompress(this.localStorage.retrieve('users-for-switch'))));
+      return JSON.parse(this.lz.decompress(this.localStorage.retrieve('users-for-switch')));
     }
-    return new Map();
+    return [];
   }
 
   setUserDetailsForTeacher(data) {
-    let user = this.getUser();
+    let user = this.getLoggingUser();
     let term = data['currentTerm'];
     let termId = term['id'];
     let termStartDate = term['startDate'];
@@ -135,6 +162,7 @@ export class DataService {
     user.holidayList = holidayList;
     user.schoolInfoId = schoolInfoId;
     this.setUser(user);
+    this.setLoggingUser(user)
   }
 
   setSlotCourseDetails(data) {
@@ -241,7 +269,10 @@ export class DataService {
     this.clearUser();
     this.clearMobileDetails();
     this.clearSlotCourseDetails();
+    this.clearSwitchUserDetails();
   }
+
+
 
   presentToast(message) {
     let toast = this.toastCtrl.create({
@@ -263,5 +294,13 @@ export class DataService {
 
   getMonthsDataAsObservable() {
     return this.monthsData.asObservable();
+  }
+
+  setMonthsExamData(data) {
+    this.monthsExamData.next(data);
+
+  }
+  getMonthsExamData() {
+    return this.monthsExamData.asObservable();
   }
 }

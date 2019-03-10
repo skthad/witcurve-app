@@ -23,6 +23,7 @@ import {SelectRolePage} from "../pages/select-role/select-role";
 import {AttendanceListPage} from "../pages/attendance-list/attendance-list";
 import {TMeetingRequestsPage} from "../pages/t-meeting-requests/t-meeting-requests";
 import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
+import {HomePage} from "../pages/home/home";
 
 @Component({
   templateUrl: 'app.html'
@@ -56,7 +57,8 @@ export class MyApp {
   ];
   userId;
   user;
-  map;
+  availableUserArray;
+  usersArray;
   @ViewChild('content') nav;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
@@ -73,9 +75,9 @@ export class MyApp {
         this.screenOrientation.lock(this.screenOrientation.ORIENTATIONS.PORTRAIT);
       }
     });
-    this.map = this.dataService.getSavedUsersForSwitching();
+    this.availableUserArray = this.dataService.getSavedUsersForSwitching();
     this.dataService.getSavedUsersAtMainComponent().subscribe( (data) => {
-      this.map = data;
+      this.availableUserArray = data;
     });
 
     this.dataService.getUserObject().subscribe( (data) => {
@@ -86,10 +88,6 @@ export class MyApp {
       this.setUserDetails(data);
     }
 
-  }
-
-  getMapSize() {
-    return this.map.size;
   }
 
   setUserDetails(data) {
@@ -159,8 +157,27 @@ export class MyApp {
 
   logout() {
     this.storage.remove('my_token').then( () => {
-      this.dataService.logout();
-      this.nav.setRoot(SelectRolePage);
+      this.availableUserArray = this.dataService.getSavedUsersForSwitching();
+      this.usersArray = [];
+      this.user = this.dataService.getUser();
+      for (let user of this.availableUserArray) {
+        if (user['admissionId'] != this.user.admissionId) {
+          this.usersArray.push(user);
+        }
+      }
+
+      if (this.usersArray.length > 0) {
+        let user = this.usersArray[0];
+        this.dataService.setUser(user);
+        this.storage.set('my_token', user['token']).then( () => {
+          this.dataService.setUserDetailsForSwitch(this.usersArray);
+          this.dataService.switchUser(user);
+          this.nav.setRoot(TabsPage);
+        });
+      } else {
+        this.dataService.logout();
+        this.nav.setRoot(SelectRolePage);
+      }
     });
   }
 }

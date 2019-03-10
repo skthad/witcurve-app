@@ -32,6 +32,7 @@ export class LoginPage {
   error;
   isTeacher: boolean;
   isClicked: boolean = false;
+  addingUser;
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService,
     private parentService: ParentService,
@@ -39,6 +40,7 @@ export class LoginPage {
     private storage: Storage,
     public tGlobal: TGlobalProvider) {
     this.loginType = this.navParams.get('loginType');
+    this.addingUser = this.navParams.get('addingUser');
     this.loginType == 'Parent' ? this.isParent = true : this.isParent = false;
     this.loginType == 'Teacher' ? this.isTeacher = true : this.isTeacher = false;
     this.ds.setLoginType(this.loginType);
@@ -90,11 +92,13 @@ export class LoginPage {
               };
               this.ds.setAdmissionId(data['userName']);
 
-              this.ds.setUser(user);
-              if (data['hasPassword']) {
-                this.navCtrl.push(PasswordLoginPage, { loginType: this.loginType })
+              this.ds.setLoggingUser(user);
+              if (!data['hasPassword'] || this.addingUser) {
+                this.navCtrl.push(RequestOtpPage, { loginType: this.loginType,
+                addingUser: this.addingUser
+                });
               } else {
-                this.navCtrl.push(RequestOtpPage, { loginType: this.loginType });
+                this.navCtrl.push(PasswordLoginPage, { loginType: this.loginType })
               }
             }, (error) => {
               this.isClicked = false;
@@ -153,7 +157,7 @@ export class LoginPage {
               // this.ds.setUser(user);
               // this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
 
-              this.ds.setUser(user);
+              this.ds.setLoggingUser(user);
               if (data['hasPassword']) {
                 this.navCtrl.push(PasswordLoginPage, { loginType: this.loginType })
               } else {

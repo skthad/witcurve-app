@@ -43,7 +43,7 @@ export class HomePage {
 
     this.menuCtrl.enable(false, 'teacherMenu');
     this.menuCtrl.enable(true, 'parentMenu');
-    this.user = this.ds.getUser();
+    this.user = this.ds.getLoggingUser();
     // this.getDiaryData();
     this.getExamCourseDetails();
   }
@@ -183,6 +183,9 @@ export class HomePage {
   getExamCourseDetails() {
     if (!this.loadMore) {
       return;
+    }
+    if (this.ds.getUser()) {
+      this.user = this.ds.getUser();
     }
     let sessionStartDate = this.user['sessionStartDate'];
     if (sessionStartDate && (moment(sessionStartDate) > this.today)) {

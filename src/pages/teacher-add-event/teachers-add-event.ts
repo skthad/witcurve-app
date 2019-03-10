@@ -75,7 +75,7 @@ export class TeachersAddEventPage {
     this.scdsToShow = [];
     this.scdArray = this.ds.getSlotCourseDetails();
     for (let scd of this.scdArray) {
-      let slotEndTime  = moment(scd.gsd.start.slice(0,2) + ';' + scd.gsd.start.slice(2, 4), 'HH:mm').add(scd.gsd.duration, 'minutes').format('hh:mm');
+      let slotEndTime  = moment(scd.gsd.start.slice(0,2) + ':' + scd.gsd.start.slice(2, 4), 'HH:mm').add(scd.gsd.duration, 'minutes').format('HH:mm');
       scd.gsd.end = slotEndTime;
       if (scd.dayOfWeek === this.testDay.toString().toUpperCase()) {
         this.scdsToShow.push(scd);

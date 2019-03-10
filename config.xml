@@ -21,7 +21,8 @@
     <preference name="SplashScreenDelay" value="3000" />
     <platform name="android">
         <allow-intent href="market:*" />
-        <icon src="resources/android/icon/wc-appicon.png" />
+      <preference name="loadUrlTimeoutValue" value="70000" />
+      <icon src="resources/android/icon/wc-appicon.png" />
         <splash src="resources/android/splash/splash.png" />
     </platform>
     <platform name="ios">
