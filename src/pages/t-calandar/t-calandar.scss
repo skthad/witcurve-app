@@ -88,12 +88,11 @@ page-t-calendar {
 
   }
   .button-width {
-    width: 200px;
-    margin: auto;
+    color: color($colors, teacher-primary);
+    text-align: right;
   }
 
   .button-teacher {
-   background-color: color($colors, teacher-primary);
   }
 
   .detailed-event {

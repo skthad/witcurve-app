@@ -218,23 +218,11 @@ page-calender {
     font-weight: bold;
     background-color: white;
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+    border-left: 2px solid $holiday-color;
     //margin: 10px 10px 0 10px;
     margin: 10px;
-  }
 
-  .exam-wrapper {
-    border-left: 2px solid $holiday-color;
-    padding: 0 0 0 2px;
-  }
-
-  .detailed-exam-event {
-    text-align: left;
-    .card-md, .card-ios {
-      box-shadow: none;
-      border-radius: 3px;
-      margin: 10px 0;
-    }
-    [col-1] {
+    [col-2] {
       -webkit-box-flex: 0;
       -webkit-flex: 0 0 $side-border-width;
       -ms-flex: 0 0 $side-border-width;
@@ -242,7 +230,6 @@ page-calender {
       width: $side-border-width;
       max-width: $side-border-width;
       padding: 0;
-      border-right: 1px solid ;
       padding: 6px 8px;
     }
 
@@ -255,6 +242,35 @@ page-calender {
       width: calc(100% - 84px);
       max-width: calc(100% - 84px);
       padding: 6px 6px 6px 18px;
+    }
+  }
+
+  .exam-wrapper {
+    //border-left: 2px solid $holiday-color;
+    padding: 0 0 0 2px;
+    text-align: left;
+
+
+  }
+
+  .detailed-exam-event {
+    text-align: left;
+    .card-md, .card-ios {
+      box-shadow: none;
+      border-radius: 3px;
+      margin: 10px 0;
+    }
+
+    [col-1] {
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 $side-border-width;
+      -ms-flex: 0 0 $side-border-width;
+      flex: 0 0 $side-border-width;
+      width: $side-border-width;
+      max-width: $side-border-width;
+      padding: 0;
+      border-right: 1px solid ;
+      padding: 6px 8px;
     }
     .full-event {
       min-height: 100px;
