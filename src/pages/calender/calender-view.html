@@ -39,35 +39,60 @@
         <div  *ngIf="wait" class = "spinner-wrapper">
           <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
         </div>
-        <div *ngIf="!wait && !dailyEvents" class = "no-event-wrapper">
+
+        <div *ngIf="!wait && !dailyEvents && !examEvents" class = "no-event-wrapper">
+          <div class = "no-event">
+            No events posted yet, classes as per timetable.
+          </div>
+        </div>
+        <div class="exam-container" *ngIf="examEvents && examEvents.length > 0">
+          <div class="exam-wrapper">
+          {{examEvents[0].gsd.examName}}
+            <div class="detailed-exam-event" *ngFor=" let event of examEvents; let j = index">
+              <div >
+                <ion-card>
+                  <ion-card-header>
+                    <div class="row">
+                      <div col-1  class="exam-border-color" >
+                        <div class="exam-time"  ><span>{{getExamTime(event)}}  </span></div>
+                        <div class="date-day">
+                          {{event.date | date: 'EEEE'}}
+                        </div>
+                        <div class="date-date">
+                          {{event.date | date: 'd LLL'}}
+                        </div>
+                      </div >
+                      <div col-11>
+                        <div  class="event-name"><span> {{event.course.masterSubject}} </span></div>
+                        <div class="event-description">
+                          {{event.course.description}}
+                        </div>
+                      </div>
+                    </div>
+                  </ion-card-header>
+                </ion-card>
+              </div>
+
+
+
+
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!wait && !dailyEvents && !examEvents" class = "no-event-wrapper">
           <div class = "no-event">
               No events posted yet, classes as per timetable.
             </div>
         </div>
         <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
           <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
-            <!--<div class="row">
-              <div col-1>
-
-              </div>
-              <div col-11 class="full-event" [ngClass] = "(j +1)===dailyEvents.length ? 'border-bottom': ''">
-                <div class="event-name">
-                  {{event.name}}
-                </div>
-                <div class="event-description">
-                  {{event.description}}
-                </div>
-
-              </div>
-            </div>-->
             <div *ngIf="showInCalendar(event)">
-
               <ion-card>
                 <ion-card-header>
                   <div class="row">
                     <div col-1 [ngClass]="getEventColor(event, 'border')">
                       <div class="event-name"  [ngClass]="getEventColor(event, 'color')" ><span>{{getEventType(event)}}  </span></div>
-
                       <div class="date-day">
                         {{event.date | date: 'EEEE'}}
                       </div>
@@ -77,20 +102,12 @@
                     </div >
                     <div col-11>
                       <div  class="event-name"><span>{{getEventHeader(event)}} </span></div>
-
-
                       <div class="event-description">
                         {{event.description}}
                       </div>
                     </div>
                   </div>
-                  <!-- <h3>Test</h3> -->
-
                 </ion-card-header>
-                <!--<ion-card-content>
-                  <p>{{item.description}}</p>
-                  <p>Date of Test - {{ item.date }}</p>
-                </ion-card-content>-->
               </ion-card>
             </div>
 
