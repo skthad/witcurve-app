@@ -26,8 +26,10 @@ export class CalenderPage {
   viewType = "upcoming";
   upcomingEvents : any;
   dailyEvents: any;
+  examEvents;
   user;
   monthsMap;
+  monthsExamMap;
   monthsData;
   examsData;
   wait;
@@ -72,7 +74,9 @@ export class CalenderPage {
       this.getDailyEvent();
     } else {
       this.getUpcomingEvents();
+      this.getExams();
       this.dailyEvents = null;
+      this.examEvents = null;
     }
   }
 
@@ -149,12 +153,14 @@ export class CalenderPage {
       } else
       if (this.monthsMap) {
         this.dailyEvents = this.monthsMap.get(todaysDate);
+        this.examEvents = this.monthsExamMap.get(todaysDate);
       }  else {
         this.wait = true;
         let timer = setInterval( () => {
           if (this.monthsMap) {
             this.wait = false;
             this.dailyEvents = this.monthsMap.get(todaysDate);
+            this.examEvents = this.monthsExamMap.get(todaysDate);
             clearInterval(timer);
           }
         }, 100);
@@ -173,20 +179,23 @@ export class CalenderPage {
       this.monthsData = res1;
       this.wait = false;
       this.populateMonthsData(res1, todayDate);
+      this.populateMonthsExam(res2, todayDate);
     }, (error) => {
       this.wait = false;
 
     });
-   /*
-    this.eventService.getAllEventsOnGivenMonthForStudent(this.user['studentId'] , month, year)
-      .subscribe( (data) => {
-        this.monthsData = data;
-        this.wait = false;
-        this.populateMonthsData(data, todayDate);
-      }, (error) => {
-        this.wait = false;
+  }
 
-      });*/
+  populateMonthsExam(datas, todayDate?) {
+    let map = new Map();
+    for (let data of datas) {
+        map.set(data['date'], datas);
+    }
+    this.monthsExamMap = map;
+    this.ds.setMonthsExamData(this.monthsExamMap);
+    if (todayDate) {
+      this.examEvents = this.monthsExamMap.get(todayDate);
+    }
   }
 
 
@@ -211,6 +220,11 @@ export class CalenderPage {
     if (todayDate) {
       this.dailyEvents = this.monthsMap.get(todayDate);
     }
+  }
+
+  getExamTime(event) {
+    return moment(event.gsd.start, 'hhmm').format('hh:mm A');
+
   }
 
   getEventColor(event, classType) {

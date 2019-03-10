@@ -29,7 +29,7 @@ import {DataService} from "../../srvices/data.service";
                 *ngFor="let day of week;let j = index"
                 [ngClass]="[day.isThisMonth?'this-month':'not-this-month',day.isToday?'today':'',day.isSelect?'select':'']">
                     {{day.date}}
-                    <span class="eventBlip" [ngClass]="day.class" *ngIf="day.hasEvent"></span>
+                    <span class="eventBlip" [ngClass]="[day.class]" *ngIf="day.hasEvent || day.hasExam"></span>
                 </ion-col>
             </ion-row>
     
@@ -66,15 +66,31 @@ export class Calendar {
 
     weekHead: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     monthsData;
+    monthExams;
 
     constructor(private ds: DataService) {
       this.today();
       this.createMonth(this.displayYear, this.displayMonth);
       this.ds.getMonthsDataAsObservable()
-        .subscribe( (data) => {
+        .subscribe((data) => {
           this.monthsData = data;
           this.setEvents();
-        })
+        });
+      this.ds.getMonthsExamData()
+        .subscribe((data) => {
+        this.monthExams = data;
+        this.setExams();
+        });
+    }
+
+
+    setExams() {
+      for (var i = 0; i< this.dateArray.length; i++) {
+        if (this.monthExams.has(moment(this.dateArray[i]).format('YYYY-MM-DD'))) {
+          this.dateArray[i].hasExam = true;
+          this.dateArray[i].class = 'test-blip';
+        }
+      }
     }
 
     setEvents() {
@@ -344,5 +360,6 @@ interface dateObj {
     isToday?: boolean,
     isSelect?: boolean,
     hasEvent?: boolean,
-    class?: string
+    class?: string,
+  hasExam?: boolean
 }

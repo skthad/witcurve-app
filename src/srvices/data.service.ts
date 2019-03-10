@@ -19,6 +19,7 @@ export class DataService {
   private studentsInfo = new Subject<any>();
   private loggedUsers = new Subject<any>();
   private monthsData = new Subject<any>();
+  private monthsExamData = new Subject<any>();
   private switchUserArray;
 
   constructor(public localStorage: LocalStorageService,
@@ -293,5 +294,13 @@ export class DataService {
 
   getMonthsDataAsObservable() {
     return this.monthsData.asObservable();
+  }
+
+  setMonthsExamData(data) {
+    this.monthsExamData.next(data);
+
+  }
+  getMonthsExamData() {
+    return this.monthsExamData.asObservable();
   }
 }
