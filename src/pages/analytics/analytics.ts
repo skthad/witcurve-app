@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
-import {AnalyticsDetailsPage} from "../analytics-details/analytics-details";
 /**
  * Generated class for the AnalyticsPage page.
  *
@@ -158,32 +157,13 @@ export class AnalyticsPage {
   }
 
 
-  goToDetailedAnalysis() {
-    var i = 2;
-    let subject = '';
-    let count = 0;
-    this.teacherMap.forEach((value, keys) => {
-      if (count == i) {
-        subject = keys;
-      }
-      count++;
-    });
-
-    this.navCtrl.push(AnalyticsDetailsPage, {
-      examMarksArray: this.examMarksArray[i],
-      sectionAvgArray: this.sectionAvgArray[i],
-      classAvgArray: this.classAvgArray[i],
-      subject: subject
-    });
-  }
-
   changeSubject(i) {
 
     this.currentActive = i;
     let subject = '';
     let count = 0;
     if (i > 0 ) {
-      this.subject = this.subjects[i - 1]
+      this.subject = this.subjects[i - 1];
       this.teacherMap.forEach((value, keys) => {
         if (count == i) {
           subject = keys;
