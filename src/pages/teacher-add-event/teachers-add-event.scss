@@ -32,7 +32,6 @@ page-teachers-add-event {
   }
 
   .space-for-footer {
-    flex-grow: 0;
     padding: 30px;
     //opacity: 0;
     color:  color($colors, demo-theme-1-16-opacity);
@@ -40,7 +39,6 @@ page-teachers-add-event {
 
   }
   .header-title-wrapper {
-    flex-grow: 0;
     border: 1px solid color($colors, demo-theme-1);
     margin: 4% 4% 0 4%;
     padding: 2%;
@@ -58,7 +56,6 @@ page-teachers-add-event {
   }
   .steps-wrapper {
     position: relative;
-    flex-grow: 0;
     padding: 15px 0;
     margin: 40px 0 0 0;
     //height: $steps-height;
@@ -84,7 +81,6 @@ page-teachers-add-event {
 
   .mat-content-wrapper-checkbox {
     //height: 80vh;
-    flex-grow: 0;
     height: 100vh;
     background-color: color($colors, demo-theme-1-16-opacity);
     //border-top: 1px solid color($colors, demo-theme-1-64-opacity);
@@ -136,8 +132,7 @@ page-teachers-add-event {
   }
 
   .mat-content-wrapper {
-    //height: 80vh;
-    flex-grow: 1;
+    height: 100vh;
     background-color: color($colors, demo-theme-1-16-opacity);
     //border-top: 1px solid color($colors, demo-theme-1);
     .list-md .item-block .item-inner, .list-ios .item-block .item-inner {
