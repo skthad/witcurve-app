@@ -13,7 +13,8 @@
           </button>
         </ion-buttons> -->
     <ion-title align-title="left" class="text-left">
-      {{fromUserName}}
+      <span *ngIf="user['userId'] === apiRes_messageDTOs[0].toUserId"> {{apiRes_messageDTOs[0].fromUserName}}</span>
+      <span *ngIf="user['userId'] === apiRes_messageDTOs[0].fromUserId"> {{apiRes_messageDTOs[0].toUserName}}</span>
     </ion-title>
   </ion-navbar>
 
@@ -27,9 +28,15 @@
     <ion-card>
       <ion-item>
         <ion-avatar item-start class="avatar-wrapper">
-          <h2 class="name-alpha">{{message.fromUserName[0]}}</h2>
+          <h2 class="name-alpha">
+            <span *ngIf="user['userId'] === message.toUserId">{{message.fromUserName[0]}} </span>
+            <span *ngIf="user['userId'] === message.fromUserId">{{message.toUserName[0]}} </span>
+          </h2>
         </ion-avatar>
-        <h2>{{message.fromUserName}}</h2>
+        <h2>
+          <span *ngIf="user['userId'] === message.toUserId">{{message.fromUserName}} </span>
+          <span *ngIf="user['userId'] === message.fromUserId">{{message.toUserName}} </span>
+        </h2>
       </ion-item>
 
       <ion-card-content>
