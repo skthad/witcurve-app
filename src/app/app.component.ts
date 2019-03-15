@@ -108,11 +108,6 @@ export class MyApp {
         .subscribe((data) => {
           console.log(data);
           this.messages[0].notes = data['PERSONAL'];
-          if (data['SUBJECT_NOTE'] !== null) {
-            this.messages[1].notes = data['SUBJECT_NOTE'];
-          } else {
-            this.messages[1].notes = 0;
-          }
           this.messages[2].notes = data['MEETING_REQUEST'];
         }, (error) => {
 

@@ -55,7 +55,7 @@ export class TeachersAddEventPage {
   topicsVisible = false;
   courseTeacher;
   selectedIndex = 0;
-  testTypes = ["Home Work", "Class Test"];
+  testTypes = ["Assignment", "Class Test"];
   testDetails = ["Selected Date will be submission date", "Selected date will be test date"];
   testDate;
   testDay;
@@ -378,7 +378,8 @@ export class TeachersAddEventPage {
     this.teacherService.getCourseContentsByCourse(this.course.id)
       .subscribe( (data) => {
         this.allCourseContent = data;
-        this.populateCourses();
+        this.courseContentsToShow = data;
+        // this.populateCourses();
       }, (error) => {
 
       });
