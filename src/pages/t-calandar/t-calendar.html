@@ -35,10 +35,10 @@
 
     <div class="content margin-top-10 ">
       <div class="row" (click)="addNewEvent()">
-        <div col-6 class="title-date ">
+        <div col-8 class="title-date ">
           {{selectedDate ? selectedDate : ""}}
         </div>
-        <div col-6 class = " button-width " >
+        <div col-4 class = " button-width " >
           <div  [ngClass] = "user.loginType === 'Teacher' ? 'button-teacher': ''" ><ion-icon name="add-circle"></ion-icon> ADD EVENT </div>
         </div>
       </div>
