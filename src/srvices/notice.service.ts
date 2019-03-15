@@ -13,7 +13,7 @@ export class NoticeService {
   }
 
 
-  createNoticeByStaff(name: string, description: string, type: string, date, eventStartTime, eventEndtime, studentId,
+  createNoticeByStaff(name: string, description: string, signature: string, type: string, date, eventStartTime, eventEndtime, studentId,
                standardId, grade, schoolnfoId) {
     /**
      *
@@ -23,6 +23,7 @@ export class NoticeService {
     let event = {
       name: name,
       description: description,
+      signature: signature,
       type: type,
       date: date,
       eventStartTime: eventStartTime,

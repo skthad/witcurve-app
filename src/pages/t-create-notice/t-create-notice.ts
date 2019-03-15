@@ -42,16 +42,13 @@ export class TCreateNoticePage {
   standardForClassTeacher = [];
   standardId;
   standardObject;
-  constructor(private toastCtrl: ToastController, public tGlobal: TGlobalProvider,
+  constructor(private toastCtrl: ToastController,
               private ds: DataService, private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public noticeService: NoticeService) {
     // this.reply = this.navParams.get('reply');
     // this.replyThreadId = this.navParams.get('threadId');
     // this.replyToUserId = this.navParams.get('replyToUserId');
-    this.teacherId = this.tGlobal.teacherId;
-    this.teacherUserId = this.tGlobal.teacherUserId;
     // this.teacherId =2;
     // this.teacherUserId = 6;
-    console.log(`teacher id is set to ${this.teacherId}`);
     this.today =  moment().format("YYYY-MM-DD");
     this.user = this.ds.getUser();
     this.getStandardForClassTeacher();
@@ -89,7 +86,14 @@ export class TCreateNoticePage {
 
 
   mailForm() {
-   this.noticeService.createNoticeByStaff(this.name, this.description, 'NOTICE', new Date().toLocaleDateString('sv-SE'), null, null, null, this.standardId, null, null)
+    let signature = this.user['firstName'];
+    if (this.user['middleName']) {
+      signature += ' ' + this.user['middleName'];
+    }
+    if (this.user['lastName']) {
+      signature += ' ' + this.user['lastName'];
+    }
+   this.noticeService.createNoticeByStaff(this.name, this.description, signature, 'NOTICE', new Date().toLocaleDateString('sv-SE'), null, null, null, this.standardId, null, null)
      .subscribe( (data) => {
       this.presentToast();
      }, (error) => {
