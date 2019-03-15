@@ -254,7 +254,7 @@ export class CalenderPage {
         eventDescription =  'TEST';
         break;
       case 'ASSIGNMENT':
-        eventDescription = 'H.W.';
+        eventDescription = 'ASSIGN.';
         break;
       case 'HOLIDAY':
         eventDescription = 'HOLIDAY';
