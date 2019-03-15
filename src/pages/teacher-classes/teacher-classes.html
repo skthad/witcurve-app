@@ -43,6 +43,9 @@
                 <ion-card-content>
                   <ion-card-title>
                       {{class.standard}}-{{class.section}}
+                    <span class = "class-teacher" *ngIf="class.standardObject.classTeacherId === user['staffId'] ">
+                      Class Teacher
+                    </span>
                     </ion-card-title>
                   <p>
                       {{ class.masterSubject }} {{class.subject}}
@@ -51,26 +54,6 @@
                     {{ class.description }}
                   </p>
                 </ion-card-content>
-                <ion-row no-padding>
-                    <ion-col>
-                      <button ion-button clear small color="danger" icon-start>
-                        <ion-icon name='people'></ion-icon>
-                        Show Student List
-                      </button>
-                    </ion-col>
-                    <!-- <ion-col text-center>
-                      <button ion-button clear small color="danger" icon-start>
-                        <ion-icon name='musical-notes'></ion-icon>
-                        Listen
-                      </button>
-                    </ion-col>
-                    <ion-col text-right>
-                      <button ion-button clear small color="danger" icon-start>
-                        <ion-icon name='share-alt'></ion-icon>
-                        Share
-                      </button>
-                    </ion-col> -->
-                  </ion-row>
               </ion-card>
           </div>
       </div>

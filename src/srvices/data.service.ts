@@ -54,7 +54,7 @@ export class DataService {
     let classTeacherId = standard['classTeacherId'];
     let term = data['currentTerm'];
     let termId = term['id'];
-    let termStartDate = term['startDate'];
+    let termStartDate = data['currentTermStartDate'];
     let session = data['currentAcademicSession'];
     let termEndDate = data['currentTermEndDate'];
     let sessionId = session['id'];
@@ -145,7 +145,7 @@ export class DataService {
     let user = this.getLoggingUser();
     let term = data['currentTerm'];
     let termId = term['id'];
-    let termStartDate = term['startDate'];
+    let termStartDate = data['currentTermStartDate'];
     let session = data['currentAcademicSession'];
     let termEndDate = data['currentTermEndDate'];
     let sessionId = session['id'];

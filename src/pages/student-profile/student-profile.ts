@@ -1,6 +1,9 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import * as moment from 'moment';
+import {EventService} from "../../srvices/event.service";
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the StudentProfilePage page.
@@ -23,19 +26,35 @@ export class StudentProfilePage {
   email = '';
   address1: any;
   city: any;
-  constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
+  user;
+  attendanceData;
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+              private ds: DataService,
+              private eventService: EventService,
+              public teacherService: TeacherService) {
     this.studentData = this.navParams.get('student');
+    this.user = this.ds.getUser();
     this.getStudentData();
+    this.getAttendance();
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad StudentProfilePage studentID is -',this.studentId);
   }
 
+  getAttendance() {
+    this.eventService.getAttendamceForStudent(this.user['termStartDate'], moment().format('YYYY-MM-DD'), this.studentData.id)
+      .subscribe( (data) => {
+        this.attendanceData = data;
+      }, (error) => {
+
+      });
+  }
+
   getStudentData() {
       console.log(this.studentData);
       this.studentName = `${ this.studentData.firstName } ${ this.studentData.middleName } ${ this.studentData.lastName }`;
-      this.dateOfBirth = this.studentData.dateOfBirth;
+      this.dateOfBirth = moment(this.studentData.dateOfBirth).format('D MMM YYYY');
       this.registeredMobileNumber = this.studentData.registeredMobileNumber;
       // this.email = this.studentData.user.email || this.email;
       this.address1 = this.studentData.address1;
