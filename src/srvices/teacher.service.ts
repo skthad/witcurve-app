@@ -109,8 +109,6 @@ export class TeacherService {
 
   //check teacher posted events for date
   getAllEventsOnGivenDateForStaff(termId) {
-    // {{baseUrl}}/api/event/staff/1?eventDate=28/10/2018&type=DAY&termId=1
-    console.log(`%c checking for date - ${this.date2}`, 'color: blue');
     const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.date2}&type=DAY&termId=${termId}`;
     return this.http.get<any[]>(serviceUrl);
   }
