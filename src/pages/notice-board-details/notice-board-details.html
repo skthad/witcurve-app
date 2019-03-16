@@ -7,7 +7,7 @@
 </ion-header>
 
 <ion-content *ngIf="noticeDetails" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-background': 'parent-background'" padding>
-  <ion-grid>
+  <ion-grid *ngIf="!edit">
     <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
       <ion-col col-8 push-2>
         <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
@@ -19,5 +19,39 @@
     <div class="notice-description">
       {{noticeDetails.description}}
     </div>
+    <!--*-->
+    <ion-fab *ngIf="noticeDetails.createdBy == user.userName" right bottom>
+      <button ion-fab color="teacher-primary" (click)="editEvent()"><ion-icon name="create"></ion-icon></button>
+    </ion-fab>
   </ion-grid>
+  <ion-grid *ngIf="edit">
+    <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
+      <ion-col col-8 push-2>
+        <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
+      </ion-col>
+    </ion-row>
+    <ion-item>
+      <ion-label floating>
+        Header
+      </ion-label>
+      <ion-input type="text" [(ngModel)]="noticeDetails.name"  class="notice-header" >
+      </ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label floating>
+        Description
+      </ion-label>
+      <ion-textarea rows = "5" [(ngModel)]="noticeDetails.description" type="text"  >
+      </ion-textarea>
+    </ion-item>
+
+      </ion-grid>
+
+
+  <ion-footer  *ngIf="edit" (click)="announce()">
+    <div class="footer-add-event">
+      SUBMIT
+    </div>
+
+  </ion-footer>
 </ion-content>

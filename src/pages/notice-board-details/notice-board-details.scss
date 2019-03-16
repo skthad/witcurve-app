@@ -9,7 +9,7 @@ note-board-details {
 
   .notice-header {
     font-size: 16px;
-    margin: 10px 0 0 25px;
+    margin: 10px 10px 0 25px;
   }
 
   .notice-description {
@@ -31,6 +31,23 @@ note-board-details {
 
   .parent-background {
     background-color: #eeeeee;
+  }
+
+  ion-textarea {
+    height: 150px;
+  }
+
+
+  .footer-add-event {
+    padding: 16px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+  }
+
+
+  ion-footer {
+    background-color: color($colors, demo-theme-1);
   }
 
 
