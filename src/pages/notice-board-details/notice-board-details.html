@@ -7,7 +7,7 @@
 </ion-header>
 
 <ion-content *ngIf="noticeDetails" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-background': 'parent-background'" padding>
-  <ion-grid *ngIf="!edit">
+  <!--<ion-grid *ngIf="user.loginType === 'Parent'">
     <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
       <ion-col col-8 push-2>
         <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
@@ -19,12 +19,9 @@
     <div class="notice-description">
       {{noticeDetails.description}}
     </div>
-    <!--*-->
-    <ion-fab *ngIf="noticeDetails.createdBy == user.userName" right bottom>
-      <button ion-fab color="teacher-primary" (click)="editEvent()"><ion-icon name="create"></ion-icon></button>
-    </ion-fab>
-  </ion-grid>
-  <ion-grid *ngIf="edit">
+    &lt;!&ndash;*&ndash;&gt;
+  </ion-grid>-->
+  <ion-grid>
     <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
       <ion-col col-8 push-2>
         <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
@@ -34,18 +31,30 @@
       <ion-label floating>
         Header
       </ion-label>
-      <ion-input type="text" [(ngModel)]="noticeDetails.name"  class="notice-header" >
+      <ion-input [disabled] = "!edit" type="text" [(ngModel)]="noticeDetails.name"  class="notice-header" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary'" >
       </ion-input>
     </ion-item>
     <ion-item>
-      <ion-label floating>
-        Description
-      </ion-label>
-      <ion-textarea rows = "5" [(ngModel)]="noticeDetails.description" type="text"  >
-      </ion-textarea>
+      <textarea [disabled] = "!edit"   #myInput (keyup)= "resize()" [(ngModel)]="noticeDetails.description" type="text"  >
+      </textarea>
+    </ion-item>
+    <div class="margin-bottom-10 margin-right-10 margin-top-10" *ngIf="edit && noticeDetails.description && noticeDetails.description.length" text-right>
+      {{noticeDetails.description.length}}/255 characters
+    </div>
+    <ion-item class="signature">
+      <div text-right>
+        {{noticeDetails.signature}}
+      </div>
     </ion-item>
 
-      </ion-grid>
+
+    <ion-fab *ngIf="noticeDetails.createdBy == user.userName && !edit" left bottom>
+      <button ion-fab color="teacher-primary" (click)="deleteEvent()"><ion-icon name="trash"></ion-icon></button>
+    </ion-fab>
+    <ion-fab *ngIf="noticeDetails.createdBy == user.userName && !edit" right bottom>
+      <button ion-fab color="teacher-primary" (click)="editEvent()"><ion-icon name="create"></ion-icon></button>
+    </ion-fab>
+  </ion-grid>
 
 
   <ion-footer  *ngIf="edit" (click)="announce()">

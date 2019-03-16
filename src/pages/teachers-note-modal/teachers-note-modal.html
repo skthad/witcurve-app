@@ -44,8 +44,11 @@
     <div class="diary-wrapper">
       <ion-item>
         <ion-label stacked> Diary Message</ion-label>
-        <ion-textarea maxlength="200" class="diary-textarea" [(ngModel)]="diaryContent"></ion-textarea>
+        <ion-textarea maxlength="255" class="diary-textarea" [(ngModel)]="diaryContent"></ion-textarea>
       </ion-item>
+      <div class="margin-top-10 margin-bottom-10 margin-right-10" text-right *ngIf="diaryContent && diaryContent.length">
+        {{diaryContent.length}}/255 characters
+      </div>
     </div>
   </ion-card>
   <div class="diary-button text-center margin-top-10">
