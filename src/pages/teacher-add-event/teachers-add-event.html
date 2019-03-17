@@ -28,7 +28,7 @@
       <div class="header-title-wrapper">
         {{getHeaderForTestSelection()}}
       </div>
-      <div class="steps-wrapper text-center">
+      <div *ngIf="!(isPastDay || isHoliday)" class="steps-wrapper text-center">
         <div class = "steps">
           STEP 1/4
         </div>
@@ -36,7 +36,7 @@
 
         </div>
       </div>
-      <div class="mat-content-wrapper">
+      <div *ngIf="!(isPastDay || isHoliday)" class="mat-content-wrapper">
         <div>
           <ion-list  >
             <button  ion-item *ngFor=" let data of testTypes; let i = index" (click)="selectClass(data)" [ngClass]="getClass(data)"  >

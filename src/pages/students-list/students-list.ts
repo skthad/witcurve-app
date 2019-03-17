@@ -20,10 +20,12 @@ export class StudentsListPage {
   studentListByClassId: any;
   standard: any;
   section: any;
+  courseId;
   constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
     this.classId = navParams.get('id');
     this.standard = navParams.get('standard');
     this.section = navParams.get('section');
+    this.courseId = this.navParams.get('courseId');
     // get student list by class id
     this.teacherService.getStudentsByStandardId(this.classId).subscribe(
       (data) => {
@@ -33,7 +35,10 @@ export class StudentsListPage {
   }
 
   studentProfile(student) {
-    this.navCtrl.push(StudentProfilePage, { student: student });
+    this.navCtrl.push(StudentProfilePage, {
+      student: student,
+      courseId: this.courseId
+    });
   }
 
   // ionViewWillEnter() {

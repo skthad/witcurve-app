@@ -84,16 +84,25 @@ export class AnalyticsPage {
       this.aggregateMarksArray[i] = Math.round((this.examMarksArray[i][0] + this.examMarksArray[i][1] + this.examMarksArray[i][2] + this.examMarksArray[i][3] + this.examMarksArray[i][4]) / 5);
       this.sectionAvgArray[i] = [this.getMarks(), this.getMarks(), this.getMarks(), this.getMarks(), this.getMarks()];
       this.aggregateSectionAvg[i] = Math.round((this.sectionAvgArray[i][0] + this.sectionAvgArray[i][1] + this.sectionAvgArray[i][2] + this.sectionAvgArray[i][3] + this.sectionAvgArray[i][4])/5);
-      this.classAvgArray[i] = [this.getMarks(), this.getMarks(), this.getMarks(), this.getMarks(), this.getMarks()];
-      this.aggregateClassAvg[i] = Math.round((this.classAvgArray[i][0] + this.classAvgArray[i][1] + this.classAvgArray[i][2] + this.classAvgArray[i][3] + this.classAvgArray[i][4])/5);
+      this.classAvgArray[i] = [ this.getMarks(), this.getMarks()];
+      this.aggregateClassAvg[i] = Math.round((this.classAvgArray[i][0] + this.classAvgArray[i][1] )/2);
       this.subjects.push(keys);
       i++;
     });
     for (let i = 0; i< 5; i++) {
       let drawableTable = new Array([]);
-      drawableTable[0] = ['Subjects', 'Self' ,'SecAvg.', 'ClassAvg.'];
+      if (i%2 == 0) {
+        drawableTable[0] = ['Subjects', 'Self' ,'SecAvg.'];
+      } else {
+        drawableTable[0] = ['Subjects', 'Self' ,'SecAvg.', 'ClassAvg.'];
+      }
       for (let j = 0; j< this.subjects.length; j++) {
-        drawableTable.push([this.subjects[j], this.examMarksArray[j][i], this.sectionAvgArray[j][i], this.classAvgArray[j][i]]);
+        if (i%2 == 0){
+          drawableTable.push([this.subjects[j], this.examMarksArray[j][i], this.sectionAvgArray[j][i]]);
+        } else {
+          drawableTable.push([this.subjects[j], this.examMarksArray[j][i], this.sectionAvgArray[j][i], this.classAvgArray[j][Math.floor(i/2)]]);
+
+        }
       }
       let title;
       if (i%2 == 0){
@@ -115,7 +124,7 @@ export class AnalyticsPage {
         chartType: 'ColumnChart',
         dataTable: drawableTable,
         options: options
-      }
+      };
       this.columnCharts.push(columnChart);
     }
 
@@ -189,10 +198,10 @@ export class AnalyticsPage {
   populateColumnChartDataTest(examMarksArray,sectionAvgArray, classAvgArray ) {
     var i = 0;
     let drawableTable = new Array([]);
-    drawableTable[0] = [this.subject, 'Self' ,'SecAvg.', 'ClassAvg.'];
+    drawableTable[0] = [this.subject, 'Self' ,'SecAvg.'];
     let p = 1;
     for (let i = 0; i< 5; i = i+ 2) {
-      drawableTable.push(['Test ' + p , examMarksArray[i], sectionAvgArray[i], classAvgArray[i]]);
+      drawableTable.push(['Test ' + p , examMarksArray[i], sectionAvgArray[i]]);
       p++;
     }
     let options =  {
@@ -216,7 +225,7 @@ export class AnalyticsPage {
     drawableTable[0] = [this.subject, 'Self' ,'SecAvg.', 'ClassAvg.'];
     let p = 1;
     for (let i = 1; i< 5; i = i+ 2) {
-      drawableTable.push(['Exam ' + p , examMarksArray[i], sectionAvgArray[i], classAvgArray[i]]);
+      drawableTable.push(['Exam ' + p , examMarksArray[i], sectionAvgArray[i], classAvgArray[p-1]]);
       p++;
     }
     let options =  {
@@ -237,10 +246,10 @@ export class AnalyticsPage {
   populateLineChartDataTest(examMarksArray, sectionAvgArray , classAvgArray ) {
     var i = 0;
     let drawableTable = new Array([]);
-    drawableTable[0] = [this.subject, 'Self' ,'SecAvg.', 'ClassAvg.'];
+    drawableTable[0] = [this.subject, 'Self' ,'SecAvg.'];
     let p = 1;
     for (let i = 0; i< 5; i = i+ 2) {
-      drawableTable.push(['Test ' + p , examMarksArray[i], sectionAvgArray[i], classAvgArray[i]]);
+      drawableTable.push(['Test ' + p , examMarksArray[i], sectionAvgArray[i]]);
       p++;
     }
     let options =  {
@@ -264,7 +273,7 @@ export class AnalyticsPage {
     drawableTable[0] = [this.subject, 'Self' ,'SecAvg.', 'ClassAvg.'];
     let p = 1;
     for (let i = 1; i< 5; i = i+ 2) {
-      drawableTable.push(['Exam ' + p , examMarksArray[i], sectionAvgArray[i], classAvgArray[i]]);
+      drawableTable.push(['Exam ' + p , examMarksArray[i], sectionAvgArray[i], classAvgArray[p-1]]);
       p++;
     }
     let options =  {
