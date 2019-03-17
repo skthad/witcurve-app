@@ -152,6 +152,7 @@ export class DataService {
     let schoolInfo = session['schoolInfo'];
     let schoolInfoId = schoolInfo['id'];
     let teacherForClasses = data['staffStandards'];
+    let standardCourseMap = data['standardCourseMap'];
     let holidayList = data['holidayList'];
 
     user.termId = termId;
@@ -159,6 +160,7 @@ export class DataService {
     user.termEndDate = termEndDate;
     user.sessionId = sessionId;
     user.teacherForClasses = teacherForClasses;
+    user.standardCourseMap = standardCourseMap;
     user.holidayList = holidayList;
     user.schoolInfoId = schoolInfoId;
     this.setUser(user);

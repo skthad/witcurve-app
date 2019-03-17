@@ -32,24 +32,21 @@ user;
   }
 
   getCourseTeacherByTeacherId() {
-    this.teacherService.getCourseTeacherByTeacherId(this.user['staffId'], this.user['termId']).subscribe(
-      (data) => {
-        console.log(data[0].standard.grade, data[0].standard.section, data);
-        this.classesAssignedToTeacher = [];
-        data.forEach(element => {
-          this.classesAssignedToTeacher.push(
-            {
-              id: element.standard.id,
-              standard: element.standard.grade,
-              standardObject: element.standard,
-              section: element.standard.section,
-              description: element.course.description,
-              masterSubject: element.course.masterSubject
-            }
-          )
-        });
-        console.log(this.classesAssignedToTeacher);
-      });
+    this.classesAssignedToTeacher = [];
+    for (let classes of this.user['teacherForClasses']) {
+      let datas = this.user['standardCourseMap'][classes.id];
+      for (let data of datas) {
+        this.classesAssignedToTeacher.push(
+          {
+            id: classes.id,
+            standard: classes.grade,
+            section: classes.section,
+            description: data.description,
+            masterSubject: data.masterSubject
+          });
+      }
+    }
+
   }
 
 
