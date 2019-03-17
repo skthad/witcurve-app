@@ -37,24 +37,36 @@
         </div>
       </div>
     </ion-list-header> -->
-      <div *ngFor="let class of classesAssignedToTeacher">
-          <div class=classes-wrapper (click)="openStudentsList(class.id, class.standard, class.section)" >
-            <ion-card>
-                <ion-card-content>
-                  <ion-card-title>
-                      {{class.standard}}-{{class.section}}
-                    <span class = "class-teacher" *ngIf="class.standardObject.classTeacherId === user['staffId'] ">
-                      Class Teacher
-                    </span>
-                    </ion-card-title>
-                  <p>
-                      {{ class.masterSubject }} {{class.subject}}
-                  </p>
-                  <p>
-                    {{ class.description }}
-                  </p>
-                </ion-card-content>
-              </ion-card>
-          </div>
+  <ion-list>
+    <div *ngFor="let class of classesAssignedToTeacher" (click)="openStudentsList(class.id, class.standard, class.section)">
+    <button  *ngIf="class.standardObject.classTeacherId === user['staffId'] " text-uppercase ion-item >
+      <div class="row">
+        <div col-4>
+          {{class.standard}}-{{class.section}}
+        </div>
+        <div col-8>
+          Class Teacher
+        </div>
       </div>
+      <!--<span>
+        {{class.standard}}-{{class.section}}
+        <span class = "class-teacher" >
+              Class Teacher
+            </span>
+      </span>-->
+    </button>
+    </div>
+  </ion-list>
+  <ion-list>
+    <button *ngFor="let class of classesAssignedToTeacher" (click)="openStudentsList(class.id, class.standard, class.section)" text-uppercase ion-item >
+      <div class="row">
+        <div col-4>
+          {{class.standard}}-{{class.section}}
+        </div>
+        <div col-8>
+          {{class.masterSubject }}
+        </div>
+      </div>
+    </button>
+  </ion-list>
 </ion-content>

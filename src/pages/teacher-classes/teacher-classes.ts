@@ -43,7 +43,6 @@ user;
               standard: element.standard.grade,
               standardObject: element.standard,
               section: element.standard.section,
-              subject: element.course.courseName,
               description: element.course.description,
               masterSubject: element.course.masterSubject
             }
