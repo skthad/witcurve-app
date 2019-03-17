@@ -136,6 +136,9 @@ export class RequestOtpPage {
   }
 
   verify_otp() {
+    if (this.isClicked) {
+      return;
+    }
     let otp = '' + this.otps.join('');
     this.isClicked = true;
     this.ds.validateOTPForParent(otp).subscribe((data) => {
