@@ -54,7 +54,7 @@ export class CalenderPage {
 
 
   onDaySelect(event) {
-    this.currentDate = new Date(event.year + '-' + (event.month + 1) + '-' + event.date);
+    this.currentDate = new Date(event.year,event.month , event.date);
     this.selectedDate = moment(this.currentDate).format('dddd, MMMM Do YYYY');
     this.startOfWeek = moment(this.currentDate).startOf('week').toDate();
     this.getDailyEvent(this.currentDate);
