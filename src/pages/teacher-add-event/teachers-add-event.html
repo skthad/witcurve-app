@@ -152,12 +152,7 @@
             </ion-item>
           </ion-item>
 
-          <ion-footer  (click)="announce()">
-            <div class="footer-add-event">
-              SUBMIT
-            </div>
 
-          </ion-footer>
         </div>
       </div>
       <div class="space-for-footer">
@@ -166,3 +161,10 @@
     </mat-tab>
   </mat-tab-group>
 </ion-content>
+
+<ion-footer *ngIf="selectedIndex == 3 "  (click)="announce()">
+  <div class="footer-add-event">
+    SUBMIT
+  </div>
+
+</ion-footer>
