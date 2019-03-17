@@ -33,20 +33,22 @@
       <div class="header-wrapper">
         Class: {{standard}} Section: {{section}}
       </div>
-      <ion-note class="time" item-end>Class Strength: {{ studentListByClassId.length }}</ion-note>
+      <ion-note *ngIf="studentListByClassId" class="time" item-end>Class Strength: {{ studentListByClassId.length }}</ion-note>
     </ion-list-header>
-    <div class="student-list" *ngIf="studentListByClassId !== []">
+    <div class="student-list">
       <div class="student-wrapper" *ngFor="let student of studentListByClassId">
         <ion-item (click)="studentProfile(student.student)">
           <ion-avatar item-start class="avatar-wrapper">
-            <h2 class="name-alpha">{{ student.studentFirstName[0] }}</h2>
+            <h2 class="name-alpha">{{ student.student.firstName[0] }}</h2>
           </ion-avatar>
-          <h2 class="name">{{ student.studentFirstName}} {{ student.studentLastName }}</h2>
-          <p class="subject">Roll No : {{student.studentRoll}}</p>
+          <h2 class="name">{{ student.student.firstName}}
+            <span *ngIf="student.student.middleName">{{ student.student.middleName }}</span>
+            <span *ngIf="student.student.lastName">{{student.student.lastName}}</span></h2>
+          <p class="subject">Roll No : {{student.rollNo}}</p>
           <!-- <ion-note class="time" item-end>3:43 pm</ion-note> -->
         </ion-item>
       </div>
-      <div *ngIf="studentListByClassId.length === 0">
+      <div *ngIf="!studentListByClassId">
         <div class="student-wrapper-placeholder" *ngFor="let item of arrayOne(8)">
           <ion-item>
             <ion-avatar item-start class="avatar-wrapper animated-background">
