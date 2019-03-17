@@ -42,7 +42,8 @@ user;
             standard: classes.grade,
             section: classes.section,
             description: data.description,
-            masterSubject: data.masterSubject
+            masterSubject: data.masterSubject,
+            courseId: data.id
           });
       }
     }
@@ -50,8 +51,8 @@ user;
   }
 
 
-  openStudentsList(classId, classStandard, classSection) {
-    this.navCtrl.push(StudentsListPage, {id: classId, standard: classStandard, section: classSection});
+  openStudentsList(classId, classStandard, classSection, courseId) {
+    this.navCtrl.push(StudentsListPage, {id: classId, standard: classStandard, section: classSection, courseId: courseId});
   }
   ionViewDidLoad() {
     console.log('ionViewDidLoad TeacherClassesPage');

@@ -1,0 +1,29 @@
+import { environment } from './../environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+
+@Injectable()
+export class MarksService {
+  serverUrl = environment.API_URL;
+
+  constructor(private http: HttpClient) {
+  }
+
+
+
+  getAllTestMarksForAStudentInCourse(studentId, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/students/${studentId}/courses/${courseId}?type=TEST&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getAllAssignmentMarksForAStudentInCourse(studentId, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/students/${studentId}/courses/${courseId}?type=ASSIGNMENT&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getAllExamMarksForAStudentInCourse(studentId, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/students/${studentId}/courses/${courseId}?type=EXAM&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+}
