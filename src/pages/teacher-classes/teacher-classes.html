@@ -27,25 +27,18 @@
 
 
 <ion-content padding>
-    <!-- <ion-list-header>
-      <div class=header-wrapper>
-        <div class="header-part-1">
-          <span class="color-primary">Class</span>
-        </div>
-        <div class="header-part-2">
-          <span class="color-primary">Subject</span>
-        </div>
-      </div>
-    </ion-list-header> -->
-  <ion-list>
-    <div *ngFor="let class of classesAssignedToTeacher" (click)="openStudentsList(class.id, class.standard, class.section)">
-    <button  *ngIf="class.standardObject.classTeacherId === user['staffId'] " text-uppercase ion-item >
+  <ion-list *ngIf="user">
+    <div *ngFor="let class of user.teacherForClasses" (click)="openStudentsList(class.id, class.grade, class.section)">
+    <button  *ngIf="class.classTeacherId === user['staffId'] " text-uppercase ion-item >
       <div class="row">
         <div col-4>
-          {{class.standard}}-{{class.section}}
+          {{class.grade}}-{{class.section}}
         </div>
         <div col-8>
           Class Teacher
+          <span float-end class="gray-color" >
+            <ion-icon name="ios-arrow-forward"></ion-icon>
+          </span>
         </div>
       </div>
       <!--<span>
@@ -65,6 +58,9 @@
         </div>
         <div col-8>
           {{class.masterSubject }}
+          <span float-end class="gray-color">
+            <ion-icon name="ios-arrow-forward"></ion-icon>
+          </span>
         </div>
       </div>
     </button>
