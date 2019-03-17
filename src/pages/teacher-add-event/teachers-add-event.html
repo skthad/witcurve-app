@@ -106,7 +106,7 @@
       <div class="mat-content-wrapper-checkbox">
         <div style="margin-bottom: 50px" *ngIf="courseContentsToShow && courseContentsToShow.length > 0">
           <ion-item  *ngFor=" let data of courseContentsToShow; let i = index" >
-              <ion-label >{{data.index}}.{{data.contentName}} </ion-label>
+              <ion-label [ngClass]="!data.parentContentId ? 'margin-left-10':''"  >{{data.index}}.{{data.contentName}} </ion-label>
               <ion-checkbox *ngIf="data.parentContentId" item-left [(ngModel)]="data.selected"  ></ion-checkbox>
           </ion-item>
         </div>
