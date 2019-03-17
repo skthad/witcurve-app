@@ -36,7 +36,9 @@ export class StudentsListPage {
               studentLastName: element.student.lastName,
               student: element.student
             }
-          )
+          );
+          this.studentListByClassId.sort((n1,n2) => parseInt(n1.studentRoll) - parseInt(n2.studentRoll));
+
         });
       });
   }
