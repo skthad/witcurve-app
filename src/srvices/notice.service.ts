@@ -12,6 +12,18 @@ export class NoticeService {
   constructor(private http: HttpClient) {
   }
 
+  editNoticeByStaff(notice) {
+    let eventArray = [];
+    eventArray.push(notice);
+    const serviceUrl = `${this.serverUrl}/api/events`;
+    return this.http.put(serviceUrl, eventArray);
+  }
+
+  deleteNoticeByStaff(id) {
+    const serviceUrl = `${this.serverUrl}/api/events/${id}`;
+    return this.http.delete(serviceUrl, );
+  }
+
 
   createNoticeByStaff(name: string, description: string, signature: string, type: string, date, eventStartTime, eventEndtime, studentId,
                standardId, grade, schoolnfoId) {

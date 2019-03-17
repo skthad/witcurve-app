@@ -2,8 +2,9 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import * as moment from 'moment';
-import {EventService} from "../../srvices/event.service";
 import {DataService} from "../../srvices/data.service";
+import {MarksService} from "../../srvices/marks.service";
+import {Observable} from "rxjs";
 
 /**
  * Generated class for the StudentProfilePage page.
@@ -27,25 +28,42 @@ export class StudentProfilePage {
   address1: any;
   city: any;
   user;
-  attendanceData;
+  courseId;
+  examMarksData;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
-              private eventService: EventService,
+              private marksService: MarksService,
               public teacherService: TeacherService) {
     this.studentData = this.navParams.get('student');
+    this.courseId = this.navParams.get('courseId');
     this.user = this.ds.getUser();
     this.getStudentData();
-    this.getAttendance();
+    this.getTestAssignmentMarks();
+    this.getExamMarks()
   }
 
   ionViewDidLoad() {
-    console.log('ionViewDidLoad StudentProfilePage studentID is -',this.studentId);
   }
 
-  getAttendance() {
-    this.eventService.getAttendamceForStudent(this.user['termStartDate'], moment().format('YYYY-MM-DD'), this.studentData.id)
+  getTestAssignmentMarks() {
+    Observable.forkJoin(
+      this.marksService.getAllTestMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
+      this.marksService.getAllAssignmentMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
+    )
+      .subscribe( ([test, assignment]) => {
+        
+      }, (error) => {
+
+      });
+
+
+
+  }
+
+  getExamMarks() {
+    this.marksService.getAllExamMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
       .subscribe( (data) => {
-        this.attendanceData = data;
+        this.examMarksData = data;
       }, (error) => {
 
       });

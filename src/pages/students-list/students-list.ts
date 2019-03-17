@@ -17,32 +17,28 @@ import { StudentProfilePage } from '../student-profile/student-profile';
 })
 export class StudentsListPage {
   classId: number;
-  studentListByClassId = [];
+  studentListByClassId: any;
   standard: any;
   section: any;
+  courseId;
   constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
     this.classId = navParams.get('id');
     this.standard = navParams.get('standard');
     this.section = navParams.get('section');
+    this.courseId = this.navParams.get('courseId');
     // get student list by class id
     this.teacherService.getStudentsByStandardId(this.classId).subscribe(
       (data) => {
-        data.forEach(element => {
-          this.studentListByClassId.push(
-            {
-              studentId: element.student.id,
-              studentRoll: element.rollNo,
-              studentFirstName: element.student.firstName,
-              studentLastName: element.student.lastName,
-              student: element.student
-            }
-          )
-        });
+        this.studentListByClassId = data;
+        this.studentListByClassId.sort((n1,n2) => parseInt(n1.rollNo) - parseInt(n2.rollNo));
       });
   }
 
   studentProfile(student) {
-    this.navCtrl.push(StudentProfilePage, { student: student });
+    this.navCtrl.push(StudentProfilePage, {
+      student: student,
+      courseId: this.courseId
+    });
   }
 
   // ionViewWillEnter() {

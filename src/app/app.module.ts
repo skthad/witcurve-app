@@ -78,6 +78,7 @@ import IonicStepperModule from "ionic-stepper";
 import {TeachersAddEventPage} from "../pages/teacher-add-event/teachers-add-event";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { MatButtonModule, MatCardModule, MatTabsModule, MatChipsModule, MatIconModule, MatToolbarModule, MatDatepickerModule, MatFormFieldModule, MatNativeDateModule } from "@angular/material";
+import {MarksService} from "../srvices/marks.service";
 
 
 
@@ -184,6 +185,7 @@ const components = [MyApp,
     NoticeService,
     ParentService,
     EventService,
+    MarksService,
     ScreenOrientation,
     HttpClient,
     LZStringService,

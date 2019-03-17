@@ -50,7 +50,6 @@ export class CalenderPage {
 
   ionViewWillEnter() {
     this.getUpcomingEvents();
-    this.getExams();
   }
 
 
@@ -74,7 +73,6 @@ export class CalenderPage {
       this.getDailyEvent();
     } else {
       this.getUpcomingEvents();
-      this.getExams();
       this.dailyEvents = null;
       this.examEvents = null;
     }
@@ -200,7 +198,7 @@ export class CalenderPage {
 
 
   populateMonthsData(datas, todayDate?) {
-    let map = new Map()
+    let map = new Map();
     for (let data of datas) {
       if (!this.showInCalendar(data)) {
         continue;
@@ -292,15 +290,5 @@ export class CalenderPage {
     return false;
   }
 
-  getExams() {
-
-    //todo
-    this.eventService.getExamBySchoolInfoAndGrade(this.user['schoolInfoId'], this.user['grade'], '2018-01-01' , '2019-01-01')
-      .subscribe( (data) => {
-        this.examsData = data;
-      }, (error) => {
-
-      })
-  }
 
 }

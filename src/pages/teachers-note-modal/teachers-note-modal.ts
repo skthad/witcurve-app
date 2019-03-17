@@ -22,7 +22,7 @@ export class TeachersNoteModalPage {
   standardGrade: any;
   standardSection: any;
   sectionTime: any;
-  diaryContent: any;
+  diaryContent: "";
   date: any;
   dairyNote = 
     {

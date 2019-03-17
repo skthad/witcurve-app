@@ -7,7 +7,7 @@
 </ion-header>
 
 <ion-content *ngIf="noticeDetails" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-background': 'parent-background'" padding>
-  <ion-grid>
+  <!--<ion-grid *ngIf="user.loginType === 'Parent'">
     <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
       <ion-col col-8 push-2>
         <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
@@ -19,5 +19,48 @@
     <div class="notice-description">
       {{noticeDetails.description}}
     </div>
+    &lt;!&ndash;*&ndash;&gt;
+  </ion-grid>-->
+  <ion-grid>
+    <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
+      <ion-col col-8 push-2>
+        <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
+      </ion-col>
+    </ion-row>
+    <ion-item>
+      <ion-label floating>
+        Title
+      </ion-label>
+      <ion-input [disabled] = "!edit" type="text" [(ngModel)]="noticeDetails.name"  class="notice-header" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary'" >
+      </ion-input>
+    </ion-item>
+    <ion-item>
+      <textarea [disabled] = "!edit"   #myInput (keyup)= "resize()" [(ngModel)]="noticeDetails.description" type="text"  >
+      </textarea>
+    </ion-item>
+    <div class="margin-bottom-10 margin-right-10 margin-top-10" *ngIf="edit && noticeDetails.description && noticeDetails.description.length" text-right>
+      {{noticeDetails.description.length}}/255 characters
+    </div>
+    <ion-item *ngIf="!edit" class="signature">
+      <div text-right>
+        {{noticeDetails.signature}}
+      </div>
+    </ion-item>
+
+
+    <ion-fab *ngIf="noticeDetails.createdBy == user.userName && !edit" left bottom>
+      <button ion-fab color="teacher-primary" (click)="deleteEvent()"><ion-icon name="trash"></ion-icon></button>
+    </ion-fab>
+    <ion-fab *ngIf="noticeDetails.createdBy == user.userName && !edit" right bottom>
+      <button ion-fab color="teacher-primary" (click)="editEvent()"><ion-icon name="create"></ion-icon></button>
+    </ion-fab>
   </ion-grid>
+
+
+  <ion-footer  *ngIf="edit" (click)="announce()">
+    <div class="footer-add-event">
+      SUBMIT
+    </div>
+
+  </ion-footer>
 </ion-content>

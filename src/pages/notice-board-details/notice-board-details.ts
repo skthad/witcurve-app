@@ -1,6 +1,9 @@
-import {IonicPage, NavParams} from "ionic-angular";
-import {Component} from "@angular/core";
+import {AlertController, IonicPage, LoadingController, NavController, NavParams} from "ionic-angular";
+import {Component, ElementRef, ViewChild} from "@angular/core";
 import {DataService} from "../../srvices/data.service";
+import {NoticeService} from "../../srvices/notice.service";
+import * as moment from "moment";
+import {stringify} from "querystring";
 
 @IonicPage()
 @Component({
@@ -8,10 +11,16 @@ import {DataService} from "../../srvices/data.service";
   templateUrl: 'notice-board-details.html',
 })
 export class NoticeBoardDetailsPage {
+  @ViewChild('myInput') myInput: ElementRef;
   noticeDetails: any;
   user;
+  edit: boolean = false;
 
   constructor(public navParams: NavParams,
+              private noticeService: NoticeService,
+              private navCtrl: NavController,
+              private alertCtrl: AlertController,
+              private loadingCtrl: LoadingController,
               private ds: DataService) {
     this.noticeDetails  = this.navParams.get('noticeDetails');
     this.user = this.ds.getUser();
@@ -19,7 +28,88 @@ export class NoticeBoardDetailsPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardDetailsPage');
+    setTimeout( () => {
+      this.resize();
+    }, 0);
     /*Adding details locally*/
-    this.noticeDetails = this.navParams.data.noticeDetails;
+    // this.noticeDetails = this.navParams.data.noticeDetails;
+  }
+
+  editEvent() {
+    this.edit = true;
+  }
+
+  deleteEvent() {
+    let alert = this.alertCtrl.create({
+      title: 'Delete?',
+      message: 'Are you sure, you want to delete this notice??',
+      buttons: [{
+        text: 'NO',
+        handler: () => {
+
+        }
+      },
+        {
+          text: 'YES',
+          cssClass: 'red-color-button',
+          handler: () => {
+            this.noticeService.deleteNoticeByStaff(this.noticeDetails.id)
+              .subscribe( (data) => {
+                this.showLoadingAndPopPage('Notice successfully deleted.');
+              }, (error) => {
+
+              });
+          }
+        }
+      ]
+    });
+    alert.present();
+  }
+
+  announce() {
+    if (!this.noticeDetails.name) {
+      this.ds.presentToast('The notice header cannot be left empty.');
+      return;
+    }
+    if (!this.noticeDetails.description) {
+      this.ds.presentToast('The notice description cannot be left empty.');
+      return;
+    }
+    this.noticeDetails.createdBy = null;
+    this.noticeDetails.createdDate = null;
+    this.noticeDetails.lastModifiedBy = null;
+    this.noticeDetails.lastModifiedDate = null;
+    this.noticeDetails.date = moment().format('YYYY-MM-DD');
+    if (!this.noticeDetails.signature) {
+      let signature = this.user['firstName'];
+      if (this.user['middleName']) {
+        signature += ' ' + this.user['middleName'];
+      }
+      if (this.user['lastName']) {
+        signature += ' ' + this.user['lastName'];
+      }
+      this.noticeDetails.signature =  signature
+    }
+    this.noticeService.editNoticeByStaff(this.noticeDetails).subscribe( () => {
+      this.showLoadingAndPopPage('Notice successfully edited.');
+
+    }, () => {
+
+    });
+  }
+
+  resize() {
+    this.myInput.nativeElement.style.height = this.myInput.nativeElement.scrollHeight + 'px';
+  }
+
+
+  showLoadingAndPopPage(msg) {
+    let loading = this.loadingCtrl.create({content: msg});
+    loading.present();
+    this.navCtrl.pop();
+    setTimeout( () => {
+      loading.dismiss();
+    }, 1000);
+
   }
 }
