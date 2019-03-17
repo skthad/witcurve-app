@@ -41,7 +41,7 @@
     <div class="margin-bottom-10 margin-right-10 margin-top-10" *ngIf="edit && noticeDetails.description && noticeDetails.description.length" text-right>
       {{noticeDetails.description.length}}/255 characters
     </div>
-    <ion-item class="signature">
+    <ion-item *ngIf="!edit" class="signature">
       <div text-right>
         {{noticeDetails.signature}}
       </div>

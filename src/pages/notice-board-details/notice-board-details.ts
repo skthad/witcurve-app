@@ -3,6 +3,7 @@ import {Component, ElementRef, ViewChild} from "@angular/core";
 import {DataService} from "../../srvices/data.service";
 import {NoticeService} from "../../srvices/notice.service";
 import * as moment from "moment";
+import {stringify} from "querystring";
 
 @IonicPage()
 @Component({
@@ -66,6 +67,14 @@ export class NoticeBoardDetailsPage {
   }
 
   announce() {
+    if (!this.noticeDetails.name) {
+      this.ds.presentToast('The notice header cannot be left empty.');
+      return;
+    }
+    if (!this.noticeDetails.description) {
+      this.ds.presentToast('The notice description cannot be left empty.');
+      return;
+    }
     this.noticeDetails.createdBy = null;
     this.noticeDetails.createdDate = null;
     this.noticeDetails.lastModifiedBy = null;
@@ -100,7 +109,7 @@ export class NoticeBoardDetailsPage {
     this.navCtrl.pop();
     setTimeout( () => {
       loading.dismiss();
-    }, 2000);
+    }, 1000);
 
   }
 }
