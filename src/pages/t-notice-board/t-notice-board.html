@@ -25,26 +25,21 @@
 
 <ion-content padding>
 
-  <div class="notice-detail-div" *ngFor="let nd of noticeData" (click)="showCompleteNotice(nd)">
-    <ion-grid>
-      <ion-row>
-        <ion-col col-4 *ngIf="nd.imgUrl && nd.imgUrl != ''">
-          <img class="avatar-image" src="{{nd.imgUrl}}">
-        </ion-col>
-        <ion-col>
-          <div class="notice-detail-inner-div">
-            <!--<p class="flot-right posted-label">Posted By {{nd.postedBy}}</p>-->
-            <div class="std-label">{{nd.name}}</div>
-            <div class="std-text margin-bottom-20">
-              {{nd.description}}
-            </div>
-            <div class="posted-by">
-              {{nd.signature}}
-            </div>
+  <div class="notice-detail-div"  *ngFor="let nd of noticeData" (click)="showCompleteNotice(nd)">
+    <ion-card>
+      <ion-card-header>
+        <div class="notice-detail-inner-div">
+          <div class="std-label">{{nd.name}}</div>
+
+          <div class="std-text margin-bottom-20">
+            {{nd.description}}
           </div>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
+          <div class="posted-by">
+            {{nd.signature}}
+          </div>
+        </div>
+      </ion-card-header>
+    </ion-card>
   </div>
 
   <ion-fab right bottom>
