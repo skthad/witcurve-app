@@ -29,7 +29,8 @@ export class TLeaveLetterPage {
   	schoolInfoId: null,
   	appliedStaffId: null,
   	fromLeaveDate: '',
-    toLeaveDate:''
+    toLeaveDate:'',
+    description: ''
   };
   constructor(public navCtrl: NavController, public navParams: NavParams, private teacherService: TeacherService, public tGlobal: TGlobalProvider,
               private ds: DataService, private toastCtrl: ToastController,) {
@@ -48,8 +49,17 @@ export class TLeaveLetterPage {
 
   submit() {
     console.log('submit');
+    if (!this.leaveReason) {
+      this.ds.presentToast('Select reason of your leave');
+      return
+    }
+    if (!this.reasonDetails) {
+      this.ds.presentToast('Give reason details');
+      return;
+    }
     if(this.leaveReason) {
       this.leaveApplicationBody.reason = this.leaveReason;
+      this.leaveApplicationBody.description = this.reasonDetails;
       console.log(this.leaveApplicationBody);
       this.teacherService.createStaffLeaveApplication(this.leaveApplicationBody).subscribe((res)=> {
         if (res) {
