@@ -198,6 +198,7 @@ export class DirectMessagesPage {
   messageData;
   userId;
   user;
+  viewType = 'receive';
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -224,6 +225,7 @@ export class DirectMessagesPage {
     this.getInboxMsgs();
     this.getOutboxMsgs();
     this.isReceived=true;
+    this.viewType = 'receive';
   }
 
   getInboxMsgs() {
@@ -272,8 +274,12 @@ export class DirectMessagesPage {
         msgType: 'direct'});
     }
   }
+  segmentChanged($event) {
+    this.toggle($event.value);
+  }
 
   toggle(data) {
+    this.viewType = data;
     if (data === 'receive') {
       this.isReceived = true;
       this.messageData = this.receivedMessageData;
