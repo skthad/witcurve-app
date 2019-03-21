@@ -16,14 +16,22 @@
 
 
 <ion-content padding *ngIf="messageData">
-    <div (swipe) = "swipeFunction($event)" class="row header-box">
+  <ion-segment (swipe) = "swipeFunction($event)" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+    <ion-segment-button value="receive">
+      RECEIVED
+    </ion-segment-button>
+    <ion-segment-button value="sent">
+      SENT
+    </ion-segment-button>
+  </ion-segment>
+    <!--<div (swipe) = "swipeFunction($event)" class="row header-box">
     <div col-6 class="header" [ngClass] = "isReceived? 'background-gray': ''" (click)="toggle('receive')">
       RECEIVED
     </div>
     <div col-6 class="header" [ngClass] = "!isReceived ? 'background-gray' : ''" (click)="toggle('sent')">
       SENT
     </div>
-  </div>
+  </div>-->
   <div  (swipe) = "swipeFunction($event)" style="height: 100%">
     <div >
       <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
