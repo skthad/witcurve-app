@@ -4,10 +4,10 @@ import { TLeaveLetterPage } from './t-leave-letter';
 
 @NgModule({
   declarations: [
-    TLeaveLetterPage,
+    // TLeaveLetterPage,
   ],
   imports: [
-    IonicPageModule.forChild(TLeaveLetterPage),
+    // IonicPageModule.forChild(TLeaveLetterPage),
   ],
 })
 export class TLeaveLetterPageModule {}

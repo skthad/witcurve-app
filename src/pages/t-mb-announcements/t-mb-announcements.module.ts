@@ -4,10 +4,10 @@ import { TMbAnnouncementsPage } from './t-mb-announcements';
 
 @NgModule({
   declarations: [
-    TMbAnnouncementsPage,
+    // TMbAnnouncementsPage,
   ],
   imports: [
-    IonicPageModule.forChild(TMbAnnouncementsPage),
+    // IonicPageModule.forChild(TMbAnnouncementsPage),
   ],
 })
 export class TMbAnnouncementsPageModule {}

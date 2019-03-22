@@ -4,10 +4,10 @@ import { TReplyMailPage } from './t-reply-mail';
 
 @NgModule({
   declarations: [
-    TReplyMailPage,
+    // TReplyMailPage,
   ],
   imports: [
-    IonicPageModule.forChild(TReplyMailPage),
+    // IonicPageModule.forChild(TReplyMailPage),
   ],
 })
 export class TReplyMailPageModule {}

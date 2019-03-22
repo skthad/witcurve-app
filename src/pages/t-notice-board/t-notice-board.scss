@@ -8,23 +8,30 @@ page-t-notice-board {
   }
 
   .notice-detail-div {
-    padding: 0 10px;
-    margin: 0;
+    //padding: 0 10px;
+    margin: 24px 0 0 0;
+    position: relative;
 
     .notice-detail-inner-div {
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid rgba(0, 0, 0, 0);
       position: relative;
       .posted-by {
-        position: absolute;
+        /*position: absolute;
         bottom: 2px;
-        left: 0;
+        left: 0;*/
+        font-size: $font-size;
+      }
+      .posted-date {
+        /*position: absolute;
+        bottom: 2px;
+        right: 0;*/
         font-size: $font-size;
       }
     }
   }
 
   ion-card {
-    border-left: 2px solid red;
+    //border-left: 2px solid red;
   }
 
   .card-md, .card-ios {

@@ -4,10 +4,10 @@ import { TComposeMailPage } from './t-compose-mail';
 
 @NgModule({
   declarations: [
-    TComposeMailPage,
+    // TComposeMailPage,
   ],
   imports: [
-    IonicPageModule.forChild(TComposeMailPage),
+    // IonicPageModule.forChild(TComposeMailPage),
   ],
 })
 export class TComposeMailPageModule {}

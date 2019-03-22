@@ -4,7 +4,7 @@ $lines-to-show: 3;
 
 note-board-details {
   ion-content {
-    background-color: #eeeeee;
+    background-color: #ffffff;
   }
 
   .notice-header {
@@ -30,12 +30,12 @@ note-board-details {
   }
 
   .parent-background {
-    background-color: #eeeeee;
+    background-color: #ffffff;
     ion-item {
-      background-color: #eeeeee;
+      background-color: #ffffff;
     }
     textarea {
-      background-color: #eeeeee;
+      background-color: #ffffff;
     }
   }
 
@@ -64,6 +64,14 @@ note-board-details {
     font-weight: bold;
   }
 
+  .text-input-md, .text-input-ios {
+    margin-left: 0;
+  }
+
+  .margin-left-0 {
+    margin-left: 0;
+  }
+
 
   ion-footer {
     background-color: color($colors, demo-theme-1);
@@ -81,6 +89,10 @@ note-board-details {
 
   .text-input[disabled] {
     opacity: 1;
+  }
+
+  .signature {
+    //font-weight: bold;
   }
 
 

@@ -22,44 +22,27 @@
     <div class="backopacity"></div>
   </div>
   <div class="notice-detail-div"  *ngFor="let nd of noticeData" (click)="showCompleteNotice(nd)">
-    <!--<ion-grid>
-      <ion-row>
-        <ion-col col-4 *ngIf="nd.imgUrl && nd.imgUrl != ''">
-          <img class="avatar-image" src="{{nd.imgUrl}}">
-        </ion-col>
-        <ion-col>
-          <div class="notice-detail-inner-div">
-            &lt;!&ndash;<p class="flot-right posted-label">Posted By {{nd.postedBy}}</p>&ndash;&gt;
-            <div class="std-label">{{nd.name}}</div>
-            <div class="std-text margin-bottom-20">
-              {{nd.description}}
-            </div>
-            <div class="posted-by">
-              {{nd.createdBy}} to ___
-            </div>
-          </div>
-        </ion-col>
-      </ion-row>
-    </ion-grid>-->
-
     <ion-card>
       <ion-card-header>
-        <!-- <h3>Test</h3> -->
         <div class="notice-detail-inner-div">
           <div class="std-label">{{nd.name}}</div>
 
-          <div class="std-text margin-bottom-20">
+          <div class="std-text margin-bottom-10">
             {{nd.description}}
           </div>
-          <div class="posted-by">
-            {{nd.signature}}
+          <div class="row">
+            <div col-8 class="posted-by">
+              <div  *ngIf="nd.signature">
+                {{nd.signature}}<span *ngIf="nd.standardName"> to {{nd.standardName}}</span>
+              </div>
+            </div>
+            <div col-4 class="posted-date"  text-right>
+              {{nd.date | date: 'dd MMM yyyy'}}
+            </div>
           </div>
+
         </div>
       </ion-card-header>
-      <!--<ion-card-content>
-        <p>{{item.description}}</p>
-        <p>Date of Test - {{ item.date }}</p>
-      </ion-card-content>-->
     </ion-card>
   </div>
 

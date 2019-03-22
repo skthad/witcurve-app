@@ -4,10 +4,10 @@ import {SelectRolePage} from "./select-role";
 
 @NgModule({
   declarations: [
-    SelectRolePage,
+    // SelectRolePage,
   ],
   imports: [
-    IonicPageModule.forChild(SelectRolePage),
+    // IonicPageModule.forChild(SelectRolePage),
   ],
 })
 export class SelectRolePageModule {}

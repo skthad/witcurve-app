@@ -4,10 +4,10 @@ import { DashboardPage } from './dashboard';
 
 @NgModule({
   declarations: [
-    DashboardPage,
+    // DashboardPage,
   ],
   imports: [
-    IonicPageModule.forChild(DashboardPage),
+    // IonicPageModule.forChild(DashboardPage),
   ],
 })
 export class DashboardPageModule {}

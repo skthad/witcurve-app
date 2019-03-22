@@ -4,7 +4,7 @@ import { TPersonalMesssagePage } from './t-personal-messsage';
 
 @NgModule({
   declarations: [
-    TPersonalMesssagePage,
+    // TPersonalMesssagePage,
   ],
   imports: [
     IonicPageModule.forChild(TPersonalMesssagePage),

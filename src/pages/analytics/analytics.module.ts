@@ -4,10 +4,10 @@ import { AnalyticsPage } from './analytics';
 
 @NgModule({
   declarations: [
-    AnalyticsPage,
+    // AnalyticsPage,
   ],
   imports: [
-    IonicPageModule.forChild(AnalyticsPage),
+    // IonicPageModule.forChild(AnalyticsPage),
   ],
 })
 export class AnalyticsPageModule {}

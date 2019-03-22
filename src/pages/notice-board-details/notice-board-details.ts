@@ -15,6 +15,7 @@ export class NoticeBoardDetailsPage {
   noticeDetails: any;
   user;
   edit: boolean = false;
+  date;
 
   constructor(public navParams: NavParams,
               private noticeService: NoticeService,
@@ -24,6 +25,7 @@ export class NoticeBoardDetailsPage {
               private ds: DataService) {
     this.noticeDetails  = this.navParams.get('noticeDetails');
     this.user = this.ds.getUser();
+    this.date = moment(this.noticeDetails.date).format('DD MMM YYYY');
   }
 
   ionViewDidLoad() {

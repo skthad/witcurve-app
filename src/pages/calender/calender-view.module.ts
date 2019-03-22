@@ -4,10 +4,10 @@ import { CalenderPage } from './calender-view';
 
 @NgModule({
   declarations: [
-    CalenderPage,
+    // CalenderPage,
   ],
   imports: [
-    IonicPageModule.forChild(CalenderPage),
+    // IonicPageModule.forChild(CalenderPage),
   ],
 })
 export class CalenderPageModule {}
