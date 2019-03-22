@@ -5,6 +5,8 @@ import * as moment from 'moment';
 import {DataService} from "../../srvices/data.service";
 import {MarksService} from "../../srvices/marks.service";
 import {Observable} from "rxjs";
+import {AttendancePage} from "../attendance/attendance";
+import {TComposeMailPage} from "../t-compose-mail/t-compose-mail";
 
 /**
  * Generated class for the StudentProfilePage page.
@@ -30,12 +32,17 @@ export class StudentProfilePage {
   user;
   courseId;
   examMarksData;
+  course;
+  studentObject;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private marksService: MarksService,
               public teacherService: TeacherService) {
-    this.studentData = this.navParams.get('student');
-    this.courseId = this.navParams.get('courseId');
+    this.studentObject = this.navParams.get('studentObject');
+    this.studentData = this.studentObject.student;
+    this.course = this.navParams.get('course');
+    this.courseId = this.course.id;
+    this.course.section = this.studentObject.standard.section;
     this.user = this.ds.getUser();
     this.getStudentData();
     this.getTestAssignmentMarks();
@@ -81,9 +88,19 @@ export class StudentProfilePage {
       if (this.studentData.email) {
         this.email = this.studentData.email;
       }
-
   }
 
+  goToMessage() {
+    this.navCtrl.push(TComposeMailPage, {
+      course: this.course,
+      studentObject: this.studentObject
+
+    });
+  }
+
+  goToAttendance() {
+    this.navCtrl.push(AttendancePage);
+  }
   // ionViewWillEnter() {
   //   this.navCtrl.swipeBackEnabled = true;
   // }

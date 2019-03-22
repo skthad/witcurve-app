@@ -79,6 +79,8 @@ export class TComposeMailPage {
   replyThreadId: any;
   replyToUserId: any;
   user;
+  course;
+  studentObject;
   constructor(private toastCtrl: ToastController, public tGlobal: TGlobalProvider,
               private ds: DataService, private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
     // this.reply = this.navParams.get('reply');
@@ -86,6 +88,13 @@ export class TComposeMailPage {
     // this.replyToUserId = this.navParams.get('replyToUserId');
     this.teacherId = this.tGlobal.teacherId;
     this.teacherUserId = this.tGlobal.teacherUserId;
+    if (this.navParams.get('course')) {
+      this.course = this.navParams.get('course');
+      this.classAndSection = this.course.id;
+      this.studentObject = this.navParams.get('studentObject');
+      this.selectedStudent = this.studentObject.student.userId;
+      this.mailType = 'PERSONAL';
+    }
     // this.teacherId =2;
     // this.teacherUserId = 6;
     console.log(`teacher id is set to ${this.teacherId}`);
@@ -106,6 +115,18 @@ export class TComposeMailPage {
       mailSubject: ['', Validators.required],
       mailBody: ['', Validators.required]
     });
+  }
+
+  getCoursePlaceholder() {
+    if (this.course) {
+      return this.course.grade + '-' + this.course.section + ' (' + this.course.masterSubject + ')';
+    }
+  }
+
+  getStudentPlaceHolder() {
+    if (this.course) {
+      return this.studentObject.student.firstName + ' ' + this.studentObject.student.lastName;
+    }
   }
 
   getstudentList(courseDTOId) {

@@ -8,6 +8,13 @@ page-student-profile {
     }
     .double-list{
         display: flex;
+      .label-md, label-ios {
+        border-radius: 4px;
+        box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16);
+        background-color: color($colors, primary);
+        color: white;
+        padding: 8px;
+      }
     }
     .split-list {
         display: flex;
@@ -15,7 +22,12 @@ page-student-profile {
     }
     .item-content-div{
         width: 100%;
+      font-weight: bold;
     }
+
+  .opacity-half {
+    opacity: 0.46;
+  }
 
     // PLACEHOLDER ANIMATION
     .placeholder {
@@ -66,4 +78,10 @@ page-student-profile {
   tr:nth-child(even) {
     background-color: #dddddd;
   }
+
+  .list-md, .list-ios {
+    margin-bottom: 0;
+  }
+
+
 }
