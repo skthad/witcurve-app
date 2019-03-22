@@ -28,10 +28,10 @@
       </ion-col>
     </ion-row>
     <ion-item>
-      <ion-label floating>
+      <ion-label *ngIf="edit" floating>
         Title
       </ion-label>
-      <ion-input [disabled] = "!edit" type="text" [(ngModel)]="noticeDetails.name"  class="notice-header" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary'" >
+      <ion-input [disabled] = "!edit" type="text" [(ngModel)]="noticeDetails.name"  class="notice-header" [ngClass] = "[user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary', !edit?'margin-left-0': '']" >
       </ion-input>
     </ion-item>
     <ion-item>
@@ -42,9 +42,15 @@
       {{noticeDetails.description.length}}/255 characters
     </div>
     <ion-item *ngIf="!edit" class="signature">
-      <div text-right>
-        {{noticeDetails.signature}}
+      <div *ngIf="noticeDetails.signature" text-left>
+        {{noticeDetails.signature}}<span *ngIf="noticeDetails.standardName && noticeDetails.type !== 'STAFF_NOTICE'"> to {{noticeDetails.standardName}}</span>
+        <span *ngIf="noticeDetails.type === 'STAFF_NOTICE' && !noticeDetails.standardName"> to ALL STAFF</span>
+
       </div>
+      <div text-left>
+        {{date}}
+      </div>
+
     </ion-item>
 
 
