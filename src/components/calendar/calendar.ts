@@ -10,13 +10,13 @@ import {DataService} from "../../srvices/data.service";
         <ion-grid>
             <ion-row justify-content-center>
                 <ion-col col-auto (click)="back()">
-                    <ion-icon ios="ios-arrow-back" md="md-arrow-back"></ion-icon>
+                    <ion-icon name="ios-arrow-back" ></ion-icon>
                 </ion-col>
                 <ion-col col-auto>
                     <div>{{displayMonth + 1 | monthName:lang}} {{displayYear}}</div>
                 </ion-col>
                 <ion-col col-auto (click)="forward()">
-                    <ion-icon ios="ios-arrow-forward" md="md-arrow-forward"></ion-icon>
+                    <ion-icon name="ios-arrow-forward" ></ion-icon>
                 </ion-col>
             </ion-row>
     
@@ -34,7 +34,7 @@ import {DataService} from "../../srvices/data.service";
             </ion-row>
     
         </ion-grid>
-        <button class="abs-btn" ion-button small (click)="today()" [ngClass]="lastSelect - 1=== currentDate ? 'in-active': '' " color="backg">TODAY</button>
+        <!--<button class="abs-btn" ion-button small (click)="today()" [ngClass]="lastSelect - 1=== currentDate ? 'in-active': '' " color="backg">TODAY</button>-->
       </div>
 `
 })

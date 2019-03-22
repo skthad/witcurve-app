@@ -31,12 +31,22 @@
         <div class="notice-detail-inner-div">
           <div class="std-label">{{nd.name}}</div>
 
-          <div class="std-text margin-bottom-20">
+          <div class="std-text margin-bottom-10">
             {{nd.description}}
           </div>
-          <div class="posted-by">
-            {{nd.signature}}
+          <div class="row">
+            <div col-8 class="posted-by">
+              <div  *ngIf="nd.signature">
+                {{nd.signature}}<span *ngIf="nd.standardName  && nd.type !== 'STAFF_NOTICE'"> to {{nd.standardName}}</span>
+                <span *ngIf="nd.type === 'STAFF_NOTICE' && !nd.standardName"> to ALL STAFF</span>
+              </div>
+
+            </div>
+            <div col-4 class="posted-date"  text-right>
+              {{nd.date | date: 'dd MMM yyyy'}}
+            </div>
           </div>
+
         </div>
       </ion-card-header>
     </ion-card>
