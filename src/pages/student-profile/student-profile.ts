@@ -99,7 +99,9 @@ export class StudentProfilePage {
   }
 
   goToAttendance() {
-    this.navCtrl.push(AttendancePage);
+    this.navCtrl.push(AttendancePage, {
+      studentId: this.studentObject.student.id
+    });
   }
   // ionViewWillEnter() {
   //   this.navCtrl.swipeBackEnabled = true;

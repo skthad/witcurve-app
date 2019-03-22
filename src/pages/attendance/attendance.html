@@ -28,7 +28,7 @@
         <div col-3 class="last-area">
         {{getHolidayCount(i)}} Holiday(s)
         </div>
-        <div class = "arrow">
+        <div *ngIf="showArrow" class = "arrow">
           <ion-icon size="large" name="ios-arrow-forward"></ion-icon>
         </div>
       </div>

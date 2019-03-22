@@ -32,6 +32,8 @@ export class AttendancePage {
   presentArray;
   fromDate;
   toDate;
+  studentId;
+  showArrow = true;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -40,6 +42,10 @@ export class AttendancePage {
               private eventService: EventService) {
     this.myDate = new Date();
     this.user = this.ds.getUser();
+    if (this.navParams.get('studentId')) {
+      this.studentId = this.navParams.get('studentId');
+      this.showArrow = false;
+    }
 
 
   }
@@ -60,7 +66,7 @@ export class AttendancePage {
     let fromDate = this.termStartDate.toLocaleDateString('sv-SE');
     this.fromDate = fromDate;
     this.toDate = toDate;
-    if (this.user.loginType === 'Parent') {
+    if (this.user.loginType === 'Parent' || this.studentId) {
       this.attendanceForStudent(fromDate, toDate);
     } else {
       this.attendanceForTeacher(fromDate, toDate);
@@ -79,9 +85,12 @@ export class AttendancePage {
   }
 
   attendanceForStudent(fromDate, toDate) {
-    this.eventService.getAttendamceForStudent(fromDate, toDate, this.user['studentId'])
+    if (!this.studentId)  {
+      this.studentId = this.user['studentId'];
+    }
+    this.eventService.getAttendamceForStudent(fromDate, toDate, this.studentId)
       .subscribe( (data) => {
-        this.completeData = data[this.user['studentId']];
+        this.completeData = data[this.studentId];
         this.calculateAttendance();
       }, (error) => {
 
@@ -231,6 +240,9 @@ export class AttendancePage {
   }
 
   openDetailedAttendance(i) {
+    if (!this.showArrow) {
+      return
+    }
     let some = this.dateRangeArray.length- 1- i;
     this.navCtrl.push(AttendanceDetailsPage, {
       dateRange: this.dateRangeArray[some],
