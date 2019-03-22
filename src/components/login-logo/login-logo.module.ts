@@ -4,7 +4,7 @@ import {LoginLogo} from "./login-logo";
 
 @NgModule({
   declarations: [
-    LoginLogo,
+    // LoginLogo,
   ],
   imports: [
     IonicPageModule.forChild(LoginLogo),

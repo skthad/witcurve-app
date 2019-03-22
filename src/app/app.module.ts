@@ -34,13 +34,10 @@ import { TeacherService } from '../srvices/teacher.service';
 import {HTTP_INTERCEPTORS, HttpClient} from '@angular/common/http';
 import { HttpClientModule } from '@angular/common/http';
 import {AnnouncementParent} from "../pages/modals/announcement-parent/announcement-parent";
-import {Calendar} from "../components/calendar/calendar";
-import {monthName} from "../components/calendar/pipes/month-name";
 import {SelectRolePage} from "../pages/select-role/select-role";
 import {LoginLogo} from "../components/login-logo/login-logo";
 import {TabsTeacherPage} from "../pages/tabs-teachers/tabs-teacher";
 import {SetPasswordPage} from "../pages/set-password/set-password";
-import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 import {ParentDiaryService} from "../srvices/parent-diary.service";
 import {InterceptorProvider} from "../providers/interceptor.provider";
 import { TeacherClassesPage } from '../pages/teacher-classes/teacher-classes';
@@ -74,11 +71,12 @@ import {CalendarModule} from "ion2-calendar";
 import {AttendanceDetailsPage} from "../pages/attendance-details/attendance-details";
 import {LZStringModule, LZStringService} from "ng-lz-string";
 import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
-import IonicStepperModule from "ionic-stepper";
 import {TeachersAddEventPage} from "../pages/teacher-add-event/teachers-add-event";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { MatButtonModule, MatCardModule, MatTabsModule, MatChipsModule, MatIconModule, MatToolbarModule, MatDatepickerModule, MatFormFieldModule, MatNativeDateModule } from "@angular/material";
 import {MarksService} from "../srvices/marks.service";
+import {CalendarWitcurveModule} from "../components/calendar/calendar.module";
+import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 
 
 
@@ -91,12 +89,10 @@ const components = [MyApp,
   AttendanceDetailsPage,
   RequestOtpPage,
   HomePage,
-  Calendar,
   CalenderPage,
   ProfilePage,
   SubjectsPage,
   SubjectDetailPage,
-  ParentMailPage,
   AttendancePage,
   NoticeBoardPage,
   AnalyticsPage,
@@ -111,7 +107,6 @@ const components = [MyApp,
   SelectRolePage,
   LoginLogo,
   TabsTeacherPage,
-  NoticeBoardDetailsPage,
   SetPasswordPage,
   TeacherClassesPage,
   StudentsListPage,
@@ -138,7 +133,7 @@ const components = [MyApp,
 
 @NgModule({
   declarations: [
-    ...components,monthName
+    ...components
   ],
   imports: [
     BrowserModule,
@@ -159,8 +154,8 @@ const components = [MyApp,
     InfiniteScrollModule,
     ParentMailPageModule,
     CalendarModule,
+    CalendarWitcurveModule,
     LZStringModule,
-    IonicStepperModule,
     IonicStorageModule.forRoot(),
     IonicModule.forRoot(MyApp,{
       menuType: 'push',
@@ -191,7 +186,7 @@ const components = [MyApp,
     LZStringService,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},
-    TGlobalProvider,
+    TGlobalProvider
   ]
 })
 export class AppModule {}

@@ -16,7 +16,8 @@ import {MeetingRequestPage} from "./meeting-request/meeting-request";
     ComposeMailPage,
     MailDataPage,
     MeetingRequestPage,
-    DiscardPopupPage
+    DiscardPopupPage,
+    ParentMailPage
   ],
   imports: [
     IonicPageModule.forChild(ParentMailPage),
@@ -30,7 +31,8 @@ import {MeetingRequestPage} from "./meeting-request/meeting-request";
     ComposeMailPage,
     MailDataPage,
     MeetingRequestPage,
-    DiscardPopupPage
+    DiscardPopupPage,
+    ParentMailPage
   ]
 })
 export class ParentMailPageModule {}

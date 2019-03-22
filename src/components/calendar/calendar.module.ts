@@ -15,4 +15,4 @@ import { monthName } from './pipes/month-name';
     monthName
   ]
 })
-export class CalendarModule { }
+export class CalendarWitcurveModule { }
