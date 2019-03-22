@@ -25,7 +25,7 @@
     <ion-list>
       <ion-item>
         <ion-label>Type</ion-label>
-        <ion-select required [(ngModel)]="mailType" name="mailType" formControlName="mailType">
+        <ion-select disabled = "{{course ? true : false}}" required [(ngModel)]="mailType" name="mailType" formControlName="mailType">
           <ion-option value="PERSONAL">Mail</ion-option>
           <ion-option value="SUBJECT_NOTE">Subject Note</ion-option>
           <ion-option value="MEETING_REQUEST">Meeting Request</ion-option>
@@ -33,7 +33,7 @@
       </ion-item>
       <ion-item>
         <ion-label>Class and Section</ion-label>
-        <ion-select formControlName="classAndSection" name="classAndSection" [(ngModel)]="classAndSection"
+        <ion-select disabled = "{{course ? true : false}}" [placeholder]=" getCoursePlaceholder()"  formControlName="classAndSection" name="classAndSection" [(ngModel)]="classAndSection"
           #standardDetails (ionChange)="getstudentList(standardDetails.value)">
           <div *ngFor="let course of courseList">
             <ion-option required value="{{course.id}}">{{course.standard.grade}}-{{course.standard.section}}
@@ -49,7 +49,7 @@
       </ion-item>
       <ion-item *ngIf="mailType === 'PERSONAL' || mailType === 'MEETING_REQUEST'">
         <ion-label>Student</ion-label>
-        <ion-select formControlName="selectedStudent" name="selectedStudent" [(ngModel)]="selectedStudent"
+        <ion-select [placeholder]="getStudentPlaceHolder()" disabled = "{{course ? true : false}}" formControlName="selectedStudent" name="selectedStudent" [(ngModel)]="selectedStudent"
           #studentDetails (ionChange)="studentSelected(studentDetails.value)">
           <div *ngFor="let student of studentList">
             <ion-option required value="{{student.student.userId}}">{{student.student.firstName}}
