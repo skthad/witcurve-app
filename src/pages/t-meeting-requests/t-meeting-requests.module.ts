@@ -4,10 +4,10 @@ import { TMeetingRequestsPage } from './t-meeting-requests';
 
 @NgModule({
   declarations: [
-    TMeetingRequestsPage,
+    // TMeetingRequestsPage,
   ],
   imports: [
-    IonicPageModule.forChild(TMeetingRequestsPage),
+    // IonicPageModule.forChild(TMeetingRequestsPage),
   ],
 })
 export class TMeetingRequestsPageModule {}

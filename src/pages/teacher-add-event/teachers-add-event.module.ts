@@ -4,10 +4,10 @@ import {TeachersAddEventPage} from "./teachers-add-event";
 
 @NgModule({
   declarations: [
-    TeachersAddEventPage,
+    // TeachersAddEventPage,
   ],
   imports: [
-    IonicPageModule.forChild(TeachersAddEventPage),
+    // IonicPageModule.forChild(TeachersAddEventPage),
   ],
 })
 export class TeachersAddEventModule {}

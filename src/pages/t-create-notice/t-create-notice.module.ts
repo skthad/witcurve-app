@@ -4,10 +4,10 @@ import {TCreateNoticePage} from "./t-create-notice";
 
 @NgModule({
   declarations: [
-    TCreateNoticePage,
+    // TCreateNoticePage,
   ],
   imports: [
-    IonicPageModule.forChild(TCreateNoticePage),
+    // IonicPageModule.forChild(TCreateNoticePage),
   ],
 })
 export class TComposeMailPageModule {}

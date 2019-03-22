@@ -4,10 +4,10 @@ import {AttendanceDetailsPage} from "./attendance-details";
 
 @NgModule({
   declarations: [
-    AttendanceDetailsPage,
+    // AttendanceDetailsPage,
   ],
   imports: [
-    IonicPageModule.forChild(AttendanceDetailsPage),
+    // IonicPageModule.forChild(AttendanceDetailsPage),
   ],
 })
 export class AttendanceDetailsPageModule {}

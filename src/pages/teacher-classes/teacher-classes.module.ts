@@ -4,10 +4,10 @@ import { TeacherClassesPage } from './teacher-classes';
 
 @NgModule({
   declarations: [
-    TeacherClassesPage,
+    // TeacherClassesPage,
   ],
   imports: [
-    IonicPageModule.forChild(TeacherClassesPage),
+    // IonicPageModule.forChild(TeacherClassesPage),
   ],
 })
 export class TeacherClassesPageModule {}

@@ -4,10 +4,10 @@ import { TMessageThreadPage } from './t-message-thread';
 
 @NgModule({
   declarations: [
-    TMessageThreadPage,
+    // TMessageThreadPage,
   ],
   imports: [
-    IonicPageModule.forChild(TMessageThreadPage),
+    // IonicPageModule.forChild(TMessageThreadPage),
   ],
 })
 export class TMessageThreadPageModule {}

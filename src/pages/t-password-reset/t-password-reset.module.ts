@@ -4,10 +4,10 @@ import { TPasswordResetPage } from './t-password-reset';
 
 @NgModule({
   declarations: [
-    TPasswordResetPage,
+    // TPasswordResetPage,
   ],
   imports: [
-    IonicPageModule.forChild(TPasswordResetPage),
+    // IonicPageModule.forChild(TPasswordResetPage),
   ],
 })
 export class TPasswordResetPageModule {}
