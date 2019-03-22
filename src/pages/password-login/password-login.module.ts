@@ -4,10 +4,10 @@ import {PasswordLoginPage} from "./password-login";
 
 @NgModule({
   declarations: [
-    PasswordLoginPage,
+    // PasswordLoginPage,
   ],
   imports: [
-    IonicPageModule.forChild(PasswordLoginPage),
+    // IonicPageModule.forChild(PasswordLoginPage),
   ],
 })
 export class RequestOtpPageModule {}

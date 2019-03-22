@@ -4,10 +4,10 @@ import { LeaveSubmitPage } from './leave-submit';
 
 @NgModule({
   declarations: [
-    LeaveSubmitPage,
+    // LeaveSubmitPage,
   ],
   imports: [
-    IonicPageModule.forChild(LeaveSubmitPage),
+    // IonicPageModule.forChild(LeaveSubmitPage),
   ],
 })
 export class LeaveSubmitPageModule {}

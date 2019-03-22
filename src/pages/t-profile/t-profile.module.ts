@@ -4,10 +4,10 @@ import { TProfilePage } from './t-profile';
 
 @NgModule({
   declarations: [
-    TProfilePage,
+    // TProfilePage,
   ],
   imports: [
-    IonicPageModule.forChild(TProfilePage),
+    // IonicPageModule.forChild(TProfilePage),
   ],
 })
 export class TProfilePageModule {}

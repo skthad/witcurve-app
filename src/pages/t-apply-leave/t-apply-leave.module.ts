@@ -4,10 +4,10 @@ import { TApplyLeavePage } from './t-apply-leave';
 
 @NgModule({
   declarations: [
-    TApplyLeavePage,
+    // TApplyLeavePage,
   ],
   imports: [
-    IonicPageModule.forChild(TApplyLeavePage),
+    // IonicPageModule.forChild(TApplyLeavePage),
   ],
 })
 export class TApplyLeavePageModule {}

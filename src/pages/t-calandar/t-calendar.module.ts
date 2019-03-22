@@ -4,10 +4,10 @@ import { TCalendarPage } from './t-calendar';
 
 @NgModule({
   declarations: [
-    TCalendarPage,
+    // TCalendarPage,
   ],
   imports: [
-    IonicPageModule.forChild(TCalendarPage),
+    // IonicPageModule.forChild(TCalendarPage),
   ],
 })
 export class TCalandarPageModule {}

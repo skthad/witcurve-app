@@ -4,10 +4,10 @@ import { LeaveletterPage } from './leaveletter';
 
 @NgModule({
   declarations: [
-    LeaveletterPage,
+    // LeaveletterPage,
   ],
   imports: [
-    IonicPageModule.forChild(LeaveletterPage),
+    // IonicPageModule.forChild(LeaveletterPage),
   ],
 })
 export class LeaveletterPageModule {}

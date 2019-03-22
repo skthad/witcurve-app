@@ -4,10 +4,10 @@ import { TeachersNoteModalPage } from './teachers-note-modal';
 
 @NgModule({
   declarations: [
-    TeachersNoteModalPage,
+    // TeachersNoteModalPage,
   ],
   imports: [
-    IonicPageModule.forChild(TeachersNoteModalPage),
+    // IonicPageModule.forChild(TeachersNoteModalPage),
   ],
 })
 

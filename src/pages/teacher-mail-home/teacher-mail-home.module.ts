@@ -4,10 +4,10 @@ import { TeacherMailHomePage } from './teacher-mail-home';
 
 @NgModule({
   declarations: [
-    TeacherMailHomePage,
+    // TeacherMailHomePage,
   ],
   imports: [
-    IonicPageModule.forChild(TeacherMailHomePage),
+    // IonicPageModule.forChild(TeacherMailHomePage),
   ],
 })
 export class TeacherMailHomePageModule {}

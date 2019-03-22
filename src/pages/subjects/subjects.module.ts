@@ -4,10 +4,10 @@ import { SubjectsPage } from './subjects';
 
 @NgModule({
   declarations: [
-    SubjectsPage,
+    // SubjectsPage,
   ],
   imports: [
-    IonicPageModule.forChild(SubjectsPage),
+    // IonicPageModule.forChild(SubjectsPage),
   ],
 })
 export class SubjectsPageModule {}

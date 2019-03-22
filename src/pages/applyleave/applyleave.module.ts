@@ -4,10 +4,10 @@ import { ApplyleavePage } from './applyleave';
 
 @NgModule({
   declarations: [
-    ApplyleavePage,
+    // ApplyleavePage,
   ],
   imports: [
-    IonicPageModule.forChild(ApplyleavePage),
+    // IonicPageModule.forChild(ApplyleavePage),
   ],
 })
 export class ApplyleavePageModule {}

@@ -4,10 +4,10 @@ import { RequestOtpPage } from './request-otp';
 
 @NgModule({
   declarations: [
-    RequestOtpPage,
+    // RequestOtpPage,
   ],
   imports: [
-    IonicPageModule.forChild(RequestOtpPage),
+    // IonicPageModule.forChild(RequestOtpPage),
   ],
 })
 export class RequestOtpPageModule {}

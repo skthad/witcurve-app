@@ -4,10 +4,10 @@ import { NoticeBoardPage } from './notice-board';
 
 @NgModule({
   declarations: [
-    NoticeBoardPage,
+    // NoticeBoardPage,
   ],
   imports: [
-    IonicPageModule.forChild(NoticeBoardPage),
+    // IonicPageModule.forChild(NoticeBoardPage),
   ],
 })
 export class NoticeBoardPageModule {}

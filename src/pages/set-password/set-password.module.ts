@@ -4,10 +4,10 @@ import {SetPasswordPage} from "./set-password";
 
 @NgModule({
   declarations: [
-    SetPasswordPage,
+    // SetPasswordPage,
   ],
   imports: [
-    IonicPageModule.forChild(SetPasswordPage),
+    // IonicPageModule.forChild(SetPasswordPage),
   ],
 })
 export class SetPasswordPageModule {}
