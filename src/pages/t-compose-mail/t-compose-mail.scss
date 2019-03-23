@@ -20,4 +20,9 @@ page-t-compose-mail {
   .all-student .item-inner .input-wrapper ion-select {
     max-width: none;
   }
+
+  .select-disabled, .item-select-disabled ion-label {
+    opacity: 1;
+    pointer-events: none;
+  }
 }

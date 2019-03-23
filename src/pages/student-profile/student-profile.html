@@ -16,35 +16,20 @@
       </div>
       <div class="user-details">
         <ion-list no-lines>
-          <ion-item>
-              <ion-label color="primary" stacked>
-                  NAME
-              </ion-label>
+          <ion-item text-center>
               <div item-content class="item-content-div" >
-                  <div *ngIf="studentData">{{ studentName }}</div>
-                  <div *ngIf="!studentData" class="placeholder">
-                      <div class="animated-background"></div>
-                    </div>
+                  <div >{{ studentName }}</div>
+                  <div class="opacity-half" >Roll No. - {{ studentData.rollNo }}, {{studentObject.standard.grade}} - {{studentObject.standard.section}} </div>
                 </div>
           </ion-item>
           
         </ion-list>
         <ion-list class="double-list" no-lines>
-          <ion-item>
-              <ion-label color="primary" stacked>
-                  DATE OF BIRTH
-              </ion-label>
-              <div item-content class="item-content-div">
-                  {{ dateOfBirth }}
-                </div>
-          </ion-item>
-          <ion-item>
-            <ion-label color="primary" stacked>
-              Mobile number
-            </ion-label>
-            <div item-content class="item-content-div">
-              {{registeredMobileNumber}}
-            </div>
+          <ion-item (click)="goToMessage()" text-center>
+            <ion-icon name="ios-text"></ion-icon> Message
+          </ion-item >
+          <ion-item (click)="goToAttendance()" text-center *ngIf="1">
+            <ion-icon name="md-hand"></ion-icon> Attendance
             <!-- <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle> -->
           </ion-item>
         </ion-list>

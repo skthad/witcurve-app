@@ -37,7 +37,7 @@
     </ion-list-header>
     <div class="student-list">
       <div class="student-wrapper" *ngFor="let student of studentListByClassId">
-        <ion-item (click)="studentProfile(student.student)">
+        <ion-item (click)="studentProfile(student)">
           <ion-avatar item-start class="avatar-wrapper">
             <h2 class="name-alpha">{{ student.student.firstName[0] }}</h2>
           </ion-avatar>
