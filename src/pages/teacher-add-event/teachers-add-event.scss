@@ -263,4 +263,12 @@ page-teachers-add-event {
       text-align: center;
     }
   }
+
+  .no-background.footer-md::before {
+    background-image: none;
+  }
+
+  .no-background {
+    height: 1px;
+  }
 }
