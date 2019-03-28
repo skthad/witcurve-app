@@ -84,7 +84,7 @@
                 <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
               </span>
               <span class="data-details" >
-                        {{data.courseTeacher.course.masterSubject}}, {{data.gsd.start.slice(0, 2)}}:{{data.gsd.start.slice(2, 4)}}-{{data.gsd.end}}
+                        {{data.courseTeacher.course.masterSubject}}, {{getStartTime(data.gsd.start)}}-{{getEndTime(data.gsd)}}
               </span>
             </button>
           </ion-list>

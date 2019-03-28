@@ -120,9 +120,6 @@ export class TeachersAddEventPage {
           this.scdsToShow = [];
           this.scdArray = this.ds.getSlotCourseDetails();
           for (let scd of this.scdArray) {
-            let slotEndTime  = moment(scd.gsd.start.slice(0,2) + ';' + scd.gsd.start.slice(2, 4), 'HH:mm').add(scd.gsd.duration, 'minutes').format('hh:mm');
-            scd.gsd.end = slotEndTime;
-            console.log(scd.dayOfWeek);
             if (scd.dayOfWeek === this.testDay.toString().toUpperCase()) {
               this.scdsToShow.push(scd);
             }
@@ -133,6 +130,14 @@ export class TeachersAddEventPage {
 
         });
 
+  }
+
+  getStartTime(time) {
+    return moment(time.slice(0,2) + ';' + time.slice(2, 4), 'HH:mm').format('hh:mm a');
+  }
+
+  getEndTime(gsd) {
+   return moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').add(gsd.duration, 'minutes').format('hh:mm a');
   }
 
 
