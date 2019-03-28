@@ -23,7 +23,7 @@
   </div>
 </ion-content>
 
-<ion-footer class="text-center footer" [ngClass]="{'disabled' : !id || !termsAccepted}">
+<ion-footer class="text-center footer" [ngClass]="{'disabled' : !id || !termsAccepted || isClicked}">
   <ion-toolbar>
     <ion-title (click)="getUserInfo()">NEXT</ion-title>
   </ion-toolbar>
