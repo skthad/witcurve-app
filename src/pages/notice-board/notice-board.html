@@ -21,6 +21,9 @@
   <div class="background">
     <div class="backopacity"></div>
   </div>
+  <div class="loader" *ngIf="!noticeData">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
   <div class="notice-detail-div"  *ngFor="let nd of noticeData" (click)="showCompleteNotice(nd)">
     <ion-card>
       <ion-card-header>

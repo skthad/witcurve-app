@@ -64,19 +64,25 @@ page-student-profile {
     font-family: arial, sans-serif;
     border-collapse: collapse;
     width: 95%;
-   margin: 8px;
+   margin: 24px 8px 8px 8px;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16)
   }
 
 
 
   td, th {
-    border: 1px solid #dddddd;
+    border-bottom: 1px solid #dddddd;
+    border-top: 1px solid #dddddd;
     text-align: left;
     padding: 8px;
   }
+  th {
+    border: none;
+  }
 
   tr:nth-child(even) {
-    background-color: #dddddd;
+    //background-color: #dddddd;
   }
 
   .list-md, .list-ios {

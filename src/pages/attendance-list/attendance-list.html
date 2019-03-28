@@ -34,7 +34,7 @@
     </ion-item>
   </div>
 
-  <ion-row justify-content-center>
+  <ion-row justify-content-center *ngIf="standard">
     <ion-col col-auto (click)="back()">
       <ion-icon ios="ios-arrow-back" md="ios-arrow-back"></ion-icon>
     </ion-col>

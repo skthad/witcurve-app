@@ -64,6 +64,8 @@ export class TeachersAddEventPage {
   scd;
   isHoliday;
   isPastDay;
+  timer;
+  marginBottom;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private loadingCtrl: LoadingController,
@@ -89,9 +91,38 @@ export class TeachersAddEventPage {
     if (moment(this.date).format('YYYY-MM-DD') < moment().format('YYYY-MM-DD')) {
       this.isPastDay = true;
     }
+
+    this.startTimer()
   }
 
-  ionViewWillEnter() {
+  startTimer() {
+    let i = 0;
+    this.timer = setInterval( () => {
+      i++;
+      if (this.selectedIndex === 3 || this.selectedIndex === 2) {
+        if (i %2 == 0) {
+          let element = document.getElementsByClassName('mat-content-wrapper-checkbox')[0] as HTMLElement;
+          element.style.height = '100vh';
+        }
+        else if (i %2 == 1) {
+          let element = document.getElementsByClassName('mat-content-wrapper-checkbox')[0] as HTMLElement;
+          element.style.height = '95vh';
+        }
+        let scrollContent = document.getElementsByClassName('scroll-content');
+        let footer = scrollContent[scrollContent.length - 1] as HTMLElement;
+        this.marginBottom = footer.style.marginBottom;
+      }
+      if ((this.selectedIndex === 0 || this.selectedIndex === 1) && this.marginBottom) {
+          let footerElement = document.getElementsByClassName('no-background')[0] as HTMLElement;
+          footerElement.style.height = this.marginBottom;
+      }
+    }, 100);
+
+  }
+
+  ionViewWillLeave() {
+    console.log(5);
+    clearInterval(this.timer);
   }
 
   ionViewDidEnter() {
@@ -100,6 +131,7 @@ export class TeachersAddEventPage {
       if (this.selectedIndex > 0) {
         this.selectedIndex--;
       } else  {
+        clearInterval(this.timer);
         this.navCtrl.pop();
       }
 
@@ -120,9 +152,6 @@ export class TeachersAddEventPage {
           this.scdsToShow = [];
           this.scdArray = this.ds.getSlotCourseDetails();
           for (let scd of this.scdArray) {
-            let slotEndTime  = moment(scd.gsd.start.slice(0,2) + ';' + scd.gsd.start.slice(2, 4), 'HH:mm').add(scd.gsd.duration, 'minutes').format('hh:mm');
-            scd.gsd.end = slotEndTime;
-            console.log(scd.dayOfWeek);
             if (scd.dayOfWeek === this.testDay.toString().toUpperCase()) {
               this.scdsToShow.push(scd);
             }
@@ -133,6 +162,14 @@ export class TeachersAddEventPage {
 
         });
 
+  }
+
+  getStartTime(time) {
+    return moment(time.slice(0,2) + ';' + time.slice(2, 4), 'HH:mm').format('hh:mm a');
+  }
+
+  getEndTime(gsd) {
+   return moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').add(gsd.duration, 'minutes').format('hh:mm a');
   }
 
 
@@ -407,6 +444,7 @@ export class TeachersAddEventPage {
     loading.present();
 
     setTimeout(() => {
+      clearInterval(this.timer);
       this.navCtrl.pop().then(
         () => {
           this.navParams.get('resolve')(true);

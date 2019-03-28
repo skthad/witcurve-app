@@ -84,7 +84,7 @@
                 <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
               </span>
               <span class="data-details" >
-                        {{data.courseTeacher.course.masterSubject}}, {{data.gsd.start.slice(0, 2)}}:{{data.gsd.start.slice(2, 4)}}-{{data.gsd.end}}
+                        {{data.courseTeacher.course.masterSubject}}, {{getStartTime(data.gsd.start)}}-{{getEndTime(data.gsd)}}
               </span>
             </button>
           </ion-list>
@@ -149,9 +149,6 @@
 
         </div>
       </div>
-      <div class="space-for-footer">
-        op
-      </div>
     </mat-tab>
   </mat-tab-group>
 </ion-content>
@@ -165,5 +162,8 @@
   <div class="footer-add-event">
     SUBMIT
   </div>
+
+</ion-footer>
+<ion-footer *ngIf="selectedIndex == 0 || selectedIndex == 1 "  class="no-background">
 
 </ion-footer>
