@@ -98,7 +98,7 @@
   </div>
 </ion-content>
 
-<ion-footer class="text-center footer" [ngClass]="{'disabled' : !mobileNo || (isOtpSent && disableProceedButton)}">
+<ion-footer class="text-center footer" [ngClass]="{'disabled' : !mobileNo || (isOtpSent && disableProceedButton) || isClicked}">
   <ion-toolbar>
     <ion-title (click)="nextClick()" >NEXT</ion-title>
   </ion-toolbar>
