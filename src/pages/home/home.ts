@@ -119,7 +119,7 @@ export class HomePage {
       subHr = hr - 12;
     }
 
-    return (hr >= 12 ? subHr + ":" + splitTime[1] + " PM" : subHr + ":" + splitTime[1] + " AM");
+    return (hr >= 12 ? subHr + ":" + splitTime[1] + " pm" : subHr + ":" + splitTime[1] + " am");
   }
 
   processData(data) {
