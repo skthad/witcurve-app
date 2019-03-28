@@ -91,11 +91,17 @@ export class AttendanceListPage {
   }
 
   back() {
+    if (!this.standard) {
+      return
+    }
     this.showDate = new Date(this.showDate.getFullYear(), this.showDate.getMonth(), this.showDate.getDate() - 1);
     this.getAttendance();
   }
 
   forward() {
+    if (!this.standard) {
+      return
+    }
     if (moment(this.showDate).format('YYYY-MM-DD') !== moment(this.dateToday).format('YYYY-MM-DD')) {
       this.showDate = new Date(this.showDate.getFullYear(), this.showDate.getMonth(), this.showDate.getDate() + 1);
       this.getAttendance();
