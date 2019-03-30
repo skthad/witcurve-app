@@ -144,8 +144,15 @@ export class TCalendarPage {
   }
 
   getTodaysData(date) {
+    this.wait = true;
     let someDate = date;
     let todaysDate = date.toLocaleDateString('sv-SE');
+    let month = parseInt(todaysDate.split('-')[1]) - 1;
+    let year = parseInt(todaysDate.split('-')[0]);
+    this.monthEvent = {
+      year: year,
+      month: month
+    };
     this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
   }
 
