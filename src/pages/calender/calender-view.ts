@@ -133,16 +133,22 @@ export class CalenderPage {
   }
 
   getTodaysData(date) {
-
+    this.wait = true;
+    this.dailyEvents = null;
     let someDate = date;
     let todaysDate = date.toLocaleDateString('sv-SE');
+    let month = parseInt(todaysDate.split('-')[1]) - 1;
+    let year = parseInt(todaysDate.split('-')[0]);
+    this.monthEvent = {
+      year: year,
+      month: month
+    };
     this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
   }
 
   getDailyEvent(date? ) {
     let todaysDate;
     if (!date) {
-      this.wait = true;
       this.getTodaysData(new Date());
     } else {
       todaysDate = date.toLocaleDateString('sv-SE');
