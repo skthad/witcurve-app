@@ -35,7 +35,7 @@
       </ion-input>
     </ion-item>
     <ion-item>
-      <textarea [disabled] = "!edit"   #myInput (keyup)= "resize()" [(ngModel)]="noticeDetails.description" type="text"  >
+      <textarea [disabled] = "!edit"  maxlength="255"  #myInput (keyup)= "resize()" [(ngModel)]="noticeDetails.description" type="text"  >
       </textarea>
     </ion-item>
     <div class="margin-bottom-10 margin-right-10 margin-top-10" *ngIf="edit && noticeDetails.description && noticeDetails.description.length" text-right>

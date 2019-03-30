@@ -1,0 +1,87 @@
+<ion-header>
+
+  <ion-navbar color = "{{user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary'}}">
+    <ion-title>{{type}}</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+<ion-content *ngIf="messageDetails" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-background': 'parent-background'" padding>
+  <!--<ion-grid *ngIf="user.loginType === 'Parent'">
+    <ion-row *ngIf="noticeDetails && noticeDetails.imgUrl">
+      <ion-col col-8 push-2>
+        <img class="avatar-image" src="{{noticeDetails?.imgUrl}}">
+      </ion-col>
+    </ion-row>
+    <div class="notice-header" [ngClass] = "user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary'">
+      {{noticeDetails.name}}
+    </div>
+    <div class="notice-description">
+      {{noticeDetails.description}}
+    </div>
+    &lt;!&ndash;*&ndash;&gt;
+  </ion-grid>-->
+  <!--<input #datePicker [(ngModel)]="dateInput" id = "datepicker" matInput [matDatepicker]="myDatepicker" placeholder="Date" onkeyup="
+        var v = this.value;
+        if (v.match(/^\d{2}$/) !== null) {
+            this.value = v + '/';
+        } else if (v.match(/^\d{2}\/\d{2}$/) !== null) {
+            this.value = v + '/';
+        }"  maxlength="10">
+  <mat-datepicker-toggle matSuffix [for]="myDatepicker">
+  </mat-datepicker-toggle>
+  <mat-datepicker #myDatepicker></mat-datepicker>-->
+  <ion-grid>
+    <ion-row *ngIf="messageDetails && messageDetails.imgUrl">
+      <ion-col col-8 push-2>
+        <img class="avatar-image" src="{{messageDetails.imgUrl}}">
+      </ion-col>
+    </ion-row>
+    <ion-item >
+      <ion-label>Date</ion-label>
+      <ion-datetime [disabled]="!edit"  displayFormat="DD/MMM/YYYY" [min]="today" max="2020" (ionChange) = "dateSelected()"   name="meetingDate" [(ngModel)]="messageDetails.date">
+      </ion-datetime>
+    </ion-item>
+    <ion-item class="slot"  *ngIf="type === 'Test' && messageDetails.date && !error && scdsToShow && scdsToShow.length > 0" >
+      <ion-label >Slot</ion-label>
+      <ion-select [disabled]="!edit" [(ngModel)]="messageDetails.scd.id"  (ionChange) = "edited()" disabled="{{scdsToShow.length == 1 }}" >
+        <div *ngFor="let scd of scdsToShow">
+          <ion-option  value="{{scd.id}}">{{getSlotTimings(scd.gsd)}}
+          </ion-option>
+        </div>
+      </ion-select>
+    </ion-item>
+    <ion-item *ngIf="error" >
+      <ion-label > {{error}}</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label *ngIf="edit" floating>
+        Title
+      </ion-label>
+      <ion-input [disabled] = "!edit" type="text" [(ngModel)]="messageDetails.name" (ionChange) = "edited()"  class="notice-header" [ngClass] = "[user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary', !edit?'margin-left-0': '']" >
+      </ion-input>
+    </ion-item>
+    <ion-item>
+      <textarea [disabled] = "!edit" maxlength="96"   #myInput (keyup)= "resize()" [(ngModel)]="messageDetails.description" type="text"  >
+      </textarea>
+    </ion-item>
+    <div class="margin-bottom-10 margin-right-10 margin-top-10" *ngIf="edit && messageDetails.description && messageDetails.description.length" text-right>
+      {{messageDetails.description.length}}/96 characters
+    </div>
+
+    <ion-fab *ngIf="messageDetails.createdBy == user.userName && !edit" left bottom>
+      <button ion-fab color="teacher-primary" (click)="deleteEvent()"><ion-icon name="trash"></ion-icon></button>
+    </ion-fab>
+    <ion-fab *ngIf="messageDetails.createdBy == user.userName && !edit" right bottom>
+      <button ion-fab color="teacher-primary" (click)="editEvent()"><ion-icon name="create"></ion-icon></button>
+    </ion-fab>
+  </ion-grid>
+
+
+  <ion-footer  *ngIf="edit" (click)="announce()" [ngClass]="!isEdited ? 'disable-opacity' : ''" >
+    <div  class="footer-add-event" >
+      SUBMIT
+    </div>
+
+  </ion-footer>
+</ion-content>

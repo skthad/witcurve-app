@@ -1,0 +1,128 @@
+$font-size: 13px;
+$line-height: 1.5;
+$lines-to-show: 3;
+
+edit-assignment-test {
+  ion-content {
+    background-color: #ffffff;
+  }
+
+  .notice-header {
+    font-size: 16px;
+    margin: 10px 10px 0 25px;
+  }
+
+  .notice-description {
+    margin: 0 0 0 25px;
+    white-space: pre-line;
+  }
+
+  .teacher-primary {
+    color: color($colors, teacher-primary);
+  }
+
+  .color-primary {
+    color: color($colors, primary);
+  }
+
+  .teacher-background {
+    background-color: white;
+  }
+
+  .parent-background {
+    background-color: #ffffff;
+    ion-item {
+      background-color: #ffffff;
+    }
+    textarea {
+      background-color: #ffffff;
+    }
+  }
+
+  textarea {
+    width: calc(100% - 10px);
+    border: none;
+    background-color: white;
+    //height: auto;
+  }
+  #myInput {
+    width: calc(100% - 10px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .signature.item-md.item-block .item-inner, .signature.item-ios.item-block .item-inner {
+    border-bottom: none;
+  }
+
+
+  .footer-add-event {
+    padding: 16px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+  }
+
+  .text-input-md, .text-input-ios {
+    margin-left: 0;
+  }
+
+  .margin-left-0 {
+    margin-left: 0;
+  }
+
+
+  ion-footer {
+    background-color: color($colors, demo-theme-1);
+  }
+
+  ion-fab[bottom] {
+    bottom: 20px;
+  }
+  ion-fab[right] {
+    right: 20px;
+  }
+  ion-fab[left] {
+     left: 20px;
+   }
+
+  .text-input[disabled] {
+    opacity: 1;
+  }
+
+  .signature {
+    //font-weight: bold;
+  }
+
+
+  .datetime-disabled, .item-datetime-disabled ion-label {
+    opacity: 1;
+  }
+
+  .select-md, .select-ios {
+    padding: 13px 0;
+  }
+
+  .select-disabled, .item-select-disabled ion-label {
+    opacity: 1;
+  }
+
+  .slot.item-md.item-block .item-inner, .slot.item-ios.item-block .item-inner {
+    //padding: 0;
+  }
+
+  .slot ion-select {
+    max-width: 65%;
+  }
+
+  .slot .label-md, .slot .label-ios {
+    margin: 13px 0;
+  }
+
+  .disable-opacity {
+    background-color: color($colors, demo-theme-1-64-opacity);
+  }
+
+
+}
