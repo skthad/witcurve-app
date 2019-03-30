@@ -77,6 +77,7 @@ import { MatButtonModule, MatCardModule, MatTabsModule, MatChipsModule, MatIconM
 import {MarksService} from "../srvices/marks.service";
 import {CalendarWitcurveModule} from "../components/calendar/calendar.module";
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
+import {EditAssignmentTestPage} from "../pages/edit-assignment-test/edit-assignment-test";
 
 
 
@@ -89,6 +90,7 @@ const components = [MyApp,
   AttendanceDetailsPage,
   RequestOtpPage,
   HomePage,
+  EditAssignmentTestPage,
   CalenderPage,
   ProfilePage,
   SubjectsPage,

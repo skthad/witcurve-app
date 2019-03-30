@@ -38,7 +38,7 @@
     <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
   </div>
     <div (swipe) = "swipeFunction($event)" class="message-wrapper" *ngIf="apps == 'assignments' && assignmentsRes">
-        <div class="message" *ngFor="let message of assignmentsRes">
+        <div class="message" (click)="openAssignment(message)" *ngFor="let message of assignmentsRes">
         <ion-card>
             <ion-card-header>
               {{message.name}}
@@ -59,7 +59,7 @@
     </div>
 
     <div (swipe) = "swipeFunction($event)" class="message-wrapper" *ngIf="apps == 'test' && testsRes">
-        <div class="message" *ngFor="let message of testsRes">
+        <div class="message" (click)="openTest(message)" *ngFor="let message of testsRes">
         <ion-card>
             <ion-card-header>
               {{message.name}}
