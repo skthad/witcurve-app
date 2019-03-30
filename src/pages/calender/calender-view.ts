@@ -134,6 +134,7 @@ export class CalenderPage {
 
   getTodaysData(date) {
     this.wait = true;
+    this.dailyEvents = null;
     let someDate = date;
     let todaysDate = date.toLocaleDateString('sv-SE');
     let month = parseInt(todaysDate.split('-')[1]) - 1;
