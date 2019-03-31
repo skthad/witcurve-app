@@ -39,7 +39,7 @@ export class EditAssignmentTestPage {
     this.today = new Date().toLocaleDateString('sv-SE');
     this.scdArray = this.ds.getSlotCourseDetails();
     if (this.type === 'Test') {
-      this.slotsToShow();
+      this.slotsToShow(true);
     }
   }
 
@@ -92,6 +92,10 @@ export class EditAssignmentTestPage {
     if (this.error) {
       this.ds.presentToast(this.error);
       return
+    }
+    if (this.type === 'Test'  && !this.messageDetails.scd.id) {
+      this.ds.presentToast('Slot cannot be left empty');
+      return;
     }
     if (!this.messageDetails.name) {
       this.ds.presentToast('The notice header cannot be left empty.');
@@ -189,12 +193,12 @@ export class EditAssignmentTestPage {
     if (this.type === 'Test') {
       this.error = null;
       let count = 0;
-      this.slotsToShow();
+      this.slotsToShow(false);
 
     }
   }
 
-  slotsToShow() {
+  slotsToShow(show) {
     this.scdsToShow = [];
     for (let scd of this.scdArray) {
       if ( scd.dayOfWeek === moment(this.messageDetails.date).format('dddd').toUpperCase() && scd.courseTeacher.id ===  this.messageDetails.scd.courseTeacher.id) {
@@ -206,6 +210,10 @@ export class EditAssignmentTestPage {
     }
     if (this.scdsToShow.length === 1) {
       this.messageDetails.scd.id = this.scdsToShow[0].id;
+    }
+
+    if (this.scdsToShow.length > 1 && !show) {
+      this.messageDetails.scd.id = null;
     }
   }
 

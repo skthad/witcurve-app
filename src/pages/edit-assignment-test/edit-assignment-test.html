@@ -78,7 +78,7 @@
   </ion-grid>
 
 
-  <ion-footer  *ngIf="edit" (click)="announce()" [ngClass]="(!isEdited || error) ? 'disable-opacity' : ''" >
+  <ion-footer  *ngIf="edit" (click)="announce()" [ngClass]="(!isEdited || error || (!messageDetails.scd.id && type === 'Test')) ? 'disable-opacity' : ''" >
     <div  class="footer-add-event" >
       SUBMIT
     </div>
