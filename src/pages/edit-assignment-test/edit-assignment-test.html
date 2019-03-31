@@ -58,7 +58,7 @@
       <ion-label *ngIf="edit" floating>
         Title
       </ion-label>
-      <ion-input [disabled] = "!edit" type="text" [(ngModel)]="messageDetails.name" (ionChange) = "edited()"  class="notice-header" [ngClass] = "[user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary', !edit?'margin-left-0': '']" >
+      <ion-input disabled type="text" [(ngModel)]="messageDetails.name" (ionChange) = "edited()"  class="notice-header" [ngClass] = "[user.loginType === 'Teacher' ? 'teacher-primary': 'color-primary', !edit?'margin-left-0': '']" >
       </ion-input>
     </ion-item>
     <ion-item>
@@ -76,9 +76,22 @@
       <button ion-fab color="teacher-primary" (click)="editEvent()"><ion-icon name="create"></ion-icon></button>
     </ion-fab>
   </ion-grid>
+  <div class="loader" *ngIf="!courseContents">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
+
+  <div *ngIf="courseContents && courseContents.length > 0" class="course-content-wrapper">
+    Topics:
+    <div *ngFor="let data of courseContents">
+      <div class="course-content">
+        <span *ngIf="data.index"> {{data.index}} </span> {{data.contentName}}
+      </div>
+
+    </div>
+  </div>
 
 
-  <ion-footer  *ngIf="edit" (click)="announce()" [ngClass]="(!isEdited || error || (!messageDetails.scd.id && type === 'Test')) ? 'disable-opacity' : ''" >
+  <ion-footer  *ngIf="edit" (click)="announce()" [ngClass]="(!isEdited || error || (type === 'Test' && !messageDetails.scd.id  )) ? 'disable-opacity' : ''" >
     <div  class="footer-add-event" >
       SUBMIT
     </div>

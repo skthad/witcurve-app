@@ -4,6 +4,7 @@ import {DataService} from "../../srvices/data.service";
 import {NoticeService} from "../../srvices/notice.service";
 import * as moment from "moment";
 import {stringify} from "querystring";
+import {TeacherService} from "../../srvices/teacher.service";
 
 @IonicPage()
 @Component({
@@ -25,7 +26,7 @@ export class EditAssignmentTestPage {
   scdForTest;
   scdArray;
   isEdited = false;
-
+  courseContents;
   constructor(public navParams: NavParams,
               private noticeService: NoticeService,
               private navCtrl: NavController,
@@ -41,6 +42,17 @@ export class EditAssignmentTestPage {
     if (this.type === 'Test') {
       this.slotsToShow(true);
     }
+
+    this.getCourseContentOfId();
+  }
+
+  getCourseContentOfId() {
+    this.noticeService.getCourseContentByEvent(this.messageDetails.id)
+      .subscribe( (data) => {
+        this.courseContents = data;
+      }, (error) => {
+
+      });
   }
 
   ionViewDidLoad() {

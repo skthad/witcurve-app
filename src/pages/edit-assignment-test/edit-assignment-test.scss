@@ -124,5 +124,20 @@ edit-assignment-test {
     background-color: color($colors, demo-theme-1-64-opacity);
   }
 
+  .loader {
+    text-align: center;
+  }
+
+  .course-content-wrapper {
+    margin: 0 8px;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 12px;
+  }
+
+  .course-content {
+    font-weight: normal;
+  }
+
 
 }

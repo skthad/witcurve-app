@@ -279,4 +279,9 @@ export class TeacherService {
     const serviceUrl = `${this.serverUrl}/api/course-content/courses/${courseId}`;
     return this.http.get(serviceUrl);
   }
+
+  linkCourseContentsToEvent(eventId, body) {
+    const serviceUrl = `${this.serverUrl}/api/event-content/events/${eventId}`;
+    return this.http.post(serviceUrl, body);
+  }
 }

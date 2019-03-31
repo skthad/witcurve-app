@@ -64,4 +64,10 @@ export class NoticeService {
     return this.http.get(serviceUrl);
   }
 
+
+  getCourseContentByEvent(eventId) {
+    const serviceUrl = `${this.serverUrl}/api/course-content/events/${eventId}`;
+    return this.http.get(serviceUrl);
+  }
+
 }
