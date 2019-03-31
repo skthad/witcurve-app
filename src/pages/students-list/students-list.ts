@@ -33,6 +33,8 @@ export class StudentsListPage {
       (data) => {
         this.studentListByClassId = data;
         this.studentListByClassId.sort((n1,n2) => parseInt(n1.rollNo) - parseInt(n2.rollNo));
+      }, (error) => {
+        this.studentListByClassId = [];
       });
   }
 

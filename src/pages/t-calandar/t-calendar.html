@@ -51,7 +51,7 @@
         </div>
       </div>
       <div class="events-container" *ngIf="dailyEvents && dailyEvents.length > 0">
-        <div class="detailed-event" *ngFor=" let event of dailyEvents; let j = index">
+        <div class="detailed-event" (click)="showModal(event)" *ngFor=" let event of dailyEvents; let j = index">
           <!--<div class="row">
             <div col-1>
 
@@ -112,7 +112,7 @@
     </div>
     <div *ngFor="let upcomingMapEvents of getMapValues(); let i = index">
       <div class="event-date">
-        <div class="detailed-event" *ngFor=" let event of upcomingMapEvents[1]; let j = index" >
+        <div class="detailed-event" (click)="showModal(event)" *ngFor=" let event of upcomingMapEvents[1]; let j = index" >
           <!--<div class="row">
             <div col-1>
 

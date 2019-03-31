@@ -78,6 +78,7 @@ import {MarksService} from "../srvices/marks.service";
 import {CalendarWitcurveModule} from "../components/calendar/calendar.module";
 import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 import {EditAssignmentTestPage} from "../pages/edit-assignment-test/edit-assignment-test";
+import {TestAssignmentModalPage} from "../pages/modals/test-assignment-modal/test-assignment-modal";
 
 
 
@@ -129,6 +130,7 @@ const components = [MyApp,
   TPasswordResetPage,
   PasswordResetPage,
   TCreateNoticePage,
+  TestAssignmentModalPage,
   TeachersAddEventPage,
   SwitchUserPage,
   TProfilePage];

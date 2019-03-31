@@ -1,0 +1,56 @@
+
+
+<div class="modal-wrapper" (click)="dismissModalClicked()"  >
+
+</div>
+
+<div  class="test-wrapper" (click)="dismissModalClicked()">
+
+  <div (click)="showModal()" class="test-content-wrapper">
+    <div text-center class="event-type" [ngClass]="user.loginType === 'Parent'  ? 'parent-color': 'teacher-color'">
+      {{event.type}}
+    </div>
+    <div  class="test-content row">
+      <div class="content-subject" [ngClass]="user.loginType === 'Parent'  ? 'parent-color': 'teacher-color'" col-6>
+        <span *ngIf="user.loginType === 'Teacher'"> {{event.standardName}}, </span>
+        {{getCourseName()}}
+      </div>
+      <div col-6 class="date-wrapper">
+        <span *ngIf="event.type === 'TEST'">
+          {{getTime(event.scd.gsd.start)}},
+        </span>
+        {{event.date | date: 'd MMMM'}}
+      </div>
+    </div>
+    <div class="test-content">
+      <div class="description">
+        {{event.description}}
+      </div>
+      <div class="loader" *ngIf="!courseContents">
+        <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+      </div>
+
+      <div class="description" *ngIf="courseContents && courseContents.length > 0 ">
+        <div class="topic-wrapper">
+          Topics
+        </div>
+        <div class="topics" *ngFor="let data of courseContents">
+          <span *ngIf="data.index"> {{data.index}}
+
+          </span>
+          {{data.contentName}}
+        </div>
+
+      </div>
+    </div>
+
+
+
+  </div>
+</div>
+
+
+
+
+<!--<ion-backdrop (click)="dismissModal()" disable-activated role="presentation" tappable style="opacity: 0.5;"></ion-backdrop>-->
+

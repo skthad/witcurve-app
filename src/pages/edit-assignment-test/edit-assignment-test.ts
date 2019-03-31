@@ -51,7 +51,7 @@ export class EditAssignmentTestPage {
       .subscribe( (data) => {
         this.courseContents = data;
       }, (error) => {
-
+        this.courseContents = [];
       });
   }
 

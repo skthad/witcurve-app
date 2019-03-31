@@ -1,10 +1,11 @@
 import {Component, ElementRef, ViewChild} from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {IonicPage, ModalController, NavController, NavParams} from 'ionic-angular';
 import * as moment from 'moment';
 import {EventService} from "../../srvices/event.service";
 import {DataService} from "../../srvices/data.service";
 import {Subject} from "rxjs";
 import {forkJoin} from "rxjs/observable/forkJoin";
+import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
 
 /**
  * Generated class for the CalenderPage page.
@@ -37,6 +38,7 @@ export class CalenderPage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private modalCtrl: ModalController,
               private eventService: EventService) {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
     console.log(this.selDate);
@@ -293,6 +295,17 @@ export class CalenderPage {
       return true;
     }
     return false;
+  }
+
+
+  showModal(event) {
+
+    let modal = this.modalCtrl.create(TestAssignmentModalPage, {
+      data: event
+    });
+    if (event.type === 'TEST' || event.type === 'ASSIGNMENT') {
+      modal.present();
+    }
   }
 
 
