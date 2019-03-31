@@ -89,6 +89,10 @@ export class EditAssignmentTestPage {
       this.ds.presentToast('The body has not been edited');
       return
     }
+    if (this.error) {
+      this.ds.presentToast(this.error);
+      return
+    }
     if (!this.messageDetails.name) {
       this.ds.presentToast('The notice header cannot be left empty.');
       return;
