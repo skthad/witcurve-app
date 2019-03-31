@@ -1,8 +1,11 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {IonicPage, ModalController, NavController, NavParams} from 'ionic-angular';
 import {Storage} from "@ionic/storage";
 import {DataService} from "../../srvices/data.service";
+import {EditAssignmentTestPage} from "../edit-assignment-test/edit-assignment-test";
+import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
+import * as moment from "../t-calandar/t-calendar";
 
 /**
  * Generated class for the TMbAnnouncementsPage page.
@@ -24,9 +27,22 @@ export class TMbAnnouncementsPage {
   user;
   wait;
   constructor(public navCtrl: NavController, public navParams: NavParams,
+              private modalCtrl: ModalController,
               private ds: DataService, private storage: Storage, public teacherService: TeacherService) {
     this.user = this.ds.getUser();
     this.wait = true;
+    this.getAssignments();
+    this.getTests();
+
+    this.teacherService.getOutboxSubjectNotes().subscribe((res) => {
+      if (res) {
+        this.subjectNoteRes = res;
+        console.log('subjectNoteRes', this.subjectNoteRes);
+      }
+    })
+  }
+
+  getAssignments() {
     this.teacherService.getAWeekAssignmentsForStaff(this.user['termId']).subscribe((res) => {
       this.wait = false;
       if (res) {
@@ -34,18 +50,15 @@ export class TMbAnnouncementsPage {
         console.log('assignmentsRes', this.assignmentsRes);
       }
     });
+  }
+
+  getTests() {
     this.teacherService.getAWeekTestsForStaff(this.user['termId']).subscribe((res) => {
       if (res) {
         this.testsRes = res;
         console.log('testsRes', this.testsRes);
       }
     });
-    this.teacherService.getOutboxSubjectNotes().subscribe((res) => {
-      if (res) {
-        this.subjectNoteRes = res;
-        console.log('subjectNoteRes', this.subjectNoteRes);
-      }
-    })
   }
 
   ionViewDidLoad() {
@@ -75,5 +88,36 @@ export class TMbAnnouncementsPage {
   }
   showTests() {
     console.log('showTests');
+  }
+
+  openTest(message) {
+    new Promise((resolve, reject) => {
+      this.navCtrl.push(EditAssignmentTestPage, {
+        resolve: resolve,
+        message: message,
+        type: 'Test'
+      });
+    }).then( data => {
+      if(data) {
+        this.getTests();
+      }
+    });
+
+  }
+
+  openAssignment(message) {
+    new Promise((resolve, reject) => {
+      this.navCtrl.push(EditAssignmentTestPage, {
+        resolve: resolve,
+        message: message,
+        type: 'Assignment'
+      });
+    }).then( data => {
+      if(data) {
+        this.getAssignments();
+      }
+    });
+
+
   }
 }

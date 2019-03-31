@@ -1,12 +1,13 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {IonicPage, ModalController, NavController, NavParams} from 'ionic-angular';
 import * as moment from 'moment';
 import { DataService } from "../../srvices/data.service";
 import { elementAt } from 'rxjs/operator/elementAt';
 import {EventService} from "../../srvices/event.service";
 import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
 import {TReplyMailPage} from "../t-reply-mail/t-reply-mail";
+import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -39,6 +40,7 @@ export class TCalendarPage {
   constructor(public navCtrl: NavController, public navParams: NavParams,
     private eventService: EventService,
     private ds: DataService,
+    private modalCtrl: ModalController,
     private teacherService: TeacherService) {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
     console.log(this.selDate);
@@ -146,7 +148,6 @@ export class TCalendarPage {
   getTodaysData(date) {
     this.wait = true;
     this.dailyEvents = null;
-    let someDate = date;
     let todaysDate = date.toLocaleDateString('sv-SE');
     let month = parseInt(todaysDate.split('-')[1]) - 1;
     let year = parseInt(todaysDate.split('-')[0]);
@@ -154,7 +155,7 @@ export class TCalendarPage {
       year: year,
       month: month
     };
-    this.getMonthsData(someDate.getUTCFullYear(), someDate.getUTCMonth(), todaysDate);
+    this.getMonthsData(year, month, todaysDate);
   }
 
   getDailyEvent(date?) {
@@ -286,6 +287,16 @@ export class TCalendarPage {
       return true;
     }
     return false;
+  }
+
+  showModal(event) {
+
+    let modal = this.modalCtrl.create(TestAssignmentModalPage, {
+      data: event
+    });
+    if (event.type === 'TEST' || event.type === 'ASSIGNMENT') {
+      modal.present();
+    }
   }
 
 

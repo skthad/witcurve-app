@@ -7,9 +7,6 @@
     </ion-buttons>
     <ion-title>
       Direct Messages
-      <span (click)="composeNewMail()"  float-right class="compose-mail" text-uppercase>
-        <ion-icon name="md-create"></ion-icon>
-        Compose</span>
     </ion-title>
   </ion-navbar>
 </ion-header>
@@ -63,4 +60,7 @@
       </div>
     </div>
   </div>
+  <ion-fab right bottom>
+    <button ion-fab color="danger" (click)="composeNewMail()"><ion-icon name="add"></ion-icon></button>
+  </ion-fab>
 </ion-content>

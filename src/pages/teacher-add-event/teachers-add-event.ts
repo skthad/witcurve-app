@@ -403,12 +403,37 @@ export class TeachersAddEventPage {
         // this.loadingPage();
         console.log(res);
         if(res) {
+          let eventId = res[0].id;
+          let body = [];
+          for (let data of this.courseContentsToShow) {
+            if (data.selected) {
+              let course = {
+                eventId: eventId,
+                courseContent: {
+                  id: data.id
+                }
+              };
+              body.push(course);
+            }
+          }
+          if (body.length > 0) {
+            this.linkEventToCourses(eventId, body);
+          }
           this.loadingPage();
         } else {
           console.log('error in posting data');
         }
       }
     );
+  }
+
+  linkEventToCourses(eventId, body) {
+    this.teacherService.linkCourseContentsToEvent(eventId, body)
+      .subscribe( (success) => {
+
+      }, (error) => {
+
+      } )
   }
 
   getCoursesByCourseId() {

@@ -1,0 +1,75 @@
+import { Component } from "@angular/core";
+import { NavController, NavParams, ViewController } from "ionic-angular";
+import {DataService} from "../../../srvices/data.service";
+import * as moment from "moment";
+import {NoticeService} from "../../../srvices/notice.service";
+@Component({
+  selector: 'test-assignment-modal',
+  templateUrl: 'test-assignment-modal.html'
+})
+
+export class TestAssignmentModalPage {
+  user;
+  event;
+  time;
+  courseContents;
+  ifmodalContentClicked = false;
+
+  constructor( public navCtrl: NavController,
+               public navParams: NavParams,
+               private ds: DataService,
+               private noticeService: NoticeService,
+               public viewCtrl: ViewController) {
+
+    this.user = this.ds.getUser();
+    this.event = this.navParams.get('data');
+    this.getCourseContentOfId()
+
+  }
+
+  getCourseContentOfId() {
+    this.noticeService.getCourseContentByEvent(this.event.id)
+      .subscribe( (data) => {
+        this.courseContents = data;
+      }, (error) => {
+        this.courseContents = [];
+      });
+  }
+
+  getTime(start) {
+    return moment(start.slice(0,2) + ';' + start.slice(2, 4), 'HH:mm').format('hh:mm a');
+  }
+
+  getCourseName() {
+    switch(this.event.type) {
+      case 'TEST':
+        return this.event.scd.courseTeacher.course.masterSubject;
+      case 'ASSIGNMENT':
+        return this.event.courseTeacher.course.masterSubject;
+    }
+    return '';
+}
+
+
+
+
+
+  closeModal(){
+    this.viewCtrl.dismiss();
+  }
+
+  showModal() {
+    this.ifmodalContentClicked = true
+  }
+
+  dismissModalClicked() {
+    if (!this.ifmodalContentClicked) {
+      this.dismissModal();
+    }
+    this.ifmodalContentClicked = false;
+  }
+
+  dismissModal() {
+      this.viewCtrl.dismiss();
+  }
+}
