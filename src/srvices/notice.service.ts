@@ -59,8 +59,8 @@ export class NoticeService {
     return this.http.get(serviceUrl);
   }
 
-  getStudentNotices(studentId: number, startDate, endDate) {
-    const serviceUrl = `${this.serverUrl}/api/events/notices?studentId=${studentId}&startDate=${startDate}&endDate=${endDate}`;
+  getNotices(userId: number, schoolInfoId,  startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/events/notices?userId=${userId}&schoolInfoId=${schoolInfoId}&startDate=${startDate}&endDate=${endDate}`;
     return this.http.get(serviceUrl);
   }
 

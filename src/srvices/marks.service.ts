@@ -26,4 +26,28 @@ export class MarksService {
     return this.http.get(serviceUrl);
   }
 
+  getTestMarksForAllStudentsInaGradeAndCourse(grade, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/grades/${grade}/courses/${courseId}?type=TEST&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getAssignmentMarksForAllStudentsInaGradeAndCourse(grade, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/grades/${grade}/courses/${courseId}?type=ASSIGNMENT&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getExamMarksForAllStudentsInaGradeAndCourse(grade, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/grades/${grade}/courses/${courseId}?type=EXAM&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getTestMarksForAllStudentsInaStandardAndCourse(standardId, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/standards/${standardId}/courses/${courseId}?type=TEST&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
+
+  getAssignmentMarksForAllStudentsInaStandardAndCourse(standardId, courseId, startDate, endDate) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/standards/${standardId}/courses/${courseId}?type=ASSIGNMENT&startDate=${startDate}&endDate=${endDate}`;
+    return this.http.get(serviceUrl);
+  }
 }

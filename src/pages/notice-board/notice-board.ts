@@ -85,11 +85,11 @@ export class NoticeBoardPage {
     let dates = startDate.split('-');
     let newStartDate = new Date(dates[0], dates[1] - 1, dates[2]).toLocaleDateString('sv-SE');
     let endDate = new Date().toLocaleDateString('sv-SE');
-    this.noticeService.getStudentNotices(this.user['studentId'], newStartDate, endDate)
+    this.noticeService.getNotices(this.user['userId'], this.user['schoolInfoId'], newStartDate, endDate)
       .subscribe( (data) => {
         this.noticeData = data['content'];
       }, (error) => {
-
+        this.noticeData = [];
       });
   }
 

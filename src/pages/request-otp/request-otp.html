@@ -20,10 +20,10 @@
         <p *ngIf = "error" class="error-text text-center"> {{ error }} </p>
         <p class="text-center">Select mobile number to receive OTP </p>
         <div class="radio-btns">
-          <ion-list radio-group [(ngModel)]="mobileNo">
-            <ion-item *ngFor="let mob of mobileNos">
-              <ion-radio value="{{mob}}" item-left></ion-radio>
-              <ion-label>{{ formatMobileNum(mob) }}</ion-label>
+          <ion-list mode = "md" radio-group [(ngModel)]="mobileNo">
+            <ion-item mode = "md" *ngFor="let mob of mobileNos">
+              <ion-radio mode = "md" value="{{mob}}" item-left></ion-radio>
+              <ion-label mode = "md">{{ formatMobileNum(mob) }}</ion-label>
             </ion-item>
           </ion-list>
         </div>
