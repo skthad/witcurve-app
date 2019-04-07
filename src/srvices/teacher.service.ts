@@ -56,11 +56,6 @@ export class TeacherService {
     return this.http.get(serviceUrl);
   }
 
-  getStaffNotices(startDate, endDate) {
-    const serviceUrl = `${this.serverUrl}/api/events/notices?staffId=${this.tGlobal.teacherId}&startDate=${startDate}&endDate=${endDate}`;
-    return this.http.get(serviceUrl);
-  }
-
   getStudentDetails(id) {
     const serviceUrl = `${this.serverUrl}/api/students/${id}`
     return this.http.get(serviceUrl);
