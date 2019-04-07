@@ -4,6 +4,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
 import {TCreateNoticePage} from "../t-create-notice/t-create-notice";
+import {NoticeService} from "../../srvices/notice.service";
 
 /**
  * Generated class for the TNoticeBoardPage page.
@@ -23,6 +24,7 @@ export class TNoticeBoardPage {
   noticeData;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
+              private noticeService: NoticeService,
               private ds: DataService, private teacherService: TeacherService) {
     this.user = this.ds.getUser();
   }
@@ -37,12 +39,14 @@ export class TNoticeBoardPage {
     let dates = startDate.split('-');
     let newStartDate = new Date(dates[0], dates[1] - 1, dates[2]).toLocaleDateString('sv-SE');
     let endDate = new Date().toLocaleDateString('sv-SE');
-    this.teacherService.getStaffNotices(newStartDate, endDate).subscribe((data) => {
+    this.noticeService.getNotices(this.user['userId'],this.user['schoolInfoId'] , newStartDate, endDate).subscribe((data) => {
       if(data) {
         this.noticeData = data['content'];
         // this.noticeData  =data['content'];
         console.log('staff notices -> ', data);
       }
+    }, (error1) => {
+      this.noticeData = [];
     });
 
   }
