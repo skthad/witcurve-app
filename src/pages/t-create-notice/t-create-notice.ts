@@ -93,7 +93,8 @@ export class TCreateNoticePage {
     if (this.user['lastName']) {
       signature += ' ' + this.user['lastName'];
     }
-   this.noticeService.createNoticeByStaff(this.name, this.description, signature, 'NOTICE', new Date().toLocaleDateString('sv-SE'), null, null, null, this.standardId, null, null)
+    signature = 'Class Teacher';
+   this.noticeService.createNoticeByStaff(this.name, this.description, signature, 'NOTICE', new Date().toLocaleDateString('sv-SE'), null, null, null, this.standardId, null, this.user['schoolInfoId'])
      .subscribe( (data) => {
       this.presentToast();
      }, (error) => {
