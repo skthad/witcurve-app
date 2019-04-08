@@ -43,8 +43,9 @@
     </div>
     <ion-item *ngIf="!edit" class="signature">
       <div *ngIf="noticeDetails.signature" text-left>
-        {{noticeDetails.signature}}<span *ngIf="noticeDetails.standardName && noticeDetails.type !== 'STAFF_NOTICE'"> to {{noticeDetails.standardName}}</span>
-        <span *ngIf="noticeDetails.type === 'STAFF_NOTICE' && !noticeDetails.standardName"> to ALL STAFF</span>
+        {{noticeDetails.signature}}
+        <!--<span *ngIf="noticeDetails.standardName && noticeDetails.type !== 'STAFF_NOTICE'"> to {{noticeDetails.standardName}}</span>-->
+        <!--<span *ngIf="noticeDetails.type === 'STAFF_NOTICE' && !noticeDetails.standardName"> to ALL STAFF</span>-->
 
       </div>
       <div text-left>
