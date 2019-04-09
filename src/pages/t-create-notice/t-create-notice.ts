@@ -1,6 +1,6 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angular';
+import {IonicPage, LoadingController, NavController, NavParams, ToastController} from 'ionic-angular';
 import {Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { TGlobalProvider } from '../../providers/t-global/t-global';
 import * as moment from 'moment';
@@ -42,8 +42,11 @@ export class TCreateNoticePage {
   standardForClassTeacher = [];
   standardId;
   standardObject;
+  isClicked = false;
   constructor(private toastCtrl: ToastController,
-              private ds: DataService, private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public noticeService: NoticeService) {
+              private ds: DataService,
+              private loadingCtrl: LoadingController,
+              private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public noticeService: NoticeService) {
     // this.reply = this.navParams.get('reply');
     // this.replyThreadId = this.navParams.get('threadId');
     // this.replyToUserId = this.navParams.get('replyToUserId');
@@ -94,10 +97,13 @@ export class TCreateNoticePage {
       signature += ' ' + this.user['lastName'];
     }
     signature = 'Class Teacher';
+    this.isClicked = true;
    this.noticeService.createNoticeByStaff(this.name, this.description, signature, 'NOTICE', new Date().toLocaleDateString('sv-SE'), null, null, null, this.standardId, null, this.user['schoolInfoId'])
      .subscribe( (data) => {
-      this.presentToast();
+       this.isClicked = false;
+      this.presentLoader();
      }, (error) => {
+       this.isClicked = false;
 
      });
 
@@ -105,19 +111,14 @@ export class TCreateNoticePage {
 
   }
 
-  presentToast() {
-    let toast = this.toastCtrl.create({
-      message: 'Notice was created successfully',
-      duration: 1500,
-      position: 'top'
-    });
+  presentLoader() {
+    let loader = this.loadingCtrl.create({content: 'Notice was created successfully'});
   
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
+    loader.present();
+    setTimeout( () => {
+      loader.dismiss();
       this.navCtrl.pop();
-    });
-  
-    toast.present();
+    },1500);
   }
 
   presentErrorToast() {
