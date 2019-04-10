@@ -26,7 +26,7 @@ export class NoticeService {
 
 
   createNoticeByStaff(name: string, description: string, signature: string, type: string, date, eventStartTime, eventEndtime, studentId,
-               standardId, grade, schoolnfoId) {
+               standardId, grade, schoolInfoId) {
     /**
      *
      * type = STAFF_NOTICE for staff notice
@@ -43,7 +43,7 @@ export class NoticeService {
       studentId: studentId,
       standardId: standardId,
       grade: grade,
-      schoolnfoId: schoolnfoId
+      schoolInfoId: schoolInfoId
 
     };
     let eventArray = [];
