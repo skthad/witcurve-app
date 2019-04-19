@@ -24,7 +24,7 @@
 <ion-content *ngIf="standardForClassTeacher.length > 0" padding>
   <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
     <ion-list>
-      <ion-item>
+      <ion-item class = "class-section">
         <ion-label>Class and Section</ion-label>
         <ion-select  disabled="{{standardForClassTeacher.length === 1 ? true : false}}" formControlName="standard" name="classAndSection" [(ngModel)]="standardId"
           #standardDetails (ionChange)="getstudentList(standardDetails.value)">
@@ -49,7 +49,7 @@
         {{description.length}}/255 characters
       </div>
     </ion-list>
-    <button ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>
+    <button ion-button type="submit" [disabled]="!mailObj.valid || isClicked" round>Send</button>
   </form>
 </ion-content>
 

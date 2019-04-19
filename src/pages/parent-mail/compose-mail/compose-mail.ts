@@ -1,5 +1,13 @@
 import { Component } from '@angular/core';
-import {AlertController, ModalController, NavController, NavParams, Platform, ToastController} from 'ionic-angular';
+import {
+  AlertController,
+  LoadingController,
+  ModalController,
+  NavController,
+  NavParams,
+  Platform,
+  ToastController
+} from 'ionic-angular';
 import {DiscardPopupPage} from "../discard-popup/discard-popup";
 import {SchoolMailService} from "../../../srvices/school-mail.service";
 import {DataService} from "../../../srvices/data.service";
@@ -41,6 +49,7 @@ export class ComposeMailPage {
   meetingTime: any;
   courseDTOId: any;
   reply: any;
+  isClicked = false;
   meetingRequestBody = {
     "messageType": "MEETING_REQUEST",
     "courseTeacherDTO": {"id":null},
@@ -68,6 +77,7 @@ export class ComposeMailPage {
               private formBuilder: FormBuilder,
               private alertCtrl: AlertController,
               private toastCtrl: ToastController,
+              private loadingCtrl: LoadingController,
               private modalCtrl: ModalController) {
     if (this.navParams.get('title')) {
       this.mailSubject = 'Re: ' + this.navParams.get('title');
@@ -256,43 +266,42 @@ export class ComposeMailPage {
   }
 
   sendMail() {
+    this.isClicked = true;
     if (this.threadId ) {
      this.replyMail()
     } else {
       this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailBody, this.teacherUserId, this.userId)
         .subscribe((data) => {
-          this.presentToast();
+          this.isClicked = false;
+          this.presentLoader();
         }, (error) => {
+          this.isClicked = false;
 
         });
     }
   }
 
-  presentToast(length?) {
-    let toast = this.toastCtrl.create({
+  presentLoader(length?) {
+    let toaster = this.toastCtrl.create( {
       message: 'Message was sent successfully',
       duration: 1500,
       position: 'top'
     });
-
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
-      if (length) {
-        this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length()-length));
-      } else {
-        this.navCtrl.pop();
-      }
-    });
-
-    toast.present();
+    toaster.present();
+    if (length) {
+      this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length()-length));
+    } else {
+      this.navCtrl.pop();
+    }
   }
 
   replyMail() {
     this.schoolMailService.replyMessage(this.mailSubject, this.mailBody, this.teacherUserId, this.threadId, this.userId )
       .subscribe( ( data) => {
-        this.presentToast(3);
+        this.isClicked = false;
+        this.presentLoader(3);
       }, (error) => {
-
+        this.isClicked = false;
       });
   }
 

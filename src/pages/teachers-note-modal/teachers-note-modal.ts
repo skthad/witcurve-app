@@ -1,6 +1,6 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ViewController, LoadingController } from 'ionic-angular';
+import {IonicPage, NavController, NavParams, ViewController, LoadingController, ToastController} from 'ionic-angular';
 import * as moment from 'moment';
 import { stringify } from 'querystring';
 import {DataService} from "../../srvices/data.service";
@@ -45,9 +45,11 @@ export class TeachersNoteModalPage {
   scdId: number;
   data;
   isEditing;
+  isClicked = false;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private toastCtrl: ToastController,
               public viewCtrl: ViewController, public teacherService: TeacherService,
     public loadingCtrl: LoadingController ) {
     this.today = Date.now();
@@ -70,16 +72,21 @@ export class TeachersNoteModalPage {
     console.log('today is ', moment().format("DD-MM-YYYY"));
   }
   updateDiaryData()  {
+    this.isClicked = true;
     this.data.description = this.diaryContent;
     this.teacherService.updateDailyEvent(this.data)
       .subscribe( (data) => {
+        this.isClicked = false;
         this.loadingPage();
       }, (error) => {
-
+        this.isClicked = false;
       });
   }
 
   postDiaryData() {
+    if (this.isClicked) {
+      return;
+    }
     if (!this.diaryContent ) {
       this.ds.presentToast('The diary update cannot be empty');
       return
@@ -94,29 +101,33 @@ export class TeachersNoteModalPage {
     this.dairyNote.scd.id = this.scdId;
     this.dairyNote.standardId = this.standard.id;
     // console.log()
+    this.isClicked = true;
     this.teacherService.dailyUpdateService(this.dairyNote)
     .subscribe(
       (res) => {
+        this.isClicked = false;
         this.loadingPage();
         console.log(res);
+      }, (error) => {
+        this.isClicked = false;
       }
     );
   }
 
   loadingPage() {
-    let loading = this.loadingCtrl.create({
-      content: 'Note Posted Successfully, Navigating back to homepage.'
+    let message = ''
+    if (this.data) {
+      message = 'Note Updated Successfully'
+    } else {
+      message = 'Note Posted Successfully'
+    }
+    let toaster = this.toastCtrl.create({
+      message: message,
+      duration: 1500,
+      position: 'top'
     });
-
-    loading.present();
-
-    setTimeout(() => {
-      this.navCtrl.pop();
-    }, 1000);
-
-    setTimeout(() => {
-      loading.dismiss();
-    }, 4000);
+    toaster.present();
+    this.navCtrl.pop();
   }
 
 

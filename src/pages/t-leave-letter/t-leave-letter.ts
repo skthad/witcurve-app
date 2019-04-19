@@ -32,6 +32,7 @@ export class TLeaveLetterPage {
     toLeaveDate:'',
     description: ''
   };
+  isClicked = false;
   constructor(public navCtrl: NavController, public navParams: NavParams, private teacherService: TeacherService, public tGlobal: TGlobalProvider,
               private ds: DataService, private toastCtrl: ToastController,) {
     this.fromDate = this.navParams.get('fromDate');
@@ -48,10 +49,13 @@ export class TLeaveLetterPage {
   }
 
   submit() {
+    if (this.isClicked) {
+      return;
+    }
     console.log('submit');
     if (!this.leaveReason) {
       this.ds.presentToast('Select reason of your leave');
-      return
+      return;
     }
     if (!this.reasonDetails) {
       this.ds.presentToast('Give reason details');
@@ -61,11 +65,15 @@ export class TLeaveLetterPage {
       this.leaveApplicationBody.reason = this.leaveReason;
       this.leaveApplicationBody.description = this.reasonDetails;
       console.log(this.leaveApplicationBody);
+      this.isClicked = true;
       this.teacherService.createStaffLeaveApplication(this.leaveApplicationBody).subscribe((res)=> {
+        this.isClicked = false;
         if (res) {
           console.log(res);
           this.presentToast();
         }
+      }, (error) => {
+        this.isClicked = false;
       });
     }
     
@@ -77,12 +85,9 @@ export class TLeaveLetterPage {
       duration: 1500,
       position: 'top'
     });
-  
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
-      this.navCtrl.pop().then(() => this.navCtrl.pop());
-    });
-  
+
+    this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length() - 3));
+
     toast.present();
   }
 

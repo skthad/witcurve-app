@@ -81,6 +81,7 @@ export class TComposeMailPage {
   user;
   course;
   studentObject;
+  isClicked = false;
   constructor(private toastCtrl: ToastController, public tGlobal: TGlobalProvider,
               private ds: DataService, private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
     // this.reply = this.navParams.get('reply');
@@ -164,11 +165,15 @@ export class TComposeMailPage {
       this.personalMessageBody.messageDTOs[0].fromUserId = this.teacherUserId;
       console.log(this.personalMessageBody);
       if(this.selectedStudent) {
+        this.isClicked = true;
         this.teacherService.createPersonalMessageThread(this.personalMessageBody).subscribe((res) => {
+          this.isClicked = false;
           if(res) {
             console.log(res);
             this.presentToast();
           }
+        }, (error) => {
+          this.isClicked = false;
         });
       }else {
         this.presentErrorToast();
@@ -180,11 +185,15 @@ export class TComposeMailPage {
       this.subjectNoteBody.messageDTOs[0].subject = this.mailObj.value.mailSubject;
       this.subjectNoteBody.messageDTOs[0].body = this.mailObj.value.mailBody;
       console.log(this.subjectNoteBody);
+      this.isClicked = true;
       this.teacherService.createSubjectNoteMessageThread(this.subjectNoteBody).subscribe((res) => {
+        this.isClicked = false;
         if(res) {
           console.log(res);
           this.presentToast();
         }
+      }, (error) => {
+        this.isClicked = false;
       });
     } else if (this.mailType === 'MEETING_REQUEST') {
       this.meetingRequestBody.fromUserId = this.teacherUserId;
@@ -198,11 +207,15 @@ export class TComposeMailPage {
       this.meetingRequestBody.messageDTOs[0].body = this.mailObj.value.mailBody;
       console.log(this.meetingRequestBody);
       if(this.selectedStudent && this.meetingDate && this.meetingTime) {
+        this.isClicked = true;
         this.teacherService.createMeetingRequestMessageThread(this.meetingRequestBody).subscribe((res) => {
+          this.isClicked = false;
           if(res) {
             console.log(res);
             this.presentToast();
           }
+        }, (error) => {
+          this.isClicked = false;
         });
       } else {
         this.presentErrorToast();
@@ -217,13 +230,9 @@ export class TComposeMailPage {
       duration: 1500,
       position: 'top'
     });
-  
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
-      this.navCtrl.pop();
-    });
-  
     toast.present();
+    this.navCtrl.pop();
+
   }
 
   presentErrorToast() {

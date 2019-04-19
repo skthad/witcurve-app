@@ -66,6 +66,6 @@
                       [(ngModel)]="mailBody"></ion-textarea>
       </ion-item>
     </ion-list>
-    <button ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>
+    <button ion-button type="submit" [disabled]="!mailObj.valid || isClicked" round>Send</button>
   </form>
 </ion-content>

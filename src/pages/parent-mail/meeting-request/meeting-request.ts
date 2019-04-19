@@ -33,6 +33,7 @@ export class MeetingRequestPage {
   teacherUserId: any;
   courseDTOId: any;
   reply: any;
+  isClicked = false;
   meetingRequestBody = {
     "messageType": "MEETING_REQUEST",
     "courseTeacherDTO": {"id":null},
@@ -215,13 +216,15 @@ export class MeetingRequestPage {
       this.meetingRequestBody.messageDTOs[0].body = this.mailObj.value.mailBody;
       console.log(this.meetingRequestBody);
       if( this.meetingDate && this.meetingTime) {
+        this.isClicked = true;
         this.schoolMailService.createMeetingRequest(this.meetingRequestBody).subscribe((res) => {
+          this.isClicked = false;
           if(res) {
             console.log(res);
             this.presentToast();
           }
         }, (error) => {
-          this.presentErrorToast(error['error']['Error Message']);
+          this.isClicked = false;
         });
       } else {
         this.presentErrorToast();
@@ -233,13 +236,8 @@ export class MeetingRequestPage {
       duration: 1500,
       position: 'top'
     });
-
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
-      this.navCtrl.pop();
-    });
-
     toast.present();
+    this.navCtrl.pop();
   }
 
   presentErrorToast(errorMsg?) {

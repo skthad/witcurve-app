@@ -7,7 +7,7 @@ import {
   ViewController,
   ModalController,
   LoadingController,
-  Navbar
+  Navbar, ToastController
 } from 'ionic-angular';
 import * as moment from 'moment';
 import {DataService} from "../../srvices/data.service";
@@ -51,7 +51,8 @@ export class TeachersAddEventPage {
 
   course;
   allCourseContent;
-  courseContentsToShow :any;
+  courseContentsToShow
+    :any;
   topicsVisible = false;
   courseTeacher;
   selectedIndex = 0;
@@ -66,8 +67,11 @@ export class TeachersAddEventPage {
   isPastDay;
   timer;
   marginBottom;
+  isChildCourse = false;
+  isClicked = false;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private toastCtrl: ToastController,
               private loadingCtrl: LoadingController,
               public modalCtrl: ModalController, public teacherService: TeacherService) {
     this.user = this.ds.getUser();
@@ -261,6 +265,9 @@ export class TeachersAddEventPage {
   }
 
   announce() {
+    if (this.isClicked) {
+      return;
+    }
     if (!this.announcementContent) {
       this.ds.presentToast('There is no content in the ' + this.announcementType);
       return;
@@ -281,7 +288,7 @@ export class TeachersAddEventPage {
         scd: {
           id: this.scd.id
         }
-      }
+      };
         this.announcementObject = this.testData;
     } else if (this.announcementType === this.testTypes[0]) {
       this.homeWorkData = {
@@ -299,7 +306,7 @@ export class TeachersAddEventPage {
         courseTeacher: {
           id: this.courseTeacher.id
         }
-        }
+        };
         this.announcementObject = this.homeWorkData;
     }
     this.postdata();
@@ -397,9 +404,11 @@ export class TeachersAddEventPage {
   }
 
   postdata() {
+    this.isClicked = true;
     this.teacherService.dailyUpdateService(this.announcementObject)
     .subscribe(
       (res) => {
+        this.isClicked = false;
         // this.loadingPage();
         console.log(res);
         if(res) {
@@ -423,6 +432,8 @@ export class TeachersAddEventPage {
         } else {
           console.log('error in posting data');
         }
+      }, (error) => {
+        this.isClicked = false;
       }
     );
   }
@@ -441,17 +452,19 @@ export class TeachersAddEventPage {
       .subscribe( (data) => {
         this.allCourseContent = data;
         this.courseContentsToShow = data;
-        // this.populateCourses();
+        this.populateCourses();
       }, (error) => {
 
       });
   }
 
   populateCourses() {
-    this.courseContentsToShow = [];
-    for (let courseContent of this.allCourseContent) {
-      if (!courseContent.parentContentId) {
-        this.courseContentsToShow.push(courseContent);
+    this.isChildCourse = false;
+    // this.courseContentsToShow = [];
+    for (let courseContent of this.courseContentsToShow) {
+      if (courseContent.parentContentId) {
+        this.isChildCourse = true;
+        break;
       }
     }
   }
@@ -462,24 +475,19 @@ export class TeachersAddEventPage {
   }
 
   loadingPage() {
-    let loading = this.loadingCtrl.create({
-      content: `${this.announcementType} Posted Successfully on ${this.testDate}, Navigating back to homepage.`
+    let toaster = this.toastCtrl.create( {
+      message: `${this.announcementType} Posted Successfully on ${this.testDate}`,
+      position: 'top',
+      duration: 1500
     });
+    toaster.present();
+    clearInterval(this.timer);
+    this.navCtrl.pop().then(
+      () => {
+        this.navParams.get('resolve')(true);
+      }
+    );
 
-    loading.present();
-
-    setTimeout(() => {
-      clearInterval(this.timer);
-      this.navCtrl.pop().then(
-        () => {
-          this.navParams.get('resolve')(true);
-        }
-      );
-    }, 1000);
-
-    setTimeout(() => {
-      loading.dismiss();
-    }, 4000);
   }
 
 
