@@ -55,7 +55,7 @@
     </ion-card>
   </div>
 
-  <ion-fab right bottom>
+  <ion-fab *ngIf="standardForClassTeacher && standardForClassTeacher.length > 0" right bottom>
     <button ion-fab color="danger" (click)="createNotice()"><ion-icon name="add"></ion-icon></button>
   </ion-fab>
 

@@ -23,4 +23,8 @@ page-t-apply-leave {
   ion-calendar-month .primary .startSelection:after {
     background-color: color($colors, primary);
   }
+
+  .leave-heading {
+    padding: 0 0 0 10px;
+  }
 }

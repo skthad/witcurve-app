@@ -190,7 +190,7 @@ export class LeaveletterPage {
   approve(message, index) {
     this.ifDisableClick = true;
     this.submittedLetters[index].approveWait= true;
-    let applicationId = message.id
+    let applicationId = message.id;
     this.teacherService.approveLeaveApplication(applicationId, this.user['staffId'], 'APPROVED').
     subscribe((res) => {
       this.ifDisableClick = false;
