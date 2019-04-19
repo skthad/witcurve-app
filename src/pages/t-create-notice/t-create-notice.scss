@@ -26,4 +26,22 @@ page-t-create-notice {
     margin: 10px;
     text-align: justify;
   }
+
+  .class-section {
+    .label {
+
+    }
+    ion-select {
+      width: 100%;
+      padding: 13px 8px 13px 0;
+      .select-icon {
+        display: none;
+      }
+    }
+  }
+
+  .select-disabled, .item-select-disabled ion-label {
+    opacity: 1;
+  }
+
 }

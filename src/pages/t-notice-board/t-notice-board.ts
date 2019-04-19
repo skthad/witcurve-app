@@ -22,6 +22,7 @@ export class TNoticeBoardPage {
   noticesRes: any;
   user;
   noticeData;
+  standardForClassTeacher;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private noticeService: NoticeService,
@@ -32,6 +33,7 @@ export class TNoticeBoardPage {
   ionViewWillEnter() {
     this.user = this.ds.getUser();
     this.getStaffNotices();
+    this.getStandardForClassTeacher()
   }
 
   getStaffNotices() {
@@ -62,5 +64,16 @@ export class TNoticeBoardPage {
   createNotice() {
     this.navCtrl.push(TCreateNoticePage);
   }
+
+  getStandardForClassTeacher() {
+    let teacherForClasses  = this.user['teacherForClasses'];
+    this.standardForClassTeacher = [];
+    for(let i= 0 ; i< teacherForClasses.length; i++) {
+      if (teacherForClasses[i].classTeacherId === this.user['staffId']) {
+        this.standardForClassTeacher.push(teacherForClasses[i]);
+      }
+    }
+  }
+
 
 }

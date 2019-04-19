@@ -90,7 +90,7 @@
           <button ion-item menuToggle (click)="goToOtherPage(tApplyLeavePage)">
             <ion-icon name="paper"></ion-icon> LEAVE LETTER
           </button>
-          <button ion-item menuToggle (click)="goToOtherPage(tStudentsAttendance)" >
+          <button *ngIf=" standardForClassTeacher && standardForClassTeacher.length >0" ion-item menuToggle (click)="goToOtherPage(tStudentsAttendance)" >
             <ion-icon name="megaphone"></ion-icon> STUDENT'S ATTENDANCE
           </button>
           <button ion-item menuToggle (click)="goToOtherPage(teachersAttendance)" >

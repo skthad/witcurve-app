@@ -28,7 +28,9 @@ export class TApplyLeavePage {
   type = 'js-date';
   dateRange: { from: string; to: string; };
   optionsRange: CalendarComponentOptions = {
-    pickMode: 'range'
+    pickMode: 'range',
+    from: new Date(),
+    to: 0
   };
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
     private schoolMailService: SchoolMailService,
@@ -44,6 +46,8 @@ export class TApplyLeavePage {
     if (this.user.lastName) {
       this.staffName += ' ' + this.user['lastName'];
     }
+    this.optionsRange.from = this.user['termStartDate'];
+    this.optionsRange.to = this.user['termEndDate'];
   }
 
   ionViewDidLoad() {
@@ -77,6 +81,12 @@ export class TApplyLeavePage {
     } else {
       this.fromDate = null;
       this.workingDays = 0;
+    }
+    if (!this.toDate) {
+      this.toDate = this.fromDate;
+    }
+    if (this.toDate && this.toDate >= this.fromDate) {
+      this.getLeavesCount();
     }
   }
 

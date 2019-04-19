@@ -59,6 +59,7 @@ export class MyApp {
   user;
   availableUserArray;
   usersArray;
+  standardForClassTeacher;
   @ViewChild('content') nav;
 
   constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
@@ -100,7 +101,21 @@ export class MyApp {
       this.userName += ' ' + this.user['lastName'];
     }
     this.classDetails = this.user['grade'] + '-' + this.user['section'];
+    if (this.user['loginType'] == 'Teacher') {
+      this.getStandardForClassTeacher();
+    }
   }
+
+  getStandardForClassTeacher() {
+    let teacherForClasses  = this.user['teacherForClasses'];
+    this.standardForClassTeacher = [];
+    for(let i= 0 ; i< teacherForClasses.length; i++) {
+      if (teacherForClasses[i].classTeacherId === this.user['staffId']) {
+        this.standardForClassTeacher.push(teacherForClasses[i]);
+      }
+    }
+  }
+
 
   getMailCounts() {
     this.userId = this.dataService.getUser()['userId'];
