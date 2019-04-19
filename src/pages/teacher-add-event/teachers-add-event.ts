@@ -51,7 +51,8 @@ export class TeachersAddEventPage {
 
   course;
   allCourseContent;
-  courseContentsToShow :any;
+  courseContentsToShow
+    :any;
   topicsVisible = false;
   courseTeacher;
   selectedIndex = 0;
@@ -66,6 +67,7 @@ export class TeachersAddEventPage {
   isPastDay;
   timer;
   marginBottom;
+  isChildCourse = false;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private loadingCtrl: LoadingController,
@@ -441,17 +443,19 @@ export class TeachersAddEventPage {
       .subscribe( (data) => {
         this.allCourseContent = data;
         this.courseContentsToShow = data;
-        // this.populateCourses();
+        this.populateCourses();
       }, (error) => {
 
       });
   }
 
   populateCourses() {
-    this.courseContentsToShow = [];
-    for (let courseContent of this.allCourseContent) {
-      if (!courseContent.parentContentId) {
-        this.courseContentsToShow.push(courseContent);
+    this.isChildCourse = false;
+    // this.courseContentsToShow = [];
+    for (let courseContent of this.courseContentsToShow) {
+      if (courseContent.parentContentId) {
+        this.isChildCourse = true;
+        break;
       }
     }
   }
