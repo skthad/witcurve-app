@@ -221,7 +221,6 @@ export class MeetingRequestPage {
             this.presentToast();
           }
         }, (error) => {
-          this.presentErrorToast(error['error']['Error Message']);
         });
       } else {
         this.presentErrorToast();
@@ -233,13 +232,8 @@ export class MeetingRequestPage {
       duration: 1500,
       position: 'top'
     });
-
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
-      this.navCtrl.pop();
-    });
-
     toast.present();
+    this.navCtrl.pop();
   }
 
   presentErrorToast(errorMsg?) {
