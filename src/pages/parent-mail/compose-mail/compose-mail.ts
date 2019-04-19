@@ -282,17 +282,17 @@ export class ComposeMailPage {
   }
 
   presentLoader(length?) {
-    let loader = this.loadingCtrl.create({content:'Message was sent successfully' });
-    loader.present();
+    let toaster = this.toastCtrl.create( {
+      message: 'Message was sent successfully',
+      duration: 1500,
+      position: 'top'
+    });
+    toaster.present();
     if (length) {
       this.navCtrl.popTo(this.navCtrl.getByIndex(this.navCtrl.length()-length));
     } else {
       this.navCtrl.pop();
     }
-
-    setTimeout(() => {
-      loader.dismiss();
-    }, 1500);
   }
 
   replyMail() {

@@ -112,13 +112,13 @@ export class TCreateNoticePage {
   }
 
   presentLoader() {
-    let loader = this.loadingCtrl.create({content: 'Notice was created successfully'});
-  
-    loader.present();
-    setTimeout( () => {
-      loader.dismiss();
-      this.navCtrl.pop();
-    },1500);
+    let toaster = this.toastCtrl.create({
+      message: 'Notice was created successfully',
+      duration: 1500,
+      position: 'top'
+    });
+    toaster.present();
+    this.navCtrl.pop();
   }
 
   presentErrorToast() {
