@@ -7,7 +7,7 @@ import {
   ViewController,
   ModalController,
   LoadingController,
-  Navbar
+  Navbar, ToastController
 } from 'ionic-angular';
 import * as moment from 'moment';
 import {DataService} from "../../srvices/data.service";
@@ -70,6 +70,7 @@ export class TeachersAddEventPage {
   isChildCourse = false;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private toastCtrl: ToastController,
               private loadingCtrl: LoadingController,
               public modalCtrl: ModalController, public teacherService: TeacherService) {
     this.user = this.ds.getUser();
@@ -301,7 +302,7 @@ export class TeachersAddEventPage {
         courseTeacher: {
           id: this.courseTeacher.id
         }
-        }
+        };
         this.announcementObject = this.homeWorkData;
     }
     this.postdata();
@@ -466,24 +467,19 @@ export class TeachersAddEventPage {
   }
 
   loadingPage() {
-    let loading = this.loadingCtrl.create({
-      content: `${this.announcementType} Posted Successfully on ${this.testDate}, Navigating back to homepage.`
+    let toaster = this.toastCtrl.create( {
+      message: `${this.announcementType} Posted Successfully on ${this.testDate}, Navigating back to homepage.`,
+      position: 'top',
+      duration: 1500
     });
+    toaster.present();
+    clearInterval(this.timer);
+    this.navCtrl.pop().then(
+      () => {
+        this.navParams.get('resolve')(true);
+      }
+    );
 
-    loading.present();
-
-    setTimeout(() => {
-      clearInterval(this.timer);
-      this.navCtrl.pop().then(
-        () => {
-          this.navParams.get('resolve')(true);
-        }
-      );
-    }, 1000);
-
-    setTimeout(() => {
-      loading.dismiss();
-    }, 4000);
   }
 
 
