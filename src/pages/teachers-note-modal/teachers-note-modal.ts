@@ -1,6 +1,6 @@
 import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ViewController, LoadingController } from 'ionic-angular';
+import {IonicPage, NavController, NavParams, ViewController, LoadingController, ToastController} from 'ionic-angular';
 import * as moment from 'moment';
 import { stringify } from 'querystring';
 import {DataService} from "../../srvices/data.service";
@@ -48,6 +48,7 @@ export class TeachersNoteModalPage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private toastCtrl: ToastController,
               public viewCtrl: ViewController, public teacherService: TeacherService,
     public loadingCtrl: LoadingController ) {
     this.today = Date.now();
@@ -104,19 +105,13 @@ export class TeachersNoteModalPage {
   }
 
   loadingPage() {
-    let loading = this.loadingCtrl.create({
-      content: 'Note Posted Successfully, Navigating back to homepage.'
+    let toaster = this.toastCtrl.create({
+      message: 'Note Posted Successfully',
+      duration: 1500,
+      position: 'top'
     });
-
-    loading.present();
-
-    setTimeout(() => {
-      this.navCtrl.pop();
-    }, 1000);
-
-    setTimeout(() => {
-      loading.dismiss();
-    }, 4000);
+    toaster.present();
+    this.navCtrl.pop();
   }
 
 
