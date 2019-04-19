@@ -62,6 +62,6 @@
 </ion-content>
 
 <ion-footer >
-  <button (click)="sendMail()" ion-button type="submit" [disabled]="!mailObj.valid" round>Send</button>
+  <button (click)="sendMail()" ion-button type="submit" [disabled]="!mailObj.valid || isClicked" round>Send</button>
 
 </ion-footer>
