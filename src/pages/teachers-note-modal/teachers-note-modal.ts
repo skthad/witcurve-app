@@ -45,6 +45,7 @@ export class TeachersNoteModalPage {
   scdId: number;
   data;
   isEditing;
+  isClicked = false;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -71,16 +72,21 @@ export class TeachersNoteModalPage {
     console.log('today is ', moment().format("DD-MM-YYYY"));
   }
   updateDiaryData()  {
+    this.isClicked = true;
     this.data.description = this.diaryContent;
     this.teacherService.updateDailyEvent(this.data)
       .subscribe( (data) => {
+        this.isClicked = false;
         this.loadingPage();
       }, (error) => {
-
+        this.isClicked = false;
       });
   }
 
   postDiaryData() {
+    if (this.isClicked) {
+      return;
+    }
     if (!this.diaryContent ) {
       this.ds.presentToast('The diary update cannot be empty');
       return
@@ -95,18 +101,28 @@ export class TeachersNoteModalPage {
     this.dairyNote.scd.id = this.scdId;
     this.dairyNote.standardId = this.standard.id;
     // console.log()
+    this.isClicked = true;
     this.teacherService.dailyUpdateService(this.dairyNote)
     .subscribe(
       (res) => {
+        this.isClicked = false;
         this.loadingPage();
         console.log(res);
+      }, (error) => {
+        this.isClicked = false;
       }
     );
   }
 
   loadingPage() {
+    let message = ''
+    if (this.data) {
+      message = 'Note Updated Successfully'
+    } else {
+      message = 'Note Posted Successfully'
+    }
     let toaster = this.toastCtrl.create({
-      message: 'Note Posted Successfully',
+      message: message,
       duration: 1500,
       position: 'top'
     });

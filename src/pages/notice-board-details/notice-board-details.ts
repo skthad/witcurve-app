@@ -1,4 +1,4 @@
-import {AlertController, IonicPage, LoadingController, NavController, NavParams} from "ionic-angular";
+import {AlertController, IonicPage, LoadingController, NavController, NavParams, ToastController} from "ionic-angular";
 import {Component, ElementRef, ViewChild} from "@angular/core";
 import {DataService} from "../../srvices/data.service";
 import {NoticeService} from "../../srvices/notice.service";
@@ -16,10 +16,12 @@ export class NoticeBoardDetailsPage {
   user;
   edit: boolean = false;
   date;
+  isClicked  = false;
 
   constructor(public navParams: NavParams,
               private noticeService: NoticeService,
               private navCtrl: NavController,
+              private toastCtrl: ToastController,
               private alertCtrl: AlertController,
               private loadingCtrl: LoadingController,
               private ds: DataService) {
@@ -69,6 +71,9 @@ export class NoticeBoardDetailsPage {
   }
 
   announce() {
+    if (this.isClicked) {
+      return
+    }
     if (!this.noticeDetails.name) {
       this.ds.presentToast('The notice header cannot be left empty.');
       return;
@@ -92,11 +97,13 @@ export class NoticeBoardDetailsPage {
       }
       this.noticeDetails.signature =  signature
     }
+    this.isClicked = true;
     this.noticeService.editNoticeByStaff(this.noticeDetails).subscribe( () => {
+      this.isClicked = false;
       this.showLoadingAndPopPage('Notice successfully edited.');
 
     }, () => {
-
+      this.isClicked = false;
     });
   }
 
@@ -106,12 +113,12 @@ export class NoticeBoardDetailsPage {
 
 
   showLoadingAndPopPage(msg) {
-    let loading = this.loadingCtrl.create({content: msg});
-    loading.present();
+    let toaster = this.toastCtrl.create({
+      message: msg,
+      duration: 1500,
+      position: 'top'
+    });
+    toaster.present();
     this.navCtrl.pop();
-    setTimeout( () => {
-      loading.dismiss();
-    }, 1000);
-
   }
 }

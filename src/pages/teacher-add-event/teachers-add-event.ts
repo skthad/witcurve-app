@@ -68,6 +68,7 @@ export class TeachersAddEventPage {
   timer;
   marginBottom;
   isChildCourse = false;
+  isClicked = false;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private toastCtrl: ToastController,
@@ -264,6 +265,9 @@ export class TeachersAddEventPage {
   }
 
   announce() {
+    if (this.isClicked) {
+      return;
+    }
     if (!this.announcementContent) {
       this.ds.presentToast('There is no content in the ' + this.announcementType);
       return;
@@ -284,7 +288,7 @@ export class TeachersAddEventPage {
         scd: {
           id: this.scd.id
         }
-      }
+      };
         this.announcementObject = this.testData;
     } else if (this.announcementType === this.testTypes[0]) {
       this.homeWorkData = {
@@ -400,9 +404,11 @@ export class TeachersAddEventPage {
   }
 
   postdata() {
+    this.isClicked = true;
     this.teacherService.dailyUpdateService(this.announcementObject)
     .subscribe(
       (res) => {
+        this.isClicked = false;
         // this.loadingPage();
         console.log(res);
         if(res) {
@@ -426,6 +432,8 @@ export class TeachersAddEventPage {
         } else {
           console.log('error in posting data');
         }
+      }, (error) => {
+        this.isClicked = false;
       }
     );
   }
