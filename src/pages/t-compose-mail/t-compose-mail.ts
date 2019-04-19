@@ -217,13 +217,9 @@ export class TComposeMailPage {
       duration: 1500,
       position: 'top'
     });
-  
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
-      this.navCtrl.pop();
-    });
-  
     toast.present();
+    this.navCtrl.pop();
+
   }
 
   presentErrorToast() {
