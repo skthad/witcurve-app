@@ -468,7 +468,7 @@ export class TeachersAddEventPage {
 
   loadingPage() {
     let toaster = this.toastCtrl.create( {
-      message: `${this.announcementType} Posted Successfully on ${this.testDate}, Navigating back to homepage.`,
+      message: `${this.announcementType} Posted Successfully on ${this.testDate}`,
       position: 'top',
       duration: 1500
     });
