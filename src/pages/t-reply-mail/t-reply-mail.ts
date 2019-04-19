@@ -35,6 +35,7 @@ export class TReplyMailPage {
   teacherUserId: any;
   subject: any;
   thread;
+  isClicked= false;
   constructor(public navCtrl: NavController, public navParams: NavParams,public tGlobal: TGlobalProvider, private formBuilder: FormBuilder, public teacherService: TeacherService, private toastCtrl: ToastController) {
     this.teacherId = this.tGlobal.teacherId;
     this.teacherUserId = this.tGlobal.teacherUserId;
@@ -61,11 +62,15 @@ export class TReplyMailPage {
     this.replyMessageBody.toUserId = this.replyToUserId;
     this.replyMessageBody.messageThreadId = this.threadId;
     console.log(this.replyMessageBody);
+    this.isClicked = true;
     this.teacherService.replyMessage(this.replyMessageBody).subscribe((res) => {
+      this.isClicked = false;
       if(res) {
         console.log(res);
         this.presentToast();
       }
+    }, (error) => {
+      this.isClicked = false;
     })
   }
 
@@ -78,13 +83,9 @@ export class TReplyMailPage {
       duration: 1500,
       position: 'top'
     });
-  
-    toast.onDidDismiss(() => {
-      console.log('Dismissed toast');
-      this.navCtrl.pop();
-    });
-  
     toast.present();
+    this.navCtrl.pop();
+
   }
 
 }
