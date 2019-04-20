@@ -6,6 +6,7 @@ import { TeacherService } from '../../srvices/teacher.service';
 import { filter } from 'rxjs/operators';
 import { AttendanceListPage } from '../attendance-list/attendance-list';
 import {DataService} from "../../srvices/data.service";
+import * as moment from "moment";
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -103,6 +104,7 @@ export class TeachersHomepagePage {
   }
 
   populateTodaysSlots() {
+    this.dayOfTheWeek = 'WEDNESDAY';
     this.allClassesByTeacher.forEach(element => {
       if (element.dayOfWeek == this.dayOfTheWeek) {
         this.classesToday.push(
@@ -112,7 +114,7 @@ export class TeachersHomepagePage {
             standard: element.courseTeacher.standard,
             course: element.courseTeacher.course,
             courseName: element.courseTeacher.course.masterSubject,
-            timeSlot: element.gsd.start,
+            timeSlot: moment(element.gsd.start, 'HHmm').format('hh:mm a'),
             description: null,
             loader: true
           }
