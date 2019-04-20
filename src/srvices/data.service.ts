@@ -67,6 +67,8 @@ export class DataService {
     let sessionStartDate = data['currentSessionStartDate'];
     this.addmisionId = data['currentUser']['login'];
     let email = data['currentUser']['email'];
+    let hasPassword = data['currentUser']['hasPassword'];
+    let mobileNumbers = data['studentStandardDTO']['student']['registeredMobileNumber'];
 
 
     let rollNo = data['rollNo'];
@@ -87,6 +89,8 @@ export class DataService {
     user.admissionId = this.addmisionId;
     user.email=  email;
     user.student = student;
+    user.hasPassword = hasPassword;
+    user.mobileNumbers = mobileNumbers;
     this.setUser(user);
     this.setLoggingUser(user);
     this.saveUserDetailsForswitching();
@@ -154,6 +158,9 @@ export class DataService {
     let teacherForClasses = data['staffStandards'];
     let standardCourseMap = data['standardCourseMap'];
     let holidayList = data['holidayList'];
+    let hasPassword = data['currentUser']['hasPassword'];
+    let primaryPhone = data['currentUser']['staffDTO']['primaryPhone'];
+    let secondaryPhone = data['currentUser']['staffDTO']['secondaryPhone'];
 
     user.termId = termId;
     user.termStartDate = termStartDate;
@@ -163,6 +170,9 @@ export class DataService {
     user.standardCourseMap = standardCourseMap;
     user.holidayList = holidayList;
     user.schoolInfoId = schoolInfoId;
+    user.hasPassword = hasPassword;
+    user.primaryPhone = primaryPhone;
+    user.secondaryPhone = secondaryPhone;
     this.setUser(user);
     this.setLoggingUser(user)
   }

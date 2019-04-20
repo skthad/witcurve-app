@@ -35,6 +35,9 @@
 
   <div class="card-div">
     <div class="std-label">Syllabi </div>
+    <div class="" *ngIf="!courseContents">
+      <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+    </div>
     <div  *ngFor="let courseContent of courseContents; let i = index" class = "syllabus-area">
       <div *ngIf="!courseContent.parentContentId"> {{courseContent.index}}. {{courseContent.contentName}}</div>
     </div>

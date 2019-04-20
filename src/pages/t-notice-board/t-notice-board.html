@@ -24,7 +24,7 @@
 
 
 <ion-content padding>
-  <div class="loader" *ngIf="!noticeData">
+  <div class="text-center" *ngIf="!noticeData">
     <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
   </div>
   <div class="notice-detail-div"  *ngFor="let nd of noticeData" (click)="showCompleteNotice(nd)">
@@ -38,9 +38,11 @@
           </div>
           <div class="row">
             <div col-8 class="posted-by">
-              <div  *ngIf="nd.signature">
-                {{nd.signature}}
-                <!--<span *ngIf="nd.standardName  && nd.type !== 'STAFF_NOTICE'"> to {{nd.standardName}}</span>-->
+              <div  *ngIf="nd.signature ">
+                <span *ngIf="nd.createdBy !== user['userName'] ">{{nd.signature}} </span>
+                <span *ngIf="nd.createdBy === user['userName'] ">posted by you </span>
+
+                <!--<span *ngIf="nd.standardName  && nd.type !== 'STAFF_NOTICE'"> to {{nd.standardName}}</span> -->
                 <!--<span *ngIf="nd.type === 'STAFF_NOTICE' && !nd.standardName"> to ALL STAFF</span>-->
               </div>
 
