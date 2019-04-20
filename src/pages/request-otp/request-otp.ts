@@ -73,6 +73,7 @@ export class RequestOtpPage {
   }
 
   populateUserAndPhone() {
+    this.mobileNos =[];
     if (this.loginType === 'Parent') {
       let user = this.ds.getLoggingUser();
       this.mobileNos.push(user['mobileNumbers']);

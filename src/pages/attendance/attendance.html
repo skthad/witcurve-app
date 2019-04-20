@@ -13,6 +13,9 @@
 
 
 <ion-content padding>
+  <div class="text-center" *ngIf="!presentArray">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
   <ion-list  *ngIf="presentArray && presentArray.length > 0">
     <button text-uppercase ion-item  *ngFor=" let month of presentArray; let i = index" (click)="openDetailedAttendance(i)" >
       <div class = "months-value">

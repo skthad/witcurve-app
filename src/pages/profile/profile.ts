@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {PasswordResetPage} from "../password-reset/password-reset";
+import {RequestOtpPage} from "../request-otp/request-otp";
 
 /**
  * Generated class for the ProfilePage page.
@@ -93,7 +94,13 @@ export class ProfilePage {
   }
 
   managePasswords() {
-    this.navCtrl.push(PasswordResetPage)
+    if (this.user['hasPassword']) {
+      this.navCtrl.push(PasswordResetPage)
+    } else {
+      this.navCtrl.push(RequestOtpPage, {
+        loginType: 'Parent'
+      });
+    }
   }
 
 }
