@@ -43,8 +43,8 @@
     </div>
     <ion-item *ngIf="!edit" class="signature">
       <div *ngIf="noticeDetails.signature" text-left>
-        <span *ngIf="user.loginType === 'Parent' || noticeDetails.type === 'STAFF_NOTICE'">{{noticeDetails.signature}}</span>
-        <span *ngIf="user.loginType === 'Teacher' && noticeDetails.type !== 'STAFF_NOTICE'">posted by you</span>
+        <span *ngIf="user.loginType === 'Parent' || noticeDetails.createdBy !== user['userName']">{{noticeDetails.signature}}</span>
+        <span *ngIf="user.loginType === 'Teacher' && noticeDetails.createdBy === user['userName']">posted by you</span>
 
         <!--<span *ngIf="noticeDetails.standardName && noticeDetails.type !== 'STAFF_NOTICE'"> to {{noticeDetails.standardName}}</span>-->
         <!--<span *ngIf="noticeDetails.type === 'STAFF_NOTICE' && !noticeDetails.standardName"> to ALL STAFF</span>-->
