@@ -44,7 +44,7 @@
     </ion-item>
     <ion-item class="slot"  *ngIf="type === 'Test' && messageDetails.date && !error && scdsToShow && scdsToShow.length > 0" >
       <ion-label >Slot</ion-label>
-      <ion-select [disabled]="!edit" [(ngModel)]="messageDetails.scd.id"  (ionChange) = "edited()" disabled="{{scdsToShow.length == 1 }}" >
+      <ion-select interface="popover" [disabled]="!edit" [(ngModel)]="messageDetails.scd.id"  (ionChange) = "edited()" disabled="{{scdsToShow.length == 1 }}" >
         <div *ngFor="let scd of scdsToShow">
           <ion-option  value="{{scd.id}}">{{getSlotTimings(scd.gsd)}}
           </ion-option>
