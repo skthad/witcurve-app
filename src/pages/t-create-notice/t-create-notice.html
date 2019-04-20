@@ -25,7 +25,7 @@
   <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
     <ion-list>
       <ion-item class = "class-section">
-        <ion-label>Class and Section</ion-label>
+        <!--<ion-label>Class and Section</ion-label>-->
         <ion-select interface="popover" disabled="{{standardForClassTeacher.length === 1 ? true : false}}" formControlName="standard" name="classAndSection" [(ngModel)]="standardId"
           #standardDetails (ionChange)="getstudentList(standardDetails.value)">
           <div *ngFor="let course of standardForClassTeacher">
