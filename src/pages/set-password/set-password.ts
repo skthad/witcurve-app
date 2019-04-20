@@ -4,6 +4,8 @@ import {TabsPage} from "../tabs/tabs";
 import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
 import {ParentService} from "../../srvices/parent.service";
 import {DashboardPage} from "../dashboard/dashboard";
+import {DataService} from "../../srvices/data.service";
+import {SchoolMailService} from "../../srvices/school-mail.service";
 
 @IonicPage()
 @Component({
@@ -22,6 +24,8 @@ export class SetPasswordPage {
 
   constructor(private navCtrl: NavController, public navParams: NavParams,
               private parentService: ParentService,
+              private ds: DataService,
+              private schoolMailService: SchoolMailService,
               private toastCtrl: ToastController,
               private platform: Platform) {
     this.loginType = this.navParams.get('loginType');
@@ -50,6 +54,9 @@ export class SetPasswordPage {
         this.parentService.setPassword(this.pwd)
           .subscribe((data) => {
             this.showToast('Password has been set successfully');
+            if (this.loginType === 'Parent') {
+              this.setUserParent();
+            }
             this.goToTabsPage();
           }, (error) => {
 
@@ -60,6 +67,15 @@ export class SetPasswordPage {
     } else {
       this.showToast('Entered Passwords did not match');
     }
+  }
+
+  setUserParent() {
+    this.schoolMailService.getUserContext()
+      .subscribe( (data) => {
+        this.ds.setUserDetails(data);
+      }, (error) => {
+
+      });
   }
 
   showToast(msg) {
