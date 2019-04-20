@@ -26,7 +26,7 @@
   <div *ngIf="standardForClassTeacher.length > 1">
     <ion-item  class="all-student" >
       <ion-label>Select Your class</ion-label>
-      <ion-select  >
+      <ion-select interface="popover" >
         <div *ngFor="let class of standardForClassTeacher" [(ngModel)]="standardId" (ionChange) = changeClass()>
         <ion-option value="{{class.id}}">{{class.grade}} - {{class.section}} </ion-option>
         </div>

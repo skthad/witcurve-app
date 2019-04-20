@@ -21,6 +21,10 @@ page-t-compose-mail {
     max-width: none;
   }
 
+  ion-select {
+    max-width: none;
+  }
+
   .select-disabled, .item-select-disabled ion-label {
     opacity: 1;
     pointer-events: none;

@@ -19,7 +19,7 @@
       <div *ngIf="!threadId">
       <ion-item>
         <ion-label>Subject</ion-label>
-        <ion-select disabled="{{disabled}}" required [(ngModel)]="mailRecipient" name="mailType" formControlName="subject" #teachers (ionChange)="selectTeacher(teachers)">
+        <ion-select interface="popover" disabled="{{disabled}}" required [(ngModel)]="mailRecipient" name="mailType" formControlName="subject" #teachers (ionChange)="selectTeacher(teachers)">
           <div *ngFor="let teacher of getMapEnteries()">
             <ion-option  value="{{teacher[0]}}">{{teacher[0]}}</ion-option>
           </div>
@@ -28,7 +28,7 @@
 
       <ion-item *ngIf="!disabled">
         <ion-label>Teacher Name</ion-label>
-        <ion-select required [(ngModel)]="teacherUserId"  formControlName="teacherName" #teacherValue (ionChange)="selectCourse(teacherValue)">
+        <ion-select interface="popover" required [(ngModel)]="teacherUserId"  formControlName="teacherName" #teacherValue (ionChange)="selectCourse(teacherValue)">
           <div *ngFor="let teacher of teacherNameArray">
             <ion-option  value="{{teacher.teacher.userId}}">{{teacher.teacher.firstName}}
               <span *ngIf="teacher.teacher.middleName"> {{teacher.teacher.middleName}} </span>
@@ -41,7 +41,7 @@
 
       <ion-item *ngIf="disabled">
         <ion-label>Teacher Name</ion-label>
-        <ion-select disabled="{{disabled}}" [(ngModel)]="teacherName" [placeholder]="teacherName" name="teacherName"  formControlName="teacherName" >
+        <ion-select interface="popover" disabled="{{disabled}}" [(ngModel)]="teacherName" [placeholder]="teacherName" name="teacherName"  formControlName="teacherName" >
           <ion-option value="{{teacherName}}">{{teacherName}} </ion-option>
         </ion-select>
       </ion-item>

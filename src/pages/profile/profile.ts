@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {IonicPage, MenuController, NavController, NavParams} from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {PasswordResetPage} from "../password-reset/password-reset";
@@ -37,6 +37,7 @@ export class ProfilePage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private menuCtrl: MenuController,
               private schoolMailService: SchoolMailService) {
 
   }
@@ -51,6 +52,11 @@ export class ProfilePage {
   ionViewWillLeave() {
     this.addresses = [];
     this.mobileNos = [];
+    if (this.user.loginType === 'Parent') {
+      this.menuCtrl.enable(true, 'parentMenu');
+    } else {
+      this.menuCtrl.enable(true, 'teacherMenu');
+    }
   }
 
   getGuardians() {
@@ -97,6 +103,8 @@ export class ProfilePage {
     if (this.user['hasPassword']) {
       this.navCtrl.push(PasswordResetPage)
     } else {
+      this.menuCtrl.enable(false, 'teacherMenu');
+      this.menuCtrl.enable(false, 'parentMenu');
       this.navCtrl.push(RequestOtpPage, {
         loginType: 'Parent'
       });
