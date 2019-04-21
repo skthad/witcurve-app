@@ -35,6 +35,7 @@ export class AttendanceListPage {
   wait = false;
   viewType = 'all';
   absent = false;
+  isClicked = false;
 
   constructor(
     public navCtrl: NavController, 
@@ -185,7 +186,7 @@ export class AttendanceListPage {
     let dataArray = Object.keys(res).map((key) => res[key]);
     dataArray.length === 0 ? this.attendanceAvailable = false : this.attendanceAvailable = true;
     if (date !== this.date2) {
-      this.attendanceAvailable = true;
+      // this.attendanceAvailable = true;
     }
     this.attendanceData = res;
   }
@@ -205,19 +206,24 @@ export class AttendanceListPage {
 
   getAttendance() {
   let date = this.showDate.toLocaleDateString('sv-SE');
+  this.wait = true;
     this.teacherService.getAttendanceForAStandardOnADate(this.standard.id, date).subscribe((res)=>{
        this.populateAttendance(res);
+       this.wait = false;
+    }, (error) => {
+      this.wait = false;
     });
   }
 
   submitAttendance() {
+    this.isClicked = true;
     this.finalAttendance = [];
     for (let student of this.studentList) {
       let attendance = {
         name: 'Attendance',
         description: null,
         type: 'ATTENDANCE',
-        date: this.date2,
+        date: this.showDate.toLocaleDateString('sv-SE'),
         eventStartTime: null,
         eventEndTime: null,
         studentId: student.studentId,
@@ -227,7 +233,7 @@ export class AttendanceListPage {
         // present: student.studentPresent,
         attendanceType: student.studentPresent,
         academicSessionId: null,
-      }
+      };
       // if (student.studentPresent) {
         this.finalAttendance.push(attendance);
       // }
@@ -235,9 +241,11 @@ export class AttendanceListPage {
 
     console.log(this.finalAttendance);
     this.teacherService.createAttendance(this.finalAttendance).subscribe((res) => {
+      this.isClicked = false;
       console.log('attendeance response', (res));
       this.presentToast();
     }, (error) => {
+      this.isClicked = false;
       console.log(error);
     });
   }

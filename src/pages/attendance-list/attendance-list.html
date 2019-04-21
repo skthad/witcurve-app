@@ -93,7 +93,7 @@
     <ion-footer>
         <ion-toolbar class="text-center">
           <!-- <ion-title>Footer</ion-title> -->
-          <button  ion-button round center (click)="submitAttendance()">Submit</button>
+          <button  ion-button round center [disabled] = "isClicked" (click)="submitAttendance()">Submit</button>
         </ion-toolbar>
       </ion-footer>
 </div>
