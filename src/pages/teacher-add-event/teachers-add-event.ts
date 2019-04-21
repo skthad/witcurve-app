@@ -244,7 +244,18 @@ export class TeachersAddEventPage {
   }
 
   addDescription() {
-    this.selectedIndex++;
+    let count = 0;
+    for (let data of this.courseContentsToShow) {
+      if (data.selected) {
+        count++;
+        break;
+      }
+    }
+    if (!count) {
+      this.ds.presentToast('Please select atleast one course to continue.');
+    } else {
+      this.selectedIndex++;
+    }
   }
 
   removeContent(i) {
