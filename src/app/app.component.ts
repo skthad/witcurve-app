@@ -24,6 +24,7 @@ import {AttendanceListPage} from "../pages/attendance-list/attendance-list";
 import {TMeetingRequestsPage} from "../pages/t-meeting-requests/t-meeting-requests";
 import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
 import {HomePage} from "../pages/home/home";
+import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 
 @Component({
   templateUrl: 'app.html'
@@ -182,7 +183,7 @@ export class MyApp {
         this.storage.set('my_token', user['token']).then( () => {
           this.dataService.setUserDetailsForSwitch(this.usersArray);
           this.dataService.switchUser(user);
-          this.nav.setRoot(TabsPage);
+          this.nav.setRoot(FeedbackFormPage);
         });
       } else {
         this.dataService.logout();

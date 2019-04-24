@@ -1,0 +1,7 @@
+<div text-right>
+  <button ion-button color="backg"  round (click)="skipSurvey()" > SKIP</button>
+</div>
+<div text-center *ngIf="wait">
+  <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+</div>
+<iframe [src]="formSrc" (load)="urlChanged($event)" style="border: 0; width:100%; height:100%"></iframe>
