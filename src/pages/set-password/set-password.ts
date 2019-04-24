@@ -6,6 +6,7 @@ import {ParentService} from "../../srvices/parent.service";
 import {DashboardPage} from "../dashboard/dashboard";
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {FeedbackFormPage} from "../feedback-form/feedback-form";
 
 @IonicPage()
 @Component({
@@ -103,7 +104,7 @@ export class SetPasswordPage {
 
   backButtonClick() {
     if (this.loginType == 'Parent') {
-      this.navCtrl.setRoot(TabsPage);
+      this.navCtrl.setRoot(FeedbackFormPage);
     } else if (this.loginType == 'Teacher') {
       this.navCtrl.setRoot(TabsTeacherPage);
     }
@@ -116,7 +117,7 @@ export class SetPasswordPage {
 
   goToTabsPage() {
     if (this.loginType == 'Parent') {
-      this.navCtrl.setRoot(TabsPage);
+      this.navCtrl.setRoot(FeedbackFormPage);
     } else if (this.loginType == 'Teacher') {
       this.navCtrl.setRoot(TabsTeacherPage);
     }

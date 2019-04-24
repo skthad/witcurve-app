@@ -9,6 +9,7 @@ import {RequestOtpPage} from "../request-otp/request-otp";
 import {TabsPage} from "../tabs/tabs";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {FeedbackFormPage} from "../feedback-form/feedback-form";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -108,7 +109,7 @@ export class PasswordLoginPage {
       this.storage.set('my_token', data['id_token']).then( () => {
         if (this.loginType === 'Parent') {
             this.setStandardAndRollNumber();
-          this.navCtrl.setRoot(TabsPage);
+          this.navCtrl.setRoot(FeedbackFormPage);
         } else {
             this.setUserContextForTeacher();
           this.navCtrl.setRoot(TabsTeacherPage);

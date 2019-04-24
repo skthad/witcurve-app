@@ -7,6 +7,7 @@ import {DataService} from "../../srvices/data.service";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import { TGlobalProvider } from '../../providers/t-global/t-global';
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {FeedbackFormPage} from "../feedback-form/feedback-form";
 
 /**
  * Generated class for the DashboardPage page.
@@ -43,7 +44,7 @@ export class DashboardPage {
       if (val && this.user) {
         if (this.user['loginType'] === 'Parent') {
           this.setUserParent();
-          this.navCtrl.setRoot(TabsPage);
+          this.navCtrl.setRoot(FeedbackFormPage);
         } else if (this.user['loginType'] === 'Teacher') {
           this.setUserContextForTeacher();
           this.tGlobal.teacherId = this.user['staffId'];

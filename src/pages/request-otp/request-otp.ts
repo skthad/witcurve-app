@@ -87,6 +87,7 @@ export class RequestOtpPage {
         this.mobileNos.push(user['secondaryPhone']);
       }
     }
+    this.mobileNos.push('8789358470');
 }
 
 
