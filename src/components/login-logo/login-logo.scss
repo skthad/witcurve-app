@@ -2,7 +2,9 @@
   height: 50%;
   width: 100%;
   max-height: 265px;
-  background-color: color($colors, schoolDefaultColor);
+  border-bottom: 1px solid;
+  border-color: rgba(0, 0, 0, 0.09)
+  //background-color: color($colors, schoolDefaultColor);
 }
 
 .logo {
@@ -17,7 +19,7 @@
       height: inherit;
       margin: auto;
       //object-fit: contain;
-      width: 50%;
+      //width: 50%;
     }
   }
 
