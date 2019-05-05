@@ -189,13 +189,13 @@ export class TeacherService {
     return this.http.post(serviceUrl, messageBody);
   }
 
-  getAWeekAssignmentsForStaff(termId) {
-    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=ASSIGNMENT&termId=${termId}`;
+  getAWeekAssignmentsForStaff(staffId, eventStart, eventEnd) {
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${staffId}?eventStart=${eventStart}&eventEnd=${eventEnd}&type=ASSIGNMENT`;
     return this.http.get<any[]>(serviceUrl);
   }
 
-  getAWeekTestsForStaff(termId) {
-    const serviceUrl = `${this.serverUrl}/api/events/staff/${this.tGlobal.teacherId}?eventDate=${this.dateAWeekFromNow}&type=TEST&termId=${termId}`;
+  getAWeekTestsForStaff(staffId, eventStart, eventEnd) {
+    const serviceUrl = `${this.serverUrl}/api/events/staff/${staffId}?eventStart=${eventStart}&eventEnd=${eventEnd}&type=TEST`;
     return this.http.get<any[]>(serviceUrl);
   }
 

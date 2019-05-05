@@ -43,17 +43,19 @@ export class TMbAnnouncementsPage {
   }
 
   getAssignments() {
-    this.teacherService.getAWeekAssignmentsForStaff(this.user['termId']).subscribe((res) => {
+    this.teacherService.getAWeekAssignmentsForStaff(this.user['staffId'], this.user['termStartDate'], this.user['termEndDate']).subscribe((res) => {
       this.wait = false;
       if (res) {
         this.assignmentsRes = res;
         console.log('assignmentsRes', this.assignmentsRes);
       }
+    }, (error) => {
+
     });
   }
 
   getTests() {
-    this.teacherService.getAWeekTestsForStaff(this.user['termId']).subscribe((res) => {
+    this.teacherService.getAWeekTestsForStaff(this.user['staffId'], this.user['termStartDate'], this.user['termEndDate']).subscribe((res) => {
       if (res) {
         this.testsRes = res;
         console.log('testsRes', this.testsRes);
