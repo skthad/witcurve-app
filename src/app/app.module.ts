@@ -80,6 +80,7 @@ import {ParentMailPage} from "../pages/parent-mail/parent-mail";
 import {EditAssignmentTestPage} from "../pages/edit-assignment-test/edit-assignment-test";
 import {TestAssignmentModalPage} from "../pages/modals/test-assignment-modal/test-assignment-modal";
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
+import {InAppBrowser} from "@ionic-native/in-app-browser/ngx";
 
 
 
@@ -188,6 +189,7 @@ const components = [MyApp,
     EventService,
     MarksService,
     ScreenOrientation,
+    InAppBrowser,
     HttpClient,
     LZStringService,
     {provide: ErrorHandler, useClass: IonicErrorHandler},

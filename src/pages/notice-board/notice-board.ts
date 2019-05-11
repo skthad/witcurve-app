@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
 import {NoticeService} from "../../srvices/notice.service";
 import {DataService} from "../../srvices/data.service";
+import {InAppBrowser} from "@ionic-native/in-app-browser/ngx";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -69,6 +70,7 @@ export class NoticeBoardPage {
   options;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private iab: InAppBrowser,
               private noticeService: NoticeService) {
     this.user = this.ds.getUser();
   }
@@ -85,11 +87,30 @@ export class NoticeBoardPage {
       });
   }
   startPayment() {
-    paytm.startPayment(this.options, (successCallback) => {
-      console.log(successCallback);
-    }, (failureCallback) => {
-      console.log(failureCallback);
-    });
+    var pageContent = '<html>' +
+      '<head>' +
+      '<title>Merchant Checkout Page</title>' +
+      '</head><body>' +
+      '<center><h1>Please do not refresh this page...</h1></center>' +
+      '<form method=\'post\' action=\'https://securegw-stage.paytm.in/theia/processTransaction\' name=\'f1\'>';
+    // Object.ent
+    for (var key in this.options) {
+      if (this.options.hasOwnProperty(key)) {
+        pageContent +=       '<input type=\'hidden\' name=\'' +
+          key +
+          '\' value=\'' +
+          this.options[key] +
+          '\' >';
+      }
+    }
+
+
+
+      pageContent += '</form><script type=\'text/javascript\'>document.f1.submit();</script></body></html>';
+    var pageContentUrl = 'data:text/html:base64,' + btoa(pageContent);
+    // let browser  = this.iab.create(pageContentUrl, '_blank', 'location=yes')
+    // browser.show();
+    window.open(pageContentUrl, '_blank', 'location=yes');
 
   }
 
