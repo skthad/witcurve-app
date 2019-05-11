@@ -70,4 +70,10 @@ export class NoticeService {
     return this.http.get(serviceUrl);
   }
 
+  getPaymentDetails(studentId) {
+    const subscriptionPackage= 'ANNUALLY';
+    const serviceUrl = `${this.serverUrl}/api/payment/paytm/create-order`;
+    return this.http.post(serviceUrl, null, {params : {studentId, subscriptionPackage}});
+  }
+
 }
