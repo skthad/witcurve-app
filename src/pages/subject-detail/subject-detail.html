@@ -35,13 +35,13 @@
 
   <div class="card-div">
     <div class="std-label">Syllabi </div>
-    <div class="" *ngIf="!courseContents">
+    <div class="" *ngIf="error">
       <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
     </div>
     <div  *ngFor="let courseContent of courseContents; let i = index" class = "syllabus-area">
       <div *ngIf="!courseContent.parentContentId"> {{courseContent.index}}. {{courseContent.contentName}}</div>
     </div>
-    <div *ngIf="courseContents && courseContents.length === 0">
+    <div *ngIf=" errorMsg|| (courseContents && courseContents.length === 0)">
       There is no syllabus available for this subject
     </div>
   </div>

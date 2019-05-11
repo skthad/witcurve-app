@@ -22,6 +22,8 @@ export class SubjectDetailPage {
   firstTeacher;
   courseId;
   courseContents;
+  error = false;
+  errorMsg;
 
   constructor(public navCtrl: NavController,
               private teacherService: TeacherService,
@@ -32,11 +34,14 @@ export class SubjectDetailPage {
   }
 
   ionViewWillEnter()  {
+    this.error = true;
     this.teacherService.getCourseContentsByCourse(this.courseId)
       .subscribe( (data) => {
+        this.error = false;
         this.courseContents = data;
       }, (error) => {
-
+        this.error = false;
+        this.errorMsg = error['error']['Error Message'];
       });
   }
 
