@@ -10,7 +10,7 @@ import {DataService} from "../../srvices/data.service";
  * See https://ionicframework.com/docs/components/#navigation for more info on
  * Ionic pages and navigation.
  */
-
+declare var paytm : any;
 @IonicPage()
 @Component({
   selector: 'page-notice-board',
@@ -65,6 +65,8 @@ export class NoticeBoardPage {
 
   noticeData ;
   user;
+
+  options;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private noticeService: NoticeService) {
@@ -73,6 +75,22 @@ export class NoticeBoardPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
+    this.noticeService.getPaymentDetails(this.user['studentId'])
+      .subscribe( (success) => {
+        this.options = success;
+        this.startPayment();
+
+      }, (error) => {
+
+      });
+  }
+  startPayment() {
+    paytm.startPayment(this.options, (successCallback) => {
+      console.log(successCallback);
+    }, (failureCallback) => {
+      console.log(failureCallback);
+    });
+
   }
 
   ionViewWillEnter() {

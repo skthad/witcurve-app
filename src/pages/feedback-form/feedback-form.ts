@@ -36,7 +36,7 @@ export class FeedbackFormPage {
   };
   formSrc;
   count = 0;
-  // wait = true;
+  wait = true;
   src = 'https://docs.google.com/forms/d/e/1FAIpQLSdqbxBVFITF8YBIyY1Z8mFaESiDHwOop7rVqq4o3m4eDqQwWg/viewform';
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
               private schoolMailService: SchoolMailService,
@@ -45,7 +45,7 @@ export class FeedbackFormPage {
     this.user = this.ds.getUser();
     this.formSrc  = this.sanitizer.bypassSecurityTrustResourceUrl(this.src);
     setTimeout( () => {
-      // this.wait = false;
+      this.wait = false;
     }, 3000);
 
   }
@@ -62,7 +62,7 @@ export class FeedbackFormPage {
     console.log(event);
     this.count++;
     console.log(this.count);
-    if (this.count == 2) {
+    if (this.count == 3 || !this.wait) {
       this.navCtrl.setRoot(TabsPage);
     }
   }
