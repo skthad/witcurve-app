@@ -69,10 +69,10 @@
       {{messageDetails.description.length}}/96 characters
     </div>
 
-    <ion-fab *ngIf="messageDetails.createdBy == user.userName && !edit" left bottom>
+    <ion-fab *ngIf="messageDetails.createdBy == user.userName && !edit && (today <= messageDetails.date)" left bottom>
       <button ion-fab color="teacher-primary" (click)="deleteEvent()"><ion-icon name="trash"></ion-icon></button>
     </ion-fab>
-    <ion-fab *ngIf="messageDetails.createdBy == user.userName && !edit" right bottom>
+    <ion-fab *ngIf="messageDetails.createdBy == user.userName && !edit && (today <= messageDetails.date)"  right bottom>
       <button ion-fab color="teacher-primary" (click)="editEvent()"><ion-icon name="create"></ion-icon></button>
     </ion-fab>
   </ion-grid>
