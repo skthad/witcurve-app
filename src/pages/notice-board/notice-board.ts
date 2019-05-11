@@ -87,30 +87,42 @@ export class NoticeBoardPage {
       });
   }
   startPayment() {
-    var pageContent = '<html>' +
-      '<head>' +
-      '<title>Merchant Checkout Page</title>' +
-      '</head><body>' +
-      '<center><h1>Please do not refresh this page...</h1></center>' +
-      '<form method=\'post\' action=\'https://securegw-stage.paytm.in/theia/processTransaction\' name=\'f1\'>';
-    // Object.ent
-    for (var key in this.options) {
-      if (this.options.hasOwnProperty(key)) {
-        pageContent +=       '<input type=\'hidden\' name=\'' +
-          key +
-          '\' value=\'' +
-          this.options[key] +
-          '\' >';
-      }
-    }
+    // var pageContent = '<html>' +
+    //   '<head>' +
+    //   '<title>Merchant Checkout Page</title>' +
+    //   '</head><body>' +
+    //   '<center><h1>Please do not refresh this page...</h1></center>' +
+    //   '<form method=\'post\' action=\'https://securegw-stage.paytm.in/theia/processTransaction\' name=\'f1\'>';
+    // // Object.ent
+    // for (var key in this.options) {
+    //   if (this.options.hasOwnProperty(key)) {
+    //     pageContent +=       '<input type=\'hidden\' name=\'' +
+    //       key +
+    //       '\' value=\'' +
+    //       this.options[key] +
+    //       '\' >';
+    //   }
+    // }
+    //
 
-
-
-      pageContent += '</form><script type=\'text/javascript\'>document.f1.submit();</script></body></html>';
-    var pageContentUrl = 'data:text/html:base64,' + btoa(pageContent);
+    //
+    //   pageContent += '</form><script type=\'text/javascript\'>document.f1.submit();</script></body></html>';
+    // var pageContentUrl = 'data:text/html:base64,' + btoa(pageContent);
     // let browser  = this.iab.create(pageContentUrl, '_blank', 'location=yes')
     // browser.show();
-    window.open(pageContentUrl, '_blank', 'location=yes');
+    // window.open(pageContent, '_blank', 'location=yes');
+
+
+  //  naveen method
+    var params = '';
+    for (var key in this.options) {
+      if (this.options.hasOwnProperty(key)) {
+        params += key + '=' + this.options[key] + '&';
+      }
+    }
+    params.substr(0, params.length-1);
+    const b = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_blank', 'location=no');
+    // b.s
 
   }
 
