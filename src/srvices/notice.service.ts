@@ -76,4 +76,9 @@ export class NoticeService {
     return this.http.post(serviceUrl, null, {params : {studentId, subscriptionPackage}});
   }
 
+  verifyPayment(orderId, updateSubscription) {
+    const serviceUrl = `${this.serverUrl}/api/payment/paytm/verify-order-status`;
+    return this.http.post(serviceUrl, null, {params : {orderId, updateSubscription}});
+  }
+
 }

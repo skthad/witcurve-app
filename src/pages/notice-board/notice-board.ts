@@ -3,7 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
 import {NoticeService} from "../../srvices/notice.service";
 import {DataService} from "../../srvices/data.service";
-import {InAppBrowser} from "@ionic-native/in-app-browser/ngx";
+import {InAppBrowser, InAppBrowserEvent} from "@ionic-native/in-app-browser/ngx";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -11,7 +11,6 @@ import {InAppBrowser} from "@ionic-native/in-app-browser/ngx";
  * See https://ionicframework.com/docs/components/#navigation for more info on
  * Ionic pages and navigation.
  */
-declare var paytm : any;
 @IonicPage()
 @Component({
   selector: 'page-notice-board',
@@ -66,6 +65,7 @@ export class NoticeBoardPage {
 
   noticeData ;
   user;
+  orderId;
 
   options;
   constructor(public navCtrl: NavController, public navParams: NavParams,
@@ -80,48 +80,47 @@ export class NoticeBoardPage {
     this.noticeService.getPaymentDetails(this.user['studentId'])
       .subscribe( (success) => {
         this.options = success;
+        this.orderId = success['orderId'];
         this.startPayment();
-
       }, (error) => {
 
       });
   }
   startPayment() {
-    // var pageContent = '<html>' +
-    //   '<head>' +
-    //   '<title>Merchant Checkout Page</title>' +
-    //   '</head><body>' +
-    //   '<center><h1>Please do not refresh this page...</h1></center>' +
-    //   '<form method=\'post\' action=\'https://securegw-stage.paytm.in/theia/processTransaction\' name=\'f1\'>';
-    // // Object.ent
-    // for (var key in this.options) {
-    //   if (this.options.hasOwnProperty(key)) {
-    //     pageContent +=       '<input type=\'hidden\' name=\'' +
-    //       key +
-    //       '\' value=\'' +
-    //       this.options[key] +
-    //       '\' >';
-    //   }
-    // }
-    //
-
-    //
-    //   pageContent += '</form><script type=\'text/javascript\'>document.f1.submit();</script></body></html>';
-    // var pageContentUrl = 'data:text/html:base64,' + btoa(pageContent);
-    // let browser  = this.iab.create(pageContentUrl, '_blank', 'location=yes')
-    // browser.show();
-    // window.open(pageContent, '_blank', 'location=yes');
-
-
-  //  naveen method
     var params = '';
     for (var key in this.options) {
       if (this.options.hasOwnProperty(key)) {
         params += key + '=' + this.options[key] + '&';
       }
     }
-    params.substr(0, params.length-1);
-    const b = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_blank', 'location=no');
+
+    params = params.substr(0, params.length-1);
+      let bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_self', 'location=no');
+      // bb.on('loadstop')
+      //   .subscribe( () => {
+      //     bb.close();
+      //   });
+      // bb.on('loadstart')
+      //   .subscribe((ev) => {
+      //     console.log(ev);
+      //     if ((ev.url.indexOf('PaytmCallBack') > -1) ) {
+      //       console.log("----------------payment sucess");
+      //       // loading.present();
+      //       bb.close();
+      //       // this.http.post(txnchecksum, ‘’,’’)
+      //       this.noticeService.verifyPayment(this.orderId, true)
+      //         .subscribe(data => {
+      //           var respdata = data['data'];
+      //           if (respdata.indexOf('STATUS=TXN_SUCCESS') > -1) {
+      //
+      //           }
+      //           if (respdata.indexOf("STATUS=TXN_FAILURE") > -1) {
+      //           }
+      //         }, error => {
+      //           console.log(error);
+      //         });
+      //     }
+      //   });
     // b.s
 
   }
