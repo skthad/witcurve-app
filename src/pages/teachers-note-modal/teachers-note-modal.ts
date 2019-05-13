@@ -46,6 +46,8 @@ export class TeachersNoteModalPage {
   data;
   isEditing;
   isClicked = false;
+  course;
+  courseContent;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -65,11 +67,25 @@ export class TeachersNoteModalPage {
       this.diaryContent = this.data.description;
     }
     this.scdId = navParams.get('scdId');
+    this.course = this.navParams.get('course');
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad TeachersNoteModalPage');
     console.log('today is ', moment().format("DD-MM-YYYY"));
+  }
+
+  ionViewDidEnter() {
+    this.getCourseContent()
+  }
+
+  getCourseContent() {
+    this.teacherService.getCourseContentsByCourse(this.course.id)
+      .subscribe( (data) => {
+        this.courseContent = data;
+      }, (error) => {
+
+      });
   }
   updateDiaryData()  {
     this.isClicked = true;
@@ -130,6 +146,9 @@ export class TeachersNoteModalPage {
     this.navCtrl.pop();
   }
 
+  selectContent(i) {
+    this.courseContent[i].selected = !this.courseContent[i].selected;
+  }
 
   close() {
     let dataChanged = [{dataUpdated: true}]

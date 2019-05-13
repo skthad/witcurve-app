@@ -49,13 +49,13 @@
       </div>
       <div class="classCardContent">
         <div class="diary-content">
-          <div class="diary-content-wrapper" *ngIf="class.description !== null" (click)="editDailyUpdate(class.dailyUpdate, class.standard, class.timeSlot, class.scdId)">
+          <div class="diary-content-wrapper" *ngIf="class.description !== null" (click)="editDailyUpdate(class.dailyUpdate, class.standard, class.timeSlot, class.scdId, class.course)">
             <span>
               {{ class.description }}
             </span>
           </div>
 
-          <div class="diary-note text-center" (click)="openDiaryModal(class.standard, class.timeSlot, class.scdId)" *ngIf="class.description === null">
+          <div class="diary-note text-center" (click)="openDiaryModal(class.standard, class.timeSlot, class.scdId, class.course)" *ngIf="class.description === null">
             <button class="btn-placeholder"
              block>
               <div class="loader" *ngIf="class.loader">
