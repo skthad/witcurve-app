@@ -25,6 +25,7 @@ import {TMeetingRequestsPage} from "../pages/t-meeting-requests/t-meeting-reques
 import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
 import {HomePage} from "../pages/home/home";
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
+import {PaymentsPage} from "../pages/payments/payments";
 
 @Component({
   templateUrl: 'app.html'
@@ -36,6 +37,7 @@ export class MyApp {
   profilePage:any = ProfilePage;
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
+  paymentPage = PaymentsPage;
   leaveletterPage: any = LeaveletterPage;
   tApplyLeavePage: any = LeaveletterPage;
   tProfilePage: any = TProfilePage;
