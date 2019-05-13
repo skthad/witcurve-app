@@ -90,7 +90,7 @@ export class NoticeBoardPage {
     var params = '';
     for (var key in this.options) {
       if (this.options.hasOwnProperty(key)) {
-        params += key + '=' + this.options[key] + '&';
+        params += key + '=' + encodeURIComponent(this.options[key]) + '&';
       }
     }
 
