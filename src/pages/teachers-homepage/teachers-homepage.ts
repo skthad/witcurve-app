@@ -213,8 +213,12 @@ export class TeachersHomepagePage {
     console.log(this.myDate);
   }
 
-  openDiaryModal(standard, sectionTime, scdId) {
-    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standard': standard,  'sectionTime': sectionTime, 'scdId': scdId });
+  openDiaryModal(standard, sectionTime, scdId, course) {
+    let myModal = this.modalCtrl.create(TeachersNoteModalPage, { 'standard': standard,
+      'sectionTime': sectionTime,
+      'scdId': scdId,
+      course: course
+    });
     myModal.present();
     myModal.onDidDismiss( (data) => {
       console.log('diary modal closed -', data);
@@ -223,8 +227,13 @@ export class TeachersHomepagePage {
     });
   }
 
-  editDailyUpdate(data, standard, sectionTime, scdId) {
-    let myModal = this.modalCtrl.create(TeachersNoteModalPage, {data: data, 'standard': standard,  'sectionTime': sectionTime, 'scdId': scdId });
+  editDailyUpdate(data, standard, sectionTime, scdId, course) {
+    let myModal = this.modalCtrl.create(TeachersNoteModalPage, {data: data,
+      'standard': standard,
+      'sectionTime': sectionTime,
+      'scdId': scdId,
+      course: course
+    });
     myModal.present();
     myModal.onDidDismiss( (data) => {
       console.log('diary modal closed -', data);
