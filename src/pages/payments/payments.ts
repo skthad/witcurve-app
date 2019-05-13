@@ -1,0 +1,124 @@
+import { Component } from '@angular/core';
+import {IonicPage, LoadingController, NavController, NavParams, ToastController} from 'ionic-angular';
+import { LeaveSubmitPage } from '../leave-submit/leave-submit';
+import {DataService} from "../../srvices/data.service";
+import {SchoolMailService} from "../../srvices/school-mail.service";
+import {CalendarComponentOptions} from "ion2-calendar";
+import {NoticeService} from "../../srvices/notice.service";
+import {InAppBrowser, InAppBrowserEvent} from "@ionic-native/in-app-browser";
+import {HomePage} from "../home/home";
+import {TabsPage} from "../tabs/tabs";
+
+/**
+ * Generated class for the ApplyleavePage page.
+ *
+ * See https://ionicframework.com/docs/components/#navigation for more info on
+ * Ionic pages and navigation.
+ */
+
+@IonicPage()
+@Component({
+  selector: 'page-payment',
+  templateUrl: 'payments.html',
+})
+export class PaymentsPage {
+  paymentsFor = ["App Subscription", "School Payments"];
+  mobileNumbers = ['Default'];
+  subscriptionType = [
+    'QUARTERLY', 'SEMI_ANNUALLY', 'ANNUALLY'
+  ];
+  user;
+  index = 0;
+  currentMobileNumber;
+  options;
+  orderId;
+  constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
+              private noticeService: NoticeService,
+              private loadingCtrl: LoadingController,
+              private iab: InAppBrowser,
+              private ds : DataService) {
+    this.user = this.ds.getUser();
+    this.mobileNumbers.push(this.user['mobileNumbers']);
+  }
+
+  ionViewDidLoad() {
+    console.log('ionViewDidLoad ApplyleavePage');
+  }
+
+  paymentForSelected(i) {
+    if (i == 1) {
+      this.ds.presentToast('Payment for school is not available currently');
+    } else {
+      this.index = 1;
+    }
+  }
+
+  mobileNumberSelected(mobileNumber) {
+    if (mobileNumber == this.mobileNumbers[0]) {
+      this.currentMobileNumber = '';
+    } else {
+      this.currentMobileNumber = mobileNumber;
+    }
+    this.index = 2;
+  }
+
+  subscriptionSelected(subcription) {
+    this.noticeService.getPaymentDetails(this.user['studentId'], subcription, this.currentMobileNumber)
+      .subscribe( (data) => {
+        this.options = data;
+        this.startPayment();
+      }, (error) => {
+
+      });
+  }
+  startPayment() {
+    var params = '';
+    for (var key in this.options) {
+      if (this.options.hasOwnProperty(key)) {
+        params += key + '=' + encodeURIComponent(this.options[key]) + '&';
+        if (key == 'ORDER_ID') {
+          this.orderId = this.options[key];
+        }
+      }
+    }
+
+    params = params.substr(0, params.length-1);
+    let bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_self', 'location=no');
+    // bb.on('loadstop')
+    //   .subscribe( () => {
+    //     bb.close();
+    //   });
+    bb.on('loadstart')
+      .subscribe((ev: InAppBrowserEvent) => {
+        console.log(ev);
+        console.log(ev.url == ('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=' + this.orderId));
+        if ((ev.url.indexOf('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=')) > -1) {
+          console.log("----------------payment sucess");
+          // loading.present();
+          bb.close();
+          // this.http.post(txnchecksum, ‘’,’’)
+          let loader = this.loadingCtrl.create({content: 'verifying payment'});
+          loader.present();
+          this.noticeService.verifyPayment(this.orderId, true)
+            .subscribe(data => {
+              loader.dismiss();
+              var respdata = data;
+              if (data) {
+                this.ds.presentToast('Payment verified, subscription extended');
+              } else {
+                this.ds.presentToast('Payment failure, try again later');
+              }
+              this.navCtrl.setRoot(TabsPage);
+            }, error => {
+              loader.dismiss();
+              console.log(error);
+            });
+        }
+      });
+    // b.s
+
+  }
+
+
+
+}

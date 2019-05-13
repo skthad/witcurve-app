@@ -3,7 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
 import {NoticeService} from "../../srvices/notice.service";
 import {DataService} from "../../srvices/data.service";
-import {InAppBrowser, InAppBrowserEvent} from "@ionic-native/in-app-browser/ngx";
+import {InAppBrowser, InAppBrowserEvent} from "@ionic-native/in-app-browser";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -77,20 +77,23 @@ export class NoticeBoardPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
-    this.noticeService.getPaymentDetails(this.user['studentId'])
-      .subscribe( (success) => {
-        this.options = success;
-        this.orderId = success['orderId'];
-        this.startPayment();
-      }, (error) => {
-
-      });
+    // this.noticeService.getPaymentDetails(this.user['studentId'])
+    //   .subscribe( (success) => {
+    //     this.options = success;
+    //     this.orderId = success['ORDER_ID'];
+    //     this.startPayment();
+    //   }, (error) => {
+    //
+    //   });
   }
   startPayment() {
     var params = '';
     for (var key in this.options) {
       if (this.options.hasOwnProperty(key)) {
         params += key + '=' + encodeURIComponent(this.options[key]) + '&';
+        if (key == 'ORDER_ID') {
+          this.orderId = this.options[key];
+        }
       }
     }
 
@@ -100,27 +103,28 @@ export class NoticeBoardPage {
       //   .subscribe( () => {
       //     bb.close();
       //   });
-      // bb.on('loadstart')
-      //   .subscribe((ev) => {
-      //     console.log(ev);
-      //     if ((ev.url.indexOf('PaytmCallBack') > -1) ) {
-      //       console.log("----------------payment sucess");
-      //       // loading.present();
-      //       bb.close();
-      //       // this.http.post(txnchecksum, ‘’,’’)
-      //       this.noticeService.verifyPayment(this.orderId, true)
-      //         .subscribe(data => {
-      //           var respdata = data['data'];
-      //           if (respdata.indexOf('STATUS=TXN_SUCCESS') > -1) {
-      //
-      //           }
-      //           if (respdata.indexOf("STATUS=TXN_FAILURE") > -1) {
-      //           }
-      //         }, error => {
-      //           console.log(error);
-      //         });
-      //     }
-      //   });
+      bb.on('loadstart')
+        .subscribe((ev: InAppBrowserEvent) => {
+          console.log(ev);
+          console.log(ev.url == ('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=' + this.orderId));
+          if ((ev.url.indexOf('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=')) > -1) {
+            console.log("----------------payment sucess");
+            // loading.present();
+            bb.close();
+            // this.http.post(txnchecksum, ‘’,’’)
+            this.noticeService.verifyPayment(this.orderId, true)
+              .subscribe(data => {
+                var respdata = data;
+                if (data) {
+                  console.log('payment success verified');
+                } else {
+                  console.log('payment faillure');
+                }
+              }, error => {
+                console.log(error);
+              });
+          }
+        });
     // b.s
 
   }
