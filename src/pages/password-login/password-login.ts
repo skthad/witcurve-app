@@ -44,6 +44,7 @@ export class PasswordLoginPage {
   password = '';
   otpForm: FormGroup;
   loginType: any;
+  showPassword = false;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
