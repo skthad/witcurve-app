@@ -38,6 +38,11 @@ export class PaymentsPage {
               private iab: InAppBrowser,
               private ds : DataService) {
     this.user = this.ds.getUser();
+    if (this.user['subscriptionModel'] == 'STUDENT') {
+      this.paymentsFor = ["School Payments", "App Subscription"];
+    } else {
+      this.paymentsFor = ["School Payments"];
+    }
     this.mobileNumbers.push(this.user['mobileNumbers']);
   }
 
@@ -46,7 +51,7 @@ export class PaymentsPage {
   }
 
   paymentForSelected(i) {
-    if (i == 1) {
+    if (i == 0) {
       this.ds.presentToast('Payment for school is not available currently');
     } else {
       this.index = 1;

@@ -82,6 +82,7 @@ import {TestAssignmentModalPage} from "../pages/modals/test-assignment-modal/tes
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {InAppBrowser} from "@ionic-native/in-app-browser";
 import {PaymentsPage} from "../pages/payments/payments";
+import {Keyboard} from "@ionic-native/keyboard";
 
 
 
@@ -192,6 +193,7 @@ const components = [MyApp,
     MarksService,
     ScreenOrientation,
     InAppBrowser,
+    Keyboard,
     HttpClient,
     LZStringService,
     {provide: ErrorHandler, useClass: IonicErrorHandler},

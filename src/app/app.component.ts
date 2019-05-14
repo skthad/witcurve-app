@@ -26,6 +26,7 @@ import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
 import {HomePage} from "../pages/home/home";
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {PaymentsPage} from "../pages/payments/payments";
+import {Keyboard} from "@ionic-native/keyboard";
 
 @Component({
   templateUrl: 'app.html'
@@ -65,10 +66,12 @@ export class MyApp {
   standardForClassTeacher;
   @ViewChild('content') nav;
 
-  constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen,
+  constructor(  statusBar: StatusBar, splashScreen: SplashScreen,
               private dataService: DataService,
               private screenOrientation: ScreenOrientation,
               private storage: Storage,
+              private keyboard: Keyboard,
+              private platform: Platform,
               private schoolMailService: SchoolMailService) {
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
@@ -92,6 +95,29 @@ export class MyApp {
       this.setUserDetails(data);
     }
 
+  }
+
+
+  setKeyboardProperty() {
+    try {
+
+      if (this.platform.is('ios') || this.platform.is('android')) {
+        let
+          appEl = <HTMLElement>(document.getElementsByTagName('ION-APP')[0]),
+          appElHeight = appEl.clientHeight;
+        this.keyboard.disableScroll(true);
+
+        window.addEventListener('native.keyboardshow', (e) => {
+          appEl.style.height = (appElHeight - (<any>e).keyboardHeight) + 'px';
+        });
+
+        window.addEventListener('native.keyboardhide', () => {
+          appEl.style.height = '100%';
+        });
+      }
+    } catch (e) {
+      this.setKeyboardProperty();
+    }
   }
 
   setUserDetails(data) {
