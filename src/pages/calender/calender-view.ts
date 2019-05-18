@@ -114,6 +114,7 @@ export class CalenderPage {
   }
 
   populateUpcomingEvents(datas) {
+    datas = this.eventService.getPopulatedHoliday(datas);
     let map = new Map();
     for (let data of datas) {
       if (map.has(data['date'])) {
@@ -206,6 +207,7 @@ export class CalenderPage {
 
   populateMonthsData(datas, todayDate?) {
     let map = new Map();
+    datas = this.eventService.getPopulatedHoliday(datas);
     for (let data of datas) {
       if (!this.showInCalendar(data)) {
         continue;
