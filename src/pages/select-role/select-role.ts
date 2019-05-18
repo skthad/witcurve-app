@@ -51,6 +51,8 @@ export class SelectRolePage {
       .subscribe(()=>{
         if (!this.addingUser) {
           navigator['app'].exitApp();
+        } else {
+          this.close();
         }
       });
   }
