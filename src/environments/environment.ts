@@ -2,5 +2,8 @@ export const environment = {
     production: false,
     environment: 'dev',
     API_URL : 'http://18.218.78.189:8080/witcurve-0.0.1-SNAPSHOT',
-    schoolId: 1
+    schoolId: 1,
+    instituteId: 1000,
+    appVersion: "0.0.3",
+    name: "witcurve"
   };
