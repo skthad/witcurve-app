@@ -358,3 +358,11 @@ ion-app .toolbar-background {
   color: red !important;
 }
 
+.picker-md .picker-prefix, .picker-md .picker-suffix, .picker-md .picker-opt.picker-opt-selected {
+  color: red;
+  border-color: red;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  //border-style: ;
+}
+
