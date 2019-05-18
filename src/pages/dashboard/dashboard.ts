@@ -103,7 +103,7 @@ export class DashboardPage {
            });
            alert.present();
            alert.onWillDismiss(() => {
-             this.checkVersion();
+             // this.checkVersion();
            });
          }
 
