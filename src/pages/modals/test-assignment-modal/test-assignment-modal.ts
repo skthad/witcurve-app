@@ -37,7 +37,7 @@ export class TestAssignmentModalPage {
   }
 
   getTime(start) {
-    return moment(start.slice(0,2) + ';' + start.slice(2, 4), 'HH:mm').format('hh:mm a');
+    return moment(start.slice(0,2) + ';' + start.slice(2, 4), 'HH:mm').format('hh:mm A');
   }
 
   getCourseName() {

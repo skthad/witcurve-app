@@ -44,7 +44,7 @@ export class TMeetingRequestsPage {
   }
 
   getTime(time) {
-    return moment(time, 'hhmm').format('hh:mm a');
+    return moment(time, 'hhmm').format('hh:mm A');
   }
 
   swipeFunction(event) {

@@ -169,11 +169,11 @@ export class TeachersAddEventPage {
   }
 
   getStartTime(time) {
-    return moment(time.slice(0,2) + ';' + time.slice(2, 4), 'HH:mm').format('hh:mm a');
+    return moment(time.slice(0,2) + ';' + time.slice(2, 4), 'HH:mm').format('hh:mm A');
   }
 
   getEndTime(gsd) {
-   return moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').add(gsd.duration, 'minutes').format('hh:mm a');
+   return moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').add(gsd.duration, 'minutes').format('hh:mm A');
   }
 
 

@@ -112,18 +112,11 @@ export class HomePage {
   }
 
   formatTime(time) {
-    const splitTime = time.match(/.{1,2}/g);
-    let hr = parseInt(splitTime[0]);
-    let subHr = hr;
-    if (hr > 12) {
-      subHr = hr - 12;
-    }
-
-    return (hr >= 12 ? subHr + ":" + splitTime[1] + " pm" : subHr + ":" + splitTime[1] + " am");
+   return  moment(time.start, 'HHmm').format('hh:mm A') + ' - '+ moment(time.start, 'HHmm').add(time.duration, 'minutes').format('hh:mm A')
   }
 
   processData(data) {
-    this.formatTime("0940");
+    // this.formatTime("0940");
     let pd = [];
     let index = 0;
     let subIndex = 0;

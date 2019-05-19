@@ -114,7 +114,7 @@ export class TeachersHomepagePage {
             standard: element.courseTeacher.standard,
             course: element.courseTeacher.course,
             courseName: element.courseTeacher.course.masterSubject,
-            timeSlot: moment(element.gsd.start, 'HHmm').format('hh:mm a'),
+            timeSlot: moment(element.gsd.start, 'HHmm').format('hh:mm A') + ' - '+ moment(element.gsd.start, 'HHmm').add(element.gsd.duration, 'minutes').format('hh:mm A'),
             description: null,
             loader: true
           }
