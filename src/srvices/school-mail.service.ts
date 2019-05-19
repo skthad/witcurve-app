@@ -107,4 +107,9 @@ export class SchoolMailService {
     return this.http.get(serviceUrl);
   }
 
+  getMobileDataFormattedByInstituteId(instituteId) {
+    const serviceUrl = `${this.serverUrl}/api/mobile-meta-data/institute/${instituteId}`;
+    return this.http.get(serviceUrl);
+  }
+
 }

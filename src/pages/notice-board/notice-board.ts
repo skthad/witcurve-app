@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {NoticeBoardDetailsPage} from "../notice-board-details/notice-board-details";
 import {NoticeService} from "../../srvices/notice.service";
 import {DataService} from "../../srvices/data.service";
+import {InAppBrowser, InAppBrowserEvent} from "@ionic-native/in-app-browser";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -10,7 +11,6 @@ import {DataService} from "../../srvices/data.service";
  * See https://ionicframework.com/docs/components/#navigation for more info on
  * Ionic pages and navigation.
  */
-
 @IonicPage()
 @Component({
   selector: 'page-notice-board',
@@ -65,14 +65,68 @@ export class NoticeBoardPage {
 
   noticeData ;
   user;
+  orderId;
+
+  options;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private iab: InAppBrowser,
               private noticeService: NoticeService) {
     this.user = this.ds.getUser();
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
+    // this.noticeService.getPaymentDetails(this.user['studentId'])
+    //   .subscribe( (success) => {
+    //     this.options = success;
+    //     this.orderId = success['ORDER_ID'];
+    //     this.startPayment();
+    //   }, (error) => {
+    //
+    //   });
+  }
+  startPayment() {
+    var params = '';
+    for (var key in this.options) {
+      if (this.options.hasOwnProperty(key)) {
+        params += key + '=' + encodeURIComponent(this.options[key]) + '&';
+        if (key == 'ORDER_ID') {
+          this.orderId = this.options[key];
+        }
+      }
+    }
+
+    params = params.substr(0, params.length-1);
+      let bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_self', 'location=no');
+      // bb.on('loadstop')
+      //   .subscribe( () => {
+      //     bb.close();
+      //   });
+      bb.on('loadstart')
+        .subscribe((ev: InAppBrowserEvent) => {
+          console.log(ev);
+          console.log(ev.url == ('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=' + this.orderId));
+          if ((ev.url.indexOf('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=')) > -1) {
+            console.log("----------------payment sucess");
+            // loading.present();
+            bb.close();
+            // this.http.post(txnchecksum, ‘’,’’)
+            this.noticeService.verifyPayment(this.orderId, true)
+              .subscribe(data => {
+                var respdata = data;
+                if (data) {
+                  console.log('payment success verified');
+                } else {
+                  console.log('payment faillure');
+                }
+              }, error => {
+                console.log(error);
+              });
+          }
+        });
+    // b.s
+
   }
 
   ionViewWillEnter() {

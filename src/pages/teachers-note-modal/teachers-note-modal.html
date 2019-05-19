@@ -51,7 +51,21 @@
       </div>
     </div>
   </ion-card>
+  <div text-center *ngIf="!courseContent">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
+  <ion-scroll *ngIf="courseContent && courseContent.length > 0" scrollX="true" class="scroll-horizontal">
+    <ng-container>
+      <div *ngFor="let course of courseContent; let i = index"    >
+        <div (click)="selectContent(i)" class="subject" [ngClass]="course.selected ? 'active': ''" *ngIf="course.parentContentId || !isChildCourse" >
+        {{course.index}}
+
+      </div>
+      </div>
+    </ng-container>
+  </ion-scroll>
   <div class="diary-button text-center margin-top-10">
     <button (click)="postDiaryData()" ion-button>{{data ? 'Update' : 'Post'}}</button>
   </div>
+
 </ion-content>

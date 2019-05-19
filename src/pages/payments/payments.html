@@ -1,0 +1,38 @@
+<!--
+  Generated template for the ApplyleavePage page.
+
+  See http://ionicframework.com/docs/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Payments</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <ion-list *ngIf="!index" >
+    <button text-uppercase ion-item  *ngFor=" let payment of paymentsFor; let i = index" (click)="paymentForSelected(i)" >
+      <div class = "months-value">
+        {{payment}}
+      </div>
+    </button>
+  </ion-list>
+  <ion-list *ngIf="index == 1" >
+    <button text-uppercase ion-item  *ngFor=" let mobileNumber of mobileNumbers; let i = index" (click)="mobileNumberSelected(mobileNumber)" >
+      <div class = "months-value">
+        {{mobileNumber}}
+      </div>
+    </button>
+  </ion-list>
+  <ion-list *ngIf="index == 2" >
+    <button text-uppercase ion-item  *ngFor=" let subscription of subscriptionType; let i = index" (click)="subscriptionSelected(subscription)" >
+      <div class = "months-value">
+        {{subscription}}
+      </div>
+    </button>
+  </ion-list>
+</ion-content>

@@ -50,10 +50,13 @@
         <!--<span *ngIf="noticeDetails.type === 'STAFF_NOTICE' && !noticeDetails.standardName"> to ALL STAFF</span>-->
 
       </div>
-      <div text-left>
+      <div *ngIf="user.loginType == 'Parent'" text-left>
         {{date}}
       </div>
 
+      <div *ngIf="user.loginType == 'Teacher'" text-left>
+        {{dateForTeacher}}
+      </div>
     </ion-item>
 
 
@@ -66,10 +69,12 @@
   </ion-grid>
 
 
-  <ion-footer  *ngIf="edit" (click)="announce()">
-    <div class="footer-add-event">
-      SUBMIT
-    </div>
-
-  </ion-footer>
 </ion-content>
+
+
+<ion-footer  *ngIf="edit" (click)="announce()">
+  <div class="footer-add-event">
+    SUBMIT
+  </div>
+
+</ion-footer>

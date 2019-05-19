@@ -1,3 +1,4 @@
+$test-color: #00ab84; //f65058;
 test-assignment-modal {
   ion-modal ion-backdrop {
    visibility: visible;
@@ -10,14 +11,14 @@ test-assignment-modal {
   }
 
   .teacher-color {
-    color: color($colors, teacher-primary);
-    border-bottom-color: color($colors, teacher-primary);
+    color: $test-color;
+    border-bottom-color: $test-color;
   }
 
 
   .parent-color {
-    color: color($colors, primary);
-    border-bottom: color($colors, primary);
+    color: $test-color;
+    border-bottom: $test-color;
   }
 
   .event-type {

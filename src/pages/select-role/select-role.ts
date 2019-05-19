@@ -1,10 +1,8 @@
-import {IonicPage, MenuController, NavController, NavParams} from "ionic-angular";
+import {IonicPage, MenuController, NavController, NavParams, Platform} from "ionic-angular";
 import {Component, ViewChild} from "@angular/core";
 import {LoginPage} from "../login/login";
 import { Slides } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
-import {log} from "util";
-import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {TabsPage} from "../tabs/tabs";
 
 @IonicPage()
@@ -16,10 +14,12 @@ export class SelectRolePage {
   @ViewChild(Slides) slides: Slides;
   currentSlideIndex = 0;
   addingUser =false;
+  subscription;
 
   constructor(public navCtrl: NavController,
               private navParams: NavParams,
               private menuCtrl: MenuController,
+              private platform: Platform,
               private ds: DataService) {
       this.setSlides();
 
@@ -45,6 +45,20 @@ export class SelectRolePage {
       addingUser: this.addingUser
     });
   }
+
+  ionViewDidEnter(){
+    this.subscription = this.platform.backButton
+      .subscribe(()=>{
+        if (!this.addingUser) {
+          navigator['app'].exitApp();
+        } else {
+          this.close();
+        }
+      });
+  }
+
+  ionViewWillLeave(){
+    this.subscription.unsubscribe(); }
 
   slideChanged() {
     this.currentSlideIndex = this.slides.getActiveIndex();

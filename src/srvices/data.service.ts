@@ -62,6 +62,9 @@ export class DataService {
     let schoolInfoId = schoolInfo['id'];
     let school = schoolInfo['school'];
     let schoolId = school['id'];
+    let institute = school['institute'];
+    let instituteId = institute['id'];
+    let subscriptionModel = institute['subscriptionModel'];
     let holidayList = data['holidayList'];
     let studentCourses = data['studentCourses'];
     let sessionStartDate = data['currentSessionStartDate'];
@@ -91,6 +94,8 @@ export class DataService {
     user.student = student;
     user.hasPassword = hasPassword;
     user.mobileNumbers = mobileNumbers;
+    user.instituteId = instituteId;
+    user.subscriptionModel = subscriptionModel;
     this.setUser(user);
     this.setLoggingUser(user);
     this.saveUserDetailsForswitching();

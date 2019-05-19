@@ -222,7 +222,6 @@ ion-app {
         /* 512x1 image,gradient for IE9. Transparent at 0% -> white at 50% -> white at 100%.*/
     }
     .background {
-        background-image: url("../assets/imgs/background.svg");
         background-position: center center;
         background-repeat: no-repeat;
         -webkit-background-size: cover;
@@ -233,6 +232,21 @@ ion-app {
         width: 100%;
         height: 100%;
     }
+
+  .background::after {
+    opacity: 0.2;
+    background-image: url("../assets/imgs/background.svg");
+    background-size: cover;
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    //opacity: 0.4;
+  }
     .background .backopacity {
         position: absolute;
         width: 100%;
@@ -342,5 +356,23 @@ ion-app .toolbar-background {
 
 .red-color-button {
   color: red !important;
+}
+
+.picker-md .picker-prefix, .picker-md .picker-suffix, .picker-md .picker-opt.picker-opt-selected {
+  color: red;
+  border-color: red;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  //border-style: ;
+}
+
+ion-spinner {
+  background-image: url("../assets/imgs/witcurve-loader.gif") !important;
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 40px;
+  svg {
+    display: none;
+  }
 }
 

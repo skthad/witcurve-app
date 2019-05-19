@@ -55,6 +55,7 @@ export class TCalendarPage {
   ionViewWillEnter() {
     this.user = this.ds.getUser();
     this.getUpcomingEvents();
+    this.getDailyEvent(this.currentDate);
   }
 
   onDaySelect(event) {
@@ -108,6 +109,7 @@ export class TCalendarPage {
   }
 
   populateUpcomingEvents(datas) {
+    datas = this.eventService.getPopulatedHoliday(datas);
     let map = new Map();
     for (let data of datas) {
       if (map.has(data['date'])) {
@@ -200,7 +202,8 @@ export class TCalendarPage {
   }
 
   populateMonthsData(datas, todayDate?) {
-    let map = new Map()
+    let map = new Map();
+    datas = this.eventService.getPopulatedHoliday(datas);
     for (let data of datas) {
       if (!this.showInCalendar(data)) {
         continue;

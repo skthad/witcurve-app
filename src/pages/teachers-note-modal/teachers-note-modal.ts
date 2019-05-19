@@ -37,6 +37,7 @@ export class TeachersNoteModalPage {
     staffId: null,
     grade: null,
     academicSessionId: null,
+      keywords: [],
     scd: {
       id: null
     }
@@ -46,6 +47,12 @@ export class TeachersNoteModalPage {
   data;
   isEditing;
   isClicked = false;
+  course;
+  courseContent;
+  isChildCourse = false;
+  nearestTargetContent;
+  nearestTargetDate;
+  differenceDate;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -65,11 +72,109 @@ export class TeachersNoteModalPage {
       this.diaryContent = this.data.description;
     }
     this.scdId = navParams.get('scdId');
+    this.course = this.navParams.get('course');
   }
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad TeachersNoteModalPage');
     console.log('today is ', moment().format("DD-MM-YYYY"));
+  }
+
+  ionViewDidEnter() {
+    this.getCourseContent()
+  }
+
+  getCourseContent() {
+    this.teacherService.getCourseContentsByCourse(this.course.id)
+      .subscribe( (data) => {
+        this.courseContent = data;
+        this.populateCourses();
+
+      }, (error) => {
+
+      });
+  }
+
+  populateCourses() {
+    this.isChildCourse = false;
+    // this.courseContentsToShow = [];
+    let i = -1;
+    let targetI = -1;
+    var someTarget = -1;
+    for (let courseContent of this.courseContent) {
+      if (courseContent.parentContentId) {
+        i++;
+        if (this.data) {
+          this.data.keywords.filter((keyword) => {
+            if (courseContent.contentName == keyword) {
+              courseContent.selected = true;
+              someTarget = i ;
+            }
+          });
+        }
+        if (courseContent.targetDate) {
+          if (!this.nearestTargetContent) {
+
+            this.nearestTargetContent = Object.assign({}, courseContent);
+            this.nearestTargetDate = moment(courseContent.targetDate);
+            this.differenceDate = Math.abs(moment(courseContent.targetDate).diff(moment(), 'days'));
+            targetI = i;
+
+          } else {
+            if (this.differenceDate > (Math.abs(moment(courseContent.targetDate).diff(moment(), 'days')))) {
+              this.differenceDate = Math.abs(moment(courseContent.targetDate).diff(moment(), 'days'));
+              this.nearestTargetContent = Object.assign({}, courseContent);
+              this.nearestTargetDate = moment(courseContent.targetDate);
+              targetI = i;
+            }
+          }
+        }
+        this.isChildCourse = true;
+      }
+    }
+
+    if (!this.isChildCourse) {
+      for (let courseContent of this.courseContent) {
+        i++;
+        if (this.data) {
+          this.data.keywords.filter((keyword) => {
+            if (courseContent.contentName == keyword) {
+              courseContent.selected = true;
+              someTarget = i ;
+            }
+          });
+        }
+        if (courseContent.targetDate) {
+          if (!this.nearestTargetContent) {
+            targetI = i;
+            this.nearestTargetContent = Object.assign({}, courseContent);
+            this.nearestTargetDate = moment(courseContent.targetDate);
+            this.differenceDate = Math.abs(moment(courseContent.targetDate).diff(moment(), 'days'));
+
+          } else {
+            if (this.differenceDate > (Math.abs(moment(courseContent.targetDate).diff(moment(), 'days')))) {
+              this.differenceDate = Math.abs(moment(courseContent.targetDate).diff(moment(), 'days'));
+              this.nearestTargetContent = Object.assign({}, courseContent);
+              this.nearestTargetDate = moment(courseContent.targetDate);
+              targetI = i;
+
+            }
+          }
+        }
+      }
+    }
+
+
+
+    setTimeout( () => {
+      if ((targetI > -1) && !this.data ) {
+        document.getElementsByClassName('subject')[0].parentElement.parentElement.parentElement.scrollLeft = document.getElementsByClassName('subject')[targetI].parentElement.offsetLeft + (document.getElementsByClassName('subject')[targetI].clientWidth/2) - window.innerWidth/2;
+      }
+      if (this.data) {
+        document.getElementsByClassName('subject')[0].parentElement.parentElement.parentElement.scrollLeft = document.getElementsByClassName('subject')[someTarget].parentElement.offsetLeft + (document.getElementsByClassName('subject')[someTarget].clientWidth/2) - window.innerWidth/2;
+      }
+      }, 0);
+
   }
   updateDiaryData()  {
     this.isClicked = true;
@@ -91,10 +196,22 @@ export class TeachersNoteModalPage {
       this.ds.presentToast('The diary update cannot be empty');
       return
     }
+    let keywords = [];
+    for (let course of this.courseContent) {
+      if (course.selected) {
+        keywords.push(course.contentName);
+      }
+    }
+    if (keywords.length ==  0) {
+      this.ds.presentToast('Please select atleast one course');
+      return;
+    }
     if (this.data) {
+      this.data.keywords = keywords;
       this.updateDiaryData();
       return;
     }
+    this.dairyNote.keywords = keywords;
     this.dairyNote.name = 'Daily Update test';
     this.dairyNote.description = this.diaryContent;
     this.dairyNote.date = this.date;
@@ -130,9 +247,24 @@ export class TeachersNoteModalPage {
     this.navCtrl.pop();
   }
 
+  selectContent(i) {
+    if (!this.courseContent[i].selected) {
+      var selectedCount=  0;
+      for (let course of this.courseContent) {
+        if (course.selected) {
+          selectedCount++;
+        }
+      }
+      if (selectedCount >=3) {
+        this.ds.presentToast('Maximum 3 topics can be selected!');
+        return
+      }
+    }
+    this.courseContent[i].selected = !this.courseContent[i].selected;
+  }
 
   close() {
-    let dataChanged = [{dataUpdated: true}]
+    let dataChanged = [{dataUpdated: true}];
     console.log('close');
     this.viewCtrl.dismiss(dataChanged);
   }

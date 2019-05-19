@@ -16,6 +16,7 @@ export class NoticeBoardDetailsPage {
   user;
   edit: boolean = false;
   date;
+  dateForTeacher;
   isClicked  = false;
 
   constructor(public navParams: NavParams,
@@ -28,6 +29,7 @@ export class NoticeBoardDetailsPage {
     this.noticeDetails  = this.navParams.get('noticeDetails');
     this.user = this.ds.getUser();
     this.date = moment(this.noticeDetails.date).format('DD MMM YYYY');
+    this.dateForTeacher = moment(this.noticeDetails.date).format('DD-MM-YYYY');
   }
 
   ionViewDidLoad() {

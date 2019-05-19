@@ -70,4 +70,18 @@ export class NoticeService {
     return this.http.get(serviceUrl);
   }
 
+  getPaymentDetails(studentId, subscriptionPackage, mobileNumber) {
+    const serviceUrl = `${this.serverUrl}/api/payment/paytm/create-order`;
+    if (!mobileNumber) {
+      return this.http.post(serviceUrl, null, {params: {studentId, subscriptionPackage}});
+    }
+    return this.http.post(serviceUrl, null, {params : {studentId, subscriptionPackage, mobileNumber}});
+  }
+
+
+  verifyPayment(orderId, updateSubscription) {
+    const serviceUrl = `${this.serverUrl}/api/payment/paytm/verify-order-status`;
+    return this.http.post(serviceUrl, null, {params : {orderId, updateSubscription}});
+  }
+
 }

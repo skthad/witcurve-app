@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams, Content } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
+import * as moment from "moment";
 
 /**
  * Generated class for the TMeetingRequestsPage page.
@@ -40,6 +41,10 @@ export class TMeetingRequestsPage {
         console.log('outbox meeting req res', this.sentRes);
       }
     });
+  }
+
+  getTime(time) {
+    return moment(time, 'hhmm').format('hh:mm a');
   }
 
   swipeFunction(event) {

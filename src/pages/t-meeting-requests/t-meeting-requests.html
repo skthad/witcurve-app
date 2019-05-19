@@ -40,8 +40,8 @@
           <ion-card-content>
             <p><b>{{message.messageDTOs[0].subject}}</b></p>
             <p>{{message.messageDTOs[0].body}}</p>
-            <p>Meeting Date - {{message.meetingDate}}</p>
-            <p>Meeting Time - {{message.meetingTime.slice(0,2)}}:{{message.meetingTime.slice(2,4)}}</p>
+            <p>Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
+            <p>Meeting Time - {{getTime(message.meetingTime)}}</p>
           </ion-card-content>
           <ion-row>
               <ion-col *ngIf="message.status === 'PENDING'" >
@@ -79,8 +79,8 @@
           <ion-card-content>
               <p><b>{{message.messageDTOs[0].subject}}</b></p>
               <p>{{message.messageDTOs[0].body}}</p>
-              <p>Meeting Date - {{message.meetingDate}}</p>
-              <p>Meeting Time - {{message.meetingTime.slice(0,2)}}:{{message.meetingTime.slice(2,4)}}</p>
+              <p>Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
+              <p>Meeting Time - {{getTime(message.meetingTime)}}</p>
           </ion-card-content>
           <ion-row>
               <ion-col *ngIf="message.status === 'APPROVED'">

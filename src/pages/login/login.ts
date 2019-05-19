@@ -77,6 +77,7 @@ export class LoginPage {
               if (data['hasPassword']) {
                 hasPassword = data['hasPassword'];
               }
+              let gender = data['gender'];
               let user = {
                 userName: userName,
                 mobileNumbers: mobileNumbers,
@@ -88,7 +89,8 @@ export class LoginPage {
                 dateOfBirth: dateOfBirth,
                 hasPassword: hasPassword,
                 loginType: 'Parent',
-                admissionId: admissionId
+                admissionId: admissionId,
+                gender: gender
               };
               this.ds.setAdmissionId(data['userName']);
 
@@ -136,6 +138,7 @@ export class LoginPage {
             if (data['hasPassword']) {
               hasPassword = data['hasPassword'];
             }
+            let gender = data['gender'];
             let user = {
               userName: userName,
               firstName: firstName,
@@ -150,7 +153,8 @@ export class LoginPage {
               staffId: staffId,
               userId: userId,
               hasPassword: hasPassword,
-              loginType: 'Teacher'
+              loginType: 'Teacher',
+              gender: gender
             };
             this.ds.setAdmissionId(data['userName']);
 
