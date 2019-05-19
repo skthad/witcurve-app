@@ -45,7 +45,7 @@
     </div>
   </ion-list>-->
   <ion-list>
-    <button *ngFor="let class of classesAssignedToTeacher" (click)="openStudentsList(class.id, class.standard, class.section, class.course)" text-uppercase ion-item >
+    <div *ngFor="let class of classesAssignedToTeacher" (click)="openData(class)" text-uppercase ion-item >
       <div class="row">
         <div col-4>
           {{class.standard}}-{{class.section}}
@@ -53,10 +53,25 @@
         <div col-8>
           {{class.masterSubject }}
           <span float-end class="gray-color">
-            <ion-icon name="ios-arrow-forward"></ion-icon>
+            <ion-icon *ngIf="!class.selected" name="ios-arrow-down"></ion-icon>
+            <ion-icon *ngIf="class.selected" name="ios-arrow-up"></ion-icon>
           </span>
         </div>
       </div>
-    </button>
+      <ion-list class="class-data" *ngIf="class.selected">
+        <div *ngFor="let data of arraysData; let i = index" (click)="openStudentsList( $event, class.id, class.standard, class.section, class.course, i)" text-uppercase ion-item >
+          <div class="row">
+            <div col-12>
+              {{data }}
+              <span float-end class="gray-color">
+            <ion-icon name="ios-arrow-forward"></ion-icon>
+          </span>
+            </div>
+          </div>
+        </div>
+      </ion-list>
+    </div>
+
   </ion-list>
+
 </ion-content>

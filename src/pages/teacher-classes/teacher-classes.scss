@@ -32,4 +32,14 @@ page-teacher-classes {
     margin: 0;
   }
 
+  .class-data {
+    .item-md, .item-ios {
+      padding-left: 0;
+      font-size: 1.4rem;
+      .label-md, .label-ios {
+        margin: 4px 0 4px 4px;
+      }
+    }
+  }
+
 }

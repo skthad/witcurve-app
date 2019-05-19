@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { StudentsListPage } from '../students-list/students-list';
 import {DataService} from "../../srvices/data.service";
+import {TSyllabusPage} from "../t-syllabus/t-syllabus";
 
 
 /**
@@ -20,6 +21,7 @@ import {DataService} from "../../srvices/data.service";
 })
 export class TeacherClassesPage {
 user;
+arraysData = ['STUDENT LIST', 'SYLLABUS'];
   classesAssignedToTeacher: any;
   constructor(public navCtrl: NavController,
               private ds: DataService, public navParams: NavParams, public teacherService: TeacherService) {
@@ -50,9 +52,37 @@ user;
 
   }
 
+  removeSelected() {
+    this.classesAssignedToTeacher.filter((data) => {
+      data.selected = false;
+    });
+  }
 
-  openStudentsList(classId, classStandard, classSection, course) {
-    this.navCtrl.push(StudentsListPage, {id: classId, standard: classStandard, section: classSection, course: course});
+
+  openData(object) {
+    if (!object.selected) {
+      this.removeSelected();
+      object.selected = !object.selected
+    } else {
+      this.removeSelected();
+    }
+  }
+
+  openStudentsList(event, classId, classStandard, classSection, course, index) {
+    if (index == 0) {
+      this.navCtrl.push(StudentsListPage, {
+        id: classId,
+        standard: classStandard,
+        section: classSection,
+        course: course
+      });
+    } else if (index == 1) {
+      this.navCtrl.push(TSyllabusPage, {
+        course: course
+      });
+    }
+    event.stopPropagation();
+    // event.
   }
   ionViewDidLoad() {
     console.log('ionViewDidLoad TeacherClassesPage');

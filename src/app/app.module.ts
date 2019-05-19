@@ -83,6 +83,7 @@ import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {InAppBrowser} from "@ionic-native/in-app-browser";
 import {PaymentsPage} from "../pages/payments/payments";
 import {Keyboard} from "@ionic-native/keyboard";
+import {TSyllabusPage} from "../pages/t-syllabus/t-syllabus";
 
 
 
@@ -133,6 +134,7 @@ const components = [MyApp,
   TApplyLeavePage,
   TLeaveLetterPage,
   TPasswordResetPage,
+  TSyllabusPage,
   PasswordResetPage,
   TCreateNoticePage,
   PaymentsPage,

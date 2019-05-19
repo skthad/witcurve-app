@@ -230,7 +230,7 @@ export class EditAssignmentTestPage {
   }
 
   getSlotTimings(gsd) {
-    return moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').format('hh:mm a') +' - '  +
-      moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').add(gsd.duration, 'minutes').format('hh:mm a');
+    return moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').format('hh:mm A') +' - '  +
+      moment(gsd.start.slice(0,2) + ';' + gsd.start.slice(2, 4), 'HH:mm').add(gsd.duration, 'minutes').format('hh:mm A');
   }
 }
