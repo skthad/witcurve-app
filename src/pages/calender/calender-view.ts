@@ -52,6 +52,7 @@ export class CalenderPage {
 
   ionViewWillEnter() {
     this.getUpcomingEvents();
+    this.getDailyEvent(this.currentDate);
   }
 
 

@@ -55,6 +55,7 @@ export class TCalendarPage {
   ionViewWillEnter() {
     this.user = this.ds.getUser();
     this.getUpcomingEvents();
+    this.getDailyEvent(this.currentDate);
   }
 
   onDaySelect(event) {

@@ -50,7 +50,7 @@
           <ion-row>
             <ion-col center text-center>
                 <ion-note>
-                    posted on {{message.createdDate.slice(0,10) }}
+                    posted on {{message.createdDate | date: 'dd-MM-yyyy' }}
                 </ion-note>
               </ion-col>
           </ion-row>
@@ -71,7 +71,7 @@
           <ion-row>
             <ion-col center text-center>
                 <ion-note>
-                    posted on {{message.createdDate.slice(0,10) }}
+                    posted on {{message.createdDate | date: 'dd-MM-yyyy'}}
                 </ion-note>
               </ion-col>
           </ion-row>
@@ -91,7 +91,7 @@
           <ion-row>
             <ion-col center text-center>
                 <ion-note>
-                    posted on {{ message.messageDTOs[0].createdDate.slice(0,10) }}
+                    posted on {{ message.messageDTOs[0].createdDate | date: 'dd-MM-yyyy' }}
                 </ion-note>
               </ion-col>
           </ion-row>

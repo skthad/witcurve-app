@@ -3,7 +3,8 @@
     <div class="header-ext-wrapper">
       <div class="header-int-wrapper">
         <ion-avatar>
-          <img class="avatar-image" src="./assets/imgs/logo.png">
+          <img *ngIf="user && user.gender" class="avatar-image" src="{{user.gender == 'MALE' ? './assets/imgs/he_avatar.png' : './assets/imgs/she_avatar.png'}}">
+          <img *ngIf="!(user && user.gender)" class="avatar-image" src="./assets/imgs/logo.png">
         </ion-avatar>
         <div class="student-details text-center">
           <p>{{ userName }}</p>
@@ -64,7 +65,8 @@
         <div class="header-ext-wrapper">
             <div class="header-int-wrapper">
               <ion-avatar>
-                <img class="avatar-image" src="./assets/imgs/logo.png">
+                <img *ngIf="user && user.gender" class="avatar-image" src="{{user.gender == 'MALE' ? './assets/imgs/he_avatar.png' : './assets/imgs/she_avatar.png'}}">
+                <img *ngIf="!(user && user.gender)" class="avatar-image" src="./assets/imgs/logo.png">
               </ion-avatar>
               <div class="student-details text-center">
                 <p>{{ userName }}</p>

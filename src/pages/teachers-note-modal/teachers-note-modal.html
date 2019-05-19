@@ -56,8 +56,11 @@
   </div>
   <ion-scroll *ngIf="courseContent && courseContent.length > 0" scrollX="true" class="scroll-horizontal">
     <ng-container>
-      <div *ngFor="let course of courseContent; let i = index" class="subject" [ngClass]="course.selected ? 'active': ''"  (click)="selectContent(i)" >
+      <div *ngFor="let course of courseContent; let i = index"    >
+        <div (click)="selectContent(i)" class="subject" [ngClass]="course.selected ? 'active': ''" *ngIf="course.parentContentId || !isChildCourse" >
         {{course.index}}
+
+      </div>
       </div>
     </ng-container>
   </ion-scroll>

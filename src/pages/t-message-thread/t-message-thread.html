@@ -53,7 +53,7 @@
         </ion-col>
         <ion-col center text-center>
             <ion-note>
-             {{message.createdDate.slice(0,10) }}
+             {{message.createdDate | date : 'dd-MM-yyyy'}}
             </ion-note>
           </ion-col>
       </ion-row>
