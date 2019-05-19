@@ -366,3 +366,13 @@ ion-app .toolbar-background {
   //border-style: ;
 }
 
+ion-spinner {
+  background-image: url("../assets/imgs/witcurve-loader.gif") !important;
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 40px;
+  svg {
+    display: none;
+  }
+}
+
