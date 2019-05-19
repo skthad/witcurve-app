@@ -104,7 +104,7 @@ export class TeachersNoteModalPage {
     for (let courseContent of this.courseContent) {
       if (courseContent.parentContentId) {
         i++;
-        if (this.data) {
+        if (this.data && this.data.keywords) {
           this.data.keywords.filter((keyword) => {
             if (courseContent.contentName == keyword) {
               courseContent.selected = true;
@@ -136,7 +136,7 @@ export class TeachersNoteModalPage {
     if (!this.isChildCourse) {
       for (let courseContent of this.courseContent) {
         i++;
-        if (this.data) {
+        if (this.data && this.data.keywords) {
           this.data.keywords.filter((keyword) => {
             if (courseContent.contentName == keyword) {
               courseContent.selected = true;
@@ -170,7 +170,7 @@ export class TeachersNoteModalPage {
       if ((targetI > -1) && !this.data ) {
         document.getElementsByClassName('subject')[0].parentElement.parentElement.parentElement.scrollLeft = document.getElementsByClassName('subject')[targetI].parentElement.offsetLeft + (document.getElementsByClassName('subject')[targetI].clientWidth/2) - window.innerWidth/2;
       }
-      if (this.data) {
+      if ( (someTarget > -1) && this.data) {
         document.getElementsByClassName('subject')[0].parentElement.parentElement.parentElement.scrollLeft = document.getElementsByClassName('subject')[someTarget].parentElement.offsetLeft + (document.getElementsByClassName('subject')[someTarget].clientWidth/2) - window.innerWidth/2;
       }
       }, 0);
