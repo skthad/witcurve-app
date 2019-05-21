@@ -122,8 +122,8 @@ export class DashboardPage {
       } else if ( versionArray[i] < currentAppArray[i]){
         return false
       }
-      return false;
     }
+    return false;
 
   }
 
