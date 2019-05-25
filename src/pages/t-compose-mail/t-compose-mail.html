@@ -23,15 +23,15 @@
 <ion-content padding>
   <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
     <ion-list>
-      <ion-item>
+      <ion-item *ngIf="!isAdminMsg">
         <ion-label>Type</ion-label>
         <ion-select interface="popover" disabled = "{{course ? true : false}}" required [(ngModel)]="mailType" name="mailType" formControlName="mailType">
-          <ion-option value="PERSONAL">Mail</ion-option>
-          <ion-option value="SUBJECT_NOTE">Subject Note</ion-option>
+          <ion-option value="PERSONAL">Personal Message</ion-option>
+          <ion-option value="SUBJECT_NOTE">Group Message</ion-option>
           <ion-option value="MEETING_REQUEST">Meeting Request</ion-option>
         </ion-select>
       </ion-item>
-      <ion-item>
+      <ion-item *ngIf="!isAdminMsg">
         <ion-label>Class and Section</ion-label>
         <ion-select interface="popover" disabled = "{{course ? true : false}}" [placeholder]=" getCoursePlaceholder()"  formControlName="classAndSection" name="classAndSection" [(ngModel)]="classAndSection"
           #standardDetails (ionChange)="getstudentList(standardDetails.value)">
@@ -40,14 +40,14 @@
               ({{course.course.masterSubject}})</ion-option>
           </div>
         </ion-select>
-      </ion-item>
-      <ion-item  class="all-student" *ngIf="mailType === 'SUBJECT_NOTE' && courseToShow">
+      </ion-item >
+      <ion-item  class="all-student" *ngIf="mailType === 'SUBJECT_NOTE' && courseToShow && !isAdminMsg">
         <ion-label>Student</ion-label>
         <ion-select interface="popover" disabled="{{disabled}}" placeholder="All {{courseToShow.standard.grade}}-{{courseToShow.standard.section}} Students" >
           <ion-option value="All Students">All Students </ion-option>
         </ion-select>
       </ion-item>
-      <ion-item *ngIf="mailType === 'PERSONAL' || mailType === 'MEETING_REQUEST'">
+      <ion-item *ngIf="(mailType === 'PERSONAL' || mailType === 'MEETING_REQUEST') && !isAdminMsg">
         <ion-label>Student</ion-label>
         <ion-select interface="popover" [placeholder]="getStudentPlaceHolder()" disabled = "{{course ? true : false}}" formControlName="selectedStudent" name="selectedStudent" [(ngModel)]="selectedStudent"
           #studentDetails (ionChange)="studentSelected(studentDetails.value)">
@@ -57,12 +57,12 @@
           </div>
         </ion-select>
       </ion-item>
-      <ion-item *ngIf="mailType === 'MEETING_REQUEST'">
+      <ion-item *ngIf="mailType === 'MEETING_REQUEST' && !isAdminMsg">
           <ion-label>Date</ion-label>
           <ion-datetime displayFormat="DD/MMM/YYYY" [min]="today" max="2020" formControlName="meetingDate" name="meetingDate" [(ngModel)]="meetingDate">
           </ion-datetime>
         </ion-item>
-        <ion-item *ngIf="mailType === 'MEETING_REQUEST'">
+        <ion-item *ngIf="mailType === 'MEETING_REQUEST' && !isAdminMsg">
             <ion-label>Time</ion-label>
             <ion-datetime displayFormat="hh:mm A" formControlName="meetingTime" name="meetingTime" [(ngModel)]="meetingTime">
             </ion-datetime>

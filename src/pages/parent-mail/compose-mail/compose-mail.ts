@@ -70,6 +70,8 @@ export class ComposeMailPage {
   teacherNameArray = [];
   teacherMapWithId;
   mailSubjectDisabled = false;
+  isAdminMsg;
+  mailSubjectToSend;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private platform: Platform,
               private schoolMailService: SchoolMailService,
@@ -80,9 +82,12 @@ export class ComposeMailPage {
               private loadingCtrl: LoadingController,
               private modalCtrl: ModalController) {
     if (this.navParams.get('title')) {
+      this.mailSubjectToSend = this.navParams.get('title');
       this.mailSubject = 'Re: ' + this.navParams.get('title');
       this.mailSubjectDisabled = true;
     }
+
+
     if ( this.navParams.get('recipient')) {
       this.mailRecipient = this.navParams.get('recipient');
       this.isRecipient = true;
@@ -95,6 +100,10 @@ export class ComposeMailPage {
     }
     this.user = this.ds.getUser();
     this.userId = this.user['userId'];
+    if (this.navParams.get('isAdminMsg')) {
+      this.isAdminMsg = this.navParams.get('isAdminMsg');
+      this.teacherUserId = this.user['mainSchoolInfoUserId'];
+    }
 
     if (this.navParams.get('recipient')) {
       this.mailRecipient = this.navParams.get('recipient');
@@ -109,7 +118,7 @@ export class ComposeMailPage {
     this.user = this.ds.getUser();
     this.mailRecipients = this.user.studentCourses;
     this.populateTeacher();
-    if (this.threadId) {
+    if (this.threadId || this.isAdminMsg) {
       this.mailObj = this.formBuilder.group({
         mailSubject: ['', Validators.required],
         mailBody: ['', Validators.required]
@@ -265,12 +274,14 @@ export class ComposeMailPage {
    } );*/
   }
 
+
+
   sendMail() {
     this.isClicked = true;
     if (this.threadId ) {
      this.replyMail()
     } else {
-      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailBody, this.teacherUserId, this.userId)
+      this.schoolMailService.createMessage('PERSONAL', this.mailSubject, this.mailBody, this.teacherUserId, this.userId, this.isAdminMsg)
         .subscribe((data) => {
           this.isClicked = false;
           this.presentLoader();
@@ -296,7 +307,7 @@ export class ComposeMailPage {
   }
 
   replyMail() {
-    this.schoolMailService.replyMessage(this.mailSubject, this.mailBody, this.teacherUserId, this.threadId, this.userId )
+    this.schoolMailService.replyMessage(this.mailSubjectToSend, this.mailBody, this.teacherUserId, this.threadId, this.userId )
       .subscribe( ( data) => {
         this.isClicked = false;
         this.presentLoader(3);

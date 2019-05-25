@@ -17,9 +17,13 @@
     <div >
       <ion-list  >
         <button text-uppercase ion-item *ngFor=" let data of completeMonthDates; let i = index">
-          <span>
-            {{data }} = {{getAttendanceValue(i)}}
-          </span>
+          <div class="row">
+            <div [ngClass]="getSideClass(getAttendanceValue(i))"  col-1>
+            </div>
+            <div col-10 class="last-area">
+              {{data }} = {{getAttendanceValue(i)}}
+            </div>
+          </div>
         </button>
       </ion-list>
 

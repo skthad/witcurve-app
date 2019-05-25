@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angu
 import { FormBuilder, Validators } from '@angular/forms';
 import { TGlobalProvider } from '../../providers/t-global/t-global';
 import { TeacherService } from '../../srvices/teacher.service';
+import {DataService} from "../../srvices/data.service";
 
 /**
  * Generated class for the TReplyMailPage page.
@@ -36,14 +37,24 @@ export class TReplyMailPage {
   subject: any;
   thread;
   isClicked= false;
-  constructor(public navCtrl: NavController, public navParams: NavParams,public tGlobal: TGlobalProvider, private formBuilder: FormBuilder, public teacherService: TeacherService, private toastCtrl: ToastController) {
+  user;
+  constructor(public navCtrl: NavController,
+              public navParams: NavParams,
+              private ds: DataService,
+              public tGlobal: TGlobalProvider, private formBuilder: FormBuilder, public teacherService: TeacherService, private toastCtrl: ToastController) {
+    this.user = this.ds.getUser();
     this.teacherId = this.tGlobal.teacherId;
-    this.teacherUserId = this.tGlobal.teacherUserId;
+    this.teacherUserId = this.user.userId;
     this.threadId = this.navParams.get('threadId');
-    this.replyToUserId = this.navParams.get('replyToUserId');
+    // this.replyToUserId = this.navParams.get('replyToUserId');
     this.receiverUserName = this.navParams.get('fromUserName');
     this.subject = this.navParams.get('subject');
     this.thread = this.navParams.get('thread');
+    if (this.thread.fromUserId === this.teacherUserId) {
+      this.replyToUserId = this.thread.toUserId;
+    } else {
+      this.replyToUserId = this.thread.fromUserId;
+    }
     this.mailSubject = `RE: ${this.subject}`;
     this.replyObj = this.formBuilder.group({
       mailBody: ['', Validators.required],

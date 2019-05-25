@@ -55,7 +55,13 @@
       <p> Current Status </p>
       <ion-badge *ngIf="meetingRequestUnreadCount" color="secondary" item-end>{{ meetingRequestUnreadCount }}</ion-badge>
     </ion-item>
-    <ion-item [ngClass]="standardForClassTeacher.length === 0 ? 'disabled': ''" (click)="goToPage('studentLeave')">
+    <ion-item (click)="goToPage('adminMsg')">
+      <ion-icon name="ios-people" item-start></ion-icon>
+      <h2>Admin Messages</h2>
+      <p> Contains messages from administration. </p>
+      <ion-badge *ngIf="adminMessageUnreadCount" color="secondary" item-end>{{ adminMessageUnreadCount }}</ion-badge>
+    </ion-item>
+    <ion-item *ngIf="standardForClassTeacher.length > 0" [ngClass]="standardForClassTeacher.length === 0 ? 'disabled': ''" (click)="goToPage('studentLeave')">
       <ion-icon name="paper" item-start></ion-icon>
       <h2>Student Leave Letters</h2>
       <p *ngIf="standardForClassTeacher.length > 0"> Leave Letter submitted by <span *ngFor="let class of standardForClassTeacher">

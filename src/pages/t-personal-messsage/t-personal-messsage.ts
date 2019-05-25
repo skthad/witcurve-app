@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
 import { TMessageThreadPage } from '../t-message-thread/t-message-thread';
 import {DataService} from "../../srvices/data.service";
+import {TComposeMailPage} from "../t-compose-mail/t-compose-mail";
 
 /**
  * Generated class for the TPersonalMesssagePage page.
@@ -24,6 +25,7 @@ export class TPersonalMesssagePage {
   viewType = 'received';
   receivedMessageData = [];
   sentMessageData = [];
+  isAdminMsg;
 
   constructor(public navCtrl: NavController,
               private ds: DataService,
@@ -31,6 +33,9 @@ export class TPersonalMesssagePage {
     this.today = Date.now();
     console.log(this.today);
     this.user = this.ds.getUser();
+    if (this.navParams.get('isAdminMsg')) {
+      this.isAdminMsg = this.navParams.get('isAdminMsg');
+    }
   }
 
   openMessageThread(thread, threadId, fromUserName, fromUserId) {
@@ -78,7 +83,7 @@ export class TPersonalMesssagePage {
   }
 
   getInboxMsg() {
-    this.teacherService.getPersonalMessageThreads('inbox').subscribe((res) => {
+    this.teacherService.getPersonalMessageThreads(this.user['userId'], 'inbox', this.isAdminMsg).subscribe((res) => {
       console.log('response received', res);
       this.receivedMessageData = [];
       if(res) {
@@ -99,7 +104,7 @@ export class TPersonalMesssagePage {
 
 
   getOutboxMsg() {
-    this.teacherService.getPersonalMessageThreads('outbox').subscribe((res) => {
+    this.teacherService.getPersonalMessageThreads(this.user['userId'] , 'outbox', this.isAdminMsg).subscribe((res) => {
       console.log('response received', res);
       this.sentMessageData = [];
       if(res) {
@@ -147,5 +152,11 @@ export class TPersonalMesssagePage {
       return classStart + 'wit-mail-in' + classEnd;
     }
 
+  }
+
+  composeMail() {
+    this.navCtrl.push(TComposeMailPage, {
+      isAdminMsg: this.isAdminMsg
+    });
   }
 }

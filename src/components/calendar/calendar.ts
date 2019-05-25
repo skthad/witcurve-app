@@ -99,10 +99,14 @@ export class Calendar {
           this.dateArray[i].hasEvent = true;
           let array = this.monthsData.get(moment(this.dateArray[i]).format('YYYY-MM-DD'));
           for (let data of array) {
-            if (data.type === 'HOLIDAY' ||  data.type === 'SCHOOL_EVENT') {
+            if (data.type === 'HOLIDAY')  {
               this.dateArray[i].class = 'holiday-blip';
               break;
-            } else {
+            } else  if (  data.type === 'SCHOOL_EVENT') {
+              this.dateArray[i].class = 'school-event-blip';
+              break;
+            }
+            else {
               this.dateArray[i].class = 'test-blip';
             }
           }

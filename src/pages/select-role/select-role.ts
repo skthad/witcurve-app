@@ -64,6 +64,8 @@ export class SelectRolePage {
     this.currentSlideIndex = this.slides.getActiveIndex();
     if (this.addingUser) {
       this.currentSlideIndex = 0;
+    } else if (this.currentSlideIndex == 2) {
+      this.currentSlideIndex = 1;
     }
   }
 

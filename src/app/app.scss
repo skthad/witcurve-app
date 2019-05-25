@@ -146,11 +146,11 @@ ion-app {
     }
     ion-content {
         .header-ext-wrapper {
-            background-color: darkseagreen;
+            background-color:  color($colors, primary);
             padding: 0px 0 20px;
             height: 40%;
             .header-int-wrapper {
-                background-color: indianred;
+                background-color: white;
                 border-radius: 40% 15% 25% 0;
                 height: 100%;
                 padding-top: 20px;
@@ -375,4 +375,23 @@ ion-spinner {
     display: none;
   }
 }
+
+.splash {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+}
+
+//.fake-spinner {
+//  background-image: url("../assets/imgs/fake-splash.gif") !important;
+//  background-size: contain;
+//  background-repeat: no-repeat;
+//  //width: 40px;
+//  // your animation code (SpinKit used in this demo)
+//}
 
