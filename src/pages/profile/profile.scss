@@ -7,6 +7,10 @@ page-profile {
             }
         }
     }
+
+  .avatar-wrapper {
+    padding-top: 8px;
+  }
     .double-list{
         display: flex;
     }
@@ -14,4 +18,30 @@ page-profile {
         display: flex;
         justify-content: space-between;
     }
+
+  .edit-button {
+    .input-wrapper {
+      display: block;
+      position: relative;
+      ion-icon {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        font-size: 2.2rem;
+      }
+      //float: right;
+      .label-md, .label-ios {
+        margin: 0;
+      }
+    }
+
+  }
+
+  .toggle-md.toggle-disabled, .item-md.item-toggle-disabled ion-label {
+    opacity: 1;
+  }
+
+  .toggle-ios.toggle-disabled, .item-ios.item-toggle-disabled ion-label {
+    opacity: 1;
+  }
 }

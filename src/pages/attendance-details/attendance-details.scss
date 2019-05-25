@@ -1,3 +1,4 @@
+$color-width : 12px;
 page-attendance-details {
     .chart-wrapper {
         margin: -15px;
@@ -42,4 +43,51 @@ page-attendance-details {
     line-height: 21px;
     margin-top: 5px;
   }
+
+  .item-md, .item-ios {
+    padding-left: 0;
+  }
+
+  .input-wrapper {
+    position: relative;
+  }
+
+  .label-md, .label-ios, .row {
+    margin: 0;
+    position: absolute;
+    width: 100%;
+    height:100%
+  }
+
+  [col-1] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 $color-width;
+    -ms-flex: 0 0 $color-width;
+    flex: 0 0 $color-width;
+    width: $color-width;
+    max-width: $color-width;
+    padding: 0;
+    background-color: #00ab84;
+  }
+
+  [col-10] {
+    padding: 8px;
+  }
+
+  .no-data-color {
+    background-color: gray;
+  }
+
+  .holiday-color, .sunday-color {
+    background-color: yellow;
+  }
+
+  .absent-color {
+    background-color: #FE5131;
+  }
+
+  .present-color, .half-day-color {
+    background-color: #00ab84;
+  }
+
 }

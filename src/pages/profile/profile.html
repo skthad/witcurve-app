@@ -11,17 +11,24 @@
   <div class="profile-wrapper">
     <div class="avatar-wrapper">
       <ion-avatar>
-        <img class="avatar-image" src="./assets/imgs/logo.png">
+        <img *ngIf="user && user.gender" class="avatar-image" src="{{user.gender == 'MALE' ? './assets/imgs/he_avatar.png' : './assets/imgs/she_avatar.png'}}">
+        <img *ngIf="!(user && user.gender)" class="avatar-image" src="./assets/imgs/logo.png">
       </ion-avatar>
     </div>
     <div class="user-details">
-      <ion-list no-lines>
+      <ion-list class="double-list" no-lines>
         <ion-item>
           <div class="std-label">NAME</div>
           <div class="std-text margin-bottom-10">
             {{ studentName }}
           </div>
         </ion-item>
+
+        <ion-item *ngIf="!edit" class="edit-button">
+          <ion-icon (click)="toggleEdit()" name="create" mode = "md"></ion-icon>
+        </ion-item>
+      </ion-list>
+      <ion-list>
         <ion-item>
             <div class="std-label">CLASS & SECTION</div>
             <div class="std-text margin-bottom-10">
@@ -37,7 +44,7 @@
             </div>
         </ion-item>
         <ion-item>
-            <div class="std-label">ADDMISSION ID</div>
+            <div class="std-label">ADMISSION ID</div>
             <div class="std-text margin-bottom-10">
                 {{ addmissionId }}
             </div>
@@ -53,7 +60,7 @@
         <div *ngFor="let mobile of mobileNos">
           <ion-item>
             <ion-label>{{mobile}}</ion-label>
-            <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle>
+            <ion-toggle disabled = "{{!edit}}" [(ngModel)]="smsStatusMobile_1"></ion-toggle>
           </ion-item>
         </div>
         <ion-item>
@@ -75,12 +82,13 @@
         </ion-item>
         <ion-item>
             <div *ngIf="addresses && addresses.length > 0" class="std-label">ADDRESS</div>
-            <div *ngFor="let address of addresses" class="std-text margin-bottom-10">
-                <p>{{address}}</p>
+            <div *ngFor="let address of addresses; let i = index" class="std-text margin-bottom-10">
+                <p [contentEditable]="edit">{{address}}</p>
             </div>
         </ion-item>
       </ion-list>
-      <button ion-button (click)="managePasswords()" >Manage Passwords</button>
+      <button *ngIf="!edit" ion-button (click)="managePasswords()" >Manage Passwords</button>
+      <button *ngIf="edit" ion-button (click)="saveData()" >Save</button>
     </div>
   </div>
 </ion-content>

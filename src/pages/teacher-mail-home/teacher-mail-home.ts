@@ -24,6 +24,7 @@ export class TeacherMailHomePage {
   unreadData: any;
   personalMessageUnreadCount: any;
   subjectNoteUnreadCount: any;
+  adminMessageUnreadCount: any;
   meetingRequestUnreadCount: any;
   user;
   standardForClassTeacher = [];
@@ -35,6 +36,10 @@ export class TeacherMailHomePage {
       this.navCtrl.push(TMbAnnouncementsPage);
     } else if (requestType == 'meetingRequest') {
       this.navCtrl.push(TMeetingRequestsPage);
+    } else if (requestType == 'adminMsg') {
+      this.navCtrl.push(TPersonalMesssagePage, {
+        isAdminMsg: true
+      });
     }else if (requestType == 'studentLeave') {
       if (this.standardForClassTeacher.length > 0) {
         this.navCtrl.push(LeaveletterPage, {
@@ -58,6 +63,7 @@ export class TeacherMailHomePage {
         console.log(this.personalMessageUnreadCount);
         this.meetingRequestUnreadCount = this.unreadData.MEETING_REQUEST;
         this.subjectNoteUnreadCount = this.unreadData.SUBJECT_NOTE;
+        this.adminMessageUnreadCount = this.unreadData.BOARD_ADMIN;
       }
     });
     

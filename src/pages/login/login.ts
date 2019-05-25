@@ -65,6 +65,7 @@ export class LoginPage {
             .subscribe((data) => {
               this.isClicked = false;
               let mobileNumbers = data['registeredMobileNumber'];
+              let alternateMobileNumbers = data['alternateMobileNumbers'];
               let userName = data['userName'];
               let userId = data['userId'];
               let studentId = data['id'];
@@ -81,6 +82,7 @@ export class LoginPage {
               let user = {
                 userName: userName,
                 mobileNumbers: mobileNumbers,
+                alternateMobileNumbers: alternateMobileNumbers,
                 userId: userId,
                 studentId: studentId,
                 firstName: firstName,

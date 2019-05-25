@@ -34,6 +34,7 @@ export class ProfilePage {
   student;
   addresses = [];
   mobileNos = [];
+  edit= false;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -109,6 +110,14 @@ export class ProfilePage {
         loginType: 'Parent'
       });
     }
+  }
+
+  saveData() {
+    this.toggleEdit();
+  }
+
+  toggleEdit() {
+    this.edit = !this.edit;
   }
 
 }

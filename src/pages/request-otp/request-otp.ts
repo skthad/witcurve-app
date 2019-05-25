@@ -77,6 +77,12 @@ export class RequestOtpPage {
     if (this.loginType === 'Parent') {
       let user = this.ds.getLoggingUser();
       this.mobileNos.push(user['mobileNumbers']);
+      if (user['alternateMobileNumbers'].length > 0) {
+        let alternateMobileNumbers = user['alternateMobileNumbers'];
+        for (let p = 0; p< alternateMobileNumbers.length; p++) {
+          this.mobileNos.push(alternateMobileNumbers[p]);
+        }
+      }
     } else  {
       let user = this.ds.getLoggingUser();
       console.log('get user data -> ', user);
@@ -87,7 +93,7 @@ export class RequestOtpPage {
         this.mobileNos.push(user['secondaryPhone']);
       }
     }
-    this.mobileNos.push('8789358470');
+    // this.mobileNos.push('8789358470');
 }
 
 

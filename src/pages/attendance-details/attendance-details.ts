@@ -74,6 +74,24 @@ export class AttendanceDetailsPage {
 
   }
 
+  getSideClass(dayType) {
+
+    switch (dayType) {
+      case 'SUNDAY':
+        return 'sunday-color';
+      case 'HOLIDAY':
+        return 'holiday-color';
+      case 'PRESENT' :
+        return 'present-color';
+      case 'HALF_DAY' :
+        return 'half-day-color';
+      case 'ABSENT' :
+        return 'absent-color';
+      case 'NO DATA':
+        return 'no-data-color';
+    }
+  }
+
   getAttendanceValue(i) {
 
     let date = this.completeMonthDatesFormat[i];

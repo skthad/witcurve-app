@@ -17,11 +17,11 @@ export class SchoolMailService {
     return this.http.get(serviceUrl);
   }
 
-  replyMessage(subject: string, body: string, toUserId: number, messageThreadId:number, fromUserId?: number) {
+  replyMessage(subject: string, body: string, toUserId: number, messageThreadId:number, fromUserId: number) {
     let messageBody = {
       subject: subject,
       body: body,
-      fromUserId: fromUserId ? fromUserId : this.userId,
+      fromUserId: fromUserId,
       toUserId: toUserId,
       messageThreadId: messageThreadId
     };
@@ -29,9 +29,11 @@ export class SchoolMailService {
     return this.http.post(serviceUrl, messageBody);
   }
 
-  getMessageThread(boxType:string, type:string, userId?: number) {
-    let id = userId ? userId : this.userId;
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${id}/${boxType}?type=${type}`;
+  getMessageThread(boxType:string, type:string, userId?: number, boardAdminMessage?: Boolean) {
+    let serviceUrl = `${this.serverUrl}/api/message-thread/user/${userId}/${boxType}?type=${type}`;
+    if (boardAdminMessage) {
+      serviceUrl += `&boardAdminMessage=${boardAdminMessage}`;
+    }
     return this.http.get(serviceUrl);
   }
 
@@ -40,22 +42,33 @@ export class SchoolMailService {
     return this.http.get(serviceUrl);
   }
 
-  createMessage(msgType: string,  subject: string, body: string, toUserId: number, fromUserId: number ) {
+  createMessage(msgType: string,  subject: string, body: string, toUserId: number, fromUserId: number, isAdminMsg: Boolean ) {
       let messageBody = {
         subject: subject,
         body: body,
-        fromUserId: fromUserId ? fromUserId : this.userId,
-        toUserId: toUserId ? toUserId : this.toUserId
+        fromUserId: fromUserId,
+        toUserId: toUserId
       };
 
       let messageDTOs = [];
       messageDTOs.push(messageBody);
-      let completeMessage = {
-        messageType : msgType,
-        fromUserId: fromUserId ? fromUserId : this.userId,
-        toUserId: toUserId ? toUserId : this.toUserId,
-        messageDTOs: messageDTOs
-      };
+      let completeMessage;
+      if (isAdminMsg) {
+        completeMessage = {
+          messageType : msgType,
+          fromUserId: fromUserId,
+          toUserId: toUserId,
+          schoolBoardAdminMessage: true,
+          messageDTOs: messageDTOs
+        };
+      } else {
+        completeMessage = {
+          messageType: msgType,
+          fromUserId: fromUserId,
+          toUserId: toUserId,
+          messageDTOs: messageDTOs
+        };
+      }
     const serviceUrl = `${this.serverUrl}/api/message-thread`;
     return this.http.post(serviceUrl, completeMessage);
   }

@@ -1,4 +1,5 @@
 $font-size: 13px;
+$font-size-label: 16px;
 $line-height: 1.5;
 $lines-to-show: 1;
 
@@ -19,18 +20,19 @@ page-direct-messages {
   }
 
   .std-label {
-    height: $font-size * $line-height;
-    font-size: $font-size;
+    height: $font-size-label * $line-height;
+    font-size: $font-size-label;
     line-height: $line-height;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
-    padding: 5px 0;
+    padding: 0 0 0 0;
   }
 
   .std-text {
+    height: $font-size * $line-height;
     font-size: $font-size;
     line-height: $line-height;
     -webkit-line-clamp: $lines-to-show;
@@ -38,14 +40,14 @@ page-direct-messages {
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
-    padding: 5px 0;
+    padding: 0 0 5px 0;
     color: gray;
   }
 
   .std-title {
-    height: $font-size * $line-height;
+    height: $font-size * $line-height * 1.1;
     font-size: $font-size;
-    line-height: $line-height;
+    line-height: $line-height * 1.1;
     -webkit-line-clamp: $lines-to-show;
     -webkit-box-orient: vertical;
     overflow: hidden;
@@ -94,7 +96,7 @@ page-direct-messages {
   }
 
   .border-bottom {
-    border-bottom: 1px solid gray;
+    //border-bottom: 1px solid gray;
   }
 
   .header {
@@ -139,4 +141,16 @@ page-direct-messages {
     right: 20px;
   }
 
+
+  .bold-font {
+    font-weight: 700;
+  }
+
+  .medium-font {
+    font-weight: 500;
+  }
+
+  .less-opacity {
+    opacity: 0.5;
+  }
 }
