@@ -78,11 +78,12 @@ export class MyApp {
               private modalCtrl: ModalController,
               private menuCtrl: MenuController,
               private schoolMailService: SchoolMailService) {
+    splashScreen.hide();
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
       // Here you can do any higher level native things you might need.
       statusBar.hide();
-      splashScreen.hide();
+      // splashScreen.hide();
       setTimeout( () => {
         this.showSplash = false;
       }, 3000);
