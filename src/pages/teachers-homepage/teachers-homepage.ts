@@ -104,7 +104,7 @@ export class TeachersHomepagePage {
   }
 
   populateTodaysSlots() {
-    this.dayOfTheWeek = 'WEDNESDAY';
+    // this.dayOfTheWeek = 'WEDNESDAY';
     this.allClassesByTeacher.forEach(element => {
       if (element.dayOfWeek == this.dayOfTheWeek) {
         this.classesToday.push(
