@@ -48,7 +48,7 @@
                 <div col-5 class = "acknowledgement">
                   <div class = "pending" *ngIf="submitLetter.status === 'PENDING'"> Pending</div>
                   <div  class="acknowledged-right" *ngIf="submitLetter.status === 'APPROVED'">Acknowledged </div>
-                  <div  class="pending" *ngIf="submitLetter.status === 'DECLINED' && user.loginType === 'Teacher' && !received">Declined </div>
+                  <div  class="declined" *ngIf="submitLetter.status === 'DECLINED'  && !received">Declined </div>
                 </div>
               </div>
               <div *ngIf="getView(i)">

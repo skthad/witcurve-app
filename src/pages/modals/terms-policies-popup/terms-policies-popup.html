@@ -1,0 +1,30 @@
+
+
+<div class="modal-wrapper" (click)="dismissModalClicked()"  >
+
+</div>
+
+<div  class="test-wrapper" (click)="dismissModalClicked()">
+
+  <div (click)="showModal()" class="test-content-wrapper">
+    <h3  text-center>ACCEPT TERMS</h3>
+    <p>By signing an account you agree to the Witcurve <span (click)="openTermsAndCondition(1)" class = "terms">Terms of Use</span>
+      and
+      <span (click)="openTermsAndCondition(2)" class="terms">Privacy Policy</span>. </p>
+    <div class="row">
+      <div col-6 text-center>
+        <button ion-button color="backg"  (click)="doAgree(false)" > CANCEL</button>
+      </div>
+      <div col-6 text-center>
+        <button ion-button color="backg"  (click)="doAgree(true)" > I AGREE</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<!--<ion-backdrop (click)="dismissModal()" disable-activated role="presentation" tappable style="opacity: 0.5;"></ion-backdrop>-->
+

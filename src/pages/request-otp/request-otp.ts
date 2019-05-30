@@ -77,7 +77,7 @@ export class RequestOtpPage {
     if (this.loginType === 'Parent') {
       let user = this.ds.getLoggingUser();
       this.mobileNos.push(user['mobileNumbers']);
-      if (user['alternateMobileNumbers'].length > 0) {
+      if (user['alternateMobileNumbers'] && user['alternateMobileNumbers'].length > 0) {
         let alternateMobileNumbers = user['alternateMobileNumbers'];
         for (let p = 0; p< alternateMobileNumbers.length; p++) {
           this.mobileNos.push(alternateMobileNumbers[p]);

@@ -13,11 +13,14 @@
           <ion-label stacked>username</ion-label>
           <ion-input type="text" [(ngModel)]="id" name="title"></ion-input>
         </ion-item>
-        <ion-item class="checkbox-item">
-          <ion-label>I agree to <span class="terms">Terms & conditions</span></ion-label>
-          <ion-checkbox color="dark" [(ngModel)]="termsAccepted"></ion-checkbox>
-        </ion-item>
+
       </ion-list>
+      <div  class="row checkbox-item">
+        <div col-1>
+          <ion-checkbox color="dark" [(ngModel)]="termsAccepted"></ion-checkbox>
+        </div>
+        <div col-10 >I agree to <span (click)="openTermsAndCondition(1)" class="terms">Terms & conditions</span> and  <span (click)="openTermsAndCondition(2)" class="terms">Privacy policy</span></div>
+      </div>
     </div>
 
   </div>
@@ -25,6 +28,6 @@
 
 <ion-footer class="text-center footer" [ngClass]="{'disabled' : !id || !termsAccepted || isClicked}">
   <ion-toolbar>
-    <ion-title (click)="getUserInfo()">NEXT</ion-title>
+    <ion-title (click)="startLogin()">NEXT</ion-title>
   </ion-toolbar>
 </ion-footer>
