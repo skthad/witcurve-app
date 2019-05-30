@@ -243,6 +243,14 @@ export class DataService {
     return this.localStorage.retrieve('mobile-no');
   }
 
+  setTermsPolicies(agreed) {
+    this.localStorage.store('terms-policies', agreed);
+  }
+
+  getTermsPolicies() {
+    return this.localStorage.retrieve('terms-policies');
+  }
+
   clearMobileDetails() {
     if (this.getMobile()) {
       this.localStorage.clear('mobile-no');

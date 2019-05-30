@@ -23,7 +23,7 @@ export class TestAssignmentModalPage {
 
     this.user = this.ds.getUser();
     this.event = this.navParams.get('data');
-    this.getCourseContentOfId()
+    this.getCourseContentOfId();
 
   }
 

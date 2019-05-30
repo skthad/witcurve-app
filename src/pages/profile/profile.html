@@ -54,13 +54,13 @@
         <ion-item>
           <span class="split-list">
               <div class="std-label">Mobile number</div>
-              <div class="std-label">Get SMS</div>
+              <!--<div class="std-label">Get SMS</div>-->
           </span>
         </ion-item>
-        <div *ngFor="let mobile of mobileNos">
+        <div *ngFor="let mobile of mobileNos; let i = index">
           <ion-item>
             <ion-label>{{mobile}}</ion-label>
-            <ion-toggle disabled = "{{!edit}}" [(ngModel)]="smsStatusMobile_1"></ion-toggle>
+            <!--<ion-toggle disabled = "{{!edit}}" [(ngModel)]="smsStatusMobile_1"></ion-toggle>-->
           </ion-item>
         </div>
         <ion-item>

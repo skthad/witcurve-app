@@ -84,6 +84,9 @@ import {InAppBrowser} from "@ionic-native/in-app-browser";
 import {PaymentsPage} from "../pages/payments/payments";
 import {Keyboard} from "@ionic-native/keyboard";
 import {TSyllabusPage} from "../pages/t-syllabus/t-syllabus";
+import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
+import {PrivacyPolicyPage} from "../pages/privacy-policy/privacy-policy";
+import {TermsPoliciesPopup} from "../pages/modals/terms-policies-popup/terms-policies-popup";
 
 
 
@@ -141,6 +144,9 @@ const components = [MyApp,
   TestAssignmentModalPage,
   TeachersAddEventPage,
   SwitchUserPage,
+  TermsAndConditionPage,
+  TermsPoliciesPopup,
+  PrivacyPolicyPage,
   TProfilePage];
 
 @NgModule({
