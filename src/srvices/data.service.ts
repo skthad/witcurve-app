@@ -289,8 +289,11 @@ export class DataService {
     return this.addmisionId;
   }
 
-  getOTPForParent(mobile) {
+  getOTPForParent(mobile, changePassword) {
     let url = `${this.serverUrl}/api/generate-otp?contactNumber=${mobile}`;
+    if (changePassword) {
+      url += '&changePassword=true'
+    }
     return this.http.post(url, {username: this.addmisionId});
   }
 

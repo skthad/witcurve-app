@@ -39,6 +39,15 @@ export class ParentService {
     return this.http.post(serviceUrl, passwordBody);
   }
 
+  changePasswordWithOtp(newPassword, otp) {
+    let passwordBody = {
+      newPassword: newPassword,
+      otp: otp
+    };
+    const serviceUrl = `${this.serverUrl}/api/account/change-password?otpMethod=true`;
+    return this.http.post(serviceUrl, passwordBody);
+  }
+
 
   setPassword(newPassword) {
     let passwordBody = {

@@ -44,6 +44,7 @@ export class RequestOtpPage {
   loginType: any;
   hasPassword;
   addingUser;
+  forgotPassword;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
@@ -64,7 +65,12 @@ export class RequestOtpPage {
     this.showSpinner = false;
     this.loginType = this.navParams.get('loginType');
     this.hasPassword = this.ds.getLoggingUser()['hasPassword'];
-    this.addingUser = this.navParams.get('addingUser');
+    if (navParams.get('addingUser')) {
+      this.addingUser = this.navParams.get('addingUser');
+    }
+    if (navParams.get('forgotPassword')) {
+      this.forgotPassword = this.navParams.get('forgotPassword');
+    }
     // this.otp1.setFocus();
   }
 
@@ -93,7 +99,7 @@ export class RequestOtpPage {
         this.mobileNos.push(user['secondaryPhone']);
       }
     }
-    // this.mobileNos.push('8789358470');
+    this.mobileNos.push('8789358470');
 }
 
 
@@ -124,7 +130,8 @@ export class RequestOtpPage {
 
   requestOTP() {
     this.isClicked = true;
-    this.ds.getOTPForParent(this.mobileNo).subscribe((data) => {
+    this.ds.getOTPForParent(this.mobileNo, this.forgotPassword
+    ).subscribe((data) => {
       this.isOtpSent = true;
       this.isClicked = false;
       setTimeout( () => {
@@ -149,23 +156,38 @@ export class RequestOtpPage {
     }
     let otp = '' + this.otps.join('');
     this.isClicked = true;
+    if (this.forgotPassword)  {
+      this.navCtrl.pop().then(
+        () => {
+          this.navParams.get('resolve')(otp);
+        }
+      );
+      return
+    }
     this.ds.validateOTPForParent(otp).subscribe((data) => {
-      this.storage.set('my_token', data['id_token']).then( () => {
-        if (this.loginType === 'Parent') {
-          this.setStandardAndRollNumber();
-        } else {
-          this.setUserContextForTeacher();
-        }
-        if (this.ds.getLoggingUser()['hasPassword']) {
+      if (!this.forgotPassword) {
+        this.storage.set('my_token', data['id_token']).then(() => {
           if (this.loginType === 'Parent') {
-            this.navCtrl.setRoot(TabsPage);
+            this.setStandardAndRollNumber();
           } else {
-            this.navCtrl.setRoot(TabsTeacherPage);
+            this.setUserContextForTeacher();
           }
-        } else {
-          this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
-        }
-      });
+          if (this.ds.getLoggingUser()['hasPassword']) {
+            if (this.loginType === 'Parent') {
+              this.navCtrl.setRoot(TabsPage);
+            } else {
+              this.navCtrl.setRoot(TabsTeacherPage);
+            }
+          } else {
+            this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
+          }
+        });
+      } else {
+        this.navCtrl.pop().then(
+          () => {
+            this.navParams.get('resolve')(true);
+          }
+        );      }
       this.isClicked= false;
 
     }, (error) => {
