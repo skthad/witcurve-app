@@ -10,6 +10,7 @@ import { PasswordLoginPage } from "../password-login/password-login";
 import {TermsAndConditionPage} from "../terms-and-condition/terms-and-condition";
 import {PrivacyPolicyPage} from "../privacy-policy/privacy-policy";
 import {TermsPoliciesPopup} from "../modals/terms-policies-popup/terms-policies-popup";
+import {environment} from "../../environments/environment";
 
 /**
  * Generated class for the LoginPage page.
@@ -119,7 +120,7 @@ export class LoginPage {
                 admissionId: admissionId,
                 gender: gender
               };
-              this.ds.setAdmissionId(data['userName']);
+              this.ds.setAdmissionId(admissionId);
 
               this.ds.setLoggingUser(user);
               if (!data['hasPassword'] || this.addingUser) {
@@ -183,7 +184,7 @@ export class LoginPage {
               loginType: 'Teacher',
               gender: gender
             };
-            this.ds.setAdmissionId(data['userName']);
+            this.ds.setAdmissionId(userName.toString().split((environment.schoolInfoId + '-'))[1]);
 
               // this.ds.setUser(user);
               // this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});

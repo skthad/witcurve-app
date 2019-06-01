@@ -68,7 +68,7 @@ export class DataService {
     let holidayList = data['holidayList'];
     let studentCourses = data['studentCourses'];
     let sessionStartDate = data['currentSessionStartDate'];
-    this.addmisionId = data['currentUser']['login'];
+    this.addmisionId = (data['currentUser']['login']).toString().split((environment.schoolInfoId + '-'))[1];
     let email = data['currentUser']['email'];
     let hasPassword = data['currentUser']['hasPassword'];
     let mobileNumbers = data['studentStandardDTO']['student']['registeredMobileNumber'];
@@ -161,6 +161,7 @@ export class DataService {
     let termStartDate = data['currentTermStartDate'];
     let session = data['currentAcademicSession'];
     let termEndDate = data['currentTermEndDate'];
+    let admissionId = (data['currentUser']['login']).toString().split(environment.schoolInfoId + '-')[1];
     let sessionId = session['id'];
     let schoolInfo = session['schoolInfo'];
     let schoolInfoId = schoolInfo['id'];
@@ -192,6 +193,7 @@ export class DataService {
     user.schoolId = schoolId;
     user.instituteId = instituteId;
     user.mainSchoolInfoUserId = mainSchoolInfoUserId;
+    user.admissionId = admissionId;
 
     this.setUser(user);
     this.setLoggingUser(user)
@@ -294,17 +296,17 @@ export class DataService {
     if (changePassword) {
       url += '&changePassword=true'
     }
-    return this.http.post(url, {username: this.addmisionId});
+    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId});
   }
 
   validateOTPForParent(otp) {
     let url = `${this.serverUrl}/api/authenticate?otp=true`;
-    return this.http.post(url, {username: this.addmisionId, password: otp});
+    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: otp});
   }
 
   validateWithPassword(password) {
     let url = `${this.serverUrl}/api/authenticate`;
-    return this.http.post(url, {username: this.addmisionId, password: password});
+    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: password});
   }
 
   logout() {
