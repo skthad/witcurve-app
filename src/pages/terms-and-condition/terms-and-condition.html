@@ -520,3 +520,9 @@
 
 </div>
 </ion-content>
+
+<ion-footer *ngIf="legal">
+  <button (click)="openPrivacyPolicy()" ion-button float-right clear>
+    Privacy Policy &nbsp; <ion-icon  md="md-arrow-forward"> </ion-icon>
+  </button>
+</ion-footer>

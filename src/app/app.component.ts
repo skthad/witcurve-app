@@ -27,6 +27,7 @@ import {HomePage} from "../pages/home/home";
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {PaymentsPage} from "../pages/payments/payments";
 import {Keyboard} from "@ionic-native/keyboard";
+import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
 
 @Component({
   templateUrl: 'app.html'
@@ -39,6 +40,7 @@ export class MyApp {
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
   paymentPage = PaymentsPage;
+  legalPage = TermsAndConditionPage;
   adminMailPage = DirectMessagesPage;
   leaveletterPage: any = LeaveletterPage;
   tApplyLeavePage: any = LeaveletterPage;
@@ -185,6 +187,8 @@ export class MyApp {
       this.showSchoolToggle = false;
       if (otherPage === this.adminMailPage) {
         this.nav.push(otherPage, {isAdminMsg: true});
+      } if (otherPage === this.legalPage) {
+        this.nav.push(otherPage, {legal: true});
       } else {
         this.nav.push(otherPage);
       }
