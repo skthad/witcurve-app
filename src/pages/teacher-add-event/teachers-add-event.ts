@@ -455,7 +455,7 @@ export class TeachersAddEventPage {
 
       }, (error) => {
 
-      } )
+      } );
   }
 
   getCoursesByCourseId() {
