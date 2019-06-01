@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
 import { TPasswordResetPage } from '../t-password-reset/t-password-reset';
 import {DataService} from "../../srvices/data.service";
+import {PasswordResetPage} from "../password-reset/password-reset";
 
 /**
  * Generated class for the TProfilePage page.
@@ -52,7 +53,7 @@ export class TProfilePage {
   }
 
   managePasswords() {
-    this.navCtrl.push(TPasswordResetPage);
+    this.navCtrl.push(PasswordResetPage);
   }
 
 }

@@ -32,6 +32,11 @@ page-t-personal-messsage {
   .wit {
     color: color($colors, teacher-primary);
   }
-
+  ion-fab[bottom] {
+    bottom: 20px;
+  }
+  ion-fab[right] {
+    right: 20px;
+  }
 
 }

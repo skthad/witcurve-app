@@ -1,4 +1,4 @@
-<ion-menu [content]="content" type="overlay" id="parentMenu">
+<ion-menu (ionOpen)="parentMenuOpened()"   [content]="content" type="overlay" id="parentMenu">
   <ion-content padding>
     <div class="header-ext-wrapper">
       <div class="header-int-wrapper">
@@ -27,13 +27,13 @@
               {{ item }}
             </button>   -->
         <button ion-item menuToggle (click)="goToOtherPage(attendancePage)">
-          <ion-icon name="person"></ion-icon><span style="vertical-align: 5%;"> ATTENDENCE</span>
+          <ion-icon name="person"></ion-icon><span style="vertical-align: 5%;"> ATTENDANCE</span>
         </button>
         <button ion-item menuToggle (click)="goToOtherPage(leaveletterPage)">
           <ion-icon name="paper"></ion-icon> LEAVE LETTER
         </button>
         <button ion-item (click)="goToOtherPage('schoolMailPage')">
-          <ion-icon name="mail"></ion-icon> SCHOOL MAIL
+          <ion-icon name="mail"></ion-icon> TEACHER MESSAGES
           <ion-icon *ngIf="!showSchoolToggle" item-end name="ios-arrow-down"></ion-icon>
           <ion-icon *ngIf="showSchoolToggle" item-end name="ios-arrow-up"></ion-icon>
 
@@ -48,8 +48,15 @@
           </button>
 
         </div>
+        <button ion-item menuToggle (click)="goToOtherPage(adminMailPage)">
+          <ion-icon name="mail"></ion-icon> ADMIN MESSAGES
+          <ion-badge class="notifications-badge" *ngIf="adminMsgUnreadCount" item-end>{{ adminMsgUnreadCount }}</ion-badge>
+        </button>
         <button ion-item menuToggle (click)="goToOtherPage(paymentPage)">
-          <ion-icon name="bus"></ion-icon> PAYMENT
+          <ion-icon name="card"></ion-icon> PAYMENT
+        </button>
+        <button ion-item menuToggle (click)="goToOtherPage(legalPage)">
+          <ion-icon name="card"></ion-icon> LEGAL
         </button>
         <button menuToggle (click)="logout()" ion-item>
           <ion-icon name="power"></ion-icon> LOGOUT
@@ -98,6 +105,9 @@
           <button ion-item menuToggle (click)="goToOtherPage(teachersAttendance)" >
             <ion-icon name="person"></ion-icon> MY ATTENDANCE
           </button>
+          <button ion-item menuToggle (click)="goToOtherPage(legalPage)">
+            <ion-icon name="card"></ion-icon> LEGAL
+          </button>
           <button menuToggle (click)="logout()" ion-item>
             <ion-icon name="power"></ion-icon> LOGOUT
           </button>
@@ -112,5 +122,10 @@
   
     </ion-content>
   </ion-menu>
+
+<div *ngIf="showSplash" class="splash">
+  <!--<div class="fake-spinner"></div>-->
+  <img src="./assets/imgs/fake-splash.gif" width="80%">
+</div>
 
 <ion-nav [root]="rootPage" #content></ion-nav>

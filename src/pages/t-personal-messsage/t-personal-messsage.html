@@ -12,8 +12,11 @@
         <span name="menu" class="wit wit-group-447 color-white font-32"></span>
       </button>
     </ion-buttons> -->
-    <ion-title align-title="left" class="text-left">
+    <ion-title *ngIf="!isAdminMsg" align-title="left" class="text-left">
       Personal Messages
+    </ion-title>
+    <ion-title *ngIf="isAdminMsg" align-title="left" class="text-left">
+      Admin Messages
     </ion-title>
   </ion-navbar>
 
@@ -55,4 +58,7 @@
 
 
   </ion-list>
+  <ion-fab *ngIf="isAdminMsg" right bottom>
+    <button ion-fab color="danger" (click)="composeMail()"><ion-icon name="add"></ion-icon></button>
+  </ion-fab>
 </ion-content>

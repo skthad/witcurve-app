@@ -131,9 +131,14 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
-  getPersonalMessageThreads(msgBoxType) {
+  getPersonalMessageThreads(userId, msgBoxType, isAdminMsg: Boolean) {
     // msgBoxType = inbox || outbox
-    const serviceUrl = `${this.serverUrl}/api/message-thread/user/${this.tGlobal.teacherUserId}/${msgBoxType}?type=PERSONAL`;
+    let serviceUrl;
+    serviceUrl = `${this.serverUrl}/api/message-thread/user/${userId}/${msgBoxType}?type=PERSONAL`;
+
+    if (isAdminMsg) {
+      serviceUrl += `&boardAdminMessage=true`
+    }
     return this.http.get<any[]>(serviceUrl);
   }
 
@@ -278,5 +283,10 @@ export class TeacherService {
   linkCourseContentsToEvent(eventId, body) {
     const serviceUrl = `${this.serverUrl}/api/event-content/events/${eventId}`;
     return this.http.post(serviceUrl, body);
+  }
+
+  unlinkCourseContentsToEvent(eventId) {
+    const serviceUrl = `${this.serverUrl}/api/event-content/events/${eventId}`;
+    return this.http.delete(serviceUrl);
   }
 }

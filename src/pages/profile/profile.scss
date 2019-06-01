@@ -7,6 +7,10 @@ page-profile {
             }
         }
     }
+
+  .avatar-wrapper {
+    padding-top: 8px;
+  }
     .double-list{
         display: flex;
     }
@@ -14,4 +18,79 @@ page-profile {
         display: flex;
         justify-content: space-between;
     }
+
+  .edit-button {
+    .input-wrapper {
+      display: block;
+      position: relative;
+      ion-icon {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        font-size: 2.2rem;
+      }
+      //float: right;
+      .label-md, .label-ios {
+        margin: 0;
+      }
+    }
+
+  }
+
+  .item-md.active-background, .item-ios.active-background, .active-background {
+    background-color: color($colors, primary-color-1-20-opacity);
+  }
+  .item-md p, .item-ios p {
+    background-color: white;
+    border-radius: 1.05rem;
+    padding-left: 8px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  p.width-decrease {
+    width: 98%;
+  }
+  .star-mark {
+    color: red;
+    position: relative;
+    bottom: 8px;
+  }
+
+
+  .toggle-md.toggle-disabled, .item-md.item-toggle-disabled ion-label {
+    opacity: 1;
+  }
+
+  .toggle-ios.toggle-disabled, .item-ios.item-toggle-disabled ion-label {
+    opacity: 1;
+  }
+
+  ion-icon {
+    font-size: 3rem;
+    color: color($colors, primary);
+  }
+  .plus-icon-wrapper {
+    padding: 8px 16px 4px 16px;
+  }
+
+  .user-details ion-list ion-item.mobile-number-wrapper {
+    padding-top: 0;
+  }
+
+  .mobile-number-wrapper {
+    .label {
+
+      background-color: white;
+      border-radius: 12px;
+      padding-left: 8px;
+      span {
+        width: 100%;
+        display: inline-block;
+      }
+    }
+    .label-md, .label-ios {
+      margin: 0;
+    }
+  }
 }

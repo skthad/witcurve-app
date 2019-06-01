@@ -44,6 +44,7 @@ export class RequestOtpPage {
   loginType: any;
   hasPassword;
   addingUser;
+  forgotPassword;
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
@@ -64,7 +65,12 @@ export class RequestOtpPage {
     this.showSpinner = false;
     this.loginType = this.navParams.get('loginType');
     this.hasPassword = this.ds.getLoggingUser()['hasPassword'];
-    this.addingUser = this.navParams.get('addingUser');
+    if (navParams.get('addingUser')) {
+      this.addingUser = this.navParams.get('addingUser');
+    }
+    if (navParams.get('forgotPassword')) {
+      this.forgotPassword = this.navParams.get('forgotPassword');
+    }
     // this.otp1.setFocus();
   }
 
@@ -77,6 +83,12 @@ export class RequestOtpPage {
     if (this.loginType === 'Parent') {
       let user = this.ds.getLoggingUser();
       this.mobileNos.push(user['mobileNumbers']);
+      if (user['alternateMobileNumbers'] && user['alternateMobileNumbers'].length > 0) {
+        let alternateMobileNumbers = user['alternateMobileNumbers'];
+        for (let p = 0; p< alternateMobileNumbers.length; p++) {
+          this.mobileNos.push(alternateMobileNumbers[p]);
+        }
+      }
     } else  {
       let user = this.ds.getLoggingUser();
       console.log('get user data -> ', user);
@@ -118,9 +130,18 @@ export class RequestOtpPage {
 
   requestOTP() {
     this.isClicked = true;
-    this.ds.getOTPForParent(this.mobileNo).subscribe((data) => {
+    this.ds.getOTPForParent(this.mobileNo, this.forgotPassword
+    ).subscribe((data) => {
       this.isOtpSent = true;
       this.isClicked = false;
+      if (this.forgotPassword)  {
+        this.navCtrl.pop().then(
+          () => {
+            this.navParams.get('resolve')(this.mobileNo);
+          }
+        );
+        return
+      }
       setTimeout( () => {
         this.selectFirstBox()
       }, 0);
@@ -141,25 +162,37 @@ export class RequestOtpPage {
     if (this.isClicked) {
       return;
     }
+    if (this.otps[0]  == '' || this.otps[1] == '' || this.otps[2] == '' || this.otps[3] == '') {
+      this.ds.presentToast('Please enter 4 digit password');
+      return;
+    }
     let otp = '' + this.otps.join('');
     this.isClicked = true;
+
     this.ds.validateOTPForParent(otp).subscribe((data) => {
-      this.storage.set('my_token', data['id_token']).then( () => {
-        if (this.loginType === 'Parent') {
-          this.setStandardAndRollNumber();
-        } else {
-          this.setUserContextForTeacher();
-        }
-        if (this.ds.getLoggingUser()['hasPassword']) {
+      if (!this.forgotPassword) {
+        this.storage.set('my_token', data['id_token']).then(() => {
           if (this.loginType === 'Parent') {
-            this.navCtrl.setRoot(TabsPage);
+            this.setStandardAndRollNumber();
           } else {
-            this.navCtrl.setRoot(TabsTeacherPage);
+            this.setUserContextForTeacher();
           }
-        } else {
-          this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
-        }
-      });
+          if (this.ds.getLoggingUser()['hasPassword']) {
+            if (this.loginType === 'Parent') {
+              this.navCtrl.setRoot(TabsPage);
+            } else {
+              this.navCtrl.setRoot(TabsTeacherPage);
+            }
+          } else {
+            this.navCtrl.push(SetPasswordPage, {loginType: this.loginType});
+          }
+        });
+      } else {
+        this.navCtrl.pop().then(
+          () => {
+            this.navParams.get('resolve')(true);
+          }
+        );      }
       this.isClicked= false;
 
     }, (error) => {

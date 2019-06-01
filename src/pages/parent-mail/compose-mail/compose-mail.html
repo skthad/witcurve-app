@@ -16,7 +16,7 @@
 <ion-content padding >
   <form class="form-group" [formGroup]="mailObj" (ngSubmit)="mailForm()">
     <ion-list>
-      <div *ngIf="!threadId">
+      <div *ngIf="!threadId && !isAdminMsg">
       <ion-item>
         <ion-label>Subject</ion-label>
         <ion-select interface="popover" disabled="{{disabled}}" required [(ngModel)]="mailRecipient" name="mailType" formControlName="subject" #teachers (ionChange)="selectTeacher(teachers)">
@@ -26,7 +26,7 @@
         </ion-select>
       </ion-item>
 
-      <ion-item *ngIf="!disabled">
+      <ion-item *ngIf="!disabled && !isAdminMsg">
         <ion-label>Teacher Name</ion-label>
         <ion-select interface="popover" required [(ngModel)]="teacherUserId"  formControlName="teacherName" #teacherValue (ionChange)="selectCourse(teacherValue)">
           <div *ngFor="let teacher of teacherNameArray">
@@ -39,7 +39,7 @@
       </ion-item>
 
 
-      <ion-item *ngIf="disabled">
+      <ion-item *ngIf="disabled && !isAdminMsg">
         <ion-label>Teacher Name</ion-label>
         <ion-select interface="popover" disabled="{{disabled}}" [(ngModel)]="teacherName" [placeholder]="teacherName" name="teacherName"  formControlName="teacherName" >
           <ion-option value="{{teacherName}}">{{teacherName}} </ion-option>

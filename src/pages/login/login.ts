@@ -1,16 +1,15 @@
 import { TeacherService } from './../../srvices/teacher.service';
-import { SetPasswordPage } from './../set-password/set-password';
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {AlertController, IonicPage, ModalController, NavController, NavParams} from 'ionic-angular';
 import { RequestOtpPage } from '../request-otp/request-otp';
-import { TeachersHomepagePage } from '../teachers-homepage/teachers-homepage';
-import { SelectRolePage } from "../select-role/select-role";
-import { TabsTeacherPage } from "../tabs-teachers/tabs-teacher";
 import { DataService } from "../../srvices/data.service";
 import { ParentService } from "../../srvices/parent.service";
 import { TGlobalProvider } from '../../providers/t-global/t-global';
 import { Storage } from "@ionic/storage";
 import { PasswordLoginPage } from "../password-login/password-login";
+import {TermsAndConditionPage} from "../terms-and-condition/terms-and-condition";
+import {PrivacyPolicyPage} from "../privacy-policy/privacy-policy";
+import {TermsPoliciesPopup} from "../modals/terms-policies-popup/terms-policies-popup";
 
 /**
  * Generated class for the LoginPage page.
@@ -36,8 +35,9 @@ export class LoginPage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams, public ds: DataService,
     private parentService: ParentService,
+    private alertCtrl: AlertController,
+    private modalCtrl: ModalController,
     private teacherService: TeacherService,
-    private storage: Storage,
     public tGlobal: TGlobalProvider) {
     this.loginType = this.navParams.get('loginType');
     this.addingUser = this.navParams.get('addingUser');
@@ -53,11 +53,36 @@ export class LoginPage {
     console.log('ionViewDidLoad LoginPage');
   }
 
-  getUserInfo() {
-    console.log('clicked');
+  showAgreePopUp() {
+    let modal = this.modalCtrl.create(TermsPoliciesPopup);
+    modal.present();
+    modal.onDidDismiss( () => {
+      this.startLogin();
+    });
+    // this.navCtrl.push(TermsPoliciesPopup);
+
+  }
+
+  startLogin() {
+
     if (this.id && this.termsAccepted) {
-      // this.ds.setAdmissionId(this.id);
       this.error = null;
+      if (this.ds.getTermsPolicies()) {
+       this.getUserInfo()
+      } else {
+        this.showAgreePopUp();
+      }
+    } else if (!this.id) {
+      this.error = 'Please enter id';
+    } else if (!this.termsAccepted) {
+      this.error = 'Please Accept the Terms & conditions';
+    }
+
+
+  }
+
+  getUserInfo() {
+      // this.ds.setAdmissionId(this.id);
       if (!this.isClicked) {
         this.isClicked = true;
         if (this.isParent) {
@@ -65,6 +90,7 @@ export class LoginPage {
             .subscribe((data) => {
               this.isClicked = false;
               let mobileNumbers = data['registeredMobileNumber'];
+              let alternateMobileNumbers = data['alternateMobileNumbers'];
               let userName = data['userName'];
               let userId = data['userId'];
               let studentId = data['id'];
@@ -81,6 +107,7 @@ export class LoginPage {
               let user = {
                 userName: userName,
                 mobileNumbers: mobileNumbers,
+                alternateMobileNumbers: alternateMobileNumbers,
                 userId: userId,
                 studentId: studentId,
                 firstName: firstName,
@@ -172,10 +199,18 @@ export class LoginPage {
             });
         }
       }
-    } else if (!this.id) {
-      this.error = 'Please enter id';
-    } else if (!this.termsAccepted) {
-      this.error = 'Please Accept the Terms & conditions';
+
+  }
+
+  openTermsAndCondition(section) {
+
+    switch (section) {
+      case 1:
+        this.navCtrl.push(TermsAndConditionPage);
+        break;
+      case 2:
+        this.navCtrl.push(PrivacyPolicyPage);
+        break;
     }
   }
 }

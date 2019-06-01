@@ -18,187 +18,14 @@ import {ParentService} from "../../../srvices/parent.service";
   templateUrl: 'direct-messages.html',
 })
 export class DirectMessagesPage {
-  receivedMessageData = [
-    // {
-    //   title: 'Please dont let students to bring valuables - Principal 1',
-    //   desc: 'School principal Mrcard-div.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
-    //   postedBy: 'Teacher',
-    //   imgUrl: '../assets/imgs/logo.png',
-    // },
-    {
-      title: 'Poor Academic Performance',
-      read: false,
-      messageArray : [
-        {
-
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '05-11-2018',
-          imgUrl: null,
-        }, {
-          desc: 'Dear Sir, My ward has been announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          date: '05-11-2018',
-          imgUrl: null,
-        }, {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '05-11-2018',
-          imgUrl: null,
-        }
-      ]
-    }, {
-      title: 'term fees are due',
-      read: false,
-      messageArray : [
-        {
-          desc: 'Dear Parent/Guardian, I am obliged to bring to your kind notice that has announced in the school assembly that students ' +
-          'are not allowed to bring any valuable items such as gold',
-          postedBy: 'Administration',
-          date: '04-11-2018',
-          imgUrl: '',
-        }
-      ]
-    }, {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '03-11-2018',
-          imgUrl: null
-        }
-      ]
-    },
-    {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [ {
-
-        desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-        'that students are not allowed to bring any valuable items such as gold as they can come into school',
-        postedBy: 'English Teacher',
-        date: '03-11-2018',
-        imgUrl: null
-      }]
-
-    },
-    {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '02-11-2018',
-          imgUrl: null
-        }
-      ]
-    },
-    {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'English Teacher',
-          date: '01-11-2018',
-          imgUrl: null
-        }
-      ]
-    }
-  ];
-
-  sentMessageData = [
-    // {
-    //   title: 'Please dont let students to bring valuables - Principal 1',
-    //   desc: 'School principal Mrcard-div.Balaji has announced in the school assembly that students are not allowed to bring any valuable items such as gold',
-    //   postedBy: 'Teacher',
-    //   imgUrl: '../assets/imgs/logo.png',
-    // },
-    {
-      title: 'Academic Performance',
-      read: true,
-      messageArray: [
-        {
-
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'Administration',
-          date: '03-11-2018',
-          imgUrl: null,
-        },
-        {
-
-          desc: 'Dear Sir, Kindly see, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          sentTo: 'Maths Teacher',
-          date: '03-11-2018',
-          imgUrl: null
-        }
-      ]
-    },{
-      title: 'term fees are due',
-      read: true,
-      messageArray : [
-        {
-
-          desc: 'Dear Parent/Guardian, I am obliged to bring to your kind notice that has announced in the school assembly that students ' +
-          'are not allowed to bring any valuable items such as gold',
-          postedBy: 'You',
-          sentTo: 'Maths Teacher',
-          date: '04-11-2018',
-          imgUrl: '',
-        }
-      ]
-    }, {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray : [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          sentTo: 'Science Teacher',
-          date: '03-11-2018',
-          imgUrl: null,
-        }
-      ]
-    }, {
-      title: 'Poor Academic Performance',
-      read: true,
-      messageArray: [
-        {
-          desc: 'Dear Parents/Guardian, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          date: '05-11-2018',
-          imgUrl: null
-        }, {
-          desc: 'Dear Sir, Mr.Balaji has announced in the school assembly ' +
-          'that students are not allowed to bring any valuable items such as gold as they can come into school',
-          postedBy: 'You',
-          sentTo: 'English Teacher',
-          date: '05-11-2018',
-          imgUrl: null
-        }
-      ]
-    }
-
-  ];
+  receivedMessageData;
+  sentMessageData;
   isReceived: boolean = true;
   messageData;
   userId;
   user;
   viewType = 'receive';
+  isAdminMsg;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
@@ -206,7 +33,10 @@ export class DirectMessagesPage {
               private schoolMailService: SchoolMailService) {
     this.user = this.ds.getUser();
     this.userId = this.user['userId'];
-  }
+    if (navParams.get('isAdminMsg')) {
+      this.isAdminMsg = this.navParams.get('isAdminMsg');
+    }
+   }
 
   ionViewDidEnter() {
     // this.messageData = this.receivedMessageData;
@@ -229,7 +59,7 @@ export class DirectMessagesPage {
   }
 
   getInboxMsgs() {
-    this.schoolMailService.getMessageThread('inbox', 'PERSONAL', this.userId)
+    this.schoolMailService.getMessageThread('inbox', 'PERSONAL', this.userId, this.isAdminMsg)
       .subscribe( (data) => {
         this.receivedMessageData = data['content'];
         this.messageData = this.receivedMessageData;
@@ -239,7 +69,7 @@ export class DirectMessagesPage {
   }
 
   getOutboxMsgs() {
-    this.schoolMailService.getMessageThread('outbox', 'PERSONAL', this.userId)
+    this.schoolMailService.getMessageThread('outbox', 'PERSONAL', this.userId, this.isAdminMsg)
       .subscribe( (data) => {
         this.sentMessageData = data['content'];
       }, (error) => {
@@ -278,6 +108,13 @@ export class DirectMessagesPage {
     this.toggle($event.value);
   }
 
+  getBoldClass(message) {
+    if ( !message.messageDTOs[message.messageDTOs.length - 1].read && this.isReceived  && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== this.userId ) {
+      return true;
+    }
+    return false;
+  }
+
   toggle(data) {
     this.viewType = data;
     if (data === 'receive') {
@@ -290,7 +127,10 @@ export class DirectMessagesPage {
   }
 
   composeNewMail() {
-    this.navCtrl.push(ComposeMailPage, {mailSubject: ''});
+    this.navCtrl.push(ComposeMailPage, {
+      mailSubject: '',
+      isAdminMsg: this.isAdminMsg
+    });
   }
 
 

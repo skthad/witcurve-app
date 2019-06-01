@@ -11,18 +11,25 @@
   <div class="profile-wrapper">
     <div class="avatar-wrapper">
       <ion-avatar>
-        <img class="avatar-image" src="./assets/imgs/logo.png">
+        <img *ngIf="user && user.gender" class="avatar-image" src="{{user.gender == 'MALE' ? './assets/imgs/he_avatar.png' : './assets/imgs/she_avatar.png'}}">
+        <img *ngIf="!(user && user.gender)" class="avatar-image" src="./assets/imgs/logo.png">
       </ion-avatar>
     </div>
-    <div class="user-details">
-      <ion-list no-lines>
-        <ion-item>
+    <div class="user-details" [ngClass]="edit ? 'active-background':''" >
+      <ion-list class="double-list" no-lines>
+        <ion-item [ngClass]="edit ? 'active-background':''">
           <div class="std-label">NAME</div>
           <div class="std-text margin-bottom-10">
             {{ studentName }}
           </div>
         </ion-item>
-        <ion-item>
+
+        <ion-item *ngIf="!edit" class="edit-button">
+          <ion-icon (click)="startEdit()" name="create" mode = "md"></ion-icon>
+        </ion-item>
+      </ion-list>
+      <ion-list>
+        <ion-item [ngClass]="edit ? 'active-background':''">
             <div class="std-label">CLASS & SECTION</div>
             <div class="std-text margin-bottom-10">
                 {{ classAndSection }}
@@ -30,33 +37,41 @@
         </ion-item>
       </ion-list>
       <ion-list class="double-list" no-lines>
-        <ion-item>
+        <ion-item [ngClass]="edit ? 'active-background':''">
             <div class="std-label">DATE OF BIRTH</div>
             <div class="std-text margin-bottom-10">
                 {{ dateOfBirth }}
             </div>
         </ion-item>
-        <ion-item>
-            <div class="std-label">ADDMISSION ID</div>
+        <ion-item [ngClass]="edit ? 'active-background':''">
+            <div class="std-label">ADMISSION ID</div>
             <div class="std-text margin-bottom-10">
                 {{ addmissionId }}
             </div>
         </ion-item>
       </ion-list>
       <ion-list no-lines>
-        <ion-item>
+        <ion-item [ngClass]="edit ? 'active-background':''">
           <span class="split-list">
               <div class="std-label">Mobile number</div>
-              <div class="std-label">Get SMS</div>
+              <!--<div class="std-label">Get SMS</div>-->
           </span>
         </ion-item>
-        <div *ngFor="let mobile of mobileNos">
-          <ion-item>
-            <ion-label>{{mobile}}</ion-label>
-            <ion-toggle [(ngModel)]="smsStatusMobile_1"></ion-toggle>
+        <div *ngFor="let mobile of mobileNos; let i = index">
+          <ion-item class="mobile-number-wrapper" [ngClass]="edit ? 'active-background':''">
+            <span (input)="checkMobileNumber($event, i)"  [contentEditable]="(edit && (i != 0))" class="label label-ios label-md"  >{{mobile}}
+            </span>
+            <!--<ion-input  *ngIf="(edit && (i != 0))" class="label label-ios label-md">{{mobile}}-->
+            <!--</ion-input>-->
+            <span *ngIf="edit && (i < 2) && ((mobileNos.length - 1) == i )" item-end float-right text-end>
+              <span (click)="addRowForMobile()" class="plus-icon-wrapper">
+                <ion-icon  md="md-add-circle"></ion-icon>
+              </span>
+          </span>
+            <!--<ion-toggle disabled = "{{!edit}}" [(ngModel)]="smsStatusMobile_1"></ion-toggle>-->
           </ion-item>
         </div>
-        <ion-item>
+        <ion-item [ngClass]="edit ? 'active-background':''">
             <div class="std-label">EMAIL ID</div>
             <div *ngIf="email" class="std-text margin-bottom-10">
                {{email}}
@@ -64,23 +79,24 @@
         </ion-item>
       </ion-list>
       <ion-list no-lines>
-        <ion-item>
-            <div *ngIf="guardians" class="std-label">PARENT / GUARDIAN</div>
-            <div *ngFor="let guardian of guardians" class="std-text margin-bottom-10">
-                <p> {{guardian.firstName}}
-                  <span *ngIf="guardian.middleName">{{guardian.middleName}} </span>
-                  <span *ngIf="guardian.lastName"> {{guardian.lastName}}</span>
-                </p>
-            </div>
-        </ion-item>
-        <ion-item>
+        <!--<ion-item [ngClass]="edit ? 'active-background':''">-->
+            <!--<div *ngIf="guardians" class="std-label">PARENT / GUARDIAN</div>-->
+            <!--<div *ngFor="let guardian of guardians" class="std-text margin-bottom-10">-->
+                <!--<p> {{guardian.firstName}}-->
+                  <!--<span *ngIf="guardian.middleName">{{guardian.middleName}} </span>-->
+                  <!--<span *ngIf="guardian.lastName"> {{guardian.lastName}}</span>-->
+                <!--</p>-->
+            <!--</div>-->
+        <!--</ion-item>-->
+        <ion-item [ngClass]="edit ? 'active-background':''">
             <div *ngIf="addresses && addresses.length > 0" class="std-label">ADDRESS</div>
-            <div *ngFor="let address of addresses" class="std-text margin-bottom-10">
-                <p>{{address}}</p>
+            <div *ngFor="let address of addresses; let i = index" class="std-text margin-bottom-10">
+                <span class="star-mark" *ngIf="edit && (i == 0)">*</span><p [contentEditable]="edit" [ngClass]="(edit && (i == 0)) ? 'width-decrease':''"   >{{address? address : ''}}</p>
             </div>
         </ion-item>
       </ion-list>
-      <button ion-button (click)="managePasswords()" >Manage Passwords</button>
+      <button *ngIf="!edit" ion-button (click)="managePasswords()" >Manage Passwords</button>
+      <button *ngIf="edit" [disabled]="isClicked" ion-button (click)="saveData()" >Save</button>
     </div>
   </div>
 </ion-content>

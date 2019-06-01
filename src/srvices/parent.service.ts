@@ -17,6 +17,16 @@ export class ParentService {
     return this.http.get(serviceUrl);
   }
 
+  updateStudent(body) {
+    const serviceUrl = `${this.serverUrl}/api/students`;
+    return this.http.put(serviceUrl, body);
+  }
+
+  getStudent(studentId) {
+    const serviceUrl = `${this.serverUrl}/api/students/${studentId}`;
+    return this.http.get(serviceUrl);
+  }
+
 
   getStudentStandardByStudentId(studentId?: number  ) {
     let id = studentId ? studentId : this.userId;
@@ -36,6 +46,15 @@ export class ParentService {
       newPassword: newPassword
     };
     const serviceUrl = `${this.serverUrl}/api/account/change-password`;
+    return this.http.post(serviceUrl, passwordBody);
+  }
+
+  changePasswordWithOtp(newPassword, otp) {
+    let passwordBody = {
+      newPassword: newPassword,
+      otp: otp
+    };
+    const serviceUrl = `${this.serverUrl}/api/account/change-password?otpMethod=true`;
     return this.http.post(serviceUrl, passwordBody);
   }
 

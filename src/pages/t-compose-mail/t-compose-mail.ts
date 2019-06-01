@@ -82,11 +82,15 @@ export class TComposeMailPage {
   course;
   studentObject;
   isClicked = false;
+  isAdminMsg;
   constructor(private toastCtrl: ToastController, public tGlobal: TGlobalProvider,
               private ds: DataService, private formBuilder: FormBuilder, public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService) {
     // this.reply = this.navParams.get('reply');
     // this.replyThreadId = this.navParams.get('threadId');
     // this.replyToUserId = this.navParams.get('replyToUserId');
+    if (navParams.get('isAdminMsg')) {
+      this.isAdminMsg = this.navParams.get('isAdminMsg');
+    }
     this.teacherId = this.tGlobal.teacherId;
     this.teacherUserId = this.tGlobal.teacherUserId;
     if (this.navParams.get('course')) {
@@ -107,15 +111,27 @@ export class TComposeMailPage {
         console.log(this.courseList);
       }
     });
-    this.mailObj = this.formBuilder.group({
-      mailType: ['', Validators.required],
-      classAndSection: ['', Validators.required],
-      selectedStudent: [''],
-      meetingDate: [''],
-      meetingTime: [''],
-      mailSubject: ['', Validators.required],
-      mailBody: ['', Validators.required]
-    });
+    if (!this.isAdminMsg) {
+      this.mailObj = this.formBuilder.group({
+        mailType: ['', Validators.required],
+        classAndSection: ['', Validators.required],
+        selectedStudent: [''],
+        meetingDate: [''],
+        meetingTime: [''],
+        mailSubject: ['', Validators.required],
+        mailBody: ['', Validators.required]
+      });
+    } else {
+      this.mailObj = this.formBuilder.group({
+        mailType: [''],
+        classAndSection: [''],
+        selectedStudent: [''],
+        meetingDate: [''],
+        meetingTime: [''],
+        mailSubject: ['', Validators.required],
+        mailBody: ['', Validators.required]
+      });
+    }
   }
 
   getCoursePlaceholder() {
@@ -156,15 +172,21 @@ export class TComposeMailPage {
 
   mailForm() {
     console.log(this.mailObj.value.mailBody);
-    if(this.mailType == 'PERSONAL') {
-      this.personalMessageBody.toUserId = this.mailObj.value.selectedStudent;
+    if(this.mailType == 'PERSONAL' || this.isAdminMsg) {
+      if (this.mailType == 'PERSONAL') {
+        this.personalMessageBody.toUserId = this.mailObj.value.selectedStudent;
+        this.personalMessageBody.messageDTOs[0].toUserId = this.mailObj.value.selectedStudent;
+      } else {
+        this.personalMessageBody.toUserId = this.user['mainSchoolInfoUserId'];
+        this.personalMessageBody['schoolBoardAdminMessage'] = true;
+        this.personalMessageBody.messageDTOs[0].toUserId = this.user['mainSchoolInfoUserId'];
+      }
       this.personalMessageBody.fromUserId = this.teacherUserId;
       this.personalMessageBody.messageDTOs[0].subject = this.mailObj.value.mailSubject;
       this.personalMessageBody.messageDTOs[0].body = this.mailObj.value.mailBody;
-      this.personalMessageBody.messageDTOs[0].toUserId = this.mailObj.value.selectedStudent;
       this.personalMessageBody.messageDTOs[0].fromUserId = this.teacherUserId;
       console.log(this.personalMessageBody);
-      if(this.selectedStudent) {
+      if(this.selectedStudent || this.isAdminMsg) {
         this.isClicked = true;
         this.teacherService.createPersonalMessageThread(this.personalMessageBody).subscribe((res) => {
           this.isClicked = false;

@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import {Platform, Tab, Tabs} from 'ionic-angular';
+import {MenuController, ModalController, Platform, Tab, Tabs} from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -27,6 +27,7 @@ import {HomePage} from "../pages/home/home";
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {PaymentsPage} from "../pages/payments/payments";
 import {Keyboard} from "@ionic-native/keyboard";
+import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
 
 @Component({
   templateUrl: 'app.html'
@@ -39,12 +40,15 @@ export class MyApp {
   attendancePage:any = AttendancePage;
   schoolMailPage:any = ParentMailPage;
   paymentPage = PaymentsPage;
+  legalPage = TermsAndConditionPage;
+  adminMailPage = DirectMessagesPage;
   leaveletterPage: any = LeaveletterPage;
   tApplyLeavePage: any = LeaveletterPage;
   tProfilePage: any = TProfilePage;
   tStudentsAttendance: any = AttendanceListPage;
   teachersAttendance: any = AttendancePage;
   showSchoolToggle: boolean = false;
+  adminMsgUnreadCount;
 
   messages = [{
     name: 'Direct Messages',
@@ -65,6 +69,7 @@ export class MyApp {
   usersArray;
   standardForClassTeacher;
   @ViewChild('content') nav;
+  showSplash = true;
 
   constructor(  statusBar: StatusBar, splashScreen: SplashScreen,
               private dataService: DataService,
@@ -72,12 +77,20 @@ export class MyApp {
               private storage: Storage,
               private keyboard: Keyboard,
               private platform: Platform,
+              private modalCtrl: ModalController,
+              private menuCtrl: MenuController,
               private schoolMailService: SchoolMailService) {
+    splashScreen.hide();
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
       // Here you can do any higher level native things you might need.
       statusBar.hide();
-      splashScreen.hide();
+      // splashScreen.hide();
+      setTimeout( () => {
+        this.showSplash = false;
+      }, 3000);
+
+
       if (platform.is('android')) {
         this.screenOrientation.lock(this.screenOrientation.ORIENTATIONS.PORTRAIT);
       }
@@ -95,8 +108,12 @@ export class MyApp {
       this.setUserDetails(data);
     }
 
+
   }
 
+  parentMenuOpened() {
+    this.getMailCounts();
+  }
 
   setKeyboardProperty() {
     try {
@@ -153,6 +170,7 @@ export class MyApp {
           console.log(data);
           this.messages[0].notes = data['PERSONAL'];
           this.messages[2].notes = data['MEETING_REQUEST'];
+          this.adminMsgUnreadCount = data['BOARD_ADMIN'];
         }, (error) => {
 
         });
@@ -167,7 +185,13 @@ export class MyApp {
       }
     } else {
       this.showSchoolToggle = false;
-      this.nav.push(otherPage);
+      if (otherPage === this.adminMailPage) {
+        this.nav.push(otherPage, {isAdminMsg: true});
+      } if (otherPage === this.legalPage) {
+        this.nav.push(otherPage, {legal: true});
+      } else {
+        this.nav.push(otherPage);
+      }
     }
   }
 

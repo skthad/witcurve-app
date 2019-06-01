@@ -72,7 +72,10 @@ export class DataService {
     let email = data['currentUser']['email'];
     let hasPassword = data['currentUser']['hasPassword'];
     let mobileNumbers = data['studentStandardDTO']['student']['registeredMobileNumber'];
-
+    let mainSchoolInfoUserId;
+    if ( data['instituteMap'] && data['instituteMap'][instituteId] && data['instituteMap'][instituteId]['schoolMap'] && data['instituteMap'][instituteId]['schoolMap'][schoolId] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId']) {
+      mainSchoolInfoUserId = data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId'];
+    }
 
     let rollNo = data['rollNo'];
     user.standardId = standardId;
@@ -96,6 +99,7 @@ export class DataService {
     user.mobileNumbers = mobileNumbers;
     user.instituteId = instituteId;
     user.subscriptionModel = subscriptionModel;
+    user.mainSchoolInfoUserId = mainSchoolInfoUserId;
     this.setUser(user);
     this.setLoggingUser(user);
     this.saveUserDetailsForswitching();
@@ -160,13 +164,20 @@ export class DataService {
     let sessionId = session['id'];
     let schoolInfo = session['schoolInfo'];
     let schoolInfoId = schoolInfo['id'];
+    let school = schoolInfo['school'];
+    let schoolId = school['id'];
+    let institute = school['institute'];
+    let instituteId = institute['id'];
     let teacherForClasses = data['staffStandards'];
     let standardCourseMap = data['standardCourseMap'];
     let holidayList = data['holidayList'];
     let hasPassword = data['currentUser']['hasPassword'];
     let primaryPhone = data['currentUser']['staffDTO']['primaryPhone'];
     let secondaryPhone = data['currentUser']['staffDTO']['secondaryPhone'];
-
+    let mainSchoolInfoUserId;
+    if ( data['instituteMap'] && data['instituteMap'][instituteId] && data['instituteMap'][instituteId]['schoolMap'] && data['instituteMap'][instituteId]['schoolMap'][schoolId] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId']) {
+      mainSchoolInfoUserId = data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId'];
+    }
     user.termId = termId;
     user.termStartDate = termStartDate;
     user.termEndDate = termEndDate;
@@ -178,6 +189,10 @@ export class DataService {
     user.hasPassword = hasPassword;
     user.primaryPhone = primaryPhone;
     user.secondaryPhone = secondaryPhone;
+    user.schoolId = schoolId;
+    user.instituteId = instituteId;
+    user.mainSchoolInfoUserId = mainSchoolInfoUserId;
+
     this.setUser(user);
     this.setLoggingUser(user)
   }
@@ -228,6 +243,14 @@ export class DataService {
     return this.localStorage.retrieve('mobile-no');
   }
 
+  setTermsPolicies(agreed) {
+    this.localStorage.store('terms-policies', agreed);
+  }
+
+  getTermsPolicies() {
+    return this.localStorage.retrieve('terms-policies');
+  }
+
   clearMobileDetails() {
     if (this.getMobile()) {
       this.localStorage.clear('mobile-no');
@@ -266,8 +289,11 @@ export class DataService {
     return this.addmisionId;
   }
 
-  getOTPForParent(mobile) {
+  getOTPForParent(mobile, changePassword) {
     let url = `${this.serverUrl}/api/generate-otp?contactNumber=${mobile}`;
+    if (changePassword) {
+      url += '&changePassword=true'
+    }
     return this.http.post(url, {username: this.addmisionId});
   }
 
