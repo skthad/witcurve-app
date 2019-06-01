@@ -13,7 +13,7 @@ export class ParentService {
   }
 
   getUserByUsername(admissionId, admissionType) {
-    const serviceUrl = `${this.serverUrl}/api/${admissionType}/username/${admissionId}`;
+    const serviceUrl = `${this.serverUrl}/api/${admissionType}/username/${environment.schoolInfoId}-${admissionId}`;
     return this.http.get(serviceUrl);
   }
 
