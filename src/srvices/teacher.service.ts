@@ -52,7 +52,7 @@ export class TeacherService {
 
   //staff details by username
   getStaffDetailsByUserName(userName) {
-    const serviceUrl = `${this.serverUrl}/api/staff/username/${userName}`;
+    const serviceUrl = `${this.serverUrl}/api/staff/username/${environment.schoolInfoId}-${userName}`;
     return this.http.get(serviceUrl);
   }
 

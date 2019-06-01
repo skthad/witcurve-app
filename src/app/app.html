@@ -55,15 +55,15 @@
         <button ion-item menuToggle (click)="goToOtherPage(paymentPage)">
           <ion-icon name="card"></ion-icon> PAYMENT
         </button>
-        <button ion-item menuToggle (click)="goToOtherPage(legalPage)">
-          <ion-icon name="card"></ion-icon> LEGAL
-        </button>
         <button menuToggle (click)="logout()" ion-item>
           <ion-icon name="power"></ion-icon> LOGOUT
         </button>
       </ion-list>
     </div>
 
+    <div  class="legal-wrapper" >
+      <div menuToggle (click)="goToOtherPage(legalPage)" text-center class="font-14">Legal </div>
+    </div>
   </ion-content>
 </ion-menu>
 
@@ -105,9 +105,6 @@
           <button ion-item menuToggle (click)="goToOtherPage(teachersAttendance)" >
             <ion-icon name="person"></ion-icon> MY ATTENDANCE
           </button>
-          <button ion-item menuToggle (click)="goToOtherPage(legalPage)">
-            <ion-icon name="card"></ion-icon> LEGAL
-          </button>
           <button menuToggle (click)="logout()" ion-item>
             <ion-icon name="power"></ion-icon> LOGOUT
           </button>
@@ -119,7 +116,9 @@
           </button> -->
         </ion-list>
       </div>
-  
+      <div  class="legal-wrapper" >
+       <div menuToggle (click)="goToOtherPage(legalPage)" text-center class="font-14">Legal </div>
+      </div>
     </ion-content>
   </ion-menu>
 
