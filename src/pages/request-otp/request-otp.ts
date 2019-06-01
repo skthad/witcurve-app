@@ -134,6 +134,14 @@ export class RequestOtpPage {
     ).subscribe((data) => {
       this.isOtpSent = true;
       this.isClicked = false;
+      if (this.forgotPassword)  {
+        this.navCtrl.pop().then(
+          () => {
+            this.navParams.get('resolve')(this.mobileNo);
+          }
+        );
+        return
+      }
       setTimeout( () => {
         this.selectFirstBox()
       }, 0);
@@ -154,16 +162,13 @@ export class RequestOtpPage {
     if (this.isClicked) {
       return;
     }
+    if (this.otps[0]  == '' || this.otps[1] == '' || this.otps[2] == '' || this.otps[3] == '') {
+      this.ds.presentToast('Please enter 4 digit password');
+      return;
+    }
     let otp = '' + this.otps.join('');
     this.isClicked = true;
-    if (this.forgotPassword)  {
-      this.navCtrl.pop().then(
-        () => {
-          this.navParams.get('resolve')(otp);
-        }
-      );
-      return
-    }
+
     this.ds.validateOTPForParent(otp).subscribe((data) => {
       if (!this.forgotPassword) {
         this.storage.set('my_token', data['id_token']).then(() => {
