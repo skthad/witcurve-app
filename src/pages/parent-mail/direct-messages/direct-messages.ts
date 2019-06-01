@@ -35,6 +35,10 @@ export class DirectMessagesPage {
     this.userId = this.user['userId'];
     if (navParams.get('isAdminMsg')) {
       this.isAdminMsg = this.navParams.get('isAdminMsg');
+      if (!this.user['mainSchoolInfoUserId']) {
+        this.ds.presentToast('No Admin Present For the School');
+        this.navCtrl.pop();
+      }
     }
    }
 
