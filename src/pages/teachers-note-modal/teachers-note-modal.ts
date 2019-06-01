@@ -2,8 +2,9 @@ import { TeacherService } from './../../srvices/teacher.service';
 import { Component } from '@angular/core';
 import {IonicPage, NavController, NavParams, ViewController, LoadingController, ToastController} from 'ionic-angular';
 import * as moment from 'moment';
-import { stringify } from 'querystring';
 import {DataService} from "../../srvices/data.service";
+import {forkJoin} from "rxjs/observable/forkJoin";
+import {NoticeService} from "../../srvices/notice.service";
 
 /**
  * Generated class for the TeachersNoteModalPage page.
@@ -49,6 +50,7 @@ export class TeachersNoteModalPage {
   isClicked = false;
   course;
   courseContent;
+  activeCourseContent;
   isChildCourse = false;
   nearestTargetContent;
   nearestTargetDate;
@@ -57,7 +59,9 @@ export class TeachersNoteModalPage {
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private toastCtrl: ToastController,
-              public viewCtrl: ViewController, public teacherService: TeacherService,
+              public viewCtrl: ViewController,
+              public teacherService: TeacherService,
+    private noticeService: NoticeService,
     public loadingCtrl: LoadingController ) {
     this.today = Date.now();
     this.date =  moment().format("YYYY-MM-DD");
@@ -85,14 +89,28 @@ export class TeachersNoteModalPage {
   }
 
   getCourseContent() {
-    this.teacherService.getCourseContentsByCourse(this.course.id)
-      .subscribe( (data) => {
-        this.courseContent = data;
-        this.populateCourses();
+    if (this.data) {
+        forkJoin(
+          this.teacherService.getCourseContentsByCourse(this.course.id),
+          this.noticeService.getCourseContentByEvent(this.data.id)
+        )
+          .subscribe( ([res1, res2]) => {
+            this.courseContent = res1;
+            this.activeCourseContent = res2;
+            this.populateCourses();
+          }, (error) => {
 
-      }, (error) => {
+          });
+    } else {
+      this.teacherService.getCourseContentsByCourse(this.course.id)
+        .subscribe((data) => {
+          this.courseContent = data;
+          this.populateCourses();
 
-      });
+        }, (error) => {
+
+        });
+    }
   }
 
   populateCourses() {
@@ -104,9 +122,9 @@ export class TeachersNoteModalPage {
     for (let courseContent of this.courseContent) {
       if (courseContent.parentContentId) {
         i++;
-        if (this.data && this.data.keywords) {
-          this.data.keywords.filter((keyword) => {
-            if (courseContent.contentName == keyword) {
+        if (this.activeCourseContent) {
+          this.activeCourseContent.filter((activeCourse) => {
+            if (courseContent.id == activeCourse.id) {
               courseContent.selected = true;
               someTarget = i ;
             }
@@ -136,9 +154,9 @@ export class TeachersNoteModalPage {
     if (!this.isChildCourse) {
       for (let courseContent of this.courseContent) {
         i++;
-        if (this.data && this.data.keywords) {
-          this.data.keywords.filter((keyword) => {
-            if (courseContent.contentName == keyword) {
+        if (this.activeCourseContent) {
+          this.activeCourseContent.filter((activeCourse) => {
+            if (courseContent.id == activeCourse.id) {
               courseContent.selected = true;
               someTarget = i ;
             }
@@ -182,10 +200,48 @@ export class TeachersNoteModalPage {
     this.teacherService.updateDailyEvent(this.data)
       .subscribe( (data) => {
         this.isClicked = false;
+        this.unlinkCourseContent(data);
         this.loadingPage();
       }, (error) => {
         this.isClicked = false;
       });
+  }
+
+  unlinkCourseContent(data) {
+    this.teacherService.unlinkCourseContentsToEvent(data[0].id)
+      .subscribe((res) => {
+        this.addCourseContentToEvent(data);
+      }, (error) => {
+
+      });
+  }
+
+  addCourseContentToEvent(res) {
+    let eventId = res[0].id;
+    let body = [];
+    for (let data of this.courseContent) {
+      if (data.selected) {
+        let course = {
+          eventId: eventId,
+          courseContent: {
+            id: data.id
+          }
+        };
+        body.push(course);
+      }
+    }
+    if (body.length > 0) {
+      this.linkEventToCourses(eventId, body);
+    }
+  }
+
+  linkEventToCourses(eventId, body) {
+    this.teacherService.linkCourseContentsToEvent(eventId, body)
+      .subscribe( (success) => {
+
+      }, (error) => {
+
+      } );
   }
 
   postDiaryData() {
@@ -207,11 +263,11 @@ export class TeachersNoteModalPage {
       return;
     }
     if (this.data) {
-      this.data.keywords = keywords;
+      // this.data.keywords = keywords;
       this.updateDiaryData();
       return;
     }
-    this.dairyNote.keywords = keywords;
+    // this.dairyNote.keywords = keywords;
     this.dairyNote.name = 'Daily Update test';
     this.dairyNote.description = this.diaryContent;
     this.dairyNote.date = this.date;
@@ -223,6 +279,7 @@ export class TeachersNoteModalPage {
     .subscribe(
       (res) => {
         this.isClicked = false;
+        this.addCourseContentToEvent(res);
         this.loadingPage();
         console.log(res);
       }, (error) => {
@@ -232,7 +289,7 @@ export class TeachersNoteModalPage {
   }
 
   loadingPage() {
-    let message = ''
+    let message = '';
     if (this.data) {
       message = 'Note Updated Successfully'
     } else {
@@ -246,6 +303,7 @@ export class TeachersNoteModalPage {
     toaster.present();
     this.navCtrl.pop();
   }
+
 
   selectContent(i) {
     if (!this.courseContent[i].selected) {

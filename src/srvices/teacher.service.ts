@@ -284,4 +284,9 @@ export class TeacherService {
     const serviceUrl = `${this.serverUrl}/api/event-content/events/${eventId}`;
     return this.http.post(serviceUrl, body);
   }
+
+  unlinkCourseContentsToEvent(eventId) {
+    const serviceUrl = `${this.serverUrl}/api/event-content/events/${eventId}`;
+    return this.http.delete(serviceUrl);
+  }
 }
