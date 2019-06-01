@@ -4,6 +4,7 @@ import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {PasswordResetPage} from "../password-reset/password-reset";
 import {RequestOtpPage} from "../request-otp/request-otp";
+import {ParentService} from "../../srvices/parent.service";
 
 /**
  * Generated class for the ProfilePage page.
@@ -33,12 +34,17 @@ export class ProfilePage {
   currentUser;
   student;
   addresses = [];
+
   mobileNos = [];
+  mobileNosDublicate = [];
   edit= false;
+  isClicked;
+  studentBody;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private menuCtrl: MenuController,
+              private parentService: ParentService,
               private schoolMailService: SchoolMailService) {
 
   }
@@ -93,7 +99,20 @@ export class ProfilePage {
     this.dateOfBirth = this.user['dateOfBirth'];
     this.addmissionId = this.user['admissionId'];
     this.mobileNos.push(this.user['mobileNumbers']);
+    this.mobileNosDublicate.push(this.user['mobileNumbers']);
+    if (this.user['alternateMobileNumbers'] && this.user['alternateMobileNumbers'].length > 0) {
+      let alternateMobileNumbers = this.user['alternateMobileNumbers'];
+      for (let p = 0; p< alternateMobileNumbers.length; p++) {
+        this.mobileNos.push(alternateMobileNumbers[p]);
+        this.mobileNosDublicate.push(alternateMobileNumbers[p]);
+      }
+    }
     this.email = this.user.email;
+  }
+  addRowForMobile() {
+    this.mobileNos.push('');
+    this.mobileNosDublicate.push('');
+
   }
 
   ionViewDidLoad() {
@@ -111,13 +130,126 @@ export class ProfilePage {
       });
     }
   }
+  checkMobileNumber(event, i) {
+    if (event.target.innerHTML && !isNaN(event.target.innerHTML) && (event.target.innerHTML % 1 == 0)) {
+      this.mobileNosDublicate[i] = parseInt(event.target.innerHTML);
+      if (event.target.innerHTML.toString().includes('.')) {
+
+        event.target.innerHTML = parseInt(event.target.innerHTML);
+
+      }      // event.target.innerHTML = this.mobileNos[i];
+    } else if (!event.target.innerHTML) {
+      this.mobileNosDublicate.splice(i,1);
+      this.mobileNos.splice(i,1);
+    }
+    else {
+      event.target.innerHTML = this.mobileNosDublicate[i];
+    }
+
+    // let element = document.getElementsByClassName('label label-ios label-md')[i] as HTMLElement;
+    // setTimeout( () => {
+    //   element.blur();
+    //   element.focus();
+    // }, 0);
+  }
 
   saveData() {
-    this.toggleEdit();
+    let addresses = document.querySelectorAll('.std-text p');
+    this.addresses[0] = addresses[0].innerHTML;
+    this.addresses[1] = addresses[1].innerHTML;
+    this.addresses[2] = addresses[2].innerHTML;
+
+    if (!this.addresses[0]) {
+      this.ds.presentToast('The first address line cannot be empty');
+      return
+    }
+    // this.mobileNosDublicate[1] = "" + this.mobileNosDublicate[1];
+    // this.mobileNosDublicate[2] = "" + this.mobileNosDublicate[2];
+    if (this.mobileNosDublicate[1] && this.mobileNosDublicate[1].toString().length != 10) {
+      this.ds.presentToast('Mobile number should be of 10 digits only');
+      return;
+    }
+    if (this.mobileNosDublicate[2] &&  this.mobileNosDublicate[2].toString().length != 10) {
+      this.ds.presentToast('Mobile number should be of 10 digits only');
+      return;
+    }
+    if (this.mobileNosDublicate[1] && (parseInt(this.mobileNosDublicate[1].toString()[0]) < 6)) {
+      this.ds.presentToast('Please provide a valid mobile number');
+      return;
+    }
+    if (this.mobileNosDublicate[2] && (parseInt(this.mobileNosDublicate[2].toString()[0]) < 6)) {
+      this.ds.presentToast('Please provide a valid mobile number');
+      return;
+    }
+    if (this.mobileNosDublicate[1]) {
+      this.mobileNos[1] = this.mobileNosDublicate[1];
+
+    }
+    if (this.mobileNosDublicate[2]) {
+      this.mobileNos[2] = this.mobileNosDublicate[2];
+
+    }
+
+
+    let alternateMobileNumbers = [];
+    if (this.mobileNos[1]) {
+      alternateMobileNumbers.push("" +this.mobileNos[1]);
+    }
+    if (this.mobileNos[2]) {
+      alternateMobileNumbers.push("" + this.mobileNos[2]);
+    }
+    let address1 = '';
+    if (this.addresses[0]) {
+      address1 = this.addresses[0];
+    }
+
+    let address2 = '';
+    if (this.addresses[1]) {
+      address2 = this.addresses[1];
+    }
+    let city = '';
+    if (this.addresses[2]) {
+      city = this.addresses[2];
+    }
+    this.studentBody.alternateMobileNumbers = alternateMobileNumbers;
+    this.studentBody.address1 = address1;
+    this.studentBody.address2 = address2;
+    this.studentBody.city = city
+    // let body = {
+    //   alternateMobileNumbers: alternateMobileNumbers,
+    //   address1: address1,
+    //   address2: address2,
+    //   city: city
+    // };
+    this.isClicked = true;
+
+    this.parentService.updateStudent(this.studentBody)
+      .subscribe( (data) => {
+        this.isClicked = false;
+        let user = this.ds.getUser();
+        user.alternateMobileNumbers = data['alternateMobileNumbers'];
+        user.student = data;
+        this.ds.setUser(user);
+        this.toggleEdit();
+      }, () => {
+        this.isClicked = false;
+      });
+
+
   }
 
   toggleEdit() {
     this.edit = !this.edit;
+  }
+
+  startEdit() {
+    this.toggleEdit();
+    this.parentService.getStudent(this.user['studentId'])
+      .subscribe( (data) => {
+        this.studentBody = data;
+      }, (error) => {
+
+      });
   }
 
 }
