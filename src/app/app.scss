@@ -456,6 +456,14 @@ ion-spinner {
 .padding-8 {
   padding: 8px;
 }
+
+.legal-wrapper {
+  position: absolute;
+  bottom: 4px;
+  width: 100%;
+  color: gray;
+  text-decoration: underline;
+}
 //.fake-spinner {
 //  background-image: url("../assets/imgs/fake-splash.gif") !important;
 //  background-size: contain;
