@@ -78,7 +78,13 @@ export class StudentProfilePage {
 
   getStudentData() {
       console.log(this.studentData);
-      this.studentName = `${ this.studentData.firstName } ${ this.studentData.middleName } ${ this.studentData.lastName }`;
+      this.studentName =  this.studentData.firstName;
+      if (this.studentData.middleName) {
+        this.studentName += ' ' + this.studentData.middleName
+      }
+      if (this.studentData.lastName) {
+        this.studentName += ' ' + this.studentData.lastName;
+      }
       this.dateOfBirth = moment(this.studentData.dateOfBirth).format('D MMM YYYY');
       this.registeredMobileNumber = this.studentData.registeredMobileNumber;
       // this.email = this.studentData.user.email || this.email;
