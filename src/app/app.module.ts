@@ -82,7 +82,7 @@ import {TestAssignmentModalPage} from "../pages/modals/test-assignment-modal/tes
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {InAppBrowser} from "@ionic-native/in-app-browser";
 import {PaymentsPage} from "../pages/payments/payments";
-import {Keyboard} from "@ionic-native/keyboard";
+import {Keyboard} from "@ionic-native/keyboard/ngx";
 import {TSyllabusPage} from "../pages/t-syllabus/t-syllabus";
 import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
 import {PrivacyPolicyPage} from "../pages/privacy-policy/privacy-policy";
