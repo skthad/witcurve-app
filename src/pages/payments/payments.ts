@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {IonicPage, LoadingController, NavController, NavParams, ToastController} from 'ionic-angular';
+import {IonicPage, LoadingController, NavController, NavParams, Platform, ToastController} from 'ionic-angular';
 import { LeaveSubmitPage } from '../leave-submit/leave-submit';
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
@@ -35,6 +35,7 @@ export class PaymentsPage {
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
               private noticeService: NoticeService,
               private loadingCtrl: LoadingController,
+              private platform: Platform,
               private iab: InAppBrowser,
               private ds : DataService) {
     this.user = this.ds.getUser();
@@ -88,7 +89,12 @@ export class PaymentsPage {
     }
 
     params = params.substr(0, params.length-1);
-    let bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_self', 'location=no');
+    let bb;
+    if (this.platform.is('android')) {
+      bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_self', 'location=no');
+    }  else if (this.platform.is('ios')) {
+      bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_blank', 'location=no,clearcache=yes,clearsessioncache=yes');
+    }
     // bb.on('loadstop')
     //   .subscribe( () => {
     //     bb.close();
