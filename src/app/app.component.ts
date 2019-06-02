@@ -26,8 +26,8 @@ import {SwitchUserPage} from "../pages/modals/switch-user/switch-user";
 import {HomePage} from "../pages/home/home";
 import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {PaymentsPage} from "../pages/payments/payments";
-import {Keyboard} from "@ionic-native/keyboard";
 import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
+import {Keyboard} from "@ionic-native/keyboard/ngx";
 
 @Component({
   templateUrl: 'app.html'
@@ -116,7 +116,7 @@ export class MyApp {
   }
 
   setKeyboardProperty() {
-    try {
+    /*try {
 
       if (this.platform.is('ios') || this.platform.is('android')) {
         let
@@ -134,7 +134,7 @@ export class MyApp {
       }
     } catch (e) {
       this.setKeyboardProperty();
-    }
+    }*/
   }
 
   setUserDetails(data) {
