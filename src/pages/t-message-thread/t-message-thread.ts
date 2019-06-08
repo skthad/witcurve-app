@@ -28,11 +28,12 @@ export class TMessageThreadPage {
   constructor(public modalCtrl: ModalController, public navCtrl: NavController,
               private ds: DataService, public navParams: NavParams, public teacherService: TeacherService) {
     this.user = this.ds.getUser();
-    this.threadId = navParams.get('threadId');
-    this.fromUserName = navParams.get('fromUserName');
-    this.fromUserId = navParams.get('fromUserId');
+    // this.threadId = navParams.get('threadId');
+    // this.fromUserName = navParams.get('fromUserName');
     this.apiRes = this.navParams.get('thread');
+    this.threadId = this.apiRes.id;
     this.apiRes_messageDTOs = this.apiRes.messageDTOs;
+    this.fromUserId = this.apiRes_messageDTOs[0].fromUserId;
     this.apiRes_messageDTOs.forEach( (element) => {
       if(element.read == false && element.toUserId === this.user['userId']) {
         this.teacherService.readMessageThread(element.id).subscribe((res) => {
