@@ -5,6 +5,13 @@
             <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
           </button>
       </ion-buttons>
+    <!--<ion-buttons end>
+        <button (click)="doRefresh($event)"  ion-button>
+          <span class="color-primary font-32">
+            <ion-icon name="refresh-circle"></ion-icon>
+          </span>
+        </button>
+      </ion-buttons>-->
 
     <!--<ion-buttons right>-->
       <!--<button ion-button icon-only menuToggle>-->
@@ -21,6 +28,9 @@
   <!--<div class="background">
     <div class="backopacity"></div>
   </div>-->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
   <div class="content-wrapper" (scroll)="scrollHandler($event)"
        infiniteScroll
        [infiniteScrollDistance]="2"

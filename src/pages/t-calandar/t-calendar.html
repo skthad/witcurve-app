@@ -15,19 +15,20 @@
       Events
     </ion-title>
   </ion-navbar>
+    <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="upcoming">
+        Upcoming
+      </ion-segment-button>
+      <ion-segment-button value="calendar">
+        Calendar
+      </ion-segment-button>
+    </ion-segment>
 </ion-header>
 
 
 <ion-content  padding>
 <div (swipe) = "swipeFunction($event)" class="content-wrapper">
-  <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
-    <ion-segment-button value="upcoming">
-      Upcoming
-    </ion-segment-button>
-    <ion-segment-button value="calendar">
-      Calendar
-    </ion-segment-button>
-  </ion-segment>
+
 
   <div class="month-view" *ngIf="viewType == 'calendar'">
     <ion-calendar-witcurve #calendar (onDaySelect)="onDaySelect($event)" (onMonthSelect)="onMonthSelect($event)">
