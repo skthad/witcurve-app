@@ -24,6 +24,8 @@ export class TMeetingRequestsPage {
   ReceivedRes: any;
   sentRes: any;
   user;
+  wait;
+  networkCall = 0;
   constructor(public navCtrl: NavController,
               private ds: DataService,
               public navParams: NavParams, public teacherService: TeacherService) {
@@ -38,6 +40,7 @@ export class TMeetingRequestsPage {
   }
   getSentMessages() {
     this.teacherService.getOutboxMeetingRequests(this.user['userId']).subscribe((res) => {
+      this.networkCall++;
       if (res) {
         this.sentRes = res;
         console.log('outbox meeting req res', this.sentRes);
@@ -59,6 +62,7 @@ export class TMeetingRequestsPage {
   }
   getReceivedMessages() {
     this.teacherService.getMeetingRequestMessageThreads(this.user['userId']).subscribe((res) => {
+      this.networkCall++;
       if (res) {
         this.ReceivedRes = res;
         console.log('inbox meeting req res', this.ReceivedRes);

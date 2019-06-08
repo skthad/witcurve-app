@@ -31,7 +31,7 @@
 
 
 <ion-content padding>
-  <div class="text-center" *ngIf="wait">
+  <div class="text-center" *ngIf="networkCall < 2">
     <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
   </div>
     <div (swipe)  = "swipeFunction($event)" class="message-wrapper" *ngIf="requestType == 'received' && ReceivedRes">
