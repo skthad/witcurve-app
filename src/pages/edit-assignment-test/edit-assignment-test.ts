@@ -131,7 +131,7 @@ export class EditAssignmentTestPage {
       }
       this.messageDetails.signature =  signature
     }*/
-    this.noticeService.editNoticeByStaff(this.messageDetails).subscribe( () => {
+    this.noticeService.editNoticeByStaff(this.messageDetails, this.user['schoolInfoId']).subscribe( () => {
       this.showLoadingAndPopPage('Notice successfully edited.');
 
     }, () => {

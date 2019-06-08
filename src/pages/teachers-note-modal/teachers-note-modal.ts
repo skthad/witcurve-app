@@ -55,7 +55,7 @@ export class TeachersNoteModalPage {
   nearestTargetContent;
   nearestTargetDate;
   differenceDate;
-
+  user;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private toastCtrl: ToastController,
@@ -64,6 +64,7 @@ export class TeachersNoteModalPage {
     private noticeService: NoticeService,
     public loadingCtrl: LoadingController ) {
     this.today = Date.now();
+    this.user = this.ds.getUser();
     this.date =  moment().format("YYYY-MM-DD");
     this.standard = this.navParams.get('standard');
     this.standardGrade = this.standard.grade;
@@ -197,7 +198,7 @@ export class TeachersNoteModalPage {
   updateDiaryData()  {
     this.isClicked = true;
     this.data.description = this.diaryContent;
-    this.teacherService.updateDailyEvent(this.data)
+    this.teacherService.updateDailyEvent(this.data, this.user['schoolInfoId'])
       .subscribe( (data) => {
         this.isClicked = false;
         this.unlinkCourseContent(data);
@@ -275,7 +276,7 @@ export class TeachersNoteModalPage {
     this.dairyNote.standardId = this.standard.id;
     // console.log()
     this.isClicked = true;
-    this.teacherService.dailyUpdateService(this.dairyNote)
+    this.teacherService.dailyUpdateService(this.dairyNote, this.user['schoolInfoId'])
     .subscribe(
       (res) => {
         this.isClicked = false;

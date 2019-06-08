@@ -228,7 +228,7 @@ export class TeachersAnnouncementPage {
   }
 
   postdata() {
-    this.teacherService.dailyUpdateService(this.announcementObject)
+    this.teacherService.dailyUpdateService(this.announcementObject, this.user['schoolInfoId'])
     .subscribe(
       (res) => {
         // this.loadingPage();

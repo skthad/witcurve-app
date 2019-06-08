@@ -45,29 +45,13 @@
         <ion-textarea maxlength="200" class="reason-textarea" [(ngModel)]="reasonDetails" placeholder="Enter a description"></ion-textarea>
       </ion-item>
     </ion-item-group>
-  
-    <!-- <ion-list class="signedBy" radio-group [(ngModel)]="guardianId">
-  
-      <ion-list-header>
-        Thanking You,
-      </ion-list-header>
-      <div *ngIf="guardians && guardians.length > 0">
-        <div *ngFor="let guardian of guardians">
-          <ion-item>
-            <ion-label>{{guardian.type}}</ion-label>
-            <ion-radio value="{{guardian.id}}"></ion-radio>
-          </ion-item>
-        </div>
-      </div>
-    </ion-list> -->
 
     <ion-list>
         <ion-list-header>
-            Thanking You,
+          <p>Thanking You,</p>
+          <p> {{ staffName }}</p>
           </ion-list-header>
-          <ion-item>
-            {{ staffName }}
-          </ion-item>
+
     </ion-list>
   </ion-content>
   

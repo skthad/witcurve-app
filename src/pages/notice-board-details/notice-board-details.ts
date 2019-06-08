@@ -100,7 +100,7 @@ export class NoticeBoardDetailsPage {
       this.noticeDetails.signature =  signature
     }
     this.isClicked = true;
-    this.noticeService.editNoticeByStaff(this.noticeDetails).subscribe( () => {
+    this.noticeService.editNoticeByStaff(this.noticeDetails, this.user['schoolInfoId']).subscribe( () => {
       this.isClicked = false;
       this.showLoadingAndPopPage('Notice successfully edited.');
 

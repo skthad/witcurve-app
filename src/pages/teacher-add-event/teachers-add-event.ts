@@ -416,7 +416,7 @@ export class TeachersAddEventPage {
 
   postdata() {
     this.isClicked = true;
-    this.teacherService.dailyUpdateService(this.announcementObject)
+    this.teacherService.dailyUpdateService(this.announcementObject, this.user['schoolInfoId'])
     .subscribe(
       (res) => {
         this.isClicked = false;
