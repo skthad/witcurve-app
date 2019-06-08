@@ -29,6 +29,7 @@ export class TProfilePage {
   address3: string;
   teacherName: string;
   emailId: string;
+  secondaryPhone;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService) {
@@ -46,6 +47,7 @@ export class TProfilePage {
     this.address2 = this.teacherData.address2;
     this.address3 = this.teacherData.city;
     this.teacherName = `${this.firstName} ${this.middleName} ${this.lastName}`;
+    this.secondaryPhone = this.teacherData.secondaryPhone;
   }
 
   ionViewDidLoad() {

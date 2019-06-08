@@ -63,13 +63,15 @@ export class TMeetingRequestsPage {
         this.ReceivedRes = res;
         console.log('inbox meeting req res', this.ReceivedRes);
         this.ReceivedRes.content.forEach((element) => {
-          if (!element.messageDTOs[0].read) {
-            this.teacherService.readMessageThread(element.messageDTOs[0].id).subscribe((res) => {
-              if (res) {
-                console.log(res);
-              }
-            })
-          }
+          element.messageDTOs.forEach((message) => {
+            if (!message.read && message.toUserId == this.user['userId']) {
+              this.teacherService.readMessageThread(message.id).subscribe((res) => {
+                if (res) {
+                  console.log(res);
+                }
+              });
+            }
+          });
         });
       }
     });
