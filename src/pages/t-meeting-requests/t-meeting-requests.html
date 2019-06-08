@@ -79,7 +79,7 @@
     </div>
 
     <div class="message-wrapper"  (swipe)  = "swipeFunction($event)" *ngIf="requestType == 'sent' && sentRes">
-        <div class="message" *ngFor="let message of sentRes.content" (click)="showCompleteMessage(message)">
+        <div class="message" *ngFor="let message of sentRes.content" >
         <ion-card>
             <ion-card-header>
               {{message.toUserId == user['userId'] ? message.fromUserName: message.toUserName}}
