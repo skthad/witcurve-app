@@ -119,6 +119,11 @@ export class TeacherService {
     return this.http.post(serviceUrl, attendance, {params: {schoolInfoId}});
   }
 
+  updateAttendance(attendance, schoolInfoId) {
+    const serviceUrl = `${this.serverUrl}/api/events`;
+    return this.http.put(serviceUrl, attendance, {params: {schoolInfoId}});
+  }
+
   //get attendance
   getAttendanceForAStandardOnADate(standardId, date) {
     const serviceUrl = `${this.serverUrl}/api/events/attendance?fromDate=${date}&toDate=${date}&standardId=${standardId}`;

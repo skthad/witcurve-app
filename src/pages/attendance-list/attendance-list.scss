@@ -27,4 +27,11 @@ page-attendance-list {
   .attendance-available .list .label.text-center {
     margin: 4px;
   }
+
+  [right] {
+    right: 20px;
+  }
+  [bottom] {
+    bottom: 20px;
+  }
 }
