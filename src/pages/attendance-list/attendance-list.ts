@@ -36,6 +36,8 @@ export class AttendanceListPage {
   viewType = 'all';
   absent = false;
   isClicked = false;
+  isToday = true;
+  isEdit = false;
 
   constructor(
     public navCtrl: NavController, 
@@ -95,7 +97,13 @@ export class AttendanceListPage {
     if (!this.standard) {
       return
     }
+    this.isEdit = false;
     this.showDate = new Date(this.showDate.getFullYear(), this.showDate.getMonth(), this.showDate.getDate() - 1);
+    if (moment(this.showDate).format('dd-MM-yyyy') == moment(this.dateToday).format('dd-MM-yyyy')) {
+      this.isToday = true;
+    } else {
+      this.isToday = false;
+    }
     this.getAttendance();
   }
 
@@ -103,8 +111,14 @@ export class AttendanceListPage {
     if (!this.standard) {
       return
     }
+    this.isEdit = false;
     if (moment(this.showDate).format('YYYY-MM-DD') !== moment(this.dateToday).format('YYYY-MM-DD')) {
       this.showDate = new Date(this.showDate.getFullYear(), this.showDate.getMonth(), this.showDate.getDate() + 1);
+      if (moment(this.showDate).format('dd-MM-yyyy') == moment(this.dateToday).format('dd-MM-yyyy')) {
+        this.isToday = true;
+      } else {
+        this.isToday = false;
+      }
       this.getAttendance();
     }
 
@@ -146,32 +160,7 @@ export class AttendanceListPage {
     });
   }
 
-  selectAllToggle() {
-    if(this.allPresent) {
-      this.studentList.forEach(student => {
-        student.studentPresent = true;
-      });
-      this.allPresent = true;
-    } else if(!this.allPresent) {
-      this.studentList.forEach(student => {
-        student.studentPresent = false;
-      });
-      this.allPresent = false;
-    }
-    console.log(this.studentList);
-  }
 
-  checkAll() {
-   /* if(this.studentList.filter(this.checkIfPresent).length < this.studentList.length) {
-      this.allPresent = false;
-      console.log(' all present is false  --present count is ----', this.studentList.filter(this.checkIfPresent).length);
-    } else if(this.studentList.filter(this.checkIfPresent).length === this.studentList.length) {
-      this.allPresent = true;
-      console.log(' all present is true  --present count is ----', this.studentList.filter(this.checkIfPresent).length);
-    }
-    console.log('checkall');
-    console.log(this.studentList);*/
-  }
 
   checkIfPresent(student) {
     return student.studentPresent === true;
@@ -189,6 +178,15 @@ export class AttendanceListPage {
       // this.attendanceAvailable = true;
     }
     this.attendanceData = res;
+    if (this.attendanceAvailable) {
+      this.studentList.forEach((student) => {
+        student.studentPresent = this.attendanceData[student.studentId][0].attendanceType;
+      });
+    } else {
+      this.studentList.forEach((student) => {
+        student.studentPresent = 'PRESENT';
+      });
+    }
   }
 
   getClassForStudent(studentId) {
@@ -240,19 +238,55 @@ export class AttendanceListPage {
     }
 
     console.log(this.finalAttendance);
-    this.teacherService.createAttendance(this.finalAttendance).subscribe((res) => {
+    this.teacherService.createAttendance(this.finalAttendance, this.user['schoolInfoId']).subscribe((res) => {
       this.isClicked = false;
       console.log('attendeance response', (res));
-      this.presentToast();
+      this.presentToast('Attendance Submitted Successfully');
     }, (error) => {
       this.isClicked = false;
       console.log(error);
     });
   }
 
-  presentToast() {
+  editAttendance() {
+    this.isClicked = true;
+    this.finalAttendance = [];
+    for (let student of this.studentList) {
+      let attendance = {
+        name: 'Attendance',
+        description: null,
+        type: 'ATTENDANCE',
+        date: this.showDate.toLocaleDateString('sv-SE'),
+        eventStartTime: null,
+        eventEndTime: null,
+        studentId: student.studentId,
+        standardId: this.standard.id,
+        staffId: null,
+        grade: null,
+        id: this.attendanceData[student.studentId][0].id,
+        // present: student.studentPresent,
+        attendanceType: student.studentPresent,
+        academicSessionId: null,
+      };
+      // if (student.studentPresent) {
+      this.finalAttendance.push(attendance);
+      // }
+    }
+
+    console.log(this.finalAttendance);
+    this.teacherService.updateAttendance(this.finalAttendance, this.user['schoolInfoId']).subscribe((res) => {
+      this.isClicked = false;
+      console.log('attendeance response', (res));
+      this.presentToast('Attendance edited Successfully');
+    }, (error) => {
+      this.isClicked = false;
+      console.log(error);
+    });
+  }
+
+  presentToast(message) {
     let toast = this.toastCtrl.create({
-      message: 'Attendance Submitted Successfully',
+      message: message,
       duration: 1500,
       position: 'top'
     });
@@ -276,6 +310,11 @@ export class AttendanceListPage {
     setTimeout(() => {
       this.loading.dismiss();
     }, 5000);
+  }
+
+  enableEdit() {
+    this.attendanceAvailable = !this.attendanceAvailable;
+    this.isEdit = true;
   }
 
 }

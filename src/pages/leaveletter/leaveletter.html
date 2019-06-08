@@ -30,14 +30,6 @@
         <ion-list-header  *ngIf="!received">
             <div class="std-label" [ngClass] = "user.loginType === 'Teacher' ? 'std-label-teacher': ''">Submited For Approval</div>
         </ion-list-header>
-        <!--<ion-segment *ngIf="user.loginType === 'Teacher'" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
-          <ion-segment-button value="submitted">
-            Submitted
-          </ion-segment-button>
-          <ion-segment-button value="received">
-            Received
-          </ion-segment-button>
-        </ion-segment>-->
         <ion-item-group *ngIf="submittedLetters && submittedLetters.length > 0">
           <div *ngFor="let submitLetter of submittedLetters; let i = index;" (click)="toggleView(i)" >
             <div class="leave-letter">

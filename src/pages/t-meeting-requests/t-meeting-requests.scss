@@ -6,4 +6,12 @@ page-t-meeting-requests {
   .teacher-button.button-md, .teacher-button.button-ios {
     background-color: color($colors, teacher-primary);
   }
+
+  .card-header-md, .card-header-ios {
+    padding-bottom: 0;
+  }
+
+  .button-ios {
+    height: 2em;
+  }
 }

@@ -12,16 +12,16 @@ export class NoticeService {
   constructor(private http: HttpClient) {
   }
 
-  editNoticeByStaff(notice) {
+  editNoticeByStaff(notice, schoolInfoId) {
     let eventArray = [];
     eventArray.push(notice);
     const serviceUrl = `${this.serverUrl}/api/events`;
-    return this.http.put(serviceUrl, eventArray);
+    return this.http.put(serviceUrl, eventArray, {params : {schoolInfoId}});
   }
 
   deleteNoticeByStaff(id) {
     const serviceUrl = `${this.serverUrl}/api/events/${id}`;
-    return this.http.delete(serviceUrl, );
+    return this.http.delete(serviceUrl);
   }
 
 
@@ -49,7 +49,7 @@ export class NoticeService {
     let eventArray = [];
     eventArray.push(event);
     const serviceUrl = `${this.serverUrl}/api/events`;
-    return this.http.post(serviceUrl, eventArray);
+    return this.http.post(serviceUrl, eventArray, {params : {schoolInfoId}});
   }
 
   getStaffNotices(staffId: number, startDate, endDate ) {

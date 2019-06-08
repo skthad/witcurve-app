@@ -24,13 +24,17 @@ export class TProfilePage {
   mobileNumber_1 = 'XXXXXXXXXX';
   dateOfBirth: string = 'XX/XX/XXXX';
   teacherData: any;
-  address1: string;
-  address2: string;
-  address3: string;
+  teacherBody: any;
   teacherName: string;
   emailId: string;
+  secondaryPhone;
+  edit = false;
+  isClicked = false;
+  dublicateSecondaryNumber;
+  addresses = [];
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
+              private teacherService: TeacherService,
               private ds: DataService) {
     this.teacherData = this.ds.getUser();
     this.getUserDetails();
@@ -42,10 +46,22 @@ export class TProfilePage {
     this.lastName = this.teacherData.lastName ;
     this.mobileNumber_1 = this.teacherData.primaryPhone ;
     this.dateOfBirth = this.teacherData.dateOfBirth ;
-    this.address1 = this.teacherData.address1;
-    this.address2 = this.teacherData.address2;
-    this.address3 = this.teacherData.city;
+    this.addresses.push(this.teacherData.address1);
+    this.addresses.push(this.teacherData.address2);
+    this.addresses.push(this.teacherData.city);
     this.teacherName = `${this.firstName} ${this.middleName} ${this.lastName}`;
+    this.secondaryPhone = this.teacherData.secondaryPhone;
+    this.dublicateSecondaryNumber = this.teacherData.secondaryPhone;
+  }
+
+  startEdit() {
+    this.edit = !this.edit;
+    this.teacherService.getStaffDetails(this.teacherData.staffId)
+      .subscribe( (data) => {
+        this.teacherBody = data;
+      }, (error) => {
+
+      });
   }
 
   ionViewDidLoad() {
@@ -56,4 +72,95 @@ export class TProfilePage {
     this.navCtrl.push(PasswordResetPage);
   }
 
+  checkMobileNumber(event) {
+    if (event.target.innerHTML && !isNaN(event.target.innerHTML) && (event.target.innerHTML % 1 == 0)) {
+      this.dublicateSecondaryNumber = parseInt(event.target.innerHTML);
+      if (event.target.innerHTML.toString().includes('.')) {
+        event.target.innerHTML = parseInt(event.target.innerHTML);
+      }      // event.target.innerHTML = this.mobileNos[i];
+    } else if (!event.target.innerHTML) {
+      this.dublicateSecondaryNumber = '';
+    } else {
+      event.target.innerHTML = this.dublicateSecondaryNumber;
+    }
+  }
+
+
+    saveData() {
+      let addresses = document.querySelectorAll('.addresses p');
+      this.addresses[0] = addresses[0].innerHTML;
+      this.addresses[1] = addresses[1].innerHTML;
+      this.addresses[2] = addresses[2].innerHTML;
+
+      if (!this.addresses[0]) {
+        this.ds.presentToast('The first address line cannot be empty');
+        return
+      }
+      // this.mobileNosDublicate[1] = "" + this.mobileNosDublicate[1];
+      // this.mobileNosDublicate[2] = "" + this.mobileNosDublicate[2];
+      if (this.dublicateSecondaryNumber && this.dublicateSecondaryNumber.toString().length != 10) {
+        this.ds.presentToast('Mobile number should be of 10 digits only');
+        return;
+      }
+
+      if (this.dublicateSecondaryNumber && (parseInt(this.dublicateSecondaryNumber.toString()[0]) < 6)) {
+        this.ds.presentToast('Please provide a valid mobile number');
+        return;
+      }
+      if (this.dublicateSecondaryNumber) {
+        this.secondaryPhone = this.dublicateSecondaryNumber;
+
+      }
+
+
+      let secondaryPhone = this.dublicateSecondaryNumber;
+      let address1 = '';
+      if (this.addresses[0]) {
+        address1 = this.addresses[0];
+      }
+
+      let address2 = '';
+      if (this.addresses[1]) {
+        address2 = this.addresses[1];
+      }
+      let city = '';
+      if (this.addresses[2]) {
+        city = this.addresses[2];
+      }
+      if (secondaryPhone) {
+        this.teacherBody.secondaryPhone = secondaryPhone;
+      } else {
+        this.teacherBody.secondaryPhone= null;
+      }
+      this.teacherBody.address1 = address1;
+      this.teacherBody.address2 = address2;
+      this.teacherBody.city = city;
+      // let body = {
+      //   alternateMobileNumbers: alternateMobileNumbers,
+      //   address1: address1,
+      //   address2: address2,
+      //   city: city
+      // };
+      this.isClicked = true;
+
+      this.teacherService.updateStaff(this.teacherBody)
+        .subscribe( (data) => {
+          this.isClicked = false;
+          let user = this.ds.getUser();
+          user.secondaryPhone = data['secondaryPhone'];
+          user.address1 = data['address1'];
+          user.address2 = data['address2'];
+          user.city = data['city'];
+          this.ds.setUser(user);
+          this.toggleEdit();
+
+        }, () => {
+          this.isClicked = false;
+        });
+    }
+
+
+    toggleEdit() {
+      this.edit = !this.edit;
+    }
 }

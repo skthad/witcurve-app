@@ -16,20 +16,18 @@
           Announcements
         </ion-title>
       </ion-navbar>
-      <ion-toolbar no-border-top>
-          <ion-segment (swipe) = "swipeFunction($event)" [(ngModel)]="apps">
-            <ion-segment-button value="subjectNote">
-              Subject Note
-            </ion-segment-button>
-            <ion-segment-button value="assignments">
-                Assignments
-            </ion-segment-button>
-            <ion-segment-button value="test">
-                Test
-            </ion-segment-button>
-          </ion-segment>
-        </ion-toolbar>
-      
+        <ion-segment (swipe) = "swipeFunction($event)" [(ngModel)]="apps">
+          <ion-segment-button value="subjectNote">
+            Subject Note
+          </ion-segment-button>
+          <ion-segment-button value="assignments">
+              Assignments
+          </ion-segment-button>
+          <ion-segment-button value="test">
+              Test
+          </ion-segment-button>
+        </ion-segment>
+
 </ion-header>
 
 

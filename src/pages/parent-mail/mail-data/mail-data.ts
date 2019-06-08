@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {ComposeMailPage} from "../compose-mail/compose-mail";
 import {SchoolMailService} from "../../../srvices/school-mail.service";
 import {DataService} from "../../../srvices/data.service";
+import {titleCase} from "@ionic/app-scripts";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -20,15 +21,20 @@ export class MailDataPage {
   openedMail = [];
   msgType;
   userId;
+  title = 'School Mail';
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private schoolMailService: SchoolMailService) {
   this.messageData = this.navParams.get('msgData');
   this.msgType = this.navParams.get('msgType');
   this.userId = this.ds.getUser()['userId'];
-  if (this.msgType=== 'direct') {
-    this.readMsgThread();
-  }
+    if (this.msgType=== 'direct') {
+      this.readMsgThread();
+    }
+    if (this.msgType=== 'meetingRequest') {
+      this.title = 'Meeting Request';
+      this.readMsgThread();
+    }
   }
 
   ionViewDidEnter() {
@@ -86,8 +92,9 @@ export class MailDataPage {
       recipient: this.messageData.messageDTOs[this.messageData.messageDTOs.length - 1].createdBy,
       title: this.messageData.messageDTOs[this.messageData.messageDTOs.length - 1].subject,
       threadId: this.messageData.id,
-      toUserId: toUserId
-    })
+      toUserId: toUserId,
+      msgType: this.msgType
+    });
   }
 
 }

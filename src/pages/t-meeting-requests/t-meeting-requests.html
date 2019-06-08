@@ -16,34 +16,39 @@
           Meeting Requests
         </ion-title>
       </ion-navbar>
-      <ion-toolbar no-border-top>
-          <ion-segment (swipe)  = "swipeFunction($event)" [(ngModel)]="requestType">
-            <ion-segment-button value="received">
-              Received
-            </ion-segment-button>
-            <ion-segment-button value="sent">
-                Sent
-            </ion-segment-button>
-          </ion-segment>
-        </ion-toolbar>
-      
+        <ion-segment (swipe)  = "swipeFunction($event)" [(ngModel)]="requestType">
+          <ion-segment-button value="received">
+            Received
+          </ion-segment-button>
+          <ion-segment-button value="sent">
+              Sent
+          </ion-segment-button>
+        </ion-segment>
+
 </ion-header>
 
 
 <ion-content padding>
+  <div class="text-center" *ngIf="networkCall < 2">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
     <div (swipe)  = "swipeFunction($event)" class="message-wrapper" *ngIf="requestType == 'received' && ReceivedRes">
-        <div class="message" *ngFor="let message of ReceivedRes.content; let i= index">
+        <div class="message" *ngFor="let message of ReceivedRes.content; let i= index" >
         <ion-card>
             <ion-card-header>
-              {{message.messageDTOs[0].fromUserName}}
+              {{message.toUserId == user['userId'] ? message.fromUserName: message.toUserName}}
+              <button float-right [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''"   ion-button icon-start round (click)="showCompleteMessage(message)">
+                <div> View</div>
+              </button>
             </ion-card-header>
+
           <ion-card-content>
             <p><b>{{message.messageDTOs[0].subject}}</b></p>
-            <p>{{message.messageDTOs[0].body}}</p>
+            <p>{{message.messageDTOs[message.messageDTOs.length - 1].body}}</p>
             <p>Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
             <p>Meeting Time - {{getTime(message.meetingTime)}}</p>
           </ion-card-content>
-          <ion-row>
+          <ion-row *ngIf="message.toUserId === user['userId']">
               <ion-col *ngIf="message.status === 'PENDING'" >
                 <ion-spinner *ngIf="message.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
                   <button [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''"   *ngIf="!message.approveWait" ion-button icon-start round (click)="approve(message, i)">
@@ -72,14 +77,17 @@
     </div>
 
     <div class="message-wrapper"  (swipe)  = "swipeFunction($event)" *ngIf="requestType == 'sent' && sentRes">
-        <div class="message" *ngFor="let message of sentRes.content">
+        <div class="message" *ngFor="let message of sentRes.content" >
         <ion-card>
             <ion-card-header>
-                {{message.messageDTOs[0].toUserName}}
+              {{message.toUserId == user['userId'] ? message.fromUserName: message.toUserName}}
+              <button float-right [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''"   ion-button icon-start round (click)="showCompleteMessage(message)">
+                <div> View</div>
+              </button>
             </ion-card-header>
           <ion-card-content>
               <p><b>{{message.messageDTOs[0].subject}}</b></p>
-              <p>{{message.messageDTOs[0].body}}</p>
+              <p>{{message.messageDTOs[message.messageDTOs.length - 1].body}}</p>
               <p>Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
               <p>Meeting Time - {{getTime(message.meetingTime)}}</p>
           </ion-card-content>

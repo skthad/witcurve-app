@@ -6,7 +6,7 @@
       </button>
     </ion-buttons>
     <ion-title>
-      School Mail
+      {{title}}
     </ion-title>
   </ion-navbar>
 </ion-header>
@@ -39,7 +39,7 @@
     </div>
   </div>
 
-  <div *ngIf="msgType === 'direct'" (click)="replyMail()" class="reply-box">
+  <div *ngIf="msgType === 'direct' || msgType == 'meetingRequest'" (click)="replyMail()" class="reply-box">
     <ion-icon name="ios-undo-outline"></ion-icon>
     REPLY
   </div>

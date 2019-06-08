@@ -43,8 +43,10 @@ page-login {
     margin: 20px auto 40px;
     //color: #fff;
 
+    .checkbox-md {
+      margin: 4px 6px 9px 4px;
+    }
     ion-checkbox {
-      margin: 9px 10px 9px 4px !important;
 
       .checkbox-icon {
         border: 1px solid color($colors, schoolDefaultColor);
@@ -115,5 +117,14 @@ page-login {
   .footer div {
     color: #fff !important;
     font-size: 2rem;
+  }
+
+  [col-1] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 10%;
+    -ms-flex: 0 0 10%;
+    flex: 0 0 10%;
+    width: 10%;
+    max-width: 10%;
   }
 }

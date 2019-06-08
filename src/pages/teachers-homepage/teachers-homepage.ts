@@ -7,6 +7,8 @@ import { filter } from 'rxjs/operators';
 import { AttendanceListPage } from '../attendance-list/attendance-list';
 import {DataService} from "../../srvices/data.service";
 import * as moment from "moment";
+import {SchoolMailService} from "../../srvices/school-mail.service";
+import {forkJoin} from "rxjs/observable/forkJoin";
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -40,6 +42,7 @@ export class TeachersHomepagePage {
     public modalCtrl: ModalController,
     public teacherService: TeacherService,
     private ds: DataService,
+    private schoolMailService: SchoolMailService,
     public menuCtrl: MenuController
     ) {
       this.menuCtrl.enable(true, 'teacherMenu');
@@ -66,9 +69,48 @@ export class TeachersHomepagePage {
       this.isTermId = true;
       this.getData();
     }
-
-
   }
+
+  doRefresh(event) {
+    forkJoin(
+      this.schoolMailService.getUserContext(),
+      this.teacherService.getAllEventsOnGivenDateForStaff(this.user['termId'])
+      )
+      .subscribe(([res1, res2]) => {
+        event.complete();
+        this.ds.setUserDetailsForTeacher(res1);
+        this.user = this.ds.getUser();
+        this.isHolidayToday = false;
+        let holidayList = this.user['holidayList'];
+        let today = new Date().toLocaleDateString('sv-SE');
+        for (let holiday of holidayList) {
+          if (holiday.date == today) {
+            this.isHolidayToday = true;
+          }
+        }
+        if (!this.isHolidayToday) {
+          let datas = res2;
+          this.dairyDataToday = [];
+          for (let data of datas ) {
+            if (data.type === 'DAILY_UPDATE') {
+              this.dairyDataToday.push(data);
+            }
+          }
+          if(this.classesToday.length === 0) {
+            this.noClassesMessage = true;
+          } else {
+            this.noClassesMessage = false;
+          }
+
+          this.populateDailyUpdateData();
+        }
+      }, (error) => {
+        event.complete();
+
+      } );
+  }
+
+
 
   getData() {
     let holidayList = this.user['holidayList'];
@@ -160,33 +202,6 @@ export class TeachersHomepagePage {
             }
 
             this.populateDailyUpdateData();
-            // this.testRes = datas;
-            /*if (data.length > 0) {
-              data.forEach(element => {
-                this.dairyDataToday.push(
-                  {
-                    eventId: element.id,
-                    scdId: element.scd.id,
-                    description: element.description
-                  }
-                );
-              });
-              this.classesToday.forEach(element1 => {
-                this.dairyDataToday.forEach(element2 => {
-                  if (element1.scdId == element2.scdId) {
-                    element1.description = element2.description;
-                    element1.loader = false;
-                  } else {
-                    element1.loader = false;
-                  }
-                });
-              });
-            } else {
-              console.log('else condition run');
-              this.classesToday.forEach(element1 => {
-                element1.loader = false;
-              });
-            }*/
             console.log('%c classesToday updated is - ', 'color:red', this.classesToday);
           }
         );
@@ -222,7 +237,6 @@ export class TeachersHomepagePage {
     myModal.present();
     myModal.onDidDismiss( (data) => {
       console.log('diary modal closed -', data);
-      // this.classesToday = [];
       this.diaryUpdatefunction();
     });
   }
@@ -237,7 +251,6 @@ export class TeachersHomepagePage {
     myModal.present();
     myModal.onDidDismiss( (data) => {
       console.log('diary modal closed -', data);
-      // this.classesToday = [];
       this.diaryUpdatefunction();
     });
   }
@@ -255,15 +268,7 @@ export class TeachersHomepagePage {
 
     return weekday[d.getDay()];
   }
-  
-  // this.scdId = navParams.get('scdId');
-  //   this.courseName = navParams.get('courseName');
-  //   this.standardId = navParams.get('standardId');
-  //   this.standardGrade = navParams.get('standardGrade');
-  //   this.standardSection = navParams.get('standardSection');
-  //   this.sectionTime = navParams.get('sectionTime');
 
-  // class.standard,class.section,class.timeSlot, class.scdId, class.standardId, class.courseName
   openAnnouncementModal(standard, course, scdId, courseName, scd) {
     let announcementModal = this.modalCtrl.create(TeachersAnnouncementPage, { standard: standard,
       courseTeacher: scd.courseTeacher,
@@ -272,8 +277,7 @@ export class TeachersHomepagePage {
       scdId: scdId });
     announcementModal.present();
     announcementModal.onDidDismiss( (data) => {
-      // this.getData();
-    })
+    });
   }
 
 

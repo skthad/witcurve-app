@@ -4,6 +4,8 @@ import { IonicPage, NavController, NavParams, Content } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
 import * as moment from "moment";
+import {MailDataPage} from "../parent-mail/mail-data/mail-data";
+import {TMessageThreadPage} from "../t-message-thread/t-message-thread";
 
 /**
  * Generated class for the TMeetingRequestsPage page.
@@ -22,6 +24,8 @@ export class TMeetingRequestsPage {
   ReceivedRes: any;
   sentRes: any;
   user;
+  wait;
+  networkCall = 0;
   constructor(public navCtrl: NavController,
               private ds: DataService,
               public navParams: NavParams, public teacherService: TeacherService) {
@@ -36,6 +40,7 @@ export class TMeetingRequestsPage {
   }
   getSentMessages() {
     this.teacherService.getOutboxMeetingRequests(this.user['userId']).subscribe((res) => {
+      this.networkCall++;
       if (res) {
         this.sentRes = res;
         console.log('outbox meeting req res', this.sentRes);
@@ -57,25 +62,38 @@ export class TMeetingRequestsPage {
   }
   getReceivedMessages() {
     this.teacherService.getMeetingRequestMessageThreads(this.user['userId']).subscribe((res) => {
+      this.networkCall++;
       if (res) {
         this.ReceivedRes = res;
         console.log('inbox meeting req res', this.ReceivedRes);
         this.ReceivedRes.content.forEach((element) => {
-          if (!element.messageDTOs[0].read) {
-            this.teacherService.readMessageThread(element.messageDTOs[0].id).subscribe((res) => {
-              if (res) {
-                console.log(res);
-              }
-            })
-          }
+          element.messageDTOs.forEach((message) => {
+            if (!message.read && message.toUserId == this.user['userId']) {
+              this.teacherService.readMessageThread(message.id).subscribe((res) => {
+                if (res) {
+                  console.log(res);
+                }
+              });
+            }
+          });
         });
       }
     });
   }
 
+
+  showCompleteMessage(message: any) {
+    if(message && this.user['loginType'] == 'Parent'){
+      this.navCtrl.push(MailDataPage, {msgData: message,
+        msgType: 'meetingRequest'});
+    } else if (message) {
+        this.navCtrl.push(TMessageThreadPage, {thread: message});
+    }
+  }
+
   approve(message, index) {
     this.ReceivedRes.content[index].approveWait= true;
-      let threadId = message.id
+      let threadId = message.id;
     this.teacherService.approveMeetingRequest(threadId).subscribe((res) => {
       this.getReceivedMessages();
       if (res) {

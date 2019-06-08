@@ -50,6 +50,11 @@ export class TeacherService {
     return this.http.get(serviceUrl);
   }
 
+  updateStaff(body) {
+    const serviceUrl = `${this.serverUrl}/api/staff`;
+    return this.http.put(serviceUrl, body);
+  }
+
   //staff details by username
   getStaffDetailsByUserName(userName) {
     const serviceUrl = `${this.serverUrl}/api/staff/username/${environment.schoolInfoId}-${userName}`;
@@ -91,15 +96,15 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
-  dailyUpdateService(dairyNote) {
+  dailyUpdateService(dairyNote, schoolInfoId) {
     console.log(dairyNote);
     const url = `${this.serverUrl}/api/events`;
-    return this.http.post(url, [dairyNote]);
+    return this.http.post(url, [dairyNote], {params : {schoolInfoId}});
   }
 
-  updateDailyEvent(dairyNote) {
+  updateDailyEvent(dairyNote, schoolInfoId) {
     const url = `${this.serverUrl}/api/events`;
-    return this.http.put(url, [dairyNote]);
+    return this.http.put(url, [dairyNote], {params : {schoolInfoId}});
   }
 
   //check teacher posted events for date
@@ -109,9 +114,14 @@ export class TeacherService {
   }
 
   //create Attendance
-  createAttendance(attendance) {
+  createAttendance(attendance, schoolInfoId) {
     const serviceUrl = `${this.serverUrl}/api/events`;
-    return this.http.post(serviceUrl, attendance);
+    return this.http.post(serviceUrl, attendance, {params: {schoolInfoId}});
+  }
+
+  updateAttendance(attendance, schoolInfoId) {
+    const serviceUrl = `${this.serverUrl}/api/events`;
+    return this.http.put(serviceUrl, attendance, {params: {schoolInfoId}});
   }
 
   //get attendance

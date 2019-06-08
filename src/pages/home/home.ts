@@ -6,6 +6,7 @@ import * as moment from 'moment';
 import {DataService} from "../../srvices/data.service";
 import {EventService} from "../../srvices/event.service";
 import {forkJoin} from "rxjs/observable/forkJoin";
+import {SchoolMailService} from "../../srvices/school-mail.service";
 
 @Component({
   selector: 'page-home',
@@ -29,7 +30,7 @@ export class HomePage {
               public modalCtrl: ModalController,
               private menuCtrl: MenuController,
               private ds: DataService,
-              private eventService: EventService,
+              private schoolMailService: SchoolMailService,
               public pds: ParentDiaryService) {
 
 
@@ -46,6 +47,24 @@ export class HomePage {
     this.user = this.ds.getLoggingUser();
     // this.getDiaryData();
     this.getExamCourseDetails();
+  }
+
+  doRefresh(event) {
+    console.log('Begin async operation');
+    let date = new Date();
+    this.today = moment(date);
+    this.getUserContext();
+    this.getExamCourseDetails(event);
+
+  }
+
+  getUserContext() {
+    this.schoolMailService.getUserContext()
+      .subscribe( (data) => {
+        this.ds.setUserDetails(data);
+      }, (error) => {
+
+      });
   }
 
   getDiaryData() {
@@ -173,7 +192,7 @@ export class HomePage {
 
   }
 
-  getExamCourseDetails() {
+  getExamCourseDetails(event?) {
     if (!this.loadMore) {
       return;
     }
@@ -188,13 +207,19 @@ export class HomePage {
 
     this.today = moment(this.today).subtract(7, 'd');
 
-    this.wait = true;
+    if (!event) {
+      this.wait = true;
+    }
 
     forkJoin(
       this.pds.getDiaryDataForWeek(this.user['studentId'], date)
       // this.eventService.getExamCourseDetailsOnDayForStudent(this.user['studentId'], '2019-01-14')
     )
       .subscribe(([res1]) => {
+        if (event) {
+          event.complete();
+          this.processedData = [];
+        }
         this.dd = res1;
         // this.examsData = res2;
         // for (let data of this.examsData) {
@@ -214,6 +239,9 @@ export class HomePage {
 
 
       }, (error) => {
+        if (event) {
+          event.complete();
+        }
         this.wait = false;
       });
   }
