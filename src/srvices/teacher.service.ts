@@ -114,9 +114,9 @@ export class TeacherService {
   }
 
   //create Attendance
-  createAttendance(attendance) {
+  createAttendance(attendance, schoolInfoId) {
     const serviceUrl = `${this.serverUrl}/api/events`;
-    return this.http.post(serviceUrl, attendance);
+    return this.http.post(serviceUrl, attendance, {params: {schoolInfoId}});
   }
 
   //get attendance
