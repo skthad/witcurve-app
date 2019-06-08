@@ -1,5 +1,6 @@
 page-t-profile {
     .user-details{
+      margin-top: 8px;
         text-align: center;
         ion-list {
             ion-item {
@@ -30,5 +31,62 @@ page-t-profile {
 
   .button-ios {
     background-color: color($colors, teacher-primary);
+  }
+  .item-md.active-background, .item-ios.active-background, .active-background {
+    background-color: color($colors, demo-theme-1-16-opacity);
+  }
+  .active-background p, .active-background span {
+    -webkit-user-select: text;
+  }
+
+  .edit-button {
+    .input-wrapper {
+      display: block;
+      position: relative;
+      ion-icon {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        font-size: 2.2rem;
+      }
+      //float: right;
+      .label-md, .label-ios {
+        margin: 0;
+      }
+    }
+
+  }
+
+  .active-background {
+    .alternate-number {
+      border-radius: 16px;
+      background-color: white;
+      padding: 4px;
+      .label-ios.label-md {
+        width: 100%;
+        display: inline-block;
+        margin: 0;
+        margin-left: 12px;
+        //display: inline-block;
+      }
+    }
+  }
+
+
+  .star-mark {
+    color: red;
+    position: relative;
+    bottom: 8px;
+  }
+  .addresses p {
+    background-color: white;
+    border-radius: 1.05rem;
+    padding-left: 8px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  p.width-decrease {
+    width: 98%;
   }
 }

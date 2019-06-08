@@ -50,6 +50,11 @@ export class TeacherService {
     return this.http.get(serviceUrl);
   }
 
+  updateStaff(body) {
+    const serviceUrl = `${this.serverUrl}/api/staff`;
+    return this.http.put(serviceUrl, body);
+  }
+
   //staff details by username
   getStaffDetailsByUserName(userName) {
     const serviceUrl = `${this.serverUrl}/api/staff/username/${environment.schoolInfoId}-${userName}`;
