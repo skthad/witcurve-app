@@ -6,6 +6,7 @@ import {DataService} from "../../../srvices/data.service";
 import {FormBuilder, Validators} from "@angular/forms";
 import {TeacherService} from "../../../srvices/teacher.service";
 import * as moment from 'moment';
+import {MailDataPage} from "../mail-data/mail-data";
 
 
 /**

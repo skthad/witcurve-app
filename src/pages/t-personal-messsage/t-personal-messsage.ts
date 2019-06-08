@@ -42,8 +42,8 @@ export class TPersonalMesssagePage {
     }
   }
 
-  openMessageThread(thread, threadId, fromUserName, fromUserId) {
-    this.navCtrl.push(TMessageThreadPage, {thread, threadId, fromUserName, fromUserId});
+  openMessageThread(thread) {
+    this.navCtrl.push(TMessageThreadPage, {thread});
   }
 
   ionViewDidLoad() {

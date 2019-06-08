@@ -4,6 +4,8 @@ import { IonicPage, NavController, NavParams, Content } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
 import * as moment from "moment";
+import {MailDataPage} from "../parent-mail/mail-data/mail-data";
+import {TMessageThreadPage} from "../t-message-thread/t-message-thread";
 
 /**
  * Generated class for the TMeetingRequestsPage page.
@@ -73,9 +75,19 @@ export class TMeetingRequestsPage {
     });
   }
 
+
+  showCompleteMessage(message: any) {
+    if(message && this.user['loginType'] == 'Parent'){
+      this.navCtrl.push(MailDataPage, {msgData: message,
+        msgType: 'meetingRequest'});
+    } else if (message) {
+        this.navCtrl.push(TMessageThreadPage, {thread: message});
+    }
+  }
+
   approve(message, index) {
     this.ReceivedRes.content[index].approveWait= true;
-      let threadId = message.id
+      let threadId = message.id;
     this.teacherService.approveMeetingRequest(threadId).subscribe((res) => {
       this.getReceivedMessages();
       if (res) {
