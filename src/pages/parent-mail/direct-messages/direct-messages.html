@@ -12,18 +12,19 @@
       Admin Messages
     </ion-title>
   </ion-navbar>
+    <ion-segment (swipe) = "swipeFunction($event)" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="receive">
+        RECEIVED
+      </ion-segment-button>
+      <ion-segment-button value="sent">
+        SENT
+      </ion-segment-button>
+    </ion-segment>
 </ion-header>
 
 
 <ion-content padding *ngIf="messageData">
-  <ion-segment (swipe) = "swipeFunction($event)" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
-    <ion-segment-button value="receive">
-      RECEIVED
-    </ion-segment-button>
-    <ion-segment-button value="sent">
-      SENT
-    </ion-segment-button>
-  </ion-segment>
+
     <!--<div (swipe) = "swipeFunction($event)" class="row header-box">
     <div col-6 class="header" [ngClass] = "isReceived? 'background-gray': ''" (click)="toggle('receive')">
       RECEIVED

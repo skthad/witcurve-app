@@ -27,6 +27,9 @@
 
 
 <ion-content padding>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
   <ion-list-header class="text-center">
     <p class="color-primary">{{today | date:'fullDate'}}</p>
   </ion-list-header>
