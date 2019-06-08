@@ -19,11 +19,6 @@
       Admin Messages
     </ion-title>
   </ion-navbar>
-
-</ion-header>
-
-
-<ion-content    padding>
   <ion-segment (swipe)  = "swipeFunction($event)" [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
     <ion-segment-button value="received">
       Received
@@ -32,6 +27,11 @@
       Sent
     </ion-segment-button>
   </ion-segment>
+</ion-header>
+
+
+<ion-content    padding>
+
 
   <ion-list (swipe)  = "swipeFunction($event)" style="height: 100%;">
     <div class="message-wrapper" *ngIf="messagesData">
