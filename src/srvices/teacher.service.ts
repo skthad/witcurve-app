@@ -96,15 +96,15 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
-  dailyUpdateService(dairyNote) {
+  dailyUpdateService(dairyNote, schoolInfoId) {
     console.log(dairyNote);
     const url = `${this.serverUrl}/api/events`;
-    return this.http.post(url, [dairyNote]);
+    return this.http.post(url, [dairyNote], {params : {schoolInfoId}});
   }
 
-  updateDailyEvent(dairyNote) {
+  updateDailyEvent(dairyNote, schoolInfoId) {
     const url = `${this.serverUrl}/api/events`;
-    return this.http.put(url, [dairyNote]);
+    return this.http.put(url, [dairyNote], {params : {schoolInfoId}});
   }
 
   //check teacher posted events for date

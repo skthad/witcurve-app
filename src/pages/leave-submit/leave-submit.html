@@ -43,16 +43,12 @@
   <ion-list class="signedBy" radio-group [(ngModel)]="guardianId">
 
     <ion-list-header>
-      Thanking You,
+     <p>Thanking You,</p>
+      <p> {{user.firstName}}
+        <span *ngIf="user.middleName"> {{user.middleName}} </span>
+        <span *ngIf="user.lastName"> {{user.lastName}} </span>
+      </p>
     </ion-list-header>
-    <div *ngIf="guardians && guardians.length > 0">
-      <div *ngFor="let guardian of guardians">
-        <ion-item>
-          <ion-label>{{guardian.type}}</ion-label>
-          <ion-radio value="{{guardian.id}}"></ion-radio>
-        </ion-item>
-      </div>
-    </div>
   </ion-list>
 </ion-content>
 

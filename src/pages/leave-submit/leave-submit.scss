@@ -25,4 +25,15 @@ page-leave-submit {
   .footer div {
     color: #fff !important;
   }
+
+  textarea.text-input {
+    resize: none;
+  }
+
+  .text-input-md {
+    margin: 0 8px;
+  }
+  ion-textarea  .text-input{
+    border: 1px dashed black;
+  }
 }

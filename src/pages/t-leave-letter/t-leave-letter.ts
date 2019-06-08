@@ -42,6 +42,14 @@ export class TLeaveLetterPage {
     this.leaveApplicationBody.fromLeaveDate = this.fromDate;
     this.leaveApplicationBody.toLeaveDate = this.toDate;
     this.leaveApplicationBody.schoolInfoId = this.ds.getUser()['schoolInfoId'];
+    let user = this.ds.getUser();
+    this.staffName = user.firstName;
+    if (user.middleName) {
+      this.staffName += ' ' + user.middleName;
+    }
+    if (user.lastName) {
+      this.staffName += ' ' + user.lastName;
+    }
   }
 
   ionViewDidLoad() {
