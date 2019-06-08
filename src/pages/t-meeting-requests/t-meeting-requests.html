@@ -16,17 +16,15 @@
           Meeting Requests
         </ion-title>
       </ion-navbar>
-      <ion-toolbar no-border-top>
-          <ion-segment (swipe)  = "swipeFunction($event)" [(ngModel)]="requestType">
-            <ion-segment-button value="received">
-              Received
-            </ion-segment-button>
-            <ion-segment-button value="sent">
-                Sent
-            </ion-segment-button>
-          </ion-segment>
-        </ion-toolbar>
-      
+        <ion-segment (swipe)  = "swipeFunction($event)" [(ngModel)]="requestType">
+          <ion-segment-button value="received">
+            Received
+          </ion-segment-button>
+          <ion-segment-button value="sent">
+              Sent
+          </ion-segment-button>
+        </ion-segment>
+
 </ion-header>
 
 
