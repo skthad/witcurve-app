@@ -87,13 +87,18 @@
       </ion-select>
     </ion-item>
   </ion-list>
+
+  <ion-fab *ngIf="isToday && attendanceAvailable" right bottom>
+    <button ion-fab color="teacher-primary" (click)="enableEdit()"><ion-icon name="create"></ion-icon></button>
+  </ion-fab>
 </ion-content>
 
 <div *ngIf="!attendanceAvailable">
     <ion-footer>
         <ion-toolbar class="text-center">
           <!-- <ion-title>Footer</ion-title> -->
-          <button  ion-button round center [disabled] = "isClicked" (click)="submitAttendance()">Submit</button>
+          <button  ion-button round center [disabled] = "isClicked" *ngIf="!isEdit" (click)="submitAttendance()">Submit</button>
+          <button  ion-button round center [disabled] = "isClicked" *ngIf="isEdit" (click)="editAttendance()">Update</button>
         </ion-toolbar>
       </ion-footer>
 </div>
