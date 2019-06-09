@@ -253,6 +253,11 @@ export class HomePage {
           this.processedData = [];
         }
         this.dd = res1;
+        if (this.dd.length > 0) {
+          while (moment(this.today) >= moment(this.dd[this.dd.length - 1].date)) {
+            this.today = moment(this.today).subtract(7, 'd');
+          }
+        }
         // this.examsData = res2;
         // for (let data of this.examsData) {
         //   this.dd.push(data);
