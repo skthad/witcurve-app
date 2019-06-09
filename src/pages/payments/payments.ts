@@ -36,6 +36,7 @@ export class PaymentsPage {
               private noticeService: NoticeService,
               private loadingCtrl: LoadingController,
               private platform: Platform,
+              private schoolMailService: SchoolMailService,
               private iab: InAppBrowser,
               private ds : DataService) {
     this.user = this.ds.getUser();
@@ -116,6 +117,7 @@ export class PaymentsPage {
               var respdata = data;
               if (data) {
                 this.ds.presentToast('Payment verified, subscription extended');
+                this.getUserContext();
               } else {
                 this.ds.presentToast('Payment failure, try again later');
               }
@@ -128,6 +130,16 @@ export class PaymentsPage {
       });
     // b.s
 
+  }
+
+
+  getUserContext() {
+    this.schoolMailService.getUserContext()
+      .subscribe( (data) => {
+        this.ds.setUserDetails(data);
+      }, (error) => {
+
+      });
   }
 
 
