@@ -48,14 +48,17 @@
   <div class="text-center" *ngIf="wait">
     <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
   </div>
-  <div class="attendance-available" *ngIf="attendanceAvailable">
+  <div class="text-center" *ngIf="isHolidayDate">
+    Its a holiday.
+  </div>
+  <div class="attendance-available" *ngIf="attendanceAvailable && !isHolidayDate">
       <ion-list *ngIf="studentList && attendanceData">
           <ion-label class="text-center">
               Student Details {{standard.grade}} - {{standard.section}}
           </ion-label>
         <ion-segment [(ngModel)]="viewType" color="primary" (ionChange)="segmentChanged($event)">
           <ion-segment-button value="all">
-            ALL
+            ALLe
           </ion-segment-button>
           <ion-segment-button value="absent">
             Absent
@@ -70,7 +73,7 @@
         </div>
       </ion-list>
   </div>
-  <ion-list *ngIf="!attendanceAvailable" >
+  <ion-list *ngIf="!attendanceAvailable && !isHolidayDate" >
     <ion-list-header>
         <ion-label class="text-center">Attendance for {{standard.grade}} - {{standard.section}}</ion-label>
     </ion-list-header>
@@ -88,12 +91,12 @@
     </ion-item>
   </ion-list>
 
-  <ion-fab *ngIf="isToday && attendanceAvailable" right bottom>
+  <ion-fab *ngIf="isToday && attendanceAvailable && !isHolidayDate" right bottom>
     <button ion-fab color="teacher-primary" (click)="enableEdit()"><ion-icon name="create"></ion-icon></button>
   </ion-fab>
 </ion-content>
 
-<div *ngIf="!attendanceAvailable">
+<div *ngIf="!attendanceAvailable && !isHolidayDate">
     <ion-footer>
         <ion-toolbar class="text-center">
           <!-- <ion-title>Footer</ion-title> -->

@@ -38,6 +38,7 @@ export class AttendanceListPage {
   isClicked = false;
   isToday = true;
   isEdit = false;
+  isHolidayDate = false;
 
   constructor(
     public navCtrl: NavController, 
@@ -60,6 +61,7 @@ export class AttendanceListPage {
       // this.standard = this.navParams.get('standard');
     this.date2 = moment().format("YYYY-MM-DD");
     console.log(`selected scdId is ${this.scdId}`);
+    this.isHolidayDate = this.isHoliday(this.showDate);
 
   }
   segmentChanged($event) {
@@ -92,6 +94,14 @@ export class AttendanceListPage {
     }
 
   }
+  isHoliday(i) {
+    for (let day of this.user['holidayList']) {
+      if (moment(i).format('YYYY-MM-DD') === day.date || moment(i).day() == 0) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   back() {
     if (!this.standard) {
@@ -104,7 +114,10 @@ export class AttendanceListPage {
     } else {
       this.isToday = false;
     }
-    this.getAttendance();
+    this.isHolidayDate = this.isHoliday(this.showDate);
+    if (!this.isHolidayDate) {
+      this.getAttendance();
+    }
   }
 
   forward() {
@@ -119,8 +132,12 @@ export class AttendanceListPage {
       } else {
         this.isToday = false;
       }
-      this.getAttendance();
+      this.isHolidayDate = this.isHoliday(this.showDate);
+      if (!this.isHolidayDate) {
+        this.getAttendance();
+      }
     }
+
 
   }
 
