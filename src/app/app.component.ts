@@ -28,6 +28,7 @@ import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {PaymentsPage} from "../pages/payments/payments";
 import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
 import {Keyboard} from "@ionic-native/keyboard/ngx";
+import * as moment from "moment";
 
 @Component({
   templateUrl: 'app.html'
@@ -70,6 +71,7 @@ export class MyApp {
   standardForClassTeacher;
   @ViewChild('content') nav;
   showSplash = true;
+  enabled = true;
 
   constructor(  statusBar: StatusBar, splashScreen: SplashScreen,
               private dataService: DataService,
@@ -107,8 +109,13 @@ export class MyApp {
       let data = this.dataService.getUser();
       this.setUserDetails(data);
     }
-
-
+  }
+  getData(data) {
+    if ((data['subscriptionModel'] == 'STUDENT') && data.subscriptionEndDate && (moment() > moment(data.subscriptionEndDate))) {
+      this.enabled = false;
+    } else {
+      this.enabled = true;
+    }
   }
 
   parentMenuOpened() {
@@ -149,6 +156,8 @@ export class MyApp {
     this.classDetails = this.user['grade'] + '-' + this.user['section'];
     if (this.user['loginType'] == 'Teacher') {
       this.getStandardForClassTeacher();
+    } else {
+      this.getData(data)
     }
   }
 
@@ -176,8 +185,19 @@ export class MyApp {
         });
   }
 
+  onClick() {
+    this.dataService.presentToast('Subscription expired');
+    setTimeout(() => {
+      this.nav.push(PaymentsPage);
+    }, 1500);
+  }
+
 
   goToOtherPage(otherPage) {
+    if (!this.enabled && otherPage !== this.paymentPage) {
+      this.onClick();
+        return
+    }
     if (otherPage === 'schoolMailPage') {
       this.showSchoolToggle = !this.showSchoolToggle;
       if (this.showSchoolToggle) {

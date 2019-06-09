@@ -7,6 +7,7 @@ import {DataService} from "../../srvices/data.service";
 import {EventService} from "../../srvices/event.service";
 import {forkJoin} from "rxjs/observable/forkJoin";
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {PaymentsPage} from "../payments/payments";
 
 @Component({
   selector: 'page-home',
@@ -25,6 +26,7 @@ export class HomePage {
   today;
   wait = false;
   loadMore = true;
+  enabled = true;
 
   constructor(public navCtrl: NavController,
               public modalCtrl: ModalController,
@@ -38,6 +40,13 @@ export class HomePage {
     this.menuCtrl.enable(true, 'parentMenu');
     let date = new Date();
     this.today = moment(date);
+    this.ds.getUserObject().subscribe( (data) => {
+      this.getData(data);
+    });
+    if (this.ds.getUser()) {
+      let data = this.ds.getUser();
+      this.getData(data);
+    }
   }
 
   ionViewWillEnter() {
@@ -49,13 +58,32 @@ export class HomePage {
     this.getExamCourseDetails();
   }
 
+  onClick() {
+    this.ds.presentToast('Subscription expired');
+    setTimeout(() => {
+      this.navCtrl.push(PaymentsPage);
+    }, 1500);
+  }
+
   doRefresh(event) {
+    if (!this.enabled) {
+      this.onClick();
+      return
+    }
     console.log('Begin async operation');
     let date = new Date();
     this.today = moment(date);
     this.getUserContext();
     this.getExamCourseDetails(event);
 
+  }
+
+  getData(data) {
+    if ((data['subscriptionModel'] == 'STUDENT') && data.subscriptionEndDate && (moment() > moment(data.subscriptionEndDate))) {
+      this.enabled = false;
+    } else {
+      this.enabled = true;
+    }
   }
 
   getUserContext() {
@@ -195,6 +223,10 @@ export class HomePage {
   getExamCourseDetails(event?) {
     if (!this.loadMore) {
       return;
+    }
+    if (!this.enabled) {
+      this.onClick();
+      return
     }
     if (this.ds.getUser()) {
       this.user = this.ds.getUser();

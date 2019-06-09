@@ -75,6 +75,7 @@ export class DataService {
     let email = data['currentUser']['email'];
     let hasPassword = data['currentUser']['hasPassword'];
     let mobileNumbers = data['studentStandardDTO']['student']['registeredMobileNumber'];
+    let subscriptionEndDate = data['currentUser']['subscriptionEndDate'];
     let mainSchoolInfoUserId;
     if ( data['instituteMap'] && data['instituteMap'][instituteId] && data['instituteMap'][instituteId]['schoolMap'] && data['instituteMap'][instituteId]['schoolMap'][schoolId] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId']) {
       mainSchoolInfoUserId = data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId'];
@@ -102,6 +103,7 @@ export class DataService {
     user.mobileNumbers = mobileNumbers;
     user.instituteId = instituteId;
     user.subscriptionModel = subscriptionModel;
+    user.subscriptionEndDate = subscriptionEndDate;
     user.mainSchoolInfoUserId = mainSchoolInfoUserId;
     this.setUser(user);
     this.setLoggingUser(user);
