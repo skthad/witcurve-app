@@ -32,7 +32,13 @@
         <button ion-item menuToggle (click)="goToOtherPage(leaveletterPage)">
           <ion-icon name="paper"></ion-icon> LEAVE LETTER
         </button>
-        <button ion-item (click)="goToOtherPage('schoolMailPage')">
+        <button *ngIf="enabled" ion-item (click)="goToOtherPage('schoolMailPage')">
+          <ion-icon name="mail"></ion-icon> TEACHER MESSAGES
+          <ion-icon *ngIf="!showSchoolToggle" item-end name="ios-arrow-down"></ion-icon>
+          <ion-icon *ngIf="showSchoolToggle" item-end name="ios-arrow-up"></ion-icon>
+
+        </button>
+        <button *ngIf="!enabled"  menuToggle ion-item (click)="goToOtherPage('schoolMailPage')">
           <ion-icon name="mail"></ion-icon> TEACHER MESSAGES
           <ion-icon *ngIf="!showSchoolToggle" item-end name="ios-arrow-down"></ion-icon>
           <ion-icon *ngIf="showSchoolToggle" item-end name="ios-arrow-up"></ion-icon>
