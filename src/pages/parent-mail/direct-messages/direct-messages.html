@@ -23,7 +23,7 @@
 </ion-header>
 
 
-<ion-content padding *ngIf="messageData">
+<ion-content padding >
 
     <!--<div (swipe) = "swipeFunction($event)" class="row header-box">
     <div col-6 class="header" [ngClass] = "isReceived? 'background-gray': ''" (click)="toggle('receive')">
@@ -34,7 +34,7 @@
     </div>
   </div>-->
   <div  (swipe) = "swipeFunction($event)" style="height: 100%">
-    <div >
+    <div *ngIf="messageData" >
       <div class="border-bottom"  *ngFor="let message of messageData" (click)="showCompleteMessage(message)">
         <div class="row">
           <div col-1 [ngClass] = "!message.messageDTOs[message.messageDTOs.length - 1].read && isReceived  && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== userId ? '': ''" >

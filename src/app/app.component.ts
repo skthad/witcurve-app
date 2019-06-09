@@ -207,7 +207,7 @@ export class MyApp {
       this.showSchoolToggle = false;
       if (otherPage === this.adminMailPage) {
         this.nav.push(otherPage, {isAdminMsg: true});
-      } if (otherPage === this.legalPage) {
+      } else if (otherPage === this.legalPage) {
         this.nav.push(otherPage, {legal: true});
       } else {
         this.nav.push(otherPage);
