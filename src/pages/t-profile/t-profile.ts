@@ -38,30 +38,36 @@ export class TProfilePage {
               private ds: DataService) {
     this.teacherData = this.ds.getUser();
     this.getUserDetails();
+    this.getStaffDetails();
   }
 
   getUserDetails() {
     this.firstName = this.teacherData.firstName;
     this.middleName = this.teacherData.middleName ;
     this.lastName = this.teacherData.lastName ;
-    this.mobileNumber_1 = this.teacherData.primaryPhone ;
     this.dateOfBirth = this.teacherData.dateOfBirth ;
     this.addresses.push(this.teacherData.address1);
     this.addresses.push(this.teacherData.address2);
     this.addresses.push(this.teacherData.city);
     this.teacherName = `${this.firstName} ${this.middleName} ${this.lastName}`;
-    this.secondaryPhone = this.teacherData.secondaryPhone;
-    this.dublicateSecondaryNumber = this.teacherData.secondaryPhone;
+
+  }
+
+  getStaffDetails() {
+    this.teacherService.getStaffDetails(this.teacherData.staffId)
+      .subscribe( (data) => {
+        this.teacherBody = data;
+        this.mobileNumber_1 = data['primaryPhone'] ;
+        this.secondaryPhone = data['secondaryPhone'];
+        this.dublicateSecondaryNumber = data['secondaryPhone'];
+      }, (error) => {
+
+      });
   }
 
   startEdit() {
     this.edit = !this.edit;
-    this.teacherService.getStaffDetails(this.teacherData.staffId)
-      .subscribe( (data) => {
-        this.teacherBody = data;
-      }, (error) => {
 
-      });
   }
 
   ionViewDidLoad() {

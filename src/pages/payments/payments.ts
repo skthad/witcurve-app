@@ -22,7 +22,7 @@ import {TabsPage} from "../tabs/tabs";
   templateUrl: 'payments.html',
 })
 export class PaymentsPage {
-  paymentsFor = ["App Subscription", "School Payments"];
+  paymentsFor = [];
   mobileNumbers = ['Default'];
   subscriptionType = [
     'QUARTERLY', 'SEMI_ANNUALLY', 'ANNUALLY'
@@ -41,9 +41,9 @@ export class PaymentsPage {
               private ds : DataService) {
     this.user = this.ds.getUser();
     if (this.user['subscriptionModel'] == 'STUDENT') {
-      this.paymentsFor = ["School Payments", "App Subscription"];
+      this.paymentsFor = ["School Payments - Coming soon", "App Subscription - coming soon"];
     } else {
-      this.paymentsFor = ["School Payments"];
+      this.paymentsFor = ["School Payments - coming soon"];
     }
     this.mobileNumbers.push(this.user['mobileNumbers']);
   }
@@ -53,11 +53,11 @@ export class PaymentsPage {
   }
 
   paymentForSelected(i) {
-    if (i == 0) {
-      this.ds.presentToast('Payment for school is not available currently');
-    } else {
-      this.index = 1;
-    }
+    // if (i == 0) {
+      this.ds.presentToast('Payment coming soon.');
+    // } else {
+    //   this.index = 1;
+    // }
   }
 
   mobileNumberSelected(mobileNumber) {

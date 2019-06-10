@@ -111,7 +111,7 @@ export class MyApp {
     }
   }
   getData(data) {
-    if ((data['subscriptionModel'] == 'STUDENT') && data.subscriptionEndDate && (moment() > moment(data.subscriptionEndDate))) {
+    if ((data['subscriptionModel'] == 'STUDENT') && ((data.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.subscriptionEndDate))) || (!data.subscriptionEndDate))) {
       this.enabled = false;
     } else {
       this.enabled = true;
