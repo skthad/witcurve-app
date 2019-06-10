@@ -79,7 +79,8 @@ export class HomePage {
   }
 
   getData(data) {
-    if ((data['subscriptionModel'] == 'STUDENT') && data.subscriptionEndDate && (moment() > moment(data.subscriptionEndDate))) {
+    // data.subscriptionEndDate = '2019-06-15';
+    if ((data['subscriptionModel'] == 'STUDENT') && ((data.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.subscriptionEndDate))) || (!data.subscriptionEndDate))) {
       this.enabled = false;
     } else {
       this.enabled = true;
@@ -221,7 +222,7 @@ export class HomePage {
   }
 
   getExamCourseDetails(event?) {
-    if (!this.loadMore) {
+    if (!this.loadMore && !event) {
       return;
     }
     if (!this.enabled) {
@@ -234,6 +235,8 @@ export class HomePage {
     let sessionStartDate = this.user['sessionStartDate'];
     if (sessionStartDate && (moment(sessionStartDate) > this.today)) {
       this.loadMore = false;
+    } else {
+      this.loadMore = true;
     }
     let date = moment(this.today).format('YYYY-MM-DD');
 
@@ -257,6 +260,8 @@ export class HomePage {
           while (moment(this.today) >= moment(this.dd[this.dd.length - 1].date)) {
             this.today = moment(this.today).subtract(7, 'd');
           }
+        } else {
+          this.loadMore = false;
         }
         // this.examsData = res2;
         // for (let data of this.examsData) {

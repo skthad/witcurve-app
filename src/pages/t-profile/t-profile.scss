@@ -81,12 +81,12 @@ page-t-profile {
   .addresses p {
     background-color: white;
     border-radius: 1.05rem;
-    padding-left: 8px;
+    padding: 0 8px;
     display: inline-block;
-    width: 100%;
+    min-width: 100%;
   }
 
   p.width-decrease {
-    width: 98%;
+    min-width: 98%;
   }
 }
