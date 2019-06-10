@@ -46,13 +46,12 @@ export class ProfilePage {
               private menuCtrl: MenuController,
               private parentService: ParentService,
               private schoolMailService: SchoolMailService) {
-
+    this.user = this.ds.getUser();
+    this.getParentDetails()
   }
 
   ionViewWillEnter() {
-    this.user = this.ds.getUser();
     this.generateUserDetails();
-    this.getGuardians();
     this.getUserContext();
   }
 
@@ -66,25 +65,19 @@ export class ProfilePage {
     }
   }
 
-  getGuardians() {
-    this.schoolMailService.getGuardiansByStudentId(this.user['studentId'])
-      .subscribe( (data) => {
-        this.guardians = data;
-      }, (error) => {
-      });
-  }
+
 
   getUserContext() {
     this.student = this.user.student;
-    if (this.student['address1']) {
+    // if (this.student['address1']) {
       this.addresses.push(this.student['address1']);
-    }
-    if (this.student['address2']) {
+    // }
+    // if (this.student['address2']) {
       this.addresses.push(this.student['address2']);
-    }
-    if (this.student['city']) {
+    // }
+    // if (this.student['city']) {
       this.addresses.push(this.student['city']);
-    }
+    // }
   }
 
   generateUserDetails() {
@@ -98,21 +91,31 @@ export class ProfilePage {
     this.classAndSection  =this.user['grade'] + ', ' + this.user['section'];
     this.dateOfBirth = this.user['dateOfBirth'];
     this.addmissionId = this.user['admissionId'];
-    this.mobileNos.push(this.user['mobileNumbers']);
-    this.mobileNosDublicate.push(this.user['mobileNumbers']);
-    if (this.user['alternateMobileNumbers'] && this.user['alternateMobileNumbers'].length > 0) {
-      let alternateMobileNumbers = this.user['alternateMobileNumbers'];
-      for (let p = 0; p< alternateMobileNumbers.length; p++) {
-        this.mobileNos.push(alternateMobileNumbers[p]);
-        this.mobileNosDublicate.push(alternateMobileNumbers[p]);
-      }
-    }
+
     this.email = this.user.email;
   }
   addRowForMobile() {
     this.mobileNos.push('');
     this.mobileNosDublicate.push('');
 
+  }
+
+  getParentDetails() {
+    this.parentService.getStudent(this.user['studentId'])
+      .subscribe( (data) => {
+        this.studentBody = data;
+        this.mobileNos.push(data['registeredMobileNumber']);
+        this.mobileNosDublicate.push(data['registeredMobileNumber']);
+        if (data['alternateMobileNumbers'] && data['alternateMobileNumbers'].length > 0) {
+          let alternateMobileNumbers = data['alternateMobileNumbers'];
+          for (let p = 0; p< alternateMobileNumbers.length; p++) {
+            this.mobileNos.push(alternateMobileNumbers[p]);
+            this.mobileNosDublicate.push(alternateMobileNumbers[p]);
+          }
+        }
+      }, (error) => {
+
+      });
   }
 
   ionViewDidLoad() {
@@ -244,12 +247,7 @@ export class ProfilePage {
 
   startEdit() {
     this.toggleEdit();
-    this.parentService.getStudent(this.user['studentId'])
-      .subscribe( (data) => {
-        this.studentBody = data;
-      }, (error) => {
 
-      });
   }
 
 }
