@@ -54,6 +54,7 @@ export class HomePage {
     this.menuCtrl.enable(false, 'teacherMenu');
     this.menuCtrl.enable(true, 'parentMenu');
     this.user = this.ds.getLoggingUser();
+    this.getUserContext();
     // this.getDiaryData();
     this.getExamCourseDetails(false);
   }
