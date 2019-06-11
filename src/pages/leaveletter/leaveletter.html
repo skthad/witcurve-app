@@ -35,7 +35,7 @@
             <div class="leave-letter">
               <div class="row">
                 <div col-7 class="dates">
-                  {{submitLetter.fromLeaveDate}}
+                  {{submitLetter.fromLeaveDate | date: 'dd-MM-yyyy'}}
                 </div>
                 <div col-5 class = "acknowledgement">
                   <div class = "pending" *ngIf="submitLetter.status === 'PENDING'"> Pending</div>
@@ -46,34 +46,74 @@
               <div *ngIf="getView(i)">
                 <div class="border-bottom">
                 </div>
+                <div class="leave-dear margin-top-4">
+                  Dear  <span *ngIf="user.loginType === 'Parent' || received">Teacher/Admin,</span >
+                  <span *ngIf="user.loginType === 'Teacher' && !received">Admin,</span>
+                </div>
                 <div class="leave-subject">
                   Subject: Leave application of
-                  <span *ngIf="user.loginType === 'Parent' || received">{{submitLetter.studentName}} </span>
-                  <span *ngIf="user.loginType === 'Teacher' && !received"> {{ submitLetter.staffName}}</span>
+                  <span *ngIf="user.loginType === 'Parent' || received">{{submitLetter.studentName | titlecase}}
+                    <span *ngIf="user.loginType === 'Parent'"> {{user.grade}}/{{user.section}}</span>
+                    <span *ngIf="received && standardForClassTeacher.length > 0"> {{standardForClassTeacher[0].grade}}/{{standardForClassTeacher[0].section}}</span>
+                  -({{submitLetter.rollNo}})
+                  </span>
+                  <span *ngIf="user.loginType === 'Teacher' && !received"> {{ submitLetter.staffName | titlecase}} ({{user.admissionId}})</span>
+                </div>
+
+                <div class="leave-subject">
+                    Type of Leave: {{submitLetter.reason}}
+
+                </div>
+
+                <div  class="leave-subject">
+                  This is to inform you that
+                  <span *ngIf="user.loginType === 'Parent' || received">
+                    my ward {{submitLetter.studentName | titlecase}}, roll No: {{submitLetter.rollNo}} of
+                    <span *ngIf="user.loginType === 'Parent'"> {{user.grade}}/{{user.section}}</span>
+                    <span *ngIf="received && standardForClassTeacher.length > 0"> {{standardForClassTeacher[0].grade}}/{{standardForClassTeacher[0].section}}</span>
+                  cannot attend classes due to {{submitLetter.reason.toString().toLowerCase()}}.
+                  </span>
+                  <span *ngIf="user.loginType === 'Teacher' && !received">
+                    I, {{submitLetter.staffName | titlecase}}
+                     cannot take classes for
+                    {{submitLetter.numLeaveDays}} day<span *ngIf="submitLetter.numLeaveDays > 1">s  from {{submitLetter.fromLeaveDate | date : 'dd-MM-yyyy'}}
+                    to {{submitLetter.toLeaveDate | date: 'dd-MM-yyyy'}}. </span>
+                  <span *ngIf="submitLetter.numLeaveDays === 1"> on {{submitLetter.fromLeaveDate | date: 'dd-MM-yyyy'}}.</span>
+                  </span>
+                </div>
+
+                <div class="leave-subject">
+                  {{submitLetter.description}}
+                </div>
+                <div class="leave-subject">
+                  You are kindly requested to approve my leave for
+                  <span *ngIf="user.loginType === 'Parent' || received">
+                    a period of
+                    {{submitLetter.numLeaveDays}} day<span *ngIf="submitLetter.numLeaveDays > 1">s  from {{submitLetter.fromLeaveDate | date : 'dd-MM-yyyy'}}
+                    to {{submitLetter.toLeaveDate | date: 'dd-MM-yyyy'}}. </span>
+                  <span *ngIf="submitLetter.numLeaveDays === 1"> on {{submitLetter.fromLeaveDate | date: 'dd-MM-yyyy'}}.</span>
+                  </span>
+                  <span *ngIf="user.loginType === 'Teacher' && !received">
+                      the above mentioned period.
+                  </span>
                 </div>
                 <div class="leave-dear">
-                  Dear Teacher/Admin ,
-                </div>
-                <div  class="leave-body">
-                  I would like to inform you that my ward ,{{user.firstName}} :
-                  roll no-{{submitLetter.rollNo}} is a student of class/sec- {{user.grade}}/{{user.section}} . Due to {{submitLetter.reason}}
-                  that is {{submitLetter.description}}, my ward will be missing the school .
-                  Therefore, i request you to consider our situation and grant
-                  leave for  {{submitLetter.numLeaveDays}} day<span *ngIf="submitLetter.numLeaveDays > 1">s  from {{submitLetter.fromLeaveDate}} to {{submitLetter.toLeaveDate}} . </span>
-                  <span *ngIf="submitLetter.numLeaveDays === 1"> on {{submitLetter.fromLeaveDate}}</span>
-                </div>
-                <div class="leave-dear">
-                  Thanking you,
+                  Thank you.
                 </div>
                 <div class="leave-body">
-                  <span *ngIf="user.loginType === 'Parent' || received">{{submitLetter.studentName}} </span>
-                  <span *ngIf="user.loginType === 'Teacher' && !received"> {{ submitLetter.staffName}}</span>
+                  <div>
+                  <span *ngIf="user.loginType === 'Parent' || received">{{submitLetter.studentName | titlecase}}'s parent </span>
+                  <span *ngIf="user.loginType === 'Teacher' && !received"> {{ submitLetter.staffName | titlecase}}</span>
+                  </div>
+                  <div *ngIf="user.loginType === 'Teacher' && !received">
+                    <span > {{ user.admissionId}}</span>
+                  </div>
                 </div>
 
                 <ion-row *ngIf="submitLetter.status === 'PENDING' && received">
                   <ion-col  >
                     <ion-spinner *ngIf="submitLetter.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
-                    <button *ngIf="!submitLetter.approveWait" ion-button icon-start clear small (click)="approve(submitLetter, i)">
+                    <button class = "teacher-button" *ngIf="!submitLetter.approveWait" ion-button icon-start round small (click)="approve(submitLetter, i)">
                       <ion-icon name="checkmark"></ion-icon>
                       <div>Acknowledge</div>
                     </button>
