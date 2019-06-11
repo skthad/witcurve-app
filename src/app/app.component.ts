@@ -29,6 +29,7 @@ import {PaymentsPage} from "../pages/payments/payments";
 import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
 import {Keyboard} from "@ionic-native/keyboard/ngx";
 import * as moment from "moment";
+import {PrivacyPolicyPage} from "../pages/privacy-policy/privacy-policy";
 
 @Component({
   templateUrl: 'app.html'
@@ -111,7 +112,11 @@ export class MyApp {
     }
   }
   getData(data) {
-    if ((data['subscriptionModel'] == 'STUDENT') && ((data.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.subscriptionEndDate))) || (!data.subscriptionEndDate))) {
+    if (!data.student) {
+      this.enabled = false;
+      return
+    }
+    if ((data['subscriptionModel'] == 'STUDENT') && ((data.student.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.student.subscriptionEndDate))) || (!data.student.subscriptionEndDate))) {
       this.enabled = false;
     } else {
       this.enabled = true;
@@ -215,6 +220,10 @@ export class MyApp {
     }
   }
 
+  goToLegalPage() {
+    this.nav.push(TermsAndConditionPage, {legal: true});
+  }
+
   messageSelected(message) {
     this.showSchoolToggle = !this.showSchoolToggle;
     switch (message.name) {
@@ -231,6 +240,10 @@ export class MyApp {
   }
 
   addNewUser() {
+    if (!this.enabled) {
+      this.onClick();
+      return
+    }
     this.nav.push(SelectRolePage, {addingUser: true});
   }
 
