@@ -107,4 +107,8 @@ page-leaveletter {
     border-color: color($colors, teacher-primary);
   }
 
+  .teacher-button.button-md, .teacher-button.button-ios {
+    background-color: color($colors, teacher-primary);
+  }
+
 }

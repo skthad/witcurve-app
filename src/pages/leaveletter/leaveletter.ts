@@ -118,6 +118,7 @@ export class LeaveletterPage {
         let valuesData = Object.keys(response).map((key) => response[key]);
           for (let values of valuesData) {
             for (let value of values) {
+              value.reason = value.reason.split('_').join(' ');
               this.receivedLetterForTeacher.push(value);
               this.submittedLetters = this.receivedLetterForTeacher
             }
@@ -133,6 +134,9 @@ export class LeaveletterPage {
       .subscribe( (data) => {
 
         this.submittedLettersForTeacher = data[this.user['staffId']];
+        this.submittedLettersForTeacher.forEach( (data) => {
+          data.reason = data.reason.split('_').join(' ');
+        });
         this.populateOpenedView(false);
       }, (error) => {
 
@@ -144,6 +148,9 @@ export class LeaveletterPage {
       .subscribe( (data) => {
 
         this.submittedLetters = data[this.user['studentId']];
+        this.submittedLetters.forEach( (data) => {
+          data.reason = data.reason.split('_').join(' ');
+        });
         this.populateOpenedView();
       }, (error) => {
 
