@@ -55,7 +55,7 @@ export class HomePage {
     this.menuCtrl.enable(true, 'parentMenu');
     this.user = this.ds.getLoggingUser();
     // this.getDiaryData();
-    this.getExamCourseDetails();
+    this.getExamCourseDetails(false);
   }
 
   onClick() {
@@ -67,6 +67,7 @@ export class HomePage {
 
   doRefresh(event) {
     if (!this.enabled) {
+      event.complete();
       this.onClick();
       return
     }
@@ -74,13 +75,17 @@ export class HomePage {
     let date = new Date();
     this.today = moment(date);
     this.getUserContext();
-    this.getExamCourseDetails(event);
+    this.getExamCourseDetails(false, event);
 
   }
 
   getData(data) {
     // data.subscriptionEndDate = '2019-06-15';
-    if ((data['subscriptionModel'] == 'STUDENT') && ((data.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.subscriptionEndDate))) || (!data.subscriptionEndDate))) {
+    if (!data.student) {
+      this.enabled = false;
+      return
+    }
+    if ((data['subscriptionModel'] == 'STUDENT') && ((data.student.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.student.subscriptionEndDate))) || (!data.student.subscriptionEndDate))) {
       this.enabled = false;
     } else {
       this.enabled = true;
@@ -221,12 +226,15 @@ export class HomePage {
 
   }
 
-  getExamCourseDetails(event?) {
+  getExamCourseDetails(isLoadMoreClicked: Boolean, event?) {
     if (!this.loadMore && !event) {
       return;
     }
-    if (!this.enabled) {
+    if (!this.enabled && isLoadMoreClicked) {
       this.onClick();
+      return
+    }
+    if (!this.enabled && !isLoadMoreClicked) {
       return
     }
     if (this.ds.getUser()) {

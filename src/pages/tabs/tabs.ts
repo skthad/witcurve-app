@@ -36,7 +36,11 @@ export class TabsPage {
   }
 
   getData(data) {
-    if ((data['subscriptionModel'] == 'STUDENT') && ((data.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.subscriptionEndDate))) || (!data.subscriptionEndDate))) {
+    if (!data.student) {
+      this.enabled = false;
+      return
+    }
+    if ((data['subscriptionModel'] == 'STUDENT') && ((data.student.subscriptionEndDate && (moment().subtract(1, 'd') > moment(data.student.subscriptionEndDate))) || (!data.student.subscriptionEndDate))) {
       this.enabled = false;
     } else {
       this.enabled = true;
