@@ -157,7 +157,7 @@ export class ProfilePage {
   }
 
   saveData() {
-    let addresses = document.querySelectorAll('.std-text p');
+    let addresses = document.querySelectorAll('.std-text .p');
     this.addresses[0] = addresses[0].innerHTML;
     this.addresses[1] = addresses[1].innerHTML;
     this.addresses[2] = addresses[2].innerHTML;
