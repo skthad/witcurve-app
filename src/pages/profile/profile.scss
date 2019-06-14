@@ -93,6 +93,16 @@ page-profile {
   .user-details ion-list ion-item.mobile-number-wrapper {
     padding-top: 0;
   }
+  .email .label {
+
+    background-color: white;
+    border-radius: 16px;
+    padding: 4px 12px;
+    -webkit-user-select: text;
+
+    width: 100%;
+    display: inline-block;
+  }
 
   .mobile-number-wrapper {
     .label {

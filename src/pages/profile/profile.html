@@ -73,8 +73,8 @@
         </div>
         <ion-item [ngClass]="edit ? 'active-background':''">
             <div class="std-label">EMAIL ID</div>
-            <div *ngIf="email" class="std-text margin-bottom-10">
-               {{email}}
+            <div class="std-text margin-bottom-10 email">
+              <span  [contentEditable]="edit" class="label label-ios label-md">{{ email }}</span>
             </div>
         </ion-item>
       </ion-list>
