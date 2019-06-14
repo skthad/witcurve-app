@@ -40,24 +40,37 @@ page-profile {
   .item-md.active-background, .item-ios.active-background, .active-background {
     background-color: color($colors, primary-color-1-20-opacity);
   }
-  .active-background p {
+  .active-background .p {
     -webkit-user-select: text;
   }
-  .item-md p, .item-ios p {
+  .item-md .p, .item-ios .p {
     background-color: white;
     border-radius: 1.05rem;
     padding: 0 8px;
     display: inline-block;
-   min-width: 100%;
+   width: 100%;
   }
 
-  p.width-decrease {
-    min-width: 98%;
+  .address-wrapper {
+    padding-left: 16px;
+    padding-right: 8px;
+    text-align: left;
+    .p {
+      background-color: white;
+      border-radius: 1.05rem;
+      padding: 0 8px;
+      display: inline-block;
+      width: 100%;
+    }
   }
+
+  /*.p.width-decrease {
+    width: 98%;
+  }*/
   .star-mark {
     color: red;
-    position: relative;
-    bottom: 8px;
+    position: absolute;
+    top: -10px;
   }
 
 
