@@ -60,6 +60,7 @@ export class TProfilePage {
         this.mobileNumber_1 = data['primaryPhone'] ;
         this.secondaryPhone = data['secondaryPhone'];
         this.dublicateSecondaryNumber = data['secondaryPhone'];
+        this.emailId = data['email'];
       }, (error) => {
 
       });
@@ -92,11 +93,25 @@ export class TProfilePage {
   }
 
 
+  validateEmail(email) {
+    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(String(email).toLowerCase());
+  }
     saveData() {
       let addresses = document.querySelectorAll('.addresses .p');
       this.addresses[0] = addresses[0].innerHTML;
       this.addresses[1] = addresses[1].innerHTML;
       this.addresses[2] = addresses[2].innerHTML;
+      let emailArray = document.querySelectorAll('.email span');
+      let myEmail = emailArray[0].innerHTML;
+      if (!myEmail) {
+        this.ds.presentToast('Please enter your email id.');
+        return
+      }
+      if (!this.validateEmail(myEmail)) {
+        this.ds.presentToast('Please enter a valid email');
+        return
+      }
 
       if (!this.addresses[0]) {
         this.ds.presentToast('The first address line cannot be empty');
@@ -141,6 +156,7 @@ export class TProfilePage {
       this.teacherBody.address1 = address1;
       this.teacherBody.address2 = address2;
       this.teacherBody.city = city;
+      this.teacherBody.email = myEmail;
       // let body = {
       //   alternateMobileNumbers: alternateMobileNumbers,
       //   address1: address1,

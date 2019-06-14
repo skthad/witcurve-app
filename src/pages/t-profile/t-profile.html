@@ -67,6 +67,14 @@
           </ion-item>
         </ion-list>
         <ion-list no-lines>
+          <ion-item [ngClass]="edit ? 'active-background':''">
+            <div class="std-label">Email</div>
+            <div  class="std-text margin-bottom-10 margin-top-10 email">
+              <span  [contentEditable]="edit" class="label label-ios label-md">{{ emailId }}</span>
+            </div>
+          </ion-item>
+        </ion-list>
+        <ion-list no-lines>
           <!--<ion-item [ngClass]="edit ? 'active-background':''">-->
           <!--<div *ngIf="guardians" class="std-label">PARENT / GUARDIAN</div>-->
           <!--<div *ngFor="let guardian of guardians" class="std-text margin-bottom-10">-->
