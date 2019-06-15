@@ -39,8 +39,8 @@
                 </div>
                 <div col-5 class = "acknowledgement">
                   <div class = "pending" *ngIf="submitLetter.status === 'PENDING'"> Pending</div>
-                  <div  class="acknowledged-right" *ngIf="submitLetter.status === 'APPROVED'">Acknowledged </div>
-                  <div  class="declined" *ngIf="submitLetter.status === 'DECLINED'  && !received">Declined </div>
+                  <div  class="acknowledged-right" *ngIf="submitLetter.status === 'APPROVED'">Approved </div>
+                  <div  class="declined" *ngIf="submitLetter.status === 'DECLINED'  ">Declined </div>
                 </div>
               </div>
               <div *ngIf="getView(i)">
@@ -111,13 +111,21 @@
                 </div>
 
                 <ion-row *ngIf="submitLetter.status === 'PENDING' && received">
-                  <ion-col  >
-                    <ion-spinner *ngIf="submitLetter.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
-                    <button class = "teacher-button" *ngIf="!submitLetter.approveWait" ion-button icon-start round small (click)="approve(submitLetter, i)">
-                      <ion-icon name="checkmark"></ion-icon>
-                      <div>Acknowledge</div>
+                  <ion-spinner *ngIf="submitLetter.approveWait"  cssClass="spinner" name="crescent"></ion-spinner>
+                  <ion-col  *ngIf="!submitLetter.approveWait" >
+                    <!--<ion-spinner *ngIf="submitLetter.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>-->
+                    <button class = "teacher-button" *ngIf="!submitLetter.approveWait" ion-button icon-start round small (click)="approve(submitLetter, i, 'DECLINED')">
+                      <ion-icon name="close"></ion-icon>
+                      <div>Decline</div>
                     </button>
                   </ion-col>
+                  <ion-col  *ngIf="!submitLetter.approveWait" >
+                    <button class = "teacher-button" *ngIf="!submitLetter.approveWait" ion-button icon-start round small (click)="approve(submitLetter, i, 'APPROVED')">
+                      <ion-icon name="checkmark"></ion-icon>
+                      <div>Approve</div>
+                    </button>
+                  </ion-col>
+
                 </ion-row>
               </div>
             </div>
