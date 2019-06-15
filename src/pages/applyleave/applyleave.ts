@@ -124,7 +124,8 @@ export class ApplyleavePage {
         console.log('fromDate given ', this.fromDate);
           this.navCtrl.push(LeaveSubmitPage, {
             fromDate: this.fromDate,
-            toDate: this.toDate
+            toDate: this.toDate,
+            numLeaves: this.workingDays
           });
       } else {
         let toast = this.toastCtrl.create({

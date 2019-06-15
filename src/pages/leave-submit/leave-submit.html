@@ -30,23 +30,26 @@
       </p>
       <br>
       <div>
-        I want to bring to your notice that "{{studentName}}" will be missing school on {{fromDate | date: 'd MMMM'}}
-        <span *ngIf="fromDate !== toDate"> to {{toDate | date : 'd MMMM'}} </span> because of
-        "{{leaveReason}}".
+        This is to inform you that my ward {{studentName | titlecase}}, roll No: {{user.rollNo}} of {{user.grade}}/{{user.section}} cannot attend classes due to <span *ngIf="leaveReason">{{leaveReason.toString().split('_').join(' ').toLowerCase()}}</span>.
       </div>
     </div>
     <ion-item>
       <ion-textarea maxlength="200" class="reason-textarea" [(ngModel)]="reasonDetails" placeholder="Enter a description"></ion-textarea>
     </ion-item>
+    <div class="letter-body margin-top-10">
+      You are kindly requested to approve my leave for a period of
+      {{numLeaves}} day<span *ngIf="numLeaves > 1">s  from {{fromDate | date : 'dd-MM-yyyy'}}
+      to {{toDate | date: 'dd-MM-yyyy'}}. </span>
+      <span *ngIf="numLeaves === 1"> on {{fromDate.fromLeaveDate | date: 'dd-MM-yyyy'}}.</span>
+
+    </div>
   </ion-item-group>
 
   <ion-list class="signedBy" radio-group [(ngModel)]="guardianId">
 
     <ion-list-header>
      <p>Thanking You,</p>
-      <p> {{user.firstName}}
-        <span *ngIf="user.middleName"> {{user.middleName}} </span>
-        <span *ngIf="user.lastName"> {{user.lastName}} </span>
+      <p> {{studentName | titlecase}}'s parent
       </p>
     </ion-list-header>
   </ion-list>

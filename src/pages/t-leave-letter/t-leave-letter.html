@@ -36,20 +36,26 @@
         </p>
         <br>
         <div>
-          I want to bring to your notice that I will be on leave on {{fromDate | date: 'd MMMM'}}
-          <span *ngIf="fromDate !== toDate"> to {{toDate | date : 'd MMMM'}} </span> because of
-          "{{leaveReason}}".
+          This is to inform you that I, {{staffName | titlecase}}
+          cannot take classes for {{numLeaves}} day<span *ngIf="numLeaves > 1">s  from {{fromDate | date : 'dd-MM-yyyy'}}
+          to {{toDate | date: 'dd-MM-yyyy'}}. </span>
+          <span *ngIf="numLeaves === 1"> on {{fromDate | date: 'dd-MM-yyyy'}}.</span>
         </div>
       </div>
       <ion-item>
         <ion-textarea maxlength="200" class="reason-textarea" [(ngModel)]="reasonDetails" placeholder="Enter a description"></ion-textarea>
       </ion-item>
     </ion-item-group>
+    <div class="letter-body">
+      You are kindly requested to approve my leave for
+      the above mentioned period.
+    </div>
 
     <ion-list>
         <ion-list-header>
           <p>Thanking You,</p>
-          <p> {{ staffName }}</p>
+          <p> {{ staffName | titlecase }}</p>
+          <p> {{ user.admissionId }}</p>
           </ion-list-header>
 
     </ion-list>
