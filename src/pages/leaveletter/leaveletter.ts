@@ -194,15 +194,15 @@ export class LeaveletterPage {
     }
   }
 
-  approve(message, index) {
+  approve(message, index, statusType) {
     this.ifDisableClick = true;
     this.submittedLetters[index].approveWait= true;
     let applicationId = message.id;
-    this.teacherService.approveLeaveApplication(applicationId, this.user['staffId'], 'APPROVED').
+    this.teacherService.approveLeaveApplication(applicationId, this.user['staffId'], statusType).
     subscribe((res) => {
       this.ifDisableClick = false;
       this.submittedLetters[index].approveWait= false;
-      this.submittedLetters[index].status ='APPROVED';
+      this.submittedLetters[index].status =statusType;
       if (res) {
         console.log('approval res', res);
       }
