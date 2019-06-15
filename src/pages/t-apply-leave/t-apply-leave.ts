@@ -118,7 +118,8 @@ export class TApplyLeavePage {
         console.log('fromDate given ', this.fromDate);
         this.navCtrl.push(TLeaveLetterPage, {
           fromDate: this.fromDate,
-          toDate: this.toDate
+          toDate: this.toDate,
+          numLeaves: this.workingDays
         });
       } else {
         let toast = this.toastCtrl.create({

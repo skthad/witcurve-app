@@ -25,12 +25,14 @@ export class LeaveSubmitPage {
   guardians;
   guardianId;
   isClicked = false;
+  numLeaves;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               public toastCtrl: ToastController,
               private schoolMailService: SchoolMailService,
               private ds: DataService) {
     this.fromDate = this.navParams.get('fromDate');
     this.toDate = this.navParams.get('toDate');
+    this.numLeaves = this.navParams.get('numLeaves');
     this.user = this.ds.getUser();
   }
 

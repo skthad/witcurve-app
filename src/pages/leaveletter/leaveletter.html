@@ -35,7 +35,7 @@
             <div class="leave-letter">
               <div class="row">
                 <div col-7 class="dates">
-                  {{submitLetter.fromLeaveDate | date: 'dd-MM-yyyy'}}
+                  {{submitLetter.createdDate | date: 'dd-MM-yyyy'}}
                 </div>
                 <div col-5 class = "acknowledgement">
                   <div class = "pending" *ngIf="submitLetter.status === 'PENDING'"> Pending</div>
