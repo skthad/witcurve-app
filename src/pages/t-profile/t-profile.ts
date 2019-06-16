@@ -4,6 +4,7 @@ import { TeacherService } from '../../srvices/teacher.service';
 import { TPasswordResetPage } from '../t-password-reset/t-password-reset';
 import {DataService} from "../../srvices/data.service";
 import {PasswordResetPage} from "../password-reset/password-reset";
+import {CommonService} from "../../srvices/common.service";
 
 /**
  * Generated class for the TProfilePage page.
@@ -35,6 +36,7 @@ export class TProfilePage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private teacherService: TeacherService,
+              private commonService: CommonService,
               private ds: DataService) {
     this.teacherData = this.ds.getUser();
     this.getUserDetails();
@@ -93,10 +95,6 @@ export class TProfilePage {
   }
 
 
-  validateEmail(email) {
-    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-    return re.test(String(email).toLowerCase());
-  }
     saveData() {
       let addresses = document.querySelectorAll('.addresses .p');
       this.addresses[0] = addresses[0].innerHTML;
@@ -108,7 +106,7 @@ export class TProfilePage {
         this.ds.presentToast('Please enter your email id.');
         return
       }
-      if (!this.validateEmail(myEmail)) {
+      if (!this.commonService.validateEmail(myEmail)) {
         this.ds.presentToast('Please enter a valid email');
         return
       }

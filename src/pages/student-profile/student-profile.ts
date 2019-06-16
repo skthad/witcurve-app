@@ -32,6 +32,10 @@ export class StudentProfilePage {
   user;
   courseId;
   examMarksData;
+  testMarksData;
+  assignmentMarksData;
+  testAssignmentMarksData;
+
   course;
   studentObject;
   constructor(public navCtrl: NavController, public navParams: NavParams,
@@ -55,9 +59,28 @@ export class StudentProfilePage {
   getTestAssignmentMarks() {
     Observable.forkJoin(
       this.marksService.getAllTestMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
-      this.marksService.getAllAssignmentMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
+      this.marksService.getAllAssignmentMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
+      this.marksService.getAllExamMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
     )
-      .subscribe( ([test, assignment]) => {
+      .subscribe( ([test, assignment, exam]) => {
+        this.testMarksData = test;
+        this.assignmentMarksData=  assignment;
+        this.testAssignmentMarksData = [];
+        this.examMarksData = exam;
+        this.testMarksData.forEach((data) => {
+          data.date = data.eventDTO.date;
+          this.testAssignmentMarksData.push(data);
+        });
+        this.assignmentMarksData.forEach((data) => {
+          data.date = data.eventDTO.date;
+          this.testAssignmentMarksData.push(data);
+        });
+        this.examMarksData.forEach((data) => {
+          data.date = data.examCourseDetailsDTO.date;
+          this.testAssignmentMarksData.push(data);
+        });
+        this.testAssignmentMarksData.sort((a, b) => moment(a.date) < moment(b.date) ? -1 : 1);
+
         
       }, (error) => {
 
@@ -68,12 +91,12 @@ export class StudentProfilePage {
   }
 
   getExamMarks() {
-    this.marksService.getAllExamMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
-      .subscribe( (data) => {
-        this.examMarksData = data;
-      }, (error) => {
-
-      });
+    // this.marksService.getAllExamMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
+    //   .subscribe( (data) => {
+    //     this.examMarksData = data;
+    //   }, (error) => {
+    //
+    //   });
   }
 
   getStudentData() {

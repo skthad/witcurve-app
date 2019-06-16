@@ -7,6 +7,7 @@ import {DataService} from "../../srvices/data.service";
 import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
 import * as moment from "../t-calandar/t-calendar";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {CommonService} from "../../srvices/common.service";
 
 /**
  * Generated class for the TPasswordResetPage page.
@@ -45,6 +46,7 @@ export class PasswordResetPage {
               private toastCtrl: ToastController,
               private alertCtrl: AlertController,
               private ds: DataService,
+              private commonService: CommonService,
               public formBuilder:FormBuilder,
               private menuCtrl: MenuController,
               private parentService: ParentService) {
@@ -125,8 +127,10 @@ export class PasswordResetPage {
 
   changePassword() {
     console.log('change');
-    if (this.newPassword && this.newPassword.length <6) {
-      this.showToast('Password must have 6 characters.');
+    if (!this.commonService.checkPasswordRegex(this.newPassword)) {
+      this.showToast('Password must be at least 8 characters, no more than 15 characters,' +
+        ' and must include at least one upper case letter, one lower case letter, and one numeric digit and' +
+        ' a special character (@, #, $, %, &. etc..)');
       return;
     }
     if (this.confirmNewPassword !== this.newPassword) {

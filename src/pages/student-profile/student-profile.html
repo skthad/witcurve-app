@@ -40,73 +40,26 @@
         <!--</ion-list>-->
       </div>
     </div>
-
-    <table>
+    <div text-center *ngIf="!testAssignmentMarksData">
+      <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+    </div>
+    <table *ngIf="testAssignmentMarksData && testAssignmentMarksData.length > 0">
       <tr>
-        <th>Test</th>
+        <th>Test/Assignment</th>
         <th>Date</th>
         <th>Marks</th>
       </tr>
-      <tr>
-        <td width="50%">Science</td>
-        <td width="30%">9th July</td>
-        <td width="20%">60%</td>
+      <tr *ngFor="let test of testAssignmentMarksData">
+        <td *ngIf="test.eventDTO" width="40%">{{test.eventDTO.type.toString() | titlecase}}</td>
+        <td *ngIf="test.examCourseDetailsDTO" width="40%">{{test.examCourseDetailsDTO.gsd.examName.toString() | titlecase}}</td>
+        <td width="30%">{{test.date | date : 'dd-MM-yyyy'}}</td>
+        <td width="30%" *ngIf="test.eventDTO">{{(test.marks * 100 / test.eventDTO.fullMarks).toFixed(0)}}%</td>
+        <td width="30%" *ngIf="test.examCourseDetailsDTO">{{(test.marks * 100 / test.examCourseDetailsDTO.fullMarks).toFixed(0)}}%</td>
       </tr>
-      <tr>
-        <td>Maths</td>
-        <td>14th July</td>
-        <td>85%</td>
-      </tr>
-      <tr>
-        <td>English</td>
-        <td>24th Aug</td>
-        <td>75%</td>
-      </tr>
-      <tr>
-        <td>Hindi</td>
-        <td>28th Aug</td>
-        <td>63%</td>
-      </tr>
-      <tr>
-        <td>Science</td>
-        <td>29th Aug</td>
-        <td>76%</td>
-      </tr>
+
 
     </table>
 
 
-    <table>
-      <tr>
-        <th>Exam Half Yearly</th>
-        <th>Date</th>
-        <th>Marks</th>
-      </tr>
-      <tr>
-        <td width="50%">Maths</td>
-        <td width="30%">2nd Sept</td>
-        <td width="20%">60%</td>
-      </tr>
-      <tr>
-        <td>Science</td>
-        <td>2nd Sept</td>
-        <td>85%</td>
-      </tr>
-      <tr>
-        <td>English</td>
-        <td>3rd Sept</td>
-        <td>88%</td>
-      </tr>
-      <tr>
-        <td>Computer Science</td>
-        <td>3rd Sept</td>
-        <td>63%</td>
-      </tr>
-      <tr>
-        <td>Hindi</td>
-        <td>4th Sept</td>
-        <td>76%</td>
-      </tr>
 
-    </table>
   </ion-content>

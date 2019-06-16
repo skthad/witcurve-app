@@ -5,6 +5,7 @@ import {SchoolMailService} from "../../srvices/school-mail.service";
 import {PasswordResetPage} from "../password-reset/password-reset";
 import {RequestOtpPage} from "../request-otp/request-otp";
 import {ParentService} from "../../srvices/parent.service";
+import {CommonService} from "../../srvices/common.service";
 
 /**
  * Generated class for the ProfilePage page.
@@ -45,6 +46,7 @@ export class ProfilePage {
               private ds: DataService,
               private menuCtrl: MenuController,
               private parentService: ParentService,
+              private commonService: CommonService,
               private schoolMailService: SchoolMailService) {
     this.user = this.ds.getUser();
     this.getParentDetails()
@@ -157,10 +159,7 @@ export class ProfilePage {
     // }, 0);
   }
 
-  validateEmail(email) {
-    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-    return re.test(String(email).toLowerCase());
-  }
+
 
   saveData() {
     let addresses = document.querySelectorAll('.std-text .p');
@@ -173,7 +172,7 @@ export class ProfilePage {
       this.ds.presentToast('Please enter your email id.');
       return
     }
-    if (!this.validateEmail(myEmail)) {
+    if (!this.commonService.validateEmail(myEmail)) {
       this.ds.presentToast('Please enter a valid email');
       return
     }
