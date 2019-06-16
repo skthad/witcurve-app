@@ -7,6 +7,7 @@ import {DashboardPage} from "../dashboard/dashboard";
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {FeedbackFormPage} from "../feedback-form/feedback-form";
+import {CommonService} from "../../srvices/common.service";
 
 @IonicPage()
 @Component({
@@ -22,10 +23,12 @@ export class SetPasswordPage {
   pwdMatch = false;
   loginType: any;
   unregisterBackButtonAction: any;
+  ifClicked = false;
 
   constructor(private navCtrl: NavController, public navParams: NavParams,
               private parentService: ParentService,
               private ds: DataService,
+              private commonService: CommonService,
               private schoolMailService: SchoolMailService,
               private toastCtrl: ToastController,
               private platform: Platform) {
@@ -51,20 +54,25 @@ export class SetPasswordPage {
 
   setPassword() {
     if (this.pwdMatch) {
-      if (this.pwd && this.pwd.length > 5) {
-        this.parentService.setPassword(this.pwd)
-          .subscribe((data) => {
-            this.showToast('Password has been set successfully');
-            if (this.loginType === 'Parent') {
-              this.setUserParent();
-            }
-            this.goToTabsPage();
-          }, (error) => {
-
-          });
-      } else {
-        this.showToast('Password must have minimum 6 characters');
+      if (!this.commonService.checkPasswordRegex(this.pwd)) {
+        this.showToast('Password must be at least 8 characters, no more than 15 characters,' +
+          ' and must include at least one upper case letter, one lower case letter, and one numeric digit and' +
+          ' a special character (@, #, $, %, &. etc..)');
+        return;
       }
+      this.ifClicked = true;
+      this.parentService.setPassword(this.pwd)
+        .subscribe((data) => {
+          this.showToast('Password has been set successfully');
+          if (this.loginType === 'Parent') {
+            this.setUserParent();
+          }
+          this.goToTabsPage();
+        }, (error) => {
+
+        }, () => {
+          this.ifClicked = false;
+        });
     } else {
       this.showToast('Entered Passwords did not match');
     }
