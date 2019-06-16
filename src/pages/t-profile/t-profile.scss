@@ -99,6 +99,29 @@ page-t-profile {
     }
   }
 
+  .date-of-birth {
+    background-color: white;
+    border-radius: 1rem;
+    width: 100%;
+    padding: 2px 8px;
+  }
+
+  ion-calendar button.button-md, ion-calendar button.button-ios {
+    background-color: white;
+    //border: 1px solid black;
+  }
+
+  .list-md, .list-ios {
+    margin-bottom: 0;
+    .label-md, .label-ios {
+      margin: 4px 4px 4px 0;
+    }
+  }
+
+  ion-calendar-month .primary .days .on-selected {
+    background-color: color($colors, teacher-primary);;
+  }
+
   //.p.width-decrease {
   //  min-width: 98%;
   //}
