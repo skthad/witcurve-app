@@ -120,4 +120,23 @@ page-profile {
       margin: 0;
     }
   }
+  .list-md, .list-ios {
+    margin-bottom: 0;
+    .label-md, .label-ios {
+      margin: 2px 4px 2px 0;
+    }
+  }
+
+  .date-of-birth {
+    background-color: white;
+    border-radius: 1rem;
+    width: 100%;
+    padding: 2px 8px;
+  }
+
+  ion-calendar button.button-md, ion-calendar button.button-ios {
+    background-color: white;
+    //border: 1px solid black;
+  }
+
 }

@@ -6,6 +6,8 @@ import {PasswordResetPage} from "../password-reset/password-reset";
 import {RequestOtpPage} from "../request-otp/request-otp";
 import {ParentService} from "../../srvices/parent.service";
 import {CommonService} from "../../srvices/common.service";
+import {CalendarComponentOptions} from "ion2-calendar";
+import * as moment from "moment";
 
 /**
  * Generated class for the ProfilePage page.
@@ -22,7 +24,7 @@ import {CommonService} from "../../srvices/common.service";
 export class ProfilePage {
   studentName: string = 'Terminator II';
   classAndSection: string = '10th, A';
-  dateOfBirth: string = 'XX/XX/XXXX';
+  dateOfBirth: string = '';
   addmissionId: string = 'XXXXXXX';
   mobileNumber_1 = 9988998801;
   mobileNumber_2 = 9988998802;
@@ -41,7 +43,12 @@ export class ProfilePage {
   edit= false;
   isClicked;
   studentBody;
-
+  type =  'js-date';
+  ifOpenCalendar = false;
+  optionsRange: CalendarComponentOptions = {
+    pickMode: 'single',
+    from: new Date(1)
+  };
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private menuCtrl: MenuController,
@@ -49,7 +56,8 @@ export class ProfilePage {
               private commonService: CommonService,
               private schoolMailService: SchoolMailService) {
     this.user = this.ds.getUser();
-    this.getParentDetails()
+    this.getParentDetails();
+    this.generateUserDetails();
   }
 
   ionViewWillEnter() {
@@ -67,6 +75,15 @@ export class ProfilePage {
     }
   }
 
+  onChange(event) {
+    // this.dateOfBirth = moment(event).format('yyyy-MM-dd');
+    this.ifOpenCalendar = false;
+  }
+  openCalendarModal() {
+    if (this.edit) {
+      this.ifOpenCalendar = true;
+    }
+  }
 
 
   getUserContext() {
@@ -234,6 +251,7 @@ export class ProfilePage {
     this.studentBody.address2 = address2;
     this.studentBody.city = city;
     this.studentBody.email = myEmail;
+    this.studentBody.dateOfBirth = moment(this.dateOfBirth).format('YYYY-MM-DD');
     // let body = {
     //   alternateMobileNumbers: alternateMobileNumbers,
     //   address1: address1,

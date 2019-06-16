@@ -7,7 +7,7 @@
 </ion-header>
 
 
-<ion-content padding>
+<ion-content  [ngClass]="edit ? 'active-background':''" padding>
   <div class="profile-wrapper">
     <div class="avatar-wrapper">
       <ion-avatar>
@@ -36,11 +36,19 @@
             </div>
         </ion-item>
       </ion-list>
-      <ion-list class="double-list" no-lines>
+      <div *ngIf="ifOpenCalendar" >
+        <ion-calendar [(ngModel)]="dateOfBirth" (onChange)="onChange($event)"
+                      [options]="optionsRange"
+                      [type]="type"
+                      (onSelectStart)="onChange($event)"
+                      [format]="'YYYY-MM-DD'">
+        </ion-calendar>
+      </div>
+      <ion-list *ngIf="!ifOpenCalendar" class="double-list" no-lines>
         <ion-item [ngClass]="edit ? 'active-background':''">
             <div class="std-label">DATE OF BIRTH</div>
-            <div class="std-text margin-bottom-10">
-                {{ dateOfBirth }}
+            <div (click)="openCalendarModal()" class="std-text margin-bottom-10 date-of-birth">
+                {{ dateOfBirth | date : 'dd-MM-yyyy'}}
             </div>
         </ion-item>
         <ion-item [ngClass]="edit ? 'active-background':''">
@@ -50,7 +58,7 @@
             </div>
         </ion-item>
       </ion-list>
-      <ion-list no-lines>
+      <ion-list *ngIf="!ifOpenCalendar" no-lines>
         <ion-item [ngClass]="edit ? 'active-background':''">
           <span class="split-list">
               <div class="std-label">Mobile number</div>
@@ -90,14 +98,14 @@
         <!--</ion-item>-->
 
       </ion-list>
-      <div class="address-wrapper" [ngClass]="edit ? 'active-background':''">
+      <div *ngIf="!ifOpenCalendar" class="address-wrapper" [ngClass]="edit ? 'active-background':''">
         <div *ngIf="addresses && addresses.length > 0" class="std-label">ADDRESS</div>
         <div *ngFor="let address of addresses; let i = index" class="std-text margin-bottom-10" style="position: relative">
           <span class="star-mark" *ngIf="edit && (i == 0)">*</span><div class = "p" [contentEditable]="edit" [ngClass]="(edit && (i == 0)) ? 'width-decrease':''"   >{{address? address : ''}}</div>
         </div>
       </div>
       <button *ngIf="!edit" ion-button (click)="managePasswords()" >Manage Passwords</button>
-      <button *ngIf="edit" [disabled]="isClicked" ion-button (click)="saveData()" >Save</button>
+      <button *ngIf="!ifOpenCalendar && edit" [disabled]="isClicked" ion-button (click)="saveData()" >Save</button>
     </div>
   </div>
 </ion-content>
