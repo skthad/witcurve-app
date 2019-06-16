@@ -12,24 +12,25 @@
   <div class="container">
     <login-logo></login-logo>
     <div class="slides-div">
-      <ion-slides #slides (ionSlideDidChange)="slideChanged()" [initialSlide]="currentSlideIndex"  >
+      <ion-slides slidesPerView="{{addingUser ? '1' : '2'}}" #slides (ionSlideDidChange)="slideChanged()" [initialSlide]="currentSlideIndex"  >
         <ion-slide>
-          <img  (click)="redirectToLogin()" class="avatar-image" src="./assets/imgs/student.svg">
+          <img  (click)="redirectToLogin(0)" class="avatar-image" src="./assets/imgs/student.svg">
           <p class="login-type-text">PARENT</p>
         </ion-slide>
         <ion-slide *ngIf="!addingUser">
-          <img  (click)="redirectToLogin()" class="avatar-image" src="./assets/imgs/teacher.svg">
+          <img  (click)="redirectToLogin(1)" class="avatar-image" src="./assets/imgs/teacher.svg">
           <p class="login-type-text">TEACHER</p>
         </ion-slide>
       </ion-slides>
-      <ion-icon *ngIf="!addingUser" ios="ios-arrow-back" md="md-arrow-back" class="btnPrev" [hidden]="currentSlideIndex == 0" (click)="prev()"></ion-icon>
-      <ion-icon *ngIf="!addingUser" ios="ios-arrow-forward" md="md-arrow-forward" class="btnNext" [hidden]="currentSlideIndex == 1" (click)="next()"></ion-icon>
+      <!--<ion-icon *ngIf="!addingUser" ios="ios-arrow-back" md="md-arrow-back" class="btnPrev" [hidden]="currentSlideIndex == 0" (click)="prev()"></ion-icon>-->
+      <!--<ion-icon *ngIf="!addingUser" ios="ios-arrow-forward" md="md-arrow-forward" class="btnNext" [hidden]="currentSlideIndex == 1" (click)="next()"></ion-icon>-->
     </div>
 
   </div>
 </ion-content>
+<!--
 <ion-footer class="text-center footer">
   <ion-toolbar>
     <ion-title (click)="redirectToLogin()">GET STARTED</ion-title>
   </ion-toolbar>
-</ion-footer>
+</ion-footer>-->
