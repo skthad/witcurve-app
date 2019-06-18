@@ -110,7 +110,7 @@ export class PasswordLoginPage {
       this.storage.set('my_token', data['id_token']).then( () => {
         if (this.loginType === 'Parent') {
             this.setStandardAndRollNumber();
-          this.navCtrl.setRoot(FeedbackFormPage);
+          this.navCtrl.setRoot(TabsPage);
         } else {
             this.setUserContextForTeacher();
           this.navCtrl.setRoot(TabsTeacherPage);

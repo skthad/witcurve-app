@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import {MenuController, ModalController, Platform, Tab, Tabs} from 'ionic-angular';
+import {MenuController, ModalController, Nav, Platform, Tab, Tabs} from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -28,8 +28,9 @@ import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {PaymentsPage} from "../pages/payments/payments";
 import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
 import {Keyboard} from "@ionic-native/keyboard/ngx";
+import {NotificationEventAdditionalData, Push, PushObject, PushOptions} from '@ionic-native/push';
 import * as moment from "moment";
-import {PrivacyPolicyPage} from "../pages/privacy-policy/privacy-policy";
+import {Deeplinks} from "@ionic-native/deeplinks";
 
 @Component({
   templateUrl: 'app.html'
@@ -71,6 +72,7 @@ export class MyApp {
   usersArray;
   standardForClassTeacher;
   @ViewChild('content') nav;
+  @ViewChild(Nav) navs:Nav;
   showSplash = true;
   enabled = true;
 
@@ -80,15 +82,18 @@ export class MyApp {
               private storage: Storage,
               private keyboard: Keyboard,
               private platform: Platform,
+              private deeplinks: Deeplinks,
               private modalCtrl: ModalController,
               private menuCtrl: MenuController,
+              private push: Push,
+              // priatvate nsns: Push
               private schoolMailService: SchoolMailService) {
-    splashScreen.hide();
+    // splashScreen.hide();
     platform.ready().then(() => {
       // Okay, so the platform is ready and our plugins are available.
       // Here you can do any higher level native things you might need.
       statusBar.hide();
-      // splashScreen.hide();
+      splashScreen.hide();
       setTimeout( () => {
         this.showSplash = false;
       }, 3000);
@@ -110,6 +115,90 @@ export class MyApp {
       let data = this.dataService.getUser();
       this.setUserDetails(data);
     }
+    if (platform.is('cordova')) {
+      this.createPushNotifications();
+    }
+    this.setDeeplinks();
+
+  }
+
+  setDeeplinks() {
+
+    this.deeplinks.route({
+      '/about-us': TabsPage,
+    }).subscribe(match => {
+      // match.$route - the route we matched, which is the matched entry from the arguments to route()
+      // match.$args - the args passed in the link
+      // match.$link - the full link data
+      console.log('Successfully matched route', match);
+     this.setPath(match);
+    }, nomatch => {
+      // nomatch.$link - the full link data
+      console.error('Got a deeplink that didn\'t match', nomatch);
+    });
+  }
+
+  setPath(match) {
+    switch(match.$link.path) {
+      case '/about-us':
+        this.nav.setRoot(TabsPage);
+    }
+  }
+
+  createPushNotifications() {
+    this.push.hasPermission()
+      .then((res: any) => {
+
+        if (res.isEnabled) {
+          console.log('We have permission to send push notifications');
+        } else {
+          console.log('We do not have permission to send push notifications');
+        }
+
+      });
+
+// Create a channel (Android O and above). You'll need to provide the id, description and importance properties.
+    this.push.createChannel({
+      id: "testchannel1",
+      description: "My first test channel",
+      // The importance property goes from 1 = Lowest, 2 = Low, 3 = Normal, 4 = High and 5 = Highest.
+      importance: 3
+    }).then(() => console.log('Channel created'));
+
+// Delete a channel (Android O and above)
+    this.push.deleteChannel('testchannel1').then(() => console.log('Channel deleted'));
+
+// Return a list of currently configured channels
+    this.push.listChannels().then((channels) => console.log('List of channels', channels));
+
+// to initialize push notifications
+
+    const options: PushOptions = {
+      android: {
+        senderID: '654956651530'
+      },
+      ios: {
+        alert: 'true',
+        badge: true,
+        sound: 'false'
+      }
+    };
+
+    const pushObject: PushObject = this.push.init(options);
+
+
+    pushObject.on('notification').subscribe((notification: any) =>  {
+
+      if (notification.additionalData.foreground) {
+        console.log('foreground');
+      }
+      // NotificationEventAdditionalData.
+      console.log('Received a notification', notification)
+    });
+
+    pushObject.on('registration').subscribe((registration: any) => console.log('Device registered', registration));
+
+    pushObject.on('error').subscribe(error => console.error('Error with Push plugin', error));
   }
   getData(data) {
     if (!data.student) {
@@ -268,7 +357,7 @@ export class MyApp {
         this.storage.set('my_token', user['token']).then( () => {
           this.dataService.setUserDetailsForSwitch(this.usersArray);
           this.dataService.switchUser(user);
-          this.nav.setRoot(FeedbackFormPage);
+          this.nav.setRoot(TabsPage);
         });
       } else {
         this.dataService.logout();
