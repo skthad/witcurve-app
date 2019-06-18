@@ -112,7 +112,7 @@ export class SetPasswordPage {
 
   backButtonClick() {
     if (this.loginType == 'Parent') {
-      this.navCtrl.setRoot(FeedbackFormPage);
+      this.navCtrl.setRoot(TabsPage);
     } else if (this.loginType == 'Teacher') {
       this.navCtrl.setRoot(TabsTeacherPage);
     }
@@ -125,7 +125,7 @@ export class SetPasswordPage {
 
   goToTabsPage() {
     if (this.loginType == 'Parent') {
-      this.navCtrl.setRoot(FeedbackFormPage);
+      this.navCtrl.setRoot(TabsPage);
     } else if (this.loginType == 'Teacher') {
       this.navCtrl.setRoot(TabsTeacherPage);
     }

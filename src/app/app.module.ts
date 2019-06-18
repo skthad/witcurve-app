@@ -88,6 +88,8 @@ import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-cond
 import {PrivacyPolicyPage} from "../pages/privacy-policy/privacy-policy";
 import {TermsPoliciesPopup} from "../pages/modals/terms-policies-popup/terms-policies-popup";
 import {CommonService} from "../srvices/common.service";
+import {Push} from "@ionic-native/push";
+import {Deeplinks} from "@ionic-native/deeplinks";
 
 
 
@@ -204,6 +206,8 @@ const components = [MyApp,
     ScreenOrientation,
     InAppBrowser,
     Keyboard,
+    Push,
+    Deeplinks,
     HttpClient,
     LZStringService,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
