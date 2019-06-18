@@ -135,6 +135,10 @@
       <div [ngClass] ="'mat-content-wrapper-checkbox'">
         <div >
 
+          <ion-item no-lines class="full-marks-wrapper">
+            <ion-label> Full marks(optional)</ion-label>
+            <ion-input  max="100" type="number" [(ngModel)]="fullMarks"></ion-input>
+          </ion-item>
           <ion-item class="textarea-wrapper">
             <!--<ion-label > Body</ion-label>-->
             <textarea maxlength="96" placeholder="Your message here." class="announcement-textarea" [(ngModel)]="announcementContent"></textarea>
