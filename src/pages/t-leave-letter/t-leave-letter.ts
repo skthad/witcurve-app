@@ -21,7 +21,9 @@ export class TLeaveLetterPage {
   fromDate:any;
   toDate:any;
   reasonDetails:any;
-  staffName:any;
+  staffName
+
+    :any;
   staffId: any;
   leaveApplicationBody = {
     reason: '',
@@ -32,23 +34,26 @@ export class TLeaveLetterPage {
     toLeaveDate:'',
     description: ''
   };
+  numLeaves;
+  user;
   isClicked = false;
   constructor(public navCtrl: NavController, public navParams: NavParams, private teacherService: TeacherService, public tGlobal: TGlobalProvider,
               private ds: DataService, private toastCtrl: ToastController,) {
     this.fromDate = this.navParams.get('fromDate');
     this.toDate = this.navParams.get('toDate');
+    this.numLeaves = this.navParams.get('numLeaves');
     this.staffId = this.tGlobal.teacherId;
     this.leaveApplicationBody.appliedStaffId = this.staffId;
     this.leaveApplicationBody.fromLeaveDate = this.fromDate;
     this.leaveApplicationBody.toLeaveDate = this.toDate;
     this.leaveApplicationBody.schoolInfoId = this.ds.getUser()['schoolInfoId'];
-    let user = this.ds.getUser();
-    this.staffName = user.firstName;
-    if (user.middleName) {
-      this.staffName += ' ' + user.middleName;
+    this.user = this.ds.getUser();
+    this.staffName = this.user.firstName;
+    if (this.user.middleName) {
+      this.staffName += ' ' + this.user.middleName;
     }
-    if (user.lastName) {
-      this.staffName += ' ' + user.lastName;
+    if (this.user.lastName) {
+      this.staffName += ' ' + this.user.lastName;
     }
   }
 

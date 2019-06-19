@@ -26,6 +26,11 @@ export class MarksService {
     return this.http.get(serviceUrl);
   }
 
+  getAllPublishedExamMarksForAStudentInCourse(studentId, courseId, startDate, endDate, publishedOnly, type) {
+    const serviceUrl = `${this.serverUrl}/api/student-marks/students/${studentId}/courses/${courseId}`;
+    return this.http.get(serviceUrl, {params : {type, startDate, endDate, publishedOnly }});
+  }
+
   getTestMarksForAllStudentsInaGradeAndCourse(grade, courseId, startDate, endDate) {
     const serviceUrl = `${this.serverUrl}/api/student-marks/grades/${grade}/courses/${courseId}?type=TEST&startDate=${startDate}&endDate=${endDate}`;
     return this.http.get(serviceUrl);

@@ -5,6 +5,9 @@ import {SchoolMailService} from "../../srvices/school-mail.service";
 import {PasswordResetPage} from "../password-reset/password-reset";
 import {RequestOtpPage} from "../request-otp/request-otp";
 import {ParentService} from "../../srvices/parent.service";
+import {CommonService} from "../../srvices/common.service";
+import {CalendarComponentOptions} from "ion2-calendar";
+import * as moment from "moment";
 
 /**
  * Generated class for the ProfilePage page.
@@ -21,7 +24,7 @@ import {ParentService} from "../../srvices/parent.service";
 export class ProfilePage {
   studentName: string = 'Terminator II';
   classAndSection: string = '10th, A';
-  dateOfBirth: string = 'XX/XX/XXXX';
+  dateOfBirth: string = '';
   addmissionId: string = 'XXXXXXX';
   mobileNumber_1 = 9988998801;
   mobileNumber_2 = 9988998802;
@@ -40,14 +43,21 @@ export class ProfilePage {
   edit= false;
   isClicked;
   studentBody;
-
+  type =  'js-date';
+  ifOpenCalendar = false;
+  optionsRange: CalendarComponentOptions = {
+    pickMode: 'single',
+    from: new Date(1)
+  };
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private menuCtrl: MenuController,
               private parentService: ParentService,
+              private commonService: CommonService,
               private schoolMailService: SchoolMailService) {
     this.user = this.ds.getUser();
-    this.getParentDetails()
+    this.getParentDetails();
+    this.generateUserDetails();
   }
 
   ionViewWillEnter() {
@@ -65,6 +75,15 @@ export class ProfilePage {
     }
   }
 
+  onChange(event) {
+    // this.dateOfBirth = moment(event).format('yyyy-MM-dd');
+    this.ifOpenCalendar = false;
+  }
+  openCalendarModal() {
+    if (this.edit) {
+      this.ifOpenCalendar = true;
+    }
+  }
 
 
   getUserContext() {
@@ -92,7 +111,7 @@ export class ProfilePage {
     this.dateOfBirth = this.user['dateOfBirth'];
     this.addmissionId = this.user['admissionId'];
 
-    this.email = this.user.email;
+    // this.email = this.user.email;
   }
   addRowForMobile() {
     this.mobileNos.push('');
@@ -113,6 +132,7 @@ export class ProfilePage {
             this.mobileNosDublicate.push(alternateMobileNumbers[p]);
           }
         }
+        this.email = data['email'];
       }, (error) => {
 
       });
@@ -156,11 +176,23 @@ export class ProfilePage {
     // }, 0);
   }
 
+
+
   saveData() {
-    let addresses = document.querySelectorAll('.std-text p');
+    let addresses = document.querySelectorAll('.std-text .p');
     this.addresses[0] = addresses[0].innerHTML;
     this.addresses[1] = addresses[1].innerHTML;
     this.addresses[2] = addresses[2].innerHTML;
+    let emailArray = document.querySelectorAll('.email span');
+    let myEmail = emailArray[0].innerHTML;
+    if (!myEmail) {
+      this.ds.presentToast('Please enter your email id.');
+      return
+    }
+    if (!this.commonService.validateEmail(myEmail)) {
+      this.ds.presentToast('Please enter a valid email');
+      return
+    }
 
     if (!this.addresses[0]) {
       this.ds.presentToast('The first address line cannot be empty');
@@ -217,7 +249,9 @@ export class ProfilePage {
     this.studentBody.alternateMobileNumbers = alternateMobileNumbers;
     this.studentBody.address1 = address1;
     this.studentBody.address2 = address2;
-    this.studentBody.city = city
+    this.studentBody.city = city;
+    this.studentBody.email = myEmail;
+    this.studentBody.dateOfBirth = moment(this.dateOfBirth).format('YYYY-MM-DD');
     // let body = {
     //   alternateMobileNumbers: alternateMobileNumbers,
     //   address1: address1,

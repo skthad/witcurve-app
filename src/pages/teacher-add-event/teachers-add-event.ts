@@ -69,6 +69,7 @@ export class TeachersAddEventPage {
   marginBottom;
   isChildCourse = false;
   isClicked = false;
+  fullMarks;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private toastCtrl: ToastController,
@@ -289,14 +290,9 @@ export class TeachersAddEventPage {
         description: this.announcementContent,
         type: 'TEST',
         date: moment(this.date).format('YYYY-MM-DD'),
-        eventStartTime: null,
-        eventEndTime: null,
-        studentId: null,
         standardId: this.courseTeacher.standard.id,
-        staffId: null,
-        grade: null,
-        academicSessionId: null,
-        scd: {
+        fullMarks: this.fullMarks ? this.fullMarks : null,
+         scd: {
           id: this.scd.id
         }
       };
@@ -307,13 +303,8 @@ export class TeachersAddEventPage {
         description: this.announcementContent,
         type: 'ASSIGNMENT',
         date: moment(this.date).format('YYYY-MM-DD'),
-        eventStartTime: null,
-        eventEndTime: null,
-        studentId: null,
         standardId: this.courseTeacher.standard.id,
-        staffId: null,
-        grade: null,
-        academicSessionId: null,
+        fullMarks: this.fullMarks ? this.fullMarks : null,
         courseTeacher: {
           id: this.courseTeacher.id
         }

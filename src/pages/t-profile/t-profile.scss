@@ -35,7 +35,7 @@ page-t-profile {
   .item-md.active-background, .item-ios.active-background, .active-background {
     background-color: color($colors, demo-theme-1-16-opacity);
   }
-  .active-background p, .active-background span {
+  .active-background .p, .active-background span {
     -webkit-user-select: text;
   }
 
@@ -58,7 +58,7 @@ page-t-profile {
   }
 
   .active-background {
-    .alternate-number {
+    .alternate-number, .email {
       border-radius: 16px;
       background-color: white;
       padding: 4px;
@@ -75,18 +75,54 @@ page-t-profile {
 
   .star-mark {
     color: red;
-    position: relative;
-    bottom: 8px;
+    position: absolute;
+    top: -10px;
   }
-  .addresses p {
+  .addresses .p {
     background-color: white;
     border-radius: 1.05rem;
     padding: 0 8px;
     display: inline-block;
-    min-width: 100%;
+    width: 100%;
   }
 
-  p.width-decrease {
-    min-width: 98%;
+  .address-wrapper {
+    padding-left: 16px;
+    padding-right: 8px;
+    text-align: left;
+    .p {
+      background-color: white;
+      border-radius: 1.05rem;
+      padding: 0 8px;
+      display: inline-block;
+      width: 100%;
+    }
   }
+
+  .date-of-birth {
+    background-color: white;
+    border-radius: 1rem;
+    width: 100%;
+    padding: 2px 8px;
+  }
+
+  ion-calendar button.button-md, ion-calendar button.button-ios {
+    background-color: white;
+    //border: 1px solid black;
+  }
+
+  .list-md, .list-ios {
+    margin-bottom: 0;
+    .label-md, .label-ios {
+      margin: 4px 4px 4px 0;
+    }
+  }
+
+  ion-calendar-month .primary .days .on-selected {
+    background-color: color($colors, teacher-primary);;
+  }
+
+  //.p.width-decrease {
+  //  min-width: 98%;
+  //}
 }

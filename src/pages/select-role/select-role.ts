@@ -39,9 +39,9 @@ export class SelectRolePage {
     }
   }
 
-  redirectToLogin() {
+  redirectToLogin(index) {
     this.navCtrl.push(LoginPage, {
-      loginType: this.currentSlideIndex === 0 ? 'Parent' : 'Teacher',
+      loginType: !index ? 'Parent' : 'Teacher',
       addingUser: this.addingUser
     });
   }

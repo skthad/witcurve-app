@@ -271,4 +271,26 @@ page-teachers-add-event {
   .no-background {
     height: 1px;
   }
+
+  .full-marks-wrapper.item-input .label-md, .full-marks-wrapper.item-input .label-ios {
+      color: color($colors, teacher-primary);
+    }
+
+  .full-marks-wrapper .item-inner {
+    padding: 0 32px;
+     .text-input {
+       text-align: center;
+      width: 50px;
+      border-bottom: 1px solid color($colors, teacher-primary);
+    }
+  }
+
+  .full-marks-wrapper.item-md.item-input.ng-valid.item-input-has-value:not(.input-has-focus):not(.item-input-has-focus) .item-inner, .full-marks-wrapper.item-md.item-input.ng-valid.input-has-value:not(.input-has-focus):not(.item-input-has-focus) .item-inner {
+    border-bottom: none;
+    box-shadow: none;
+  }
+  .full-marks-wrapper.item-ios.item-input.ng-valid.item-input-has-value:not(.input-has-focus):not(.item-input-has-focus) .item-inner, .full-marks-wrapper.item-ios.item-input.ng-valid.input-has-value:not(.input-has-focus):not(.item-input-has-focus) .item-inner {
+    border-bottom: none;
+    box-shadow: none;
+  }
 }
