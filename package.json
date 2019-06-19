@@ -52,7 +52,6 @@
     "ionicons": "3.0.0",
     "moment": "^2.24.0",
     "html2canvas": "1.0.0-rc.1",
-    "jspdf": "^1.5.3",
     "ng-lz-string": "^1.5.3",
     "ng2-google-charts": "^3.4.0",
     "ngx-infinite-scroll": "0.8.4",

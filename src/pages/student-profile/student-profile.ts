@@ -60,7 +60,7 @@ export class StudentProfilePage {
     Observable.forkJoin(
       this.marksService.getAllTestMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
       this.marksService.getAllAssignmentMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
-      this.marksService.getAllExamMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
+      this.marksService.getAllPublishedExamMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'), true, 'EXAM')
     )
       .subscribe( ([test, assignment, exam]) => {
         this.testMarksData = test;
@@ -80,6 +80,18 @@ export class StudentProfilePage {
           this.testAssignmentMarksData.push(data);
         });
         this.testAssignmentMarksData.sort((a, b) => moment(a.date) < moment(b.date) ? -1 : 1);
+        var testNum = 1;
+        var assignmentNum = 1;
+        for (let i = 0; i< this.testAssignmentMarksData.length; i++) {
+          if (this.testAssignmentMarksData[i].eventDTO && this.testAssignmentMarksData[i].eventDTO.type == 'TEST') {
+            this.testAssignmentMarksData[i].index = testNum;
+            testNum += 1;
+          } else  if (this.testAssignmentMarksData[i].eventDTO && this.testAssignmentMarksData[i].eventDTO.type == 'ASSIGNMENT') {
+            this.testAssignmentMarksData[i].index = assignmentNum;
+            assignmentNum += 1;
+          }
+
+        }
 
         
       }, (error) => {
