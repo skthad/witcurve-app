@@ -1,4 +1,4 @@
-$side-border-width: 84px;
+$side-border-width: 90px;
 $test-color: #00ab84; //f65058;
 $assignment-color: #00ab84;
 $holiday-color: #FE5131;
@@ -90,6 +90,16 @@ page-calender {
 
   }
 
+  .show-event.exam-container {
+    max-height: calc(100vh - 510px);
+  }
+
+  .show-exam-event {
+    height: auto;
+    max-height: 90px;
+    padding-bottom: 0;
+  }
+
 
   .detailed-event {
     text-align: left;
@@ -109,11 +119,11 @@ page-calender {
     [col-11] {
 
       -webkit-box-flex: 0;
-      -webkit-flex: 0 0 calc(100% - 84px);
-      -ms-flex: 0 0 calc(100% - 84px);
-      flex: 0 0 calc(100% - 84px);
-      width: calc(100% - 84px);
-      max-width: calc(100% - 84px);
+      -webkit-flex: 0 0 calc(100% - 90px);
+      -ms-flex: 0 0 calc(100% - 90px);
+      flex: 0 0 calc(100% - 90px);
+      width: calc(100% - 90px);
+      max-width: calc(100% - 90px);
       padding: 6px 6px 6px 18px;
     }
     .full-event {
@@ -236,11 +246,11 @@ page-calender {
     [col-11] {
 
       -webkit-box-flex: 0;
-      -webkit-flex: 0 0 calc(100% - 84px);
-      -ms-flex: 0 0 calc(100% - 84px);
-      flex: 0 0 calc(100% - 84px);
-      width: calc(100% - 84px);
-      max-width: calc(100% - 84px);
+      -webkit-flex: 0 0 calc(100% - 90px);
+      -ms-flex: 0 0 calc(100% - 90px);
+      flex: 0 0 calc(100% - 90px);
+      width: calc(100% - 90px);
+      max-width: calc(100% - 90px);
       padding: 6px 6px 6px 18px;
     }
   }
@@ -302,6 +312,7 @@ page-calender {
     }
     .exam-time {
     }
+
     .date-day {
       margin-top: 6px;
       height: $font-size * $line-height ;

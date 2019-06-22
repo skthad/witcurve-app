@@ -233,6 +233,9 @@ export class TCalendarPage {
       case 'TEST':
         defaultClass =  'test-';
         break;
+      case 'PERIODIC_TEST':
+        defaultClass =  'test-';
+        break;
       case 'ASSIGNMENT':
         defaultClass = 'test-';
         break;
@@ -256,6 +259,9 @@ export class TCalendarPage {
       case 'ASSIGNMENT':
         eventDescription = 'ASSIGN.';
         break;
+      case 'PERIODIC_TEST':
+        eventDescription = 'WEEKLY TEST';
+        break;
       case 'HOLIDAY':
         eventDescription = 'HOLIDAY';
         break;
@@ -272,6 +278,9 @@ export class TCalendarPage {
       case 'TEST':
         eventHeader = event.scd.courseTeacher.standard.grade + '-' + event.scd.courseTeacher.standard.section + ', ' +  event.scd.courseTeacher.course.masterSubject;
         break;
+      case 'PERIODIC_TEST':
+        eventHeader = event.name + ', ' + event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.masterSubject;
+        break;
       case 'ASSIGNMENT':
         eventHeader = event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.masterSubject;
         break;
@@ -286,7 +295,7 @@ export class TCalendarPage {
   }
 
   showInCalendar(event) {
-    if (event.type === 'TEST' || event.type === 'ASSIGNMENT' || event.type === 'HOLIDAY' || event.type === 'SCHOOL_EVENT' ) {
+    if (event.type === 'TEST' || event.type === 'ASSIGNMENT' || event.type === 'HOLIDAY' || event.type === 'SCHOOL_EVENT' || event.type === 'PERIODIC_TEST' ) {
       return true;
     }
     return false;
@@ -297,7 +306,7 @@ export class TCalendarPage {
     let modal = this.modalCtrl.create(TestAssignmentModalPage, {
       data: event
     });
-    if (event.type === 'TEST' || event.type === 'ASSIGNMENT') {
+    if (event.type === 'TEST' || event.type === 'ASSIGNMENT' || event.type === 'PERIODIC_TEST') {
       modal.present();
     }
   }
