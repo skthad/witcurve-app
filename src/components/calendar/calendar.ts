@@ -106,7 +106,7 @@ export class Calendar {
               this.dateArray[i].class = 'school-event-blip';
               break;
             }
-            else {
+            else if (data.type === 'TEST' || data.type === 'ASSIGNMENT' || data.type === 'PERIODIC_TEST') {
               this.dateArray[i].class = 'test-blip';
             }
           }

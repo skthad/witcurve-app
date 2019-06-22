@@ -8,7 +8,7 @@
 
   <div (click)="showModal()" class="test-content-wrapper">
     <div text-center class="event-type" [ngClass]="user.loginType === 'Parent'  ? 'parent-color': 'teacher-color'">
-      {{event.type}}
+      {{getHeader()}}
     </div>
     <div  class="test-content row">
       <div class="content-subject" [ngClass]="user.loginType === 'Parent'  ? 'parent-color': 'teacher-color'" col-6>
