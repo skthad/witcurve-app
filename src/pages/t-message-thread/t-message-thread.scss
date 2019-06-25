@@ -12,4 +12,8 @@ page-t-message-thread {
         padding-top: 3px;
     }
 
+  .teacher-button.button-md, .teacher-button.button-ios {
+    background-color: color($colors, teacher-primary);
+  }
+
 }

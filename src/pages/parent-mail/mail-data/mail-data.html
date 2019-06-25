@@ -39,6 +39,24 @@
     </div>
   </div>
 
+  <ion-row *ngIf="messageData.toUserId === user['userId'] && msgType == 'meetingRequest'">
+    <ion-col *ngIf="messageData.status === 'PENDING'" >
+      <ion-spinner *ngIf="messageData.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
+      <button [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''"   *ngIf="!messageData.approveWait" ion-button icon-start round (click)="approve(messageData)">
+        <ion-icon name="checkmark"> </ion-icon>
+        <div> Approve</div>
+      </button>
+      <!--<button ion-button color="backg"  round (click)="skipSurvey()" > SKIP</button>-->
+      <button [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''" *ngIf="!messageData.approveWait" ion-button icon-start round (click)="decline(messageData)">
+        <ion-icon name="close"> </ion-icon>
+        <div> Decline</div>
+      </button>
+    </ion-col>
+
+    <!-- <ion-note>
+        sent on {{message.createdDate.slice(0,10) }}
+    </ion-note> -->
+  </ion-row>
   <div *ngIf="msgType === 'direct' || msgType == 'meetingRequest'" (click)="replyMail()" class="reply-box">
     <ion-icon name="ios-undo-outline"></ion-icon>
     REPLY

@@ -61,5 +61,23 @@
     </ion-card>
   </div>
 </div>
+  <ion-row *ngIf="apiRes.toUserId === user['userId'] && msgType == 'meetingRequest'">
+    <ion-col *ngIf="apiRes.status === 'PENDING'" >
+      <ion-spinner *ngIf="apiRes.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
+      <button [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''"   *ngIf="!apiRes.approveWait" ion-button icon-start round (click)="approve(apiRes)">
+        <ion-icon name="checkmark"> </ion-icon>
+        <div> Approve</div>
+      </button>
+      <!--<button ion-button color="backg"  round (click)="skipSurvey()" > SKIP</button>-->
+      <button [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''" *ngIf="!apiRes.approveWait" ion-button icon-start round (click)="decline(apiRes)">
+        <ion-icon name="close"> </ion-icon>
+        <div> Decline</div>
+      </button>
+    </ion-col>
+
+    <!-- <ion-note>
+        sent on {{message.createdDate.slice(0,10) }}
+    </ion-note> -->
+  </ion-row>
 
 </ion-content>
