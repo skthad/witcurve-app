@@ -87,7 +87,8 @@ export class TMeetingRequestsPage {
       this.navCtrl.push(MailDataPage, {msgData: message,
         msgType: 'meetingRequest'});
     } else if (message) {
-        this.navCtrl.push(TMessageThreadPage, {thread: message});
+        this.navCtrl.push(TMessageThreadPage, {thread: message,
+          msgType: 'meetingRequest'});
     }
   }
 

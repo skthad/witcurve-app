@@ -4,6 +4,7 @@ import {ComposeMailPage} from "../compose-mail/compose-mail";
 import {SchoolMailService} from "../../../srvices/school-mail.service";
 import {DataService} from "../../../srvices/data.service";
 import {titleCase} from "@ionic/app-scripts";
+import {TeacherService} from "../../../srvices/teacher.service";
 
 /**
  * Generated class for the NoticeBoardPage page.
@@ -21,12 +22,15 @@ export class MailDataPage {
   openedMail = [];
   msgType;
   userId;
+  user;
   title = 'School Mail';
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private teacherService: TeacherService,
               private schoolMailService: SchoolMailService) {
   this.messageData = this.navParams.get('msgData');
   this.msgType = this.navParams.get('msgType');
+  this.user = this.ds.getUser();
   this.userId = this.ds.getUser()['userId'];
     if (this.msgType=== 'direct') {
       this.readMsgThread();
@@ -38,6 +42,39 @@ export class MailDataPage {
   }
 
   ionViewDidEnter() {
+  }
+  approve(message) {
+    message.approveWait= true;
+    let threadId = message.id;
+    this.teacherService.approveMeetingRequest(threadId).subscribe((res) => {
+      this.ds.presentToast('Meeting request has been approved');
+      this.navCtrl.pop();
+
+      if (res) {
+        console.log('approval res', res);
+      }
+    }, () => {
+
+    }, () => {
+      message.approveWait = false;
+    });
+  }
+
+  decline(message) {
+    message.approveWait= true;
+    let threadId = message.id;
+
+    this.teacherService.declineMeetingRequest(threadId).subscribe((res) => {
+      this.ds.presentToast('Meeting request has been declined');
+      this.navCtrl.pop();
+      if (res) {
+        console.log('approval res', res);
+      }
+    }, () => {
+
+    }, () => {
+      message.approveWait = false;
+    });
   }
 
   ionViewWillEnter() {

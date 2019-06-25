@@ -24,6 +24,7 @@ export class TMessageThreadPage {
   fromUserName: any;
   fromUserId: any;
   user;
+  msgType;
 
   constructor(public modalCtrl: ModalController, public navCtrl: NavController,
               private ds: DataService, public navParams: NavParams, public teacherService: TeacherService) {
@@ -31,6 +32,9 @@ export class TMessageThreadPage {
     // this.threadId = navParams.get('threadId');
     // this.fromUserName = navParams.get('fromUserName');
     this.apiRes = this.navParams.get('thread');
+    if (this.navParams.get('msgType')) {
+      this.msgType = this.navParams.get('msgType');
+    }
     this.threadId = this.apiRes.id;
     this.apiRes_messageDTOs = this.apiRes.messageDTOs;
     this.fromUserId = this.apiRes_messageDTOs[0].fromUserId;
@@ -56,6 +60,39 @@ export class TMessageThreadPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad TMessageThreadPage');
+  }
+  approve(message) {
+    message.approveWait= true;
+    let threadId = message.id;
+    this.teacherService.approveMeetingRequest(threadId).subscribe((res) => {
+      this.ds.presentToast('Meeting request has been approved');
+      this.navCtrl.pop();
+
+      if (res) {
+        console.log('approval res', res);
+      }
+    }, () => {
+
+    }, () => {
+      message.approveWait = false;
+    });
+  }
+
+  decline(message) {
+    message.approveWait= true;
+    let threadId = message.id;
+
+    this.teacherService.declineMeetingRequest(threadId).subscribe((res) => {
+      this.ds.presentToast('Meeting request has been declined');
+        this.navCtrl.pop();
+      if (res) {
+        console.log('approval res', res);
+      }
+    }, () => {
+
+    }, () => {
+      message.approveWait = false;
+    });
   }
 
   ionViewWillEnter() {
