@@ -74,10 +74,14 @@ export class TeachersHomepagePage {
   doRefresh(event) {
     forkJoin(
       this.schoolMailService.getUserContext(),
-      this.teacherService.getAllEventsOnGivenDateForStaff(this.user['termId'])
-      )
-      .subscribe(([res1, res2]) => {
+      this.teacherService.getAllEventsOnGivenDateForStaff(this.user['termId']),
+      this.teacherService.getScdByTeacherAndTermId(this.user['termId'])
+    )
+      .subscribe(([res1, res2, res3]) => {
         event.complete();
+        this.allClassesByTeacher = res3;
+        this.ds.setSlotCourseDetails(this.allClassesByTeacher);
+        this.populateTodaysSlots();
         this.ds.setUserDetailsForTeacher(res1);
         this.user = this.ds.getUser();
         this.isHolidayToday = false;
@@ -147,6 +151,7 @@ export class TeachersHomepagePage {
 
   populateTodaysSlots() {
     // this.dayOfTheWeek = 'WEDNESDAY';
+    this.classesToday = [];
     this.allClassesByTeacher.forEach(element => {
       if (element.dayOfWeek == this.dayOfTheWeek) {
         this.classesToday.push(
