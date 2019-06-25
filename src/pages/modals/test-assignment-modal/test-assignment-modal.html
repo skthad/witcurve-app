@@ -12,7 +12,7 @@
     </div>
     <div  class="test-content row">
       <div class="content-subject" [ngClass]="user.loginType === 'Parent'  ? 'parent-color': 'teacher-color'" col-6>
-        <span *ngIf="user.loginType === 'Teacher'"> {{event.standardName}}, </span>
+        <span *ngIf="user.loginType === 'Teacher' && event.standardName"> {{event.standardName}}, </span>
         {{getCourseName()}}
       </div>
       <div col-6 class="date-wrapper">
