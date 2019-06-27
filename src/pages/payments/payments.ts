@@ -91,10 +91,19 @@ export class PaymentsPage {
 
     params = params.substr(0, params.length-1);
     let bb;
+
+    let url;
+    const test = false;
+    if (test) {
+      url = 'https://securegw-stage.paytm.in/theia/processTransaction?';
+    } else {
+      url = 'https://securegw.paytm.in/theia/processTransaction?';
+    }
+
     if (this.platform.is('android')) {
-      bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_self', 'location=no');
+      bb = this.iab.create(url + params, '_self', 'location=no');
     }  else if (this.platform.is('ios')) {
-      bb = this.iab.create("https://securegw-stage.paytm.in/theia/processTransaction?" + params, '_blank', 'location=no,clearcache=yes,clearsessioncache=yes');
+      bb = this.iab.create(url + params, '_blank', 'location=no,clearcache=yes,clearsessioncache=yes');
     }
     // bb.on('loadstop')
     //   .subscribe( () => {
