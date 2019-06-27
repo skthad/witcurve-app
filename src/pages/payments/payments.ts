@@ -53,11 +53,11 @@ export class PaymentsPage {
   }
 
   paymentForSelected(i) {
-    // if (i == 0) {
+    if (i == 0) {
       this.ds.presentToast('Payment coming soon.');
-    // } else {
-    //   this.index = 1;
-    // }
+    } else {
+      this.index = 1;
+    }
   }
 
   mobileNumberSelected(mobileNumber) {
