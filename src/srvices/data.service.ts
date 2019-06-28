@@ -150,6 +150,7 @@ export class DataService {
     user.token = null;
     this.addmisionId = user.admissionId;
     this.setUser(user);
+    this.setLoggingUser(user);
   }
 
   getSavedUsersForSwitching() {
