@@ -32,6 +32,7 @@ export class PaymentsPage {
   currentMobileNumber;
   options;
   orderId;
+  callBackUrl;
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
               private noticeService: NoticeService,
               private loadingCtrl: LoadingController,
@@ -86,6 +87,9 @@ export class PaymentsPage {
         if (key == 'ORDER_ID') {
           this.orderId = this.options[key];
         }
+        if (key == 'CALLBACK_URL') {
+          this.callBackUrl = this.options[key];
+        }
       }
     }
 
@@ -101,7 +105,7 @@ export class PaymentsPage {
     }
 
     if (this.platform.is('android')) {
-      bb = this.iab.create(url + params, '_self', 'location=no');
+      bb = this.iab.create(url + params, '_blank', 'location=no,clearcache=yes,clearsessioncache=yes');
     }  else if (this.platform.is('ios')) {
       bb = this.iab.create(url + params, '_blank', 'location=no,clearcache=yes,clearsessioncache=yes');
     }
@@ -112,8 +116,12 @@ export class PaymentsPage {
     bb.on('loadstart')
       .subscribe((ev: InAppBrowserEvent) => {
         console.log(ev);
+
+        //https://securegw.paytm.in/theia/paytmCallback?ORDER_ID=1561659425703
+
+        // https://securegw.paytm.in/theia/paytmCallback?ORDER_ID=1561659551004
         console.log(ev.url == ('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=' + this.orderId));
-        if ((ev.url.indexOf('https://securegw-stage.paytm.in/theia/paytmCallback?ORDER_ID=')) > -1) {
+        if (ev.url == this.callBackUrl) {
           console.log("----------------payment sucess");
           // loading.present();
           bb.close();
