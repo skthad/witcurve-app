@@ -24,7 +24,7 @@
 <ion-content padding>
 
   <div class="message-wrapper"  *ngIf="apiRes_messageDTOs" >
-    <div class="message" *ngFor="let message of apiRes_messageDTOs">
+    <div class="message" *ngFor="let message of apiRes_messageDTOs; let i = index">
     <ion-card>
       <ion-item>
         <ion-avatar item-start class="avatar-wrapper">
@@ -45,13 +45,13 @@
       </ion-card-content>
 
       <ion-row>
-        <ion-col>
-          <button ion-button icon-start clear small (click)="replyToMail(message.fromUserName, message.subject)">
+        <ion-col col-6 >
+          <button *ngIf="i == (apiRes_messageDTOs.length - 1)" ion-button icon-start clear small (click)="replyToMail(message.fromUserName, message.subject)">
             <ion-icon name="undo"></ion-icon>
             <div>Reply</div>
           </button>
         </ion-col>
-        <ion-col center text-center>
+        <ion-col col-6 center text-center>
             <ion-note>
              {{message.createdDate | date : 'dd-MM-yyyy'}}
             </ion-note>
