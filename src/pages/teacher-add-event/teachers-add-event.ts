@@ -205,6 +205,13 @@ export class TeachersAddEventPage {
     }
   }
 
+  getTestDetails(i) {
+    if ((this.scdsToShow.length == 0) && (i == 1)) {
+      return 'You have no classes on the selected date';
+    }
+    return this.testDetails[i];
+  }
+
   getHeaderForTestSelection() {
     if (this.isHoliday) {
       return 'Selected date is holiday.'
