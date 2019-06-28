@@ -10,6 +10,7 @@ import {SchoolMailService} from "../../srvices/school-mail.service";
 import {FeedbackFormPage} from "../feedback-form/feedback-form";
 import {environment} from "../../environments/environment";
 import {InAppBrowser} from "@ionic-native/in-app-browser";
+import {SetPasswordPage} from "../set-password/set-password";
 
 /**
  * Generated class for the DashboardPage page.
@@ -139,7 +140,13 @@ export class DashboardPage {
           this.setUserContextForTeacher();
           this.tGlobal.teacherId = this.user['staffId'];
           this.tGlobal.teacherUserId = this.user['userId'];
-          this.navCtrl.setRoot(TabsTeacherPage);
+          if (this.ds.getInTeacherPasswordPage()) {
+           this.navCtrl.setRoot(SetPasswordPage, {
+             loginType: 'Teacher'
+           });
+          } else {
+            this.navCtrl.setRoot(TabsTeacherPage);
+          }
         } else {
           this.navCtrl.push(SelectRolePage);
         }
