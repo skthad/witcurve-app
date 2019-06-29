@@ -16,23 +16,83 @@
 <ion-content padding>
   <ion-list *ngIf="!index" >
     <button text-uppercase ion-item  *ngFor=" let payment of paymentsFor; let i = index" (click)="paymentForSelected(i)" >
-      <div class = "months-value">
-        {{payment}}
+      <div *ngIf="i" class = "payment-model">
+        <img src="./assets/imgs/school-app.jpg">
+
+      </div>
+      <div *ngIf="!i" class = "payment-model">
+        <img src="./assets/imgs/school.jpg">
+        <div  class="font-24 color-primary">
+          SCHOOL
+        </div>
       </div>
     </button>
   </ion-list>
-  <ion-list *ngIf="index == 1" >
+  <!--<ion-list *ngIf="index == 1" >
     <button text-uppercase ion-item  *ngFor=" let mobileNumber of mobileNumbers; let i = index" (click)="mobileNumberSelected(mobileNumber)" >
       <div class = "months-value">
         {{mobileNumber}}
       </div>
     </button>
-  </ion-list>
-  <ion-list *ngIf="index == 2" >
-    <button text-uppercase ion-item  *ngFor=" let subscription of subscriptionType; let i = index" (click)="subscriptionSelected(subscription)" >
+  </ion-list>-->
+  <!--<ion-list *ngIf="index == 1" >
+    <button text-uppercase ion-item  *ngFor=" let subscription of subscriptionPrice; let i = index" (click)="subscriptionSelected(subscriptionValidity[i])" >
       <div class = "months-value">
-        {{subscription}}
+        {{subscriptionValidity[i].split('_').join(' ')}} - {{subscription}}
       </div>
     </button>
-  </ion-list>
+  </ion-list>-->
+  <div *ngIf="index == 1">
+    <div class="logo-div">
+      <img class="avatar-image" src="./assets/imgs/witcurve.jpg">
+    </div>
+    <div class="font-14" *ngIf="user.subscriptionEndDate" text-center>
+      Subscription End Date - {{user.subscriptionEndDate | date : 'dd-MM-yyyy'}}
+    </div>
+
+    <div class = "pricing-model color-primary">
+      <div class="monthly-fee">
+        Monthly Fee &#8377;150
+      </div>
+
+      <div class = "subscription-box-wrapper" *ngFor="let subscription of subscriptionPrice; let i = index" (click)="setModelForPayment(subscriptionValidity[i])">
+        <div class="subscription-box" [ngClass]="(modelForPayment == subscriptionValidity[i]) ? 'subscription-box-active': ''">
+          <div class="row">
+            <div class="monthly-fee box-line-height" col-6>
+              {{getMonthsValues(subscriptionValidity[i])}}
+
+            </div>
+            <div class="font-18" col-6>
+              <div class="row">
+                <div col-3 class="font-12 striked-price disabled same-line-height">
+                  &#8377;{{getMaxPrice(subscriptionValidity[i])}}
+                </div>
+                <div  col-7>
+                  <div class="monthly-fee font-20 same-line-height">
+                    &#8377;{{subscription}}<sup class="font-10">*</sup>
+                  </div>
+                  <div class="disabled font-10">
+                    at &#8377;{{getDiscount(subscriptionValidity[i])}} off
+                  </div>
+                </div>
+                <div class="margin-left-4">
+                  <ion-checkbox disabled [(ngModel)]="modelForPayment == subscriptionValidity[i]" ></ion-checkbox>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="font-10">
+        *upto 2% convenience charge + GST will be charged.
+      </div>
+    </div>
+  </div>
 </ion-content>
+
+<ion-footer class="text-center footer" *ngIf="modelForPayment">
+  <ion-toolbar>
+    <ion-title (click)="showALertBoxAndStartPayment()">Continue with {{getMonthsValues(modelForPayment)}}</ion-title>
+  </ion-toolbar>
+</ion-footer>
+

@@ -1,12 +1,20 @@
 import { Component } from '@angular/core';
-import {IonicPage, LoadingController, NavController, NavParams, Platform, ToastController} from 'ionic-angular';
+import {
+  AlertController,
+  IonicPage,
+  LoadingController,
+  NavController,
+  NavParams,
+  Platform,
+  ToastController
+} from 'ionic-angular';
 import { LeaveSubmitPage } from '../leave-submit/leave-submit';
 import {DataService} from "../../srvices/data.service";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {CalendarComponentOptions} from "ion2-calendar";
 import {NoticeService} from "../../srvices/notice.service";
 import {InAppBrowser, InAppBrowserEvent} from "@ionic-native/in-app-browser";
-import {HomePage} from "../home/home";
+import * as moment from "moment";
 import {TabsPage} from "../tabs/tabs";
 
 /**
@@ -24,29 +32,103 @@ import {TabsPage} from "../tabs/tabs";
 export class PaymentsPage {
   paymentsFor = [];
   mobileNumbers = ['Default'];
-  subscriptionType = [
-    'QUARTERLY', 'SEMI_ANNUALLY', 'ANNUALLY'
-  ];
+  subscriptionType = new Map();
+  subscriptionPrice = [];
+  subscriptionValidity = [];
   user;
   index = 0;
-  currentMobileNumber;
+  currentMobileNumber = '';
   options;
   orderId;
   callBackUrl;
+  modelForPayment;
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
               private noticeService: NoticeService,
               private loadingCtrl: LoadingController,
               private platform: Platform,
+              private alertCtrl: AlertController,
               private schoolMailService: SchoolMailService,
               private iab: InAppBrowser,
               private ds : DataService) {
     this.user = this.ds.getUser();
     if (this.user['subscriptionModel'] == 'STUDENT') {
       this.paymentsFor = ["School Payments - Coming soon", "App Subscription - coming soon"];
+      this.subscriptionType = this.user.institute['pricing'];
+      this.populateSubscripionValues();
     } else {
       this.paymentsFor = ["School Payments - coming soon"];
     }
     this.mobileNumbers.push(this.user['mobileNumbers']);
+  }
+
+  populateSubscripionValues() {
+    if (this.subscriptionType['QUARTERLY']) {
+      this.subscriptionPrice.push(this.subscriptionType['QUARTERLY']);
+      this.subscriptionValidity.push('QUARTERLY')
+    }
+
+
+    if (this.subscriptionType['SEMI_ANNUALLY']) {
+      this.subscriptionPrice.push(this.subscriptionType['SEMI_ANNUALLY']);
+      this.subscriptionValidity.push('SEMI_ANNUALLY')
+    }
+
+    if (this.subscriptionType['ANNUALLY']) {
+      this.subscriptionPrice.push(this.subscriptionType['ANNUALLY']);
+      this.subscriptionValidity.push('ANNUALLY')
+    }
+
+    // this.subscriptionPrice =  Object.keys(this.subscriptionType).map((key) => this.subscriptionType[key]);
+    // this.subscriptionValidity =  Object.keys(this.subscriptionType).map((key) => key);
+  }
+
+  getMonthsValues(subscriptionValidity)  {
+    let months = '';
+    switch (subscriptionValidity) {
+      case 'ANNUALLY':
+        months = '12 Months';
+        break;
+      case 'SEMI_ANNUALLY':
+        months = '6 months';
+        break;
+    }
+
+    return months;
+  }
+  getDiscount(subscriptionValidity) {
+    let discount = 0;
+    switch (subscriptionValidity) {
+      case 'ANNUALLY':
+        discount = 1800- this.subscriptionType[subscriptionValidity];
+        break;
+      case 'SEMI_ANNUALLY':
+        discount = 900- this.subscriptionType[subscriptionValidity];
+        break;
+      case 'QUARTERLY':
+        discount = 450- this.subscriptionType[subscriptionValidity];
+        break;
+    }
+
+    return discount;
+  }
+  getMaxPrice(subscriptionValidity)  {
+    let maxPrice = '';
+    switch (subscriptionValidity) {
+      case 'ANNUALLY':
+        maxPrice = '1800';
+        break;
+      case 'SEMI_ANNUALLY':
+        maxPrice = '900';
+        break;
+      case 'QUARTERLY':
+        maxPrice = '450';
+        break;
+    }
+
+    return maxPrice;
+  }
+  setModelForPayment(subscriptionValidity) {
+    this.modelForPayment = subscriptionValidity;
   }
 
   ionViewDidLoad() {
@@ -69,9 +151,43 @@ export class PaymentsPage {
     }
     this.index = 2;
   }
+  getMapValues() {
+    return Array.from(this.subscriptionType.entries());
+  }
 
-  subscriptionSelected(subcription) {
-    this.noticeService.getPaymentDetails(this.user['studentId'], subcription, this.currentMobileNumber)
+  showALertBoxAndStartPayment() {
+    let currentSubscriptionEndDate;
+    if (this.user.subscriptionEndDate) {
+      currentSubscriptionEndDate = moment(this.user.subscriptionEndDate);
+    } else {
+      currentSubscriptionEndDate = moment();
+    }
+    let monthsToAdd = 0;
+    if (this.modelForPayment == 'ANNUALLY') {
+      monthsToAdd = 12;
+    } else if (this.modelForPayment == 'SEMI_ANNUALLY') {
+      monthsToAdd = 6;
+    } else if (this.modelForPayment == 'QUARTERLY') {
+      monthsToAdd = 3;
+    }
+    var futureDate = moment(currentSubscriptionEndDate).add(monthsToAdd, 'M').format('DD-MM-YYYY');
+    let alert = this.alertCtrl.create({
+      title: 'Subscription',
+      message: 'New Subscription end date will be ' + futureDate,
+      buttons: [{
+        text: 'CONTINUE',
+        handler: () => {
+        this.subscriptionSelected();
+        }
+      }
+      ]
+    });
+    alert.present();
+
+  }
+
+  subscriptionSelected() {
+    this.noticeService.getPaymentDetails(this.user['studentId'], this.modelForPayment, this.currentMobileNumber)
       .subscribe( (data) => {
         this.options = data;
         this.startPayment();

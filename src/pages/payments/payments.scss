@@ -53,4 +53,147 @@ page-payment {
     background-repeat: no-repeat;
     background-size: 14px 14px;
   }
+
+  .payment-model {
+    object-fit: cover;
+    text-align: center;
+    img {
+      width: 50%;
+    }
+  }
+
+  .logo-div {
+    margin-top: 10vh;
+    object-fit: cover;
+    text-align: center;
+    img {
+      width: 80%;
+    }
+  }
+
+  .pricing-model {
+    margin-top: 10vh;
+    text-align: center;
+
+  }
+
+  .monthly-fee {
+    font-size: 24px;
+    font-weight: bold;
+  }
+  .subscription-box-wrapper {
+    margin-top: 20px;
+  }
+  .subscription-box {
+    text-align: left;
+    margin: auto;
+    border-radius: 4px;
+    width: 87%;
+    padding: 15px 8px 15px 16px;
+    border: 1px solid color($colors, primary);
+  }
+
+  .subscription-box-active {
+    background-color: color($colors, primary-color-1-20-opacity);
+  }
+
+  .checkbox-md.checkbox-disabled, .item-md.item-checkbox-disabled ion-label, .checkbox-ios.checkbox-disabled, .item-ios.item-checkbox-disabled ion-label {
+    opacity: 1;
+  }
+
+  .checkbox-md .checkbox-checked, .checkbox-md .checkbox-checked {
+    border-color: white;
+    background-color: white;
+  }
+
+  .checkbox-md .checkbox-checked .checkbox-inner, .checkbox-ios .checkbox-checked .checkbox-inner {
+    left: 6px;
+    top: 3px;
+    position: absolute;
+    width: 5px;
+    height: 10px;
+    border-width: 1.5px;
+    border-top-width: 0;
+    border-left-width: 0;
+    border-style: solid;
+    border-color: color($colors, primary);
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+  }
+
+  .checkbox-md .checkbox-icon, .checkbox-ios .checkbox-icon {
+    border-radius: 2px;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: color($colors, primary);
+    background-color: #fff;
+    -webkit-transition-duration: 280ms;
+    transition-duration: 280ms;
+    -webkit-transition-property: background;
+    transition-property: background;
+    -webkit-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 50%;
+  }
+  .disabled {
+    color: gray;
+  }
+
+  .striked-price {
+    text-decoration: line-through;
+  }
+
+  .same-line-height {
+    line-height: 36px;
+  }
+
+  sup {
+    vertical-align: super;
+  }
+
+  [col-7], [col-5], [col-6], [col-4], [col-3] {
+    padding: 0;
+  }
+
+  ion-checkbox {
+    position: relative;
+    top: 8px;
+  }
+
+  .box-line-height {
+    line-height: 50px;
+  }
+
+  [col-3] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 40px;
+  -ms-flex: 0 0 40px;
+  flex: 0 0 40px;
+  width: 40px;
+  max-width: 40px;
+  }
+
+
+  [col-7] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 76px;
+    -ms-flex: 0 0 76px;
+    flex: 0 0 76px;
+    width: 76px;
+    max-width: 76px;
+  }
+
+  [col-5] {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 48%;
+    -ms-flex: 0 0 48%;
+    flex: 0 0 48%;
+    width: 48%;
+    max-width: 48%;
+  }
+
+
 }
