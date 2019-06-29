@@ -32,6 +32,7 @@ export class TApplyLeavePage {
     from: new Date(),
     to: 0
   };
+  fromDateClicked = false;
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
     private schoolMailService: SchoolMailService,
     private ds: DataService) {
@@ -63,13 +64,21 @@ export class TApplyLeavePage {
   }
 
   onChange(event) {
+    if ((this.toDate > new Date(event.time).toLocaleDateString('sv-SE')) && !this.fromDateClicked) {
+      this.toDate = null;
+      this.workingDays = 0;
+    }
     this.fromDate = new Date(event.time).toLocaleDateString('sv-SE');
+    if (!this.toDate) {
+      this.toDate = this.fromDate;
+    }
     if (this.toDate && this.toDate >= this.fromDate) {
       this.getLeavesCount();
     } else {
       this.toDate = null;
       this.workingDays = 0;
     }
+    this.fromDateClicked = true;
     // this.fromDate = new Date(this.dateRange.from);
     // this.toDate = new Date(this.dateRange.to);
   }
@@ -82,12 +91,10 @@ export class TApplyLeavePage {
       this.fromDate = null;
       this.workingDays = 0;
     }
-    if (!this.toDate) {
-      this.toDate = this.fromDate;
-    }
-    if (this.toDate && this.toDate >= this.fromDate) {
-      this.getLeavesCount();
-    }
+
+    setTimeout( () => {
+      this.fromDateClicked = false;
+    }, 0);
   }
 
   toDateChanged(event) {
