@@ -305,12 +305,12 @@ export class DataService {
     return this.addmisionId;
   }
 
-  getOTPForParent(mobile, changePassword) {
+  getOTPForParent(mobile, changePassword, userName) {
     let url = `${this.serverUrl}/api/generate-otp?contactNumber=${mobile}`;
     if (changePassword) {
       url += '&changePassword=true'
     }
-    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId});
+    return this.http.post(url, {username: userName});
   }
 
   validateOTPForParent(otp) {

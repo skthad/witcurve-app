@@ -259,7 +259,7 @@ export class PasswordResetPage {
 
   requestOTP() {
     this.isClicked = true;
-    this.ds.getOTPForParent(this.mobileNo, this.forgotPassword
+    this.ds.getOTPForParent(this.mobileNo, this.forgotPassword, this.user['userName']
     ).subscribe((data) => {
       this.isOtpSent = true;
       this.isClicked = false;
