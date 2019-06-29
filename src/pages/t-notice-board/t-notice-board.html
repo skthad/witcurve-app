@@ -42,8 +42,12 @@
                 <span *ngIf="nd.createdBy !== user['userName'] ">{{nd.signature}} </span>
                 <span *ngIf="nd.createdBy === user['userName'] ">posted by you </span>
 
-                <!--<span *ngIf="nd.standardName  && nd.type !== 'STAFF_NOTICE'"> to {{nd.standardName}}</span> -->
-                <!--<span *ngIf="nd.type === 'STAFF_NOTICE' && !nd.standardName"> to ALL STAFF</span>-->
+                <span *ngIf="nd.type !== 'STAFF_NOTICE'">
+                  <span *ngIf="nd.grade">to {{nd.grade}}</span>
+                  <span *ngIf="!nd.grade && nd.standardName">to {{nd.standardName}}</span>
+                  <span *ngIf="!nd.grade && !nd.standardName">to All Student & Staff</span>
+                </span>
+                <span *ngIf="nd.type === 'STAFF_NOTICE'"> to All Staff</span>
               </div>
 
             </div>
