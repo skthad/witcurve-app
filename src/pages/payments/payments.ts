@@ -137,7 +137,7 @@ export class PaymentsPage {
 
   paymentForSelected(i) {
     if (i == 0) {
-      this.ds.presentToast('Payment coming soon.');
+      this.ds.presentToast('School payment coming soon.');
     } else {
       this.index = 1;
     }
