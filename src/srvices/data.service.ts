@@ -265,6 +265,14 @@ export class DataService {
     }
   }
 
+  setInTeacherPasswordPage(inTeacherPasswordPage) {
+    this.localStorage.store('in-teacher-password', inTeacherPasswordPage);
+  }
+
+  getInTeacherPasswordPage() {
+    return this.localStorage.retrieve('in-teacher-password');
+  }
+
   setLoginType(loginType) {
     this.localStorage.store('login-type', loginType);
   }

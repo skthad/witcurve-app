@@ -40,7 +40,7 @@
       You are kindly requested to approve my leave for a period of
       {{numLeaves}} day<span *ngIf="numLeaves > 1">s  from {{fromDate | date : 'dd-MM-yyyy'}}
       to {{toDate | date: 'dd-MM-yyyy'}}. </span>
-      <span *ngIf="numLeaves === 1"> on {{fromDate.fromLeaveDate | date: 'dd-MM-yyyy'}}.</span>
+      <span *ngIf="numLeaves == 1"> on {{fromDate | date: 'dd-MM-yyyy'}}.</span>
 
     </div>
   </ion-item-group>
