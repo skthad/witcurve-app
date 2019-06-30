@@ -37,7 +37,9 @@
             <div col-8 class="posted-by">
               <div  *ngIf="nd.signature">
                 {{nd.signature}}
-                <!--<span *ngIf="nd.standardName"> to {{nd.standardName}}</span>-->
+                <span *ngIf="nd.grade"> to {{nd.grade}}</span>
+                <span *ngIf="!nd.drade && nd.standardName"> to {{nd.standardName}}</span>
+                <span *ngIf="!nd.grade && !nd.standardName">to All Student & Staff</span>
               </div>
             </div>
             <div col-4 class="posted-date"  text-right>

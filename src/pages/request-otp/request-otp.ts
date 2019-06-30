@@ -173,6 +173,7 @@ export class RequestOtpPage {
       if (!this.forgotPassword) {
         this.storage.set('my_token', data['id_token']).then(() => {
           if (this.loginType === 'Parent') {
+            this.ds.clearUser();
             this.setStandardAndRollNumber();
           } else {
             this.setUserContextForTeacher();

@@ -45,7 +45,7 @@
       <div *ngIf="noticeDetails.signature" text-left>
         <span *ngIf="user.loginType === 'Parent' || noticeDetails.createdBy !== user['userName']">{{noticeDetails.signature}}</span>
         <span *ngIf="user.loginType === 'Teacher' && noticeDetails.createdBy === user['userName']">posted by you</span>
-        <span *ngIf="user.loginType == 'Teacher'">
+        <span >
           <span *ngIf="noticeDetails.type !== 'STAFF_NOTICE'">
                   <span *ngIf="noticeDetails.grade">to {{noticeDetails.grade}}</span>
                   <span *ngIf="!noticeDetails.grade && noticeDetails.standardName">to {{noticeDetails.standardName}}</span>
