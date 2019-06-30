@@ -214,9 +214,9 @@ export class PaymentsPage {
 
     let url;
     const test = false;
-    if (test) {
+    if (this.callBackUrl.toString().indexOf('https://securegw-stage.paytm.in/theia') > -1 ) {
       url = 'https://securegw-stage.paytm.in/theia/processTransaction?';
-    } else {
+    } else if (this.callBackUrl.toString().indexOf('https://securegw.paytm.in/theia') > -1 ) {
       url = 'https://securegw.paytm.in/theia/processTransaction?';
     }
 
