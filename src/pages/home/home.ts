@@ -256,7 +256,7 @@ export class HomePage {
     }
 
     forkJoin(
-      this.pds.getDiaryDataForWeek(this.user['studentId'], '2019-07-01')
+      this.pds.getDiaryDataForWeek(this.user['studentId'], date)
       // this.eventService.getExamCourseDetailsOnDayForStudent(this.user['studentId'], '2019-01-14')
     )
       .subscribe(([res1]) => {
