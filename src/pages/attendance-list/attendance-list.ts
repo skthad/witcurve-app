@@ -197,7 +197,11 @@ export class AttendanceListPage {
     this.attendanceData = res;
     if (this.attendanceAvailable) {
       this.studentList.forEach((student) => {
-        student.studentPresent = this.attendanceData[student.studentId][0].attendanceType;
+        if (this.attendanceData[student.studentId] && this.attendanceData[student.studentId].length > 0) {
+          student.studentPresent = this.attendanceData[student.studentId][0].attendanceType;
+        } else {
+          student.studentPresent = 'NO_DATA';
+        }
       });
     } else {
       this.studentList.forEach((student) => {
