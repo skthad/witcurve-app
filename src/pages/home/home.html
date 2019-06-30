@@ -46,16 +46,21 @@
         <div class="padding-15">
           <div class="diary-card padding-vertical-10" *ngFor="let d of dd.diaryData">
             <div class="dc-header">
-              <div *ngIf="d.data[0].scd">
-                <span float-left text-uppercase>{{d.data[0].scd.courseTeacher.course.masterSubject}}</span>
-                <span float-left class="margin-left-5 period-time">{{formatTime(d.data[0].scd.gsd)}}</span>
+              <!--<div *ngIf="d.data[0].scd">-->
+              <div class="margin-top-4" *ngFor="let data of d.data; let i = index">
+                <span float-left text-uppercase>{{data.scd.courseTeacher.course.masterSubject}}</span>
+                <span float-left class="margin-left-5 period-time">{{formatTime(data.scd.gsd)}}</span>
                 <div class="clear"></div>
+
+                <div class="dc-body">
+                  {{getDailyUpdateText(data)}}
+                </div>
               </div>
             </div>
 
-            <div class="dc-body">
+           <!-- <div class="dc-body">
               {{getDailyUpdateText(d)}}
-            </div>
+            </div>-->
           </div>
       </div>
       </div>
