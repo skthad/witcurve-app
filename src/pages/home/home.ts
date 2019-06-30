@@ -122,11 +122,11 @@ export class HomePage {
   }
 
   getDailyUpdateText(data) {
-    for (const d of data.data) {
-      if (d.type === 'DAILY_UPDATE' || d.type === 'SCHOOL_EVENT' || (d.date !== d.createdDate.split('T')[0])) {
-        return d.description;
+    // for (const d of data.data) {
+      if (data.type === 'DAILY_UPDATE' || data.type === 'SCHOOL_EVENT' || (data.date !== data.createdDate.split('T')[0])) {
+        return data.description;
       }
-    }
+    // }
 
     return 'No Update Posted.'
   }
@@ -256,7 +256,7 @@ export class HomePage {
     }
 
     forkJoin(
-      this.pds.getDiaryDataForWeek(this.user['studentId'], date)
+      this.pds.getDiaryDataForWeek(this.user['studentId'], '2019-07-01')
       // this.eventService.getExamCourseDetailsOnDayForStudent(this.user['studentId'], '2019-01-14')
     )
       .subscribe(([res1]) => {
