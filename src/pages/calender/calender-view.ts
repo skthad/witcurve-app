@@ -26,6 +26,7 @@ export class CalenderPage {
   startOfWeek = moment(this.currentDate).startOf('week').toDate();
   viewType = "upcoming";
   upcomingEvents : any;
+  upcomingEventsExams : any;
   dailyEvents: any;
   examEvents;
   user;
@@ -102,6 +103,7 @@ export class CalenderPage {
         this.eventService.getUpcomingExamCourseDetailsForStudent(this.user['studentId'], todaysDate)
       ).subscribe( ([res1, res2]) => {
         this.populateUpcomingEvents(res1);
+        this.upcomingEventsExams = res2;
       }, (error) => {
 
       });
@@ -241,6 +243,9 @@ export class CalenderPage {
       case 'TEST':
         defaultClass =  'test-';
         break;
+      case 'PERIODIC_TEST':
+        defaultClass = 'test-';
+        break;
       case 'ASSIGNMENT':
         defaultClass = 'test-';
         break;
@@ -261,6 +266,9 @@ export class CalenderPage {
       case 'TEST':
         eventDescription =  'TEST';
         break;
+      case 'PERIODIC_TEST':
+        eventDescription =  'WEEKLY TEST';
+        break;
       case 'ASSIGNMENT':
         eventDescription = 'ASSIGN.';
         break;
@@ -280,6 +288,9 @@ export class CalenderPage {
       case 'TEST':
         eventHeader =  event.scd.courseTeacher.course.masterSubject;
         break;
+      case 'PERIODIC_TEST':
+        eventHeader =  event.name + ', ' + event.courseTeacher.course.masterSubject;
+        break;
       case 'ASSIGNMENT':
         eventHeader = event.courseTeacher.course.masterSubject;
         break;
@@ -294,7 +305,7 @@ export class CalenderPage {
   }
 
   showInCalendar(event) {
-    if (event.type === 'TEST' || event.type === 'ASSIGNMENT' || event.type === 'HOLIDAY' || event.type === 'SCHOOL_EVENT' ) {
+    if (event.type === 'TEST' || event.type === 'ASSIGNMENT' || event.type === 'HOLIDAY' || event.type === 'SCHOOL_EVENT'  || event.type == 'PERIODIC_TEST') {
       return true;
     }
     return false;
@@ -306,7 +317,7 @@ export class CalenderPage {
     let modal = this.modalCtrl.create(TestAssignmentModalPage, {
       data: event
     });
-    if (event.type === 'TEST' || event.type === 'ASSIGNMENT') {
+    if (event.type === 'TEST' || event.type === 'ASSIGNMENT' || event.type === 'PERIODIC_TEST') {
       modal.present();
     }
   }

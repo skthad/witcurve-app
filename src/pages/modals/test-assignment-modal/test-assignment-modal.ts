@@ -40,10 +40,23 @@ export class TestAssignmentModalPage {
     return moment(start.slice(0,2) + ';' + start.slice(2, 4), 'HH:mm').format('hh:mm A');
   }
 
+  getHeader() {
+    switch(this.event.type) {
+      case 'TEST':
+        return 'TEST';
+      case 'PERIODIC_TEST':
+        return 'WEEKLY TEST';
+      case 'ASSIGNMENT':
+        return 'ASSIGNMENT';
+    }
+    return '';
+  }
   getCourseName() {
     switch(this.event.type) {
       case 'TEST':
         return this.event.scd.courseTeacher.course.masterSubject;
+      case 'PERIODIC_TEST':
+        return this.event.name + ', ' + this.event.courseTeacher.course.masterSubject;
       case 'ASSIGNMENT':
         return this.event.courseTeacher.course.masterSubject;
     }

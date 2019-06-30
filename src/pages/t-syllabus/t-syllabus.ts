@@ -19,6 +19,8 @@ import { TeacherService } from '../../srvices/teacher.service';
 export class TSyllabusPage {
   course;
   courseContent;
+  courseContentParent = [];
+  courseContentMap = new Map();
   constructor(public navCtrl: NavController, public navParams: NavParams, public teacherService: TeacherService, private toastCtrl: ToastController) {
     this.course = this.navParams.get('course');
   }
@@ -35,8 +37,34 @@ export class TSyllabusPage {
     this.teacherService.getCourseContentsByCourse(this.course.id)
       .subscribe( (data) => {
         this.courseContent = data;
+        this.populateCourseContent();
       }, (error) => {
       });
   }
 
+  populateCourseContent() {
+    for (let course of this.courseContent) {
+      if (!course.parentContentId) {
+        this.courseContentParent.push(course);
+      } else {
+        if (!this.courseContentMap.has(course.parentContentId)) {
+          let array = [];
+          array.push(course);
+          this.courseContentMap.set(course.parentContentId, array);
+        } else {
+          let array = this.courseContentMap.get(course.parentContentId);
+          array.push(course);
+          this.courseContentMap.set(course.parentContentId, array);
+        }
+      }
+    }
+  }
+
+  toggleSection(i) {
+    this.courseContentParent[i].open = !this.courseContentParent[i].open;
+  }
+
+  getSubtopics(parentContentId) {
+    return this.courseContentMap.get(parentContentId);
+  }
 }

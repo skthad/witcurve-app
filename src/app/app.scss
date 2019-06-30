@@ -149,6 +149,7 @@ ion-app {
             background-color:  color($colors, primary);
             padding: 0px 0 20px;
             height: 40%;
+          flex-grow: 0;
             .header-int-wrapper {
                 background-color: white;
                 border-radius: 40% 15% 25% 0;
@@ -458,11 +459,17 @@ ion-spinner {
 }
 
 .legal-wrapper {
-  position: absolute;
-  bottom: 4px;
   width: 100%;
   color: gray;
+  flex-grow: 0;
   text-decoration: underline;
+}
+
+.scroll-content {
+  display: flex;
+  display: -webkit-flex;
+  flex-direction: column;
+  -webkit-flex-direction: column;
 }
 //.fake-spinner {
 //  background-image: url("../assets/imgs/fake-splash.gif") !important;

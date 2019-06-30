@@ -24,6 +24,8 @@ export class SubjectDetailPage {
   courseContents;
   error = false;
   errorMsg;
+  courseContentParent = [];
+  courseContentMap = new Map();
 
   constructor(public navCtrl: NavController,
               private teacherService: TeacherService,
@@ -39,6 +41,7 @@ export class SubjectDetailPage {
       .subscribe( (data) => {
         this.error = false;
         this.courseContents = data;
+        this.populateCourseContent();
       }, (error) => {
         this.error = false;
         this.errorMsg = error['error']['Error Message'];
@@ -78,6 +81,32 @@ export class SubjectDetailPage {
       teacherName: teacherName,
       courserTeacherDTOId: teacher.id
     });
+  }
+
+  populateCourseContent() {
+    for (let course of this.courseContents) {
+      if (!course.parentContentId) {
+        this.courseContentParent.push(course);
+      } else {
+        if (!this.courseContentMap.has(course.parentContentId)) {
+          let array = [];
+          array.push(course);
+          this.courseContentMap.set(course.parentContentId, array);
+        } else {
+          let array = this.courseContentMap.get(course.parentContentId);
+          array.push(course);
+          this.courseContentMap.set(course.parentContentId, array);
+        }
+      }
+    }
+  }
+
+  toggleSection(i) {
+    this.courseContentParent[i].open = !this.courseContentParent[i].open;
+  }
+
+  getSubtopics(parentContentId) {
+    return this.courseContentMap.get(parentContentId);
   }
 
 }

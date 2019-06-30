@@ -130,7 +130,7 @@ export class RequestOtpPage {
 
   requestOTP() {
     this.isClicked = true;
-    this.ds.getOTPForParent(this.mobileNo, this.forgotPassword
+    this.ds.getOTPForParent(this.mobileNo, this.forgotPassword, this.ds.getLoggingUser()['userName']
     ).subscribe((data) => {
       this.isOtpSent = true;
       this.isClicked = false;
@@ -173,6 +173,7 @@ export class RequestOtpPage {
       if (!this.forgotPassword) {
         this.storage.set('my_token', data['id_token']).then(() => {
           if (this.loginType === 'Parent') {
+            this.ds.clearUser();
             this.setStandardAndRollNumber();
           } else {
             this.setUserContextForTeacher();

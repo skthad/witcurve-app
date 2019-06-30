@@ -29,17 +29,27 @@
     </div>
   </div>
 
-  <div class="card-div">
-    <div class="std-label">Material</div>
-  </div>
-
-  <div class="card-div">
+  <div class="card-div card-div-syllabus">
     <div class="std-label">Syllabi </div>
     <div class="" *ngIf="error">
       <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
     </div>
-    <div  *ngFor="let courseContent of courseContents; let i = index" class = "syllabus-area">
-      <div *ngIf="!courseContent.parentContentId"> {{courseContent.index}}. {{courseContent.contentName}}</div>
+    <div *ngIf="courseContentParent && courseContentParent.length > 0">
+      <div *ngFor="let chapter of courseContentParent; let i = index"  no-lines no-padding>
+        <div [attr.id]="'chapter'+i"  class="chapter-name font-18" style="border-bottom: 1px solid rgba(74, 74, 74, 0.2);" (click)="toggleSection(i)" detail-none [ngClass]="{'chapter-active': chapter.open, 'section': !chapter.open}">
+          <ion-icon class="font-48 grey-color" style="float:right;"  item-right name="ios-arrow-down" *ngIf="!chapter.open"></ion-icon>
+          <ion-icon class="font-48 grey-color" item-right style="float: right" name="ios-arrow-up" *ngIf="chapter.open"></ion-icon>
+          {{chapter.index}}). {{ chapter.contentName }}
+          <div *ngIf="chapter.open" no-lines style="margin-top: 4px">
+            <div style="margin: 0 0 0 8px;" *ngFor="let section of getSubtopics(chapter.id); let j = index" no-padding>
+              <div *ngIf="chapter" class="child section-name font-14" detail-none>
+                {{ section.index }}). {{ section.contentName }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
     <div *ngIf=" errorMsg|| (courseContents && courseContents.length === 0)">
       There is no syllabus available for this subject

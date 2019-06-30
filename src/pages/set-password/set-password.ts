@@ -33,6 +33,9 @@ export class SetPasswordPage {
               private toastCtrl: ToastController,
               private platform: Platform) {
     this.loginType = this.navParams.get('loginType');
+    if (this.loginType == 'Teacher') {
+      this.ds.setInTeacherPasswordPage(true);
+    }
   }
 
   changeInInput() {
@@ -49,7 +52,9 @@ export class SetPasswordPage {
       console.log(e);
 
       // Navigate to another page
-      this.navCtrl.push(DashboardPage);
+      if (this.loginType == 'Parent') {
+        this.navCtrl.push(DashboardPage);
+      }
     }  }
 
   setPassword() {
@@ -66,6 +71,8 @@ export class SetPasswordPage {
           this.showToast('Password has been set successfully');
           if (this.loginType === 'Parent') {
             this.setUserParent();
+          } else {
+            this.ds.setInTeacherPasswordPage(false);
           }
           this.goToTabsPage();
         }, (error) => {
@@ -113,8 +120,6 @@ export class SetPasswordPage {
   backButtonClick() {
     if (this.loginType == 'Parent') {
       this.navCtrl.setRoot(TabsPage);
-    } else if (this.loginType == 'Teacher') {
-      this.navCtrl.setRoot(TabsTeacherPage);
     }
 
   }

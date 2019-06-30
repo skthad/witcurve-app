@@ -44,23 +44,23 @@
 
           <ion-card-content>
             <p><b>{{message.messageDTOs[0].subject}}</b></p>
-            <p>{{message.messageDTOs[message.messageDTOs.length - 1].body}}</p>
+            <!--<p>{{message.messageDTOs[message.messageDTOs.length - 1].body}}</p>-->
             <p>Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
             <p>Meeting Time - {{getTime(message.meetingTime)}}</p>
           </ion-card-content>
           <ion-row *ngIf="message.toUserId === user['userId']">
-              <ion-col *ngIf="message.status === 'PENDING'" >
+              <!--<ion-col *ngIf="message.status === 'PENDING'" >
                 <ion-spinner *ngIf="message.approveWait" cssClass="spinner" item-start name="crescent"></ion-spinner>
                   <button [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''"   *ngIf="!message.approveWait" ion-button icon-start round (click)="approve(message, i)">
                       <ion-icon name="checkmark"> </ion-icon>
                     <div> Approve</div>
                   </button>
-                <!--<button ion-button color="backg"  round (click)="skipSurvey()" > SKIP</button>-->
+                &lt;!&ndash;<button ion-button color="backg"  round (click)="skipSurvey()" > SKIP</button>&ndash;&gt;
                 <button [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''" *ngIf="!message.approveWait" ion-button icon-start round (click)="decline(message, i)">
                       <ion-icon name="close"> </ion-icon>
                     <div> Decline</div>
                   </button>
-                </ion-col>
+                </ion-col>-->
               <ion-col *ngIf="message.status === 'APPROVED'">
                   <p> <ion-icon name="checkmark"></ion-icon> Approved</p>
               </ion-col>
@@ -87,7 +87,7 @@
             </ion-card-header>
           <ion-card-content>
               <p><b>{{message.messageDTOs[0].subject}}</b></p>
-              <p>{{message.messageDTOs[message.messageDTOs.length - 1].body}}</p>
+              <!--<p>{{message.messageDTOs[message.messageDTOs.length - 1].body}}</p>-->
               <p>Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
               <p>Meeting Time - {{getTime(message.meetingTime)}}</p>
           </ion-card-content>

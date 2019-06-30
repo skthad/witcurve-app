@@ -75,7 +75,7 @@ export class DataService {
     let email = data['currentUser']['email'];
     let hasPassword = data['currentUser']['hasPassword'];
     let mobileNumbers = data['studentStandardDTO']['student']['registeredMobileNumber'];
-    let subscriptionEndDate = data['currentUser']['subscriptionEndDate'];
+    let subscriptionEndDate = student['subscriptionEndDate'];
     let mainSchoolInfoUserId;
     if ( data['instituteMap'] && data['instituteMap'][instituteId] && data['instituteMap'][instituteId]['schoolMap'] && data['instituteMap'][instituteId]['schoolMap'][schoolId] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0] && data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId']) {
       mainSchoolInfoUserId = data['instituteMap'][instituteId]['schoolMap'][schoolId]['schoolInfos'][0]['mainSchoolInfoUserId'];
@@ -101,6 +101,7 @@ export class DataService {
     user.student = student;
     user.hasPassword = hasPassword;
     user.mobileNumbers = mobileNumbers;
+    user.institute = institute;
     user.instituteId = instituteId;
     user.subscriptionModel = subscriptionModel;
     user.subscriptionEndDate = subscriptionEndDate;
@@ -150,6 +151,7 @@ export class DataService {
     user.token = null;
     this.addmisionId = user.admissionId;
     this.setUser(user);
+    this.setLoggingUser(user);
   }
 
   getSavedUsersForSwitching() {
@@ -264,6 +266,14 @@ export class DataService {
     }
   }
 
+  setInTeacherPasswordPage(inTeacherPasswordPage) {
+    this.localStorage.store('in-teacher-password', inTeacherPasswordPage);
+  }
+
+  getInTeacherPasswordPage() {
+    return this.localStorage.retrieve('in-teacher-password');
+  }
+
   setLoginType(loginType) {
     this.localStorage.store('login-type', loginType);
   }
@@ -296,12 +306,12 @@ export class DataService {
     return this.addmisionId;
   }
 
-  getOTPForParent(mobile, changePassword) {
+  getOTPForParent(mobile, changePassword, userName) {
     let url = `${this.serverUrl}/api/generate-otp?contactNumber=${mobile}`;
     if (changePassword) {
       url += '&changePassword=true'
     }
-    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId});
+    return this.http.post(url, {username: userName});
   }
 
   validateOTPForParent(otp) {
