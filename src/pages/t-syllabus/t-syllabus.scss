@@ -1,5 +1,16 @@
 page-t-syllabus {
     .course-content-wrapper {
-      margin: 16px;
+      margin: 16px 16px 4px 16px;
     }
+
+  .chapter-name {
+    -webkit-box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.14);
+    margin: 0 10px 10px 10px;
+    border-radius: 2px;
+    width: calc(100% - 20px);
+    background: #fff;
+    color: #000000;
+    padding: 8px 8px 8px 10px
+  }
 }
