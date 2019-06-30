@@ -158,7 +158,11 @@ export class PaymentsPage {
   showALertBoxAndStartPayment() {
     let currentSubscriptionEndDate;
     if (this.user.subscriptionEndDate) {
-      currentSubscriptionEndDate = moment(this.user.subscriptionEndDate);
+      if (moment().subtract(1, 'd') > moment(this.user.subscriptionEndDate)) {
+        currentSubscriptionEndDate = moment();
+      } else {
+        currentSubscriptionEndDate = moment(this.user.subscriptionEndDate);
+      }
     } else {
       currentSubscriptionEndDate = moment();
     }
