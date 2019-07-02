@@ -250,6 +250,7 @@ export class MyApp {
     this.classDetails = this.user['grade'] + '-' + this.user['section'];
     if (this.user['loginType'] == 'Teacher') {
       this.getStandardForClassTeacher();
+      this.enabled = true;
     } else {
       this.getData(data)
     }
