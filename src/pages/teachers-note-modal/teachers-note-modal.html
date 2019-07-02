@@ -64,6 +64,13 @@
       </div>
     </ng-container>
   </ion-scroll>
+
+  <div  *ngFor="let course of courseContent">
+    <div class="margin-left-8" *ngIf="course.selected">
+      {{course.index}}). {{course.contentName}}
+    </div>
+
+  </div>
   <div class="diary-button text-center margin-top-10">
     <button (click)="postDiaryData()" ion-button>{{data ? 'Update' : 'Post'}}</button>
   </div>
