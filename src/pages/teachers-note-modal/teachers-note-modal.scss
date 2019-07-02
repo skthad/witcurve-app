@@ -15,7 +15,7 @@ page-teachers-note-modal {
     color: white;
   }
   .scroll-horizontal{
-    margin: 25px 0 0 0;
+    margin: 16px 0 0 0;
     white-space: nowrap;
     height: 50px;
   }
@@ -24,11 +24,18 @@ page-teachers-note-modal {
     display: inline-flex;
   }
 
+  .diary-wrapper {
+    .label-ios, .label-md {
+      margin:  4px 0 0 0;
+    }
+    height: 262px;
+  }
+
     .diary-textarea{
         textarea {
             height: 200px;
         }
-        height: 200px;
+      //height: 200px;
     }
 
   .bar-button-md[icon-only], .bar-button-ios[icon-only] {
@@ -42,5 +49,40 @@ page-teachers-note-modal {
 
   .button-md, .button-ios {
     background-color: color($colors, teacher-primary);
+  }
+
+  .list-header-md, .list-header-ios {
+    padding-left: 0;
+    margin-bottom: 0;
+    min-height: 1.5rem;
+    border-top: 1px solid #dedede;
+    font-size: 1.4rem;
+    color: #757575;
+
+    .label-md, .label-ios {
+      margin: 4px 0 0 0;
+    }
+  }
+
+  .card-md, .card-ios {
+    margin: 4px 10px 0 10px;
+    .card-header-md, .card-header-ios {
+      padding: 4px 16px;
+    }
+  }
+
+  .subject-wrapper {
+    height: 32px !important;
+    margin: 4px 10px 0 10px;
+    border-radius: 2px;
+    width: calc(100% - 20px);
+    font-size: 1.4rem;
+    background: #fff;
+    -webkit-box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    padding: 4px;
+  }
+  ion-card.diary-wrapped-wrapper {
+    min-height: 150px;
   }
 }

@@ -30,23 +30,23 @@
     <p>{{today | date:'fullDate'}}</p>
   </ion-list-header>
 
-  <ion-card>
-    <ion-card-header>
+  <div class="subject-wrapper">
+    <!--<ion-card-header>-->
       <span>
         {{ standardGrade }}-{{ standardSection }} ({{course.masterSubject}})
       </span>
       <span class="time-wrapper pull-right">
         {{ sectionTime }}
       </span>
-    </ion-card-header>
-  </ion-card>
-  <ion-card>
+    <!--</ion-card-header>-->
+  </div>
+  <ion-card class="diary-wrapped-wrapper">
     <div class="diary-wrapper">
       <ion-item>
         <ion-label stacked> Diary Message</ion-label>
         <ion-textarea maxlength="255" class="diary-textarea" [(ngModel)]="diaryContent"></ion-textarea>
       </ion-item>
-      <div class="margin-top-10 margin-bottom-10 margin-right-10" text-right *ngIf="diaryContent && diaryContent.length">
+      <div class="margin-top-4 margin-bottom-4 margin-right-10" text-right *ngIf="diaryContent && diaryContent.length">
         {{diaryContent.length}}/255 characters
       </div>
     </div>
@@ -76,3 +76,8 @@
   </div>
 
 </ion-content>
+<!--<ion-footer>
+  <div class="diary-button text-center margin-top-10">
+    <button (click)="postDiaryData()" ion-button>{{data ? 'Update' : 'Post'}}</button>
+  </div>
+</ion-footer>-->
