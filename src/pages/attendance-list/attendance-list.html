@@ -18,7 +18,7 @@
 </ion-header>
 
 
-<ion-content padding>
+<ion-content [ngClass] = "!attendanceAvailable ? 'take-attendance' : ''" padding>
   <div class="no-class" *ngIf="standardForClassTeacher.length === 0">
     It seems you are not a class teacher. Contact admin for more info.
 
@@ -96,12 +96,12 @@
   </ion-fab>
 </ion-content>
 
-<div *ngIf="!attendanceAvailable && !isHolidayDate">
-    <ion-footer>
+<!--<div >-->
+    <ion-footer *ngIf="!attendanceAvailable && !isHolidayDate">
         <ion-toolbar class="text-center">
           <!-- <ion-title>Footer</ion-title> -->
           <button  ion-button round center [disabled] = "isClicked" *ngIf="!isEdit" (click)="submitAttendance()">Submit</button>
           <button  ion-button round center [disabled] = "isClicked" *ngIf="isEdit" (click)="editAttendance()">Update</button>
         </ion-toolbar>
       </ion-footer>
-</div>
+<!--</div>-->
