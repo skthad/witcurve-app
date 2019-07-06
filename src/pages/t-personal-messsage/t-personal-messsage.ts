@@ -4,6 +4,7 @@ import { TeacherService } from '../../srvices/teacher.service';
 import { TMessageThreadPage } from '../t-message-thread/t-message-thread';
 import {DataService} from "../../srvices/data.service";
 import {TComposeMailPage} from "../t-compose-mail/t-compose-mail";
+import {forkJoin} from "rxjs/observable/forkJoin";
 
 /**
  * Generated class for the TPersonalMesssagePage page.
@@ -26,6 +27,7 @@ export class TPersonalMesssagePage {
   receivedMessageData = [];
   sentMessageData = [];
   isAdminMsg;
+  gettingData = false;
 
   constructor(public navCtrl: NavController,
               private ds: DataService,
@@ -65,7 +67,7 @@ export class TPersonalMesssagePage {
     ionViewWillEnter() {
     this.viewType = 'received';
     this.getInboxMsg();
-    this.getOutboxMsg();
+    // this.getOutboxMsg();
   }
 
   swipeFunction(event) {
@@ -87,21 +89,27 @@ export class TPersonalMesssagePage {
   }
 
   getInboxMsg() {
-    this.teacherService.getPersonalMessageThreads(this.user['userId'], 'inbox', this.isAdminMsg).subscribe((res) => {
-      console.log('response received', res);
-      this.receivedMessageData = [];
-      if(res) {
+    forkJoin(
+      this.teacherService.getPersonalMessageThreads(this.user['userId'], 'inbox', this.isAdminMsg),
+      this.teacherService.getPersonalMessageThreads(this.user['userId'] , 'outbox', this.isAdminMsg)
+    )
+      .subscribe( ([res, res2]) => {
+        this.receivedMessageData = [];
+        this.gettingData = true;
         this.resData = res;
         for (let message of this.resData.content) {
           this.receivedMessageData.push(message);
         }
         this.messagesData = this.receivedMessageData;
+        this.sentMessageData = [];
+        this.resData = res2;
+        for (let message of this.resData.content) {
+          this.sentMessageData.push(message);
+        }
+      }, (error) => {
 
-        console.log(this.messagesData);
-      }
-    }, (error) => {
+      });
 
-    });
   }
 
 
@@ -112,10 +120,7 @@ export class TPersonalMesssagePage {
       console.log('response received', res);
       this.sentMessageData = [];
       if(res) {
-        this.resData = res;
-        for (let message of this.resData.content) {
-          this.sentMessageData.push(message);
-        }
+
 
         console.log(this.messagesData);
       }

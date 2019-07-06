@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angular';
+import {IonicPage, NavController, NavParams, ToastController, ViewController} from 'ionic-angular';
 import { FormBuilder, Validators } from '@angular/forms';
 import { TGlobalProvider } from '../../providers/t-global/t-global';
 import { TeacherService } from '../../srvices/teacher.service';
@@ -40,6 +40,7 @@ export class TReplyMailPage {
   user;
   constructor(public navCtrl: NavController,
               public navParams: NavParams,
+              private viewCtrl: ViewController,
               private ds: DataService,
               public tGlobal: TGlobalProvider, private formBuilder: FormBuilder, public teacherService: TeacherService, private toastCtrl: ToastController) {
     this.user = this.ds.getUser();
@@ -78,7 +79,7 @@ export class TReplyMailPage {
       this.isClicked = false;
       if(res) {
         console.log(res);
-        this.presentToast();
+        this.presentToast(res);
       }
     }, (error) => {
       this.isClicked = false;
@@ -86,16 +87,16 @@ export class TReplyMailPage {
   }
 
   discardMail() {
-    this.navCtrl.pop();
+    this.viewCtrl.dismiss();
   }
-  presentToast() {
+  presentToast(data) {
     let toast = this.toastCtrl.create({
       message: 'Reply was sent successfully',
       duration: 1500,
       position: 'top'
     });
     toast.present();
-    this.navCtrl.pop();
+    this.viewCtrl.dismiss( {data: data});
 
   }
 

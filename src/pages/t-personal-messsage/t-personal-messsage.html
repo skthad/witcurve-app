@@ -32,6 +32,9 @@
 
 <ion-content    padding>
 
+  <div text-center class="margin-top-4" *ngIf="!gettingData">
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
 
   <ion-list (swipe)  = "swipeFunction($event)" style="height: 100%;">
     <div class="message-wrapper" *ngIf="messagesData">
