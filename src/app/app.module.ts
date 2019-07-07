@@ -90,6 +90,8 @@ import {TermsPoliciesPopup} from "../pages/modals/terms-policies-popup/terms-pol
 import {CommonService} from "../srvices/common.service";
 import {Push} from "@ionic-native/push";
 import {Deeplinks} from "@ionic-native/deeplinks";
+import {RefundCancellationPolicyPage} from "../pages/refund-cancellation-policy/refund-cancellation-policy";
+import {ContactUsPage} from "../pages/contact-us/contact-us";
 
 
 
@@ -150,6 +152,8 @@ const components = [MyApp,
   TermsAndConditionPage,
   TermsPoliciesPopup,
   PrivacyPolicyPage,
+  RefundCancellationPolicyPage,
+  ContactUsPage,
   TProfilePage];
 
 @NgModule({

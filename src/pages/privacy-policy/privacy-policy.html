@@ -183,3 +183,9 @@
     </div>
   </div>
 </ion-content>
+
+<ion-footer *ngIf="legal">
+  <button (click)="openRefundPage()" ion-button float-right clear>
+    Refund and Cancellation Policy &nbsp; <ion-icon  md="md-arrow-forward"> </ion-icon>
+  </button>
+</ion-footer>

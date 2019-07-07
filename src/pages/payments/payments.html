@@ -7,7 +7,7 @@
 <ion-header>
 
   <ion-navbar>
-    <ion-title>Payments</ion-title>
+    <ion-title>Fee Payment</ion-title>
   </ion-navbar>
 
 </ion-header>
@@ -15,15 +15,30 @@
 
 <ion-content padding>
   <ion-list *ngIf="!index" >
-    <button text-uppercase ion-item  *ngFor=" let payment of paymentsFor; let i = index" (click)="paymentForSelected(i)" >
+    <button ion-item  *ngFor=" let payment of paymentsFor; let i = index" (click)="paymentForSelected(i)" >
       <div *ngIf="i" class = "payment-model">
-        <img src="./assets/imgs/school-app.jpg">
-
+        <div class="row">
+          <div col-4>
+            <img src="./assets/imgs/school-app.svg">
+          </div>
+          <div col-8>
+            <div class="font-24 color-primary">
+              MOBILE APP FEE
+            </div>
+            <div *ngIf="user.subscriptionEndDate" class="font-14 color-primary">
+              Valid up to {{getFormattedDate(user.subscriptionEndDate)}}
+            </div>
+          </div>
+        </div>
       </div>
       <div *ngIf="!i" class = "payment-model">
-        <img src="./assets/imgs/school.jpg">
-        <div  class="font-24 color-primary">
-          SCHOOL
+        <div class="row">
+          <div col-4>
+            <img src="./assets/imgs/school.svg">
+          </div>
+          <div col-8 class="color-primary font-24 equal-line-height">
+            SCHOOL FEE
+          </div>
         </div>
       </div>
     </button>
@@ -44,10 +59,7 @@
   </ion-list>-->
   <div *ngIf="index == 1">
     <div class="logo-div">
-      <img class="avatar-image" src="./assets/imgs/witcurve.jpg">
-    </div>
-    <div class="font-14" *ngIf="user.subscriptionEndDate" text-center>
-      Current Subscription End Date - {{user.subscriptionEndDate | date : 'dd-MM-yyyy'}}
+      <img class="avatar-image" src="./assets/imgs/witcurve.svg">
     </div>
 
     <div class = "pricing-model color-primary">
@@ -64,7 +76,7 @@
             </div>
             <div class="font-18" col-6>
               <div class="row">
-                <div col-3 class="font-12 striked-price disabled same-line-height">
+                <div col-3 class="font-14 striked-price disabled same-line-height">
                   &#8377;{{getMaxPrice(subscriptionValidity[i])}}
                 </div>
                 <div  col-7>
@@ -88,11 +100,26 @@
       </div>
     </div>
   </div>
+  <div *ngIf="index == 2">
+    <div>
+      <div class="after-payment-img-wrapper">
+        <img class="after-payment-img" [src]="paymentSuccess ? './assets/imgs/payment-success.svg' : './assets/imgs/payment-fail.svg' ">
+      </div>
+      <div class="after-payment-text">
+        <span class="payment-success" *ngIf="paymentSuccess">
+          Subscription extended. New subscription end date is <span *ngIf="newUser && newUser.subscriptionEndDate" class="bold-font">{{getFormattedDate(newUser.subscriptionEndDate)}}</span>.
+        </span>
+        <span class="payment-failure" *ngIf="!paymentSuccess">
+          Payment failure, please try again later.
+        </span>
+      </div>
+    </div>
+  </div>
 </ion-content>
 
-<ion-footer class="text-center footer" *ngIf="modelForPayment">
+<ion-footer class="text-center footer" *ngIf="modelForPayment && index == 1">
   <ion-toolbar>
-    <ion-title (click)="showALertBoxAndStartPayment()">Continue with {{getMonthsValues(modelForPayment)}}</ion-title>
+    <ion-title (click)="showALertBoxAndStartPayment()">Subscribe Now</ion-title>
   </ion-toolbar>
 </ion-footer>
 

@@ -186,10 +186,7 @@ export class ProfilePage {
     let emailArray = document.querySelectorAll('.email span');
     let myEmail = emailArray[0].innerHTML;
     if (!myEmail) {
-      this.ds.presentToast('Please enter your email id.');
-      return
-    }
-    if (!this.commonService.validateEmail(myEmail)) {
+    } else if (!this.commonService.validateEmail(myEmail)) {
       this.ds.presentToast('Please enter a valid email');
       return
     }
@@ -250,7 +247,11 @@ export class ProfilePage {
     this.studentBody.address1 = address1;
     this.studentBody.address2 = address2;
     this.studentBody.city = city;
-    this.studentBody.email = myEmail;
+    if (myEmail) {
+      this.studentBody.email = myEmail;
+    } else {
+      this.studentBody.email = null;
+    }
     this.studentBody.dateOfBirth = moment(this.dateOfBirth).format('YYYY-MM-DD');
     // let body = {
     //   alternateMobileNumbers: alternateMobileNumbers,

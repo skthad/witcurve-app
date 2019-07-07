@@ -30,6 +30,7 @@ export class AttendancePage {
   showContent = [];
   dateRangeArray = [];
   presentArray;
+  absentArray;
   fromDate;
   toDate;
   studentId;
@@ -100,8 +101,10 @@ export class AttendancePage {
 
   calculateAttendance() {
     this.presentArray = new Array(this.dateRangeArray.length);
+    this.absentArray = new Array(this.dateRangeArray.length);
     for (let j = 0; j< this.dateRangeArray.length; j++) {
       let present = 0;
+      let absent = 0;
       for ( let i = 0 ; i< this.completeData.length; i++) {
         let dataDateMonth = moment(this.completeData[i].date).month();
         let monthDate = moment(this.dateRangeArray[j]).month();
@@ -112,10 +115,12 @@ export class AttendancePage {
             present += Constants.HALF_DAY;
           } else if (this.completeData[i].attendanceType === 'ABSENT') {
             present += Constants.ABSENT;
+            absent += Constants.PRESENT;
           }
         }
       }
       this.presentArray[j] = present;
+      this.absentArray[j] = absent;
       this.showContent[0] = true;
     }
   }
@@ -218,12 +223,12 @@ export class AttendancePage {
 
   getPresentCount(i) {
     let some = this.dateRangeArray.length- 1- i;
-    return this.presentArray[some]
+    return this.presentArray[some];
   }
 
   getAbsentCount(i) {
     let some = this.dateRangeArray.length- 1- i;
-    return ( this.daysInMonthCount[some] -this.presentArray[some] - this.holidayCount[some]);
+    return this.absentArray[some];
   }
 
   getHolidayCount(i) {

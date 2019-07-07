@@ -13,8 +13,8 @@
           </button>
         </ion-buttons> -->
     <ion-title align-title="left" class="text-left">
-      <span *ngIf="user['userId'] === apiRes_messageDTOs[0].toUserId"> {{apiRes_messageDTOs[0].fromUserName}}</span>
-      <span *ngIf="user['userId'] === apiRes_messageDTOs[0].fromUserId"> {{apiRes_messageDTOs[0].toUserName}}</span>
+      <span *ngIf="apiRes_messageDTOs && apiRes_messageDTOs.length > 0 && (user['userId'] === apiRes_messageDTOs[0].toUserId)"> {{apiRes_messageDTOs[0].fromUserName}}</span>
+      <span *ngIf="apiRes_messageDTOs && apiRes_messageDTOs.length > 0 && (user['userId'] === apiRes_messageDTOs[0].fromUserId)"> {{apiRes_messageDTOs[0].toUserName}}</span>
     </ion-title>
   </ion-navbar>
 
@@ -24,41 +24,38 @@
 <ion-content padding>
 
   <div class="message-wrapper"  *ngIf="apiRes_messageDTOs" >
+    <div class="subject-wrapper bold-font">
+      Subject: {{apiRes_messageDTOs[0].subject}} <span *ngIf="apiRes_messageDTOs.length > 1"> ({{apiRes_messageDTOs.length}})</span>
+    </div>
     <div class="message" *ngFor="let message of apiRes_messageDTOs; let i = index">
     <ion-card>
       <ion-item>
-        <ion-avatar item-start class="avatar-wrapper">
+        <!--<ion-avatar item-start class="avatar-wrapper">
           <h2 class="name-alpha">
             <span *ngIf="user['userId'] === message.toUserId">{{message.fromUserName[0]}} </span>
             <span *ngIf="user['userId'] === message.fromUserId">{{message.toUserName[0]}} </span>
           </h2>
-        </ion-avatar>
-        <h2>
-          <span >{{message.fromUserName}} </span>
+        </ion-avatar>-->
+        <div [ngClass]="(user['userId'] === message.fromUserId) ? 'text-right' : ''" >
+          <span *ngIf="(user['userId'] === message.fromUserId)">You</span>
+          <span *ngIf="(user['userId'] !== message.fromUserId)">{{message.fromUserName}} </span>
           <!--<span *ngIf="user['userId'] === message.fromUserId">{{message.toUserName}} </span>-->
-        </h2>
+        </div>
       </ion-item>
 
-      <ion-card-content>
-        <h3>SUBJECT: {{message.subject}}</h3>
-        <p>BODY: {{message.body}}</p>
+      <ion-card-content [ngClass]="(user['userId'] === message.fromUserId) ? 'text-right' : ''">
+        <p>{{message.body}}</p>
       </ion-card-content>
-
-      <ion-row>
-        <ion-col col-6 >
-          <button *ngIf="i == (apiRes_messageDTOs.length - 1)" ion-button icon-start clear small (click)="replyToMail(message.fromUserName, message.subject)">
-            <ion-icon name="undo"></ion-icon>
-            <div>Reply</div>
-          </button>
-        </ion-col>
-        <ion-col col-6 center text-center>
-            <ion-note>
-             {{message.createdDate | date : 'dd-MM-yyyy'}}
-            </ion-note>
-          </ion-col>
-      </ion-row>
+      <div class="message-date" [ngClass]="(user['userId'] === message.fromUserId) ? 'text-right' : ''" >
+        {{message.createdDate | date : 'dd-MM-yyyy'}}
+      </div>
 
     </ion-card>
+
+      <button class="margin-left-10" *ngIf="i == (apiRes_messageDTOs.length - 1)" ion-button icon-start clear small (click)="replyToMail(apiRes_messageDTOs[apiRes_messageDTOs.length - 1].fromUserName, apiRes_messageDTOs[0].subject)">
+        <ion-icon name="undo"></ion-icon>
+        <div>Reply</div>
+      </button>
   </div>
 </div>
   <ion-row *ngIf="apiRes.toUserId === user['userId'] && msgType == 'meetingRequest'">

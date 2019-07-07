@@ -1,5 +1,5 @@
 import { TReplyMailPage } from './../t-reply-mail/t-reply-mail';
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 import { IonicPage, NavController, NavParams, ModalController } from 'ionic-angular';
 import { TeacherService } from '../../srvices/teacher.service';
 import { TComposeMailPage } from '../t-compose-mail/t-compose-mail';
@@ -56,7 +56,14 @@ export class TMessageThreadPage {
       });
       // { cssClass: "modal-wrapper" }
       myModal.present();
+      myModal.onDidDismiss( (data) => {
+        if (data) {
+          this.apiRes = data.data;
+          this.apiRes_messageDTOs = this.apiRes.messageDTOs;
+        }
+      })
   }
+
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad TMessageThreadPage');
