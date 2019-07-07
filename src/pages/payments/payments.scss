@@ -56,9 +56,12 @@ page-payment {
 
   .payment-model {
     object-fit: cover;
-    text-align: center;
+    text-align: left;
+    .equal-line-height {
+      line-height: 54px;
+    }
     img {
-      width: 50%;
+      width: 60%;
     }
   }
 
@@ -78,7 +81,7 @@ page-payment {
   }
 
   .monthly-fee {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: bold;
   }
   .subscription-box-wrapper {
@@ -169,11 +172,11 @@ page-payment {
 
   [col-3] {
     -webkit-box-flex: 0;
-    -webkit-flex: 0 0 40px;
-  -ms-flex: 0 0 40px;
-  flex: 0 0 40px;
-  width: 40px;
-  max-width: 40px;
+    -webkit-flex: 0 0 42px;
+  -ms-flex: 0 0 42px;
+  flex: 0 0 42px;
+  width: 42px;
+  max-width: 42px;
   }
 
 
@@ -195,5 +198,37 @@ page-payment {
     max-width: 48%;
   }
 
+  .list-md .item-block .item-inner, .list-ios .item-block .item-inner {
+    border-bottom: 1px solid;
+    border-bottom-color: rgb(100, 100, 100);
+  }
+
+  .after-payment-img-wrapper {
+    margin-top: 30vh;
+    text-align: center;
+    object-fit: cover;
+    .after-payment-img {
+      width: 75%;
+    }
+  }
+
+  .after-payment-text {
+    text-align: center;
+    font-size: 18px;
+    margin: 16px auto 0 auto;
+    width: 75%;
+    //padding: 0 32px;
+
+    .payment-success {
+      color: green;
+      .bold-font {
+        display: inline-block;
+      }
+    }
+
+    .payment-failure {
+      color: red;
+    }
+  }
 
 }

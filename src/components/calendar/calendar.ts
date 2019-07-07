@@ -63,6 +63,8 @@ export class Calendar {
     dateArray: Array<dateObj> = []; // Array for all the days of the month
     weekArray = []; // Array for each row of the calendar
     lastSelect: number = 0; // Record the last clicked location
+    lastSelectMonth: number = 0; // Record the last clicked location
+    lastSelectYear: number = 0; // Record the last clicked location
 
     weekHead: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     monthsData;
@@ -70,7 +72,7 @@ export class Calendar {
 
     constructor(private ds: DataService) {
       this.today();
-      this.createMonth(this.displayYear, this.displayMonth);
+      // this.createMonth(this.displayYear, this.displayMonth);
       this.ds.getMonthsDataAsObservable()
         .subscribe((data) => {
           this.monthsData = data;
@@ -155,6 +157,8 @@ export class Calendar {
         isThisMonth: true
       })
       this.lastSelect = todayIndex;
+      this.lastSelectMonth = this.selectedMonth;
+      this.lastSelectYear = this.selectedYear;
       this.dateArray[todayIndex].isSelect = true;
 
       this.onDaySelect.emit(this.dateArray[todayIndex]);
@@ -174,6 +178,8 @@ export class Calendar {
             isThisMonth: true
         })
         this.lastSelect = todayIndex;
+      this.lastSelectMonth = this.currentMonth;
+      this.lastSelectYear = this.currentYear;
         this.dateArray[todayIndex].isSelect = true;
 
         this.onDaySelect.emit(this.dateArray[todayIndex]);
@@ -262,9 +268,26 @@ export class Calendar {
                 month: this.currentMonth,
                 date: this.currentDate,
                 isThisMonth: true
-            })
-            this.dateArray[todayIndex].isToday = true;
+            });
+          this.dateArray[todayIndex].isToday = true;
+
         }
+      if (!this.lastSelect) {
+        let todayIndex = _.findIndex(this.dateArray, {
+          year: this.currentYear,
+          month: this.currentMonth,
+          date: this.currentDate,
+          isThisMonth: true
+        });
+        this.lastSelect = todayIndex;
+        this.lastSelectMonth = this.currentMonth;
+        this.lastSelectYear = this.currentYear;
+        this.dateArray[todayIndex].isSelect = true;
+      } else {
+        if (this.lastSelectYear === year && this.lastSelectMonth === month) {
+          this.dateArray[this.lastSelect].isSelect = true;
+        }
+      }
 
         // Add the number of days next month to the array, with some months showing 6 weeks and some months showing 5 weeks
         if (this.dateArray.length % 7 !== 0) {
@@ -345,6 +368,8 @@ export class Calendar {
         }
         // Store this clicked status
         this.lastSelect = i * 7 + j;
+        this.lastSelectMonth = this.displayMonth;
+        this.lastSelectYear = this.displayYear;
         this.dateArray[i * 7 + j].isSelect = true;
 
         this.onDaySelect.emit(day);

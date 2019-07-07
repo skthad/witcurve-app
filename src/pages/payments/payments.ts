@@ -42,6 +42,8 @@ export class PaymentsPage {
   orderId;
   callBackUrl;
   modelForPayment;
+  paymentSuccess;
+  newUser;
   constructor(public navCtrl: NavController, public navParams: NavParams, public toastCtrl: ToastController,
               private noticeService: NoticeService,
               private loadingCtrl: LoadingController,
@@ -82,14 +84,21 @@ export class PaymentsPage {
     // this.subscriptionValidity =  Object.keys(this.subscriptionType).map((key) => key);
   }
 
+  getFormattedDate(date) {
+    return moment(date).format('Do MMM, YYYY');
+  }
+
   getMonthsValues(subscriptionValidity)  {
     let months = '';
     switch (subscriptionValidity) {
       case 'ANNUALLY':
-        months = '12 Months';
+        months = 'Annually';
         break;
       case 'SEMI_ANNUALLY':
-        months = '6 months';
+        months = 'Half-Yearly';
+        break;
+      case 'QUARTERLY':
+        months = '3 months';
         break;
     }
 
@@ -137,7 +146,7 @@ export class PaymentsPage {
 
   paymentForSelected(i) {
     if (i == 0) {
-      this.ds.presentToast('School payment coming soon.');
+      this.ds.presentToast('School fee payments coming soon.');
     } else {
       this.index = 1;
     }
@@ -174,12 +183,13 @@ export class PaymentsPage {
     } else if (this.modelForPayment == 'QUARTERLY') {
       monthsToAdd = 3;
     }
-    var futureDate = moment(currentSubscriptionEndDate).add(monthsToAdd, 'M').format('DD-MM-YYYY');
+    var futureDate = moment(currentSubscriptionEndDate).add(monthsToAdd, 'M').format('Do MMM, YYYY');
     let alert = this.alertCtrl.create({
-      title: 'Subscription',
-      message: 'New Subscription end date will be ' + futureDate,
+      title: '',
+      message: '<span class="font-16 color-black bold-font">Parenting at fingertips is future!!!</span><br>' + 'Extend your subscription till<br>' + '<span class="bold-font">' + futureDate + '</span>',
+      cssClass: 'payment-alert-header',
       buttons: [{
-        text: 'CONTINUE',
+        text: 'CONFIRM',
         handler: () => {
         this.subscriptionSelected();
         }
@@ -254,12 +264,16 @@ export class PaymentsPage {
               var respdata = data;
               if (data) {
                 this.ds.presentToast('Payment verified, subscription extended');
+                this.paymentSuccess = true;
                 this.getUserContext();
               } else {
-                this.ds.presentToast('Payment failure, try again later');
+                this.paymentSuccess = false;
+                this.ds.presentToast('Payment failure, please try again later');
               }
-              this.navCtrl.setRoot(TabsPage);
+              this.index = 2;
+              // this.navCtrl.setRoot(TabsPage);
             }, error => {
+              this.index = 2;
               loader.dismiss();
               console.log(error);
             });
@@ -274,6 +288,7 @@ export class PaymentsPage {
     this.schoolMailService.getUserContext()
       .subscribe( (data) => {
         this.ds.setUserDetails(data);
+        this.newUser = this.ds.getUser();
       }, (error) => {
 
       });

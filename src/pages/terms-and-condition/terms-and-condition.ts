@@ -25,7 +25,9 @@ legal;
   }
 
   openPrivacyPolicy() {
-    this.navCtrl.push(PrivacyPolicyPage);
+    this.navCtrl.push(PrivacyPolicyPage, {
+      legal: this.legal
+    });
   }
 
 
