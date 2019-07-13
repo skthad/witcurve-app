@@ -4,6 +4,7 @@ import {LoginPage} from "../login/login";
 import { Slides } from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
 import {TabsPage} from "../tabs/tabs";
+import {environment} from "../../environments/environment";
 
 @IonicPage()
 @Component({
@@ -15,6 +16,7 @@ export class SelectRolePage {
   currentSlideIndex = 0;
   addingUser =false;
   subscription;
+  schoolName;
 
   constructor(public navCtrl: NavController,
               private navParams: NavParams,
@@ -25,6 +27,7 @@ export class SelectRolePage {
 
     this.menuCtrl.enable(false, 'teacherMenu');
     this.menuCtrl.enable(false, 'parentMenu');
+    this.schoolName = environment.name;
       if (this.navParams.get('addingUser')) {
         this.addingUser = this.navParams.get('addingUser');
       }
