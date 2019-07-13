@@ -253,7 +253,7 @@ export class TeachersNoteModalPage {
       this.ds.presentToast('The diary update cannot be empty');
       return
     }
-    let keywords = [];
+    /*let keywords = [];
     for (let course of this.courseContent) {
       if (course.selected) {
         keywords.push(course.contentName);
@@ -262,7 +262,7 @@ export class TeachersNoteModalPage {
     if (keywords.length ==  0) {
       this.ds.presentToast('Please select atleast one course');
       return;
-    }
+    }*/
     if (this.data) {
       // this.data.keywords = keywords;
       this.updateDiaryData();

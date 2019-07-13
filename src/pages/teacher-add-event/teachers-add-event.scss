@@ -284,6 +284,12 @@ page-teachers-add-event {
       border-bottom: 1px solid color($colors, teacher-primary);
     }
   }
+  .full-marks-wrapper.custom-syllabus-string-wrapper .item-inner {
+    .text-input {
+      width: calc(100% - 16px);
+      text-align: left;
+    }
+  }
 
   .full-marks-wrapper.item-md.item-input.ng-valid.item-input-has-value:not(.input-has-focus):not(.item-input-has-focus) .item-inner, .full-marks-wrapper.item-md.item-input.ng-valid.input-has-value:not(.input-has-focus):not(.item-input-has-focus) .item-inner {
     border-bottom: none;

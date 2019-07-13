@@ -80,11 +80,12 @@
     <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
   </div>
 
-  <div *ngIf="courseContents && courseContents.length > 0" class="course-content-wrapper">
+  <div *ngIf="(messageDetails.keywords && messageDetails.keywords.length > 0)|| (courseContents && courseContents.length > 0)" class="course-content-wrapper">
     Topics:
     <div *ngFor="let data of courseContents">
       <div class="course-content">
-        <span *ngIf="data.index"> {{data.index}} </span> {{data.contentName}}
+        <span *ngIf="data.index"> {{data.index}} </span> <span *ngIf="data.contentName"> {{data.contentName}} </span>
+        <span *ngIf="data && messageDetails.keywords && messageDetails.keywords.length > 0"> {{data}}</span>
       </div>
 
     </div>

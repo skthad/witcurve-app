@@ -51,8 +51,9 @@ export class TeachersAddEventPage {
 
   course;
   allCourseContent;
-  courseContentsToShow
-    :any;
+  courseContentsToShow:any;
+  customSyllabus;
+  customSyllabusString;
   topicsVisible = false;
   courseTeacher;
   selectedIndex = 0;
@@ -259,8 +260,13 @@ export class TeachersAddEventPage {
         break;
       }
     }
-    if (!count) {
+    if (!this.customSyllabus && !count) {
       this.ds.presentToast('Please select atleast one course to continue.');
+    } else if (this.customSyllabus && !this.customSyllabusString) {
+      this.ds.presentToast('Please write description of custom syllabus.');
+    // }
+    // if (!count) {
+    //   this.ds.presentToast('Please select atleast one course to continue.');
     } else {
       this.selectedIndex++;
     }
@@ -291,6 +297,10 @@ export class TeachersAddEventPage {
       this.ds.presentToast('There is no content in the ' + this.announcementType);
       return;
     }
+    let keyword = null;
+    if (this.customSyllabus && this.customSyllabusString) {
+      keyword = [this.customSyllabusString];
+    }
     if(this.announcementType === this.testTypes[1]) {
       this.testData = {
         name: this.course.masterSubject,
@@ -301,7 +311,8 @@ export class TeachersAddEventPage {
         fullMarks: this.fullMarks ? this.fullMarks : null,
          scd: {
           id: this.scd.id
-        }
+        },
+        keywords: keyword
       };
         this.announcementObject = this.testData;
     } else if (this.announcementType === this.testTypes[0]) {
@@ -314,7 +325,8 @@ export class TeachersAddEventPage {
         fullMarks: this.fullMarks ? this.fullMarks : null,
         courseTeacher: {
           id: this.courseTeacher.id
-        }
+        },
+        keywords: keyword
         };
         this.announcementObject = this.homeWorkData;
     }
@@ -423,19 +435,21 @@ export class TeachersAddEventPage {
         if(res) {
           let eventId = res[0].id;
           let body = [];
-          for (let data of this.courseContentsToShow) {
-            if (data.selected) {
-              let course = {
-                eventId: eventId,
-                courseContent: {
-                  id: data.id
-                }
-              };
-              body.push(course);
+          if (!this.customSyllabus) {
+            for (let data of this.courseContentsToShow) {
+              if (data.selected) {
+                let course = {
+                  eventId: eventId,
+                  courseContent: {
+                    id: data.id
+                  }
+                };
+                body.push(course);
+              }
             }
-          }
-          if (body.length > 0) {
-            this.linkEventToCourses(eventId, body);
+            if (body.length > 0) {
+              this.linkEventToCourses(eventId, body);
+            }
           }
           this.loadingPage();
         } else {
