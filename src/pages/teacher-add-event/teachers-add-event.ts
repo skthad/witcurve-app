@@ -263,7 +263,7 @@ export class TeachersAddEventPage {
     if (!this.customSyllabus && !count) {
       this.ds.presentToast('Please select atleast one course to continue.');
     } else if (this.customSyllabus && !this.customSyllabusString) {
-      this.ds.presentToast('Please write description of custom syllabus.');
+      this.ds.presentToast('Please write custom syllabus briefly.');
     // }
     // if (!count) {
     //   this.ds.presentToast('Please select atleast one course to continue.');

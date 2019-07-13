@@ -91,7 +91,7 @@
     </ion-item>
   </ion-list>
 
-  <ion-fab *ngIf="isToday && attendanceAvailable && !isHolidayDate" right bottom>
+  <ion-fab *ngIf="attendanceAvailable && !isHolidayDate" right bottom>
     <button ion-fab color="teacher-primary" (click)="enableEdit()"><ion-icon name="create"></ion-icon></button>
   </ion-fab>
 </ion-content>

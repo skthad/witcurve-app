@@ -104,6 +104,9 @@ export class AttendanceListPage {
   }
 
   back() {
+    if (this.wait) {
+      return
+    }
     if (!this.standard) {
       return
     }
@@ -121,6 +124,9 @@ export class AttendanceListPage {
   }
 
   forward() {
+    if (this.wait) {
+      return
+    }
     if (!this.standard) {
       return
     }
@@ -270,35 +276,69 @@ export class AttendanceListPage {
   }
 
   editAttendance() {
-    this.isClicked = true;
+    for (let student of this.studentList) {
+      if (student.studentPresent == 'NO_DATA') {
+        this.ds.presentToast('Select attendance of all student');
+        return
+      }
+    }
+    let newAttendance = [];
     this.finalAttendance = [];
     for (let student of this.studentList) {
-      let attendance = {
-        name: 'Attendance',
-        description: null,
-        type: 'ATTENDANCE',
-        date: this.showDate.toLocaleDateString('sv-SE'),
-        eventStartTime: null,
-        eventEndTime: null,
-        studentId: student.studentId,
-        standardId: this.standard.id,
-        staffId: null,
-        grade: null,
-        id: this.attendanceData[student.studentId][0].id,
-        // present: student.studentPresent,
-        attendanceType: student.studentPresent,
-        academicSessionId: null,
-      };
+      if (this.attendanceData[student.studentId] && this.attendanceData[student.studentId].length > 0) {
+        let attendance = {
+          name: 'Attendance',
+          description: null,
+          type: 'ATTENDANCE',
+          date: this.showDate.toLocaleDateString('sv-SE'),
+          eventStartTime: null,
+          eventEndTime: null,
+          studentId: student.studentId,
+          standardId: this.standard.id,
+          staffId: null,
+          grade: null,
+          id: this.attendanceData[student.studentId][0].id,
+          // present: student.studentPresent,
+          attendanceType: student.studentPresent,
+          academicSessionId: null,
+        };
+        this.finalAttendance.push(attendance);
+      } else {
+        let attendance = {
+          name: 'Attendance',
+          description: null,
+          type: 'ATTENDANCE',
+          date: this.showDate.toLocaleDateString('sv-SE'),
+          eventStartTime: null,
+          eventEndTime: null,
+          studentId: student.studentId,
+          standardId: this.standard.id,
+          staffId: null,
+          grade: null,
+          // present: student.studentPresent,
+          attendanceType: student.studentPresent,
+          academicSessionId: null,
+        };
+        newAttendance.push(attendance);
+      }
       // if (student.studentPresent) {
-      this.finalAttendance.push(attendance);
       // }
     }
 
     console.log(this.finalAttendance);
+    this.isClicked = true;
     this.teacherService.updateAttendance(this.finalAttendance, this.user['schoolInfoId']).subscribe((res) => {
       this.isClicked = false;
       console.log('attendeance response', (res));
       this.presentToast('Attendance edited Successfully');
+    }, (error) => {
+      this.isClicked = false;
+      console.log(error);
+    });
+    this.teacherService.createAttendance(newAttendance, this.user['schoolInfoId']).subscribe((res) => {
+      this.isClicked = false;
+      console.log('attendeance response', (res));
+      // this.presentToast('Attendance Submitted Successfully');
     }, (error) => {
       this.isClicked = false;
       console.log(error);
