@@ -279,7 +279,16 @@ export class TCalendarPage {
         eventHeader = event.scd.courseTeacher.standard.grade + '-' + event.scd.courseTeacher.standard.section + ', ' +  event.scd.courseTeacher.course.masterSubject;
         break;
       case 'PERIODIC_TEST':
-        eventHeader = event.name + ', ' + event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.masterSubject;
+        eventHeader =  event.name;
+        if (event.courseTeacher && event.courseTeacher.standard && event.courseTeacher.standard.grade) {
+          eventHeader += ', ' + event.courseTeacher.standard.grade
+        }
+        if (event.courseTeacher && event.courseTeacher.standard && event.courseTeacher.standard.section) {
+          eventHeader += '-' + event.courseTeacher.standard.section
+        }
+        if (event.courseTeacher && event.courseTeacher.course && event.courseTeacher.course.masterSubject) {
+          eventHeader += ', ' + event.courseTeacher.course.masterSubject
+        }
         break;
       case 'ASSIGNMENT':
         eventHeader = event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.masterSubject;
