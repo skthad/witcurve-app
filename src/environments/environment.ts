@@ -6,5 +6,5 @@ export const environment = {
     schoolInfoId: 1000,
     instituteId: 1000,
     appVersion: "0.0.6",
-    name: "witcurve"
+    name: "WITCURVE INSTITUTIONS"
   };
