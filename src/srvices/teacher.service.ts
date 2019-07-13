@@ -279,9 +279,19 @@ export class TeacherService {
     return this.http.get(serviceUrl);
   }
 
+  getUpcomingExamCourseDetailsForStaff(staffId, date) {
+
+    const serviceUrl = `${this.serverUrl}/api/exam-course-details/staff/${staffId}?eventDate=${date}&type=UPCOMING_EVENTS`;
+    return this.http.get(serviceUrl);
+  }
+
 
   getAllEventsOnGivenMonthForStaff(staffId, month, year) {
     const serviceUrl = `${this.serverUrl}/api/events/staff/${staffId}?month=${month}&year=${year}&type=MONTH`;
+    return this.http.get(serviceUrl);
+  }
+  getExamCourseDetailsOnAMonthForStaff(staffId, month, year) {
+    const serviceUrl = `${this.serverUrl}/api/exam-course-details/staff/${staffId}?month=${month}&year=${year}&type=MONTH`;
     return this.http.get(serviceUrl);
   }
 

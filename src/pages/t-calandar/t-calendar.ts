@@ -8,6 +8,7 @@ import {EventService} from "../../srvices/event.service";
 import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
 import {TReplyMailPage} from "../t-reply-mail/t-reply-mail";
 import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
+import {forkJoin} from "rxjs/observable/forkJoin";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -28,11 +29,14 @@ export class TCalendarPage {
   startOfWeek = moment(this.currentDate).startOf('week').toDate();
   viewType = "upcoming";
   upcomingEvents: any;
+  upcomingEventsExams: any;
   dailyEvents: any;
   user;
   monthsData;
   monthsMap;
   wait;
+  monthsExamMap;
+  examEvents;
   monthEvent;
   lastMonth;
   lastYear;
@@ -79,6 +83,7 @@ export class TCalendarPage {
     } else {
       this.getUpcomingEvents();
       this.dailyEvents = null;
+      this.examEvents = null;
     }
   }
 
@@ -100,12 +105,21 @@ export class TCalendarPage {
 
   getUpcomingEvents() {
     let todaysDate = new Date().toLocaleDateString('sv-SE');
-    this.teacherService.getAllUpcomingOnGivenDateForStaff(todaysDate, this.user['staffId'])
+    forkJoin(
+      this.teacherService.getAllUpcomingOnGivenDateForStaff(todaysDate, this.user['staffId']),
+      this.teacherService.getUpcomingExamCourseDetailsForStaff(this.user['staffId'], todaysDate)
+    ).subscribe( ([res1, res2]) => {
+      this.populateUpcomingEvents(res1);
+      this.upcomingEventsExams = res2;
+    }, (error) => {
+
+    });
+    /*this.teacherService.getAllUpcomingOnGivenDateForStaff(todaysDate, this.user['staffId'])
       .subscribe((data) => {
         this.populateUpcomingEvents(data);
       }, (error) => {
 
-      });
+      });*/
   }
 
   populateUpcomingEvents(datas) {
@@ -172,12 +186,14 @@ export class TCalendarPage {
       } else
       if (this.monthsMap) {
         this.dailyEvents = this.monthsMap.get(todaysDate);
+        this.examEvents = this.monthsExamMap.get(todaysDate);
       }  else {
         this.wait = true;
         let timer = setInterval( () => {
           if (this.monthsMap) {
             this.wait = false;
             this.dailyEvents = this.monthsMap.get(todaysDate);
+            this.examEvents = this.monthsExamMap.get(todaysDate);
             clearInterval(timer);
           }
         }, 100);
@@ -190,7 +206,19 @@ export class TCalendarPage {
     this.lastYear = year;
     month++;
     this.monthsMap = null;
-    this.teacherService.getAllEventsOnGivenMonthForStaff(this.user['staffId'] , month, year)
+    forkJoin(
+      this.teacherService.getAllEventsOnGivenMonthForStaff(this.user['staffId'] , month, year),
+      this.teacherService.getExamCourseDetailsOnAMonthForStaff(this.user['staffId'], month, year)
+    ).subscribe( ([res1, res2]) => {
+      this.wait = false;
+      this.monthsData = res1;
+      this.populateMonthsData(res1, todayDate);
+      this.populateMonthsExam(res2, todayDate);
+    }, (error) => {
+      this.wait = false;
+
+    });
+    /*this.teacherService.getAllEventsOnGivenMonthForStaff(this.user['staffId'] , month, year)
       .subscribe( (data) => {
         this.wait = false;
         this.monthsData = data;
@@ -198,9 +226,20 @@ export class TCalendarPage {
       }, (error) => {
         this.wait = false;
 
-      });
+      });*/
   }
 
+  populateMonthsExam(datas, todayDate?) {
+    let map = new Map();
+    for (let data of datas) {
+      map.set(data['date'], datas);
+    }
+    this.monthsExamMap = map;
+    this.ds.setMonthsExamData(this.monthsExamMap);
+    if (todayDate) {
+      this.examEvents = this.monthsExamMap.get(todayDate);
+    }
+  }
   populateMonthsData(datas, todayDate?) {
     let map = new Map();
     datas = this.ds.getPopulatedHoliday(datas);
@@ -227,6 +266,9 @@ export class TCalendarPage {
 
   }
 
+  getExamTime(event) {
+    return moment(event.gsd.start, 'hhmm').format('hh:mm A');
+  }
   getEventColor(event, classType) {
     let defaultClass = '';
     switch (event.type) {
@@ -279,15 +321,16 @@ export class TCalendarPage {
         eventHeader = event.scd.courseTeacher.standard.grade + '-' + event.scd.courseTeacher.standard.section + ', ' +  event.scd.courseTeacher.course.masterSubject;
         break;
       case 'PERIODIC_TEST':
-        eventHeader =  event.name;
-        if (event.courseTeacher && event.courseTeacher.standard && event.courseTeacher.standard.grade) {
-          eventHeader += ', ' + event.courseTeacher.standard.grade
+        eventHeader =  '';
+        if (event.standardName) {
+          eventHeader +=  event.standardName + ', ';
         }
-        if (event.courseTeacher && event.courseTeacher.standard && event.courseTeacher.standard.section) {
-          eventHeader += '-' + event.courseTeacher.standard.section
+        if (!event.standardName && event.grade) {
+          eventHeader +=  event.grade + ', ';
         }
+        eventHeader += event.name;
         if (event.courseTeacher && event.courseTeacher.course && event.courseTeacher.course.masterSubject) {
-          eventHeader += ', ' + event.courseTeacher.course.masterSubject
+          eventHeader += ', ' + event.courseTeacher.course.masterSubject;
         }
         break;
       case 'ASSIGNMENT':
