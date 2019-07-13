@@ -5,7 +5,6 @@ import { Injectable } from '@angular/core';
 @Injectable()
 export class ParentService {
   serverUrl = environment.API_URL;
-  school = environment.schoolId;
   userId = 1;
   staffId = 4;
 
