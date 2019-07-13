@@ -47,12 +47,16 @@ export class EditAssignmentTestPage {
   }
 
   getCourseContentOfId() {
-    this.noticeService.getCourseContentByEvent(this.messageDetails.id)
-      .subscribe( (data) => {
-        this.courseContents = data;
-      }, (error) => {
-        this.courseContents = [];
-      });
+    if (this.messageDetails.keywords && this.messageDetails.keywords.length > 0) {
+     this.courseContents = this.messageDetails.keywords;
+    } else {
+      this.noticeService.getCourseContentByEvent(this.messageDetails.id)
+        .subscribe((data) => {
+          this.courseContents = data;
+        }, (error) => {
+          this.courseContents = [];
+        });
+    }
   }
 
   ionViewDidLoad() {

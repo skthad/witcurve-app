@@ -13,6 +13,11 @@ page-teachers-add-event {
     color: color($colors, demo-theme-1);
   }
 
+  .demo-theme-1-color {
+    color: color($colors, demo-theme-1);
+
+  }
+
   .border-line {
     height: 1px;
     width: 100%;
@@ -282,6 +287,12 @@ page-teachers-add-event {
        text-align: center;
       width: 50px;
       border-bottom: 1px solid color($colors, teacher-primary);
+    }
+  }
+  .full-marks-wrapper.custom-syllabus-string-wrapper .item-inner {
+    .text-input {
+      width: calc(100% - 16px);
+      text-align: left;
     }
   }
 

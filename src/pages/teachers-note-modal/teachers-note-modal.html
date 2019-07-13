@@ -54,6 +54,9 @@
   <div text-center *ngIf="!courseContent">
     <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
   </div>
+  <div class="margin-left-8 margin-top-12 font-10"  *ngIf="courseContent && courseContent.length > 0">
+      For academic analysis only-
+  </div>
   <ion-scroll *ngIf="courseContent && courseContent.length > 0" scrollX="true" class="scroll-horizontal">
     <ng-container>
       <div *ngFor="let course of courseContent; let i = index"    >

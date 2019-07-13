@@ -6,9 +6,11 @@ import {SubjectsPage} from "../subjects/subjects";
 import {NoticeBoardPage} from "../notice-board/notice-board";
 import {AnalyticsPage} from "../analytics/analytics";
 import {DataService} from "../../srvices/data.service";
-import {NavController} from "ionic-angular";
+import {AlertController, NavController} from "ionic-angular";
 import {PaymentsPage} from "../payments/payments";
 import * as moment from "moment";
+import {environment} from "../../environments/environment";
+import {qR} from "@angular/core/src/render3";
 
 @Component({
   templateUrl: 'tabs.html'
@@ -23,8 +25,9 @@ export class TabsPage {
   enabled = true;
   tabbar: any;
   private onClickChangeCallback: () => void;
-
+  alertOpen;
   constructor(private ds: DataService,
+              private alertCtrl: AlertController,
               private navCtrl: NavController) {
     this.ds.getUserObject().subscribe( (data) => {
       this.getData(data);
@@ -33,6 +36,11 @@ export class TabsPage {
       let data = this.ds.getUser();
       this.getData(data);
     }
+    // if ()
+  }
+
+  showValidityError() {
+
   }
 
   getData(data) {
@@ -44,6 +52,49 @@ export class TabsPage {
       this.enabled = false;
     } else {
       this.enabled = true;
+    }
+    let endDate = data.student.subscriptionEndDate;
+    if ((data['subscriptionModel'] == 'STUDENT') && ((endDate && (moment().subtract(1, 'd') > moment(endDate).subtract(5, 'd'))))) {
+      let firstDate = moment().subtract(1, 'd');
+      let secondDate = moment(endDate);
+      let diff = secondDate.diff(firstDate, 'days');
+      let unit = ' days ';
+      if (diff  == 0) {
+        diff = secondDate.diff(firstDate, 'hours');
+        unit = ' hours ';
+      }
+      if (diff  == 0) {
+        diff = secondDate.diff(firstDate, 'minutes');
+        unit = ' minutes ';
+      }
+      if (diff < 0) {
+        return
+      }
+      let alert = this.alertCtrl.create({
+        title: diff +  unit + 'left.',
+        message: 'Extend your subscription to get live updates about your pupil',
+        enableBackdropDismiss: false, // <- Here! :)
+        buttons: [{
+          text: 'Later'
+        }, {
+          text: 'Now',
+          handler: () => {
+            this.navCtrl.push(PaymentsPage);
+          }
+        }
+        ]
+      });
+      if (!this.alertOpen) {
+        this.alertOpen = true;
+        alert.present();
+      }
+
+      alert.onWillDismiss( () => {
+        // this.alertOpen = false;
+      });
+    } else {
+      // this.enabled = true;
+
     }
 
   }

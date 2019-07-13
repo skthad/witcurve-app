@@ -30,16 +30,23 @@
       <div class="text-center" *ngIf="!courseContents">
         <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
       </div>
-
-      <div class="description" *ngIf="courseContents && courseContents.length > 0 ">
+      <div class="description" *ngIf=" courseContents && courseContents.length == 0">
+        <div >
+          Syllabus has not been attached yet!
+        </div>
+      </div>
+        <div class="description" *ngIf=" (event.keywords && event.keywords.length > 0)|| (courseContents && courseContents.length > 0) ">
         <div class="topic-wrapper">
           Syllabus
         </div>
         <div class="topics" *ngFor="let data of courseContents">
           <span *ngIf="data.index"> {{data.index}}
 
-          </span>
+          </span> <span *ngIf="data.contentName">
           {{data.contentName}}
+        </span> <span *ngIf="data && (event.keywords && event.keywords.length > 0)">
+          {{data}}
+        </span>
         </div>
 
       </div>

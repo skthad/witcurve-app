@@ -3,6 +3,10 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import {ComposeMailPage} from "../parent-mail/compose-mail/compose-mail";
 import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
 import {TeacherService} from "../../srvices/teacher.service";
+import {Observable} from "rxjs";
+import {MarksService} from "../../srvices/marks.service";
+import {DataService} from "../../srvices/data.service";
+import * as moment from 'moment';
 
 /**
  * Generated class for the SubjectDetailPage page.
@@ -25,17 +29,30 @@ export class SubjectDetailPage {
   error = false;
   errorMsg;
   courseContentParent = [];
+  user;
   courseContentMap = new Map();
+  testMarksData;
+  assignmentMarksData;
+  examMarksData;
+  testAssignmentMarksData;
 
   constructor(public navCtrl: NavController,
+              private marksService: MarksService,
+              private ds: DataService,
               private teacherService: TeacherService,
               public navParams: NavParams) {
     this.teachers = this.navParams.get('teacher' );
     this.firstTeacher = this.teachers[0];
     this.courseId = this.firstTeacher.course.id;
+    this.user = this.ds.getUser();
   }
 
   ionViewWillEnter()  {
+    // this.error = true;
+
+  }
+
+  getCourseContent() {
     this.error = true;
     this.teacherService.getCourseContentsByCourse(this.courseId)
       .subscribe( (data) => {
@@ -50,6 +67,8 @@ export class SubjectDetailPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad SubjectDetailPage');
+    this.getCourseContent();
+    this.getTestAssignmentMarks()
   }
 
   openDirectMsg(teacher){
@@ -104,6 +123,56 @@ export class SubjectDetailPage {
   toggleSection(i) {
     this.courseContentParent[i].open = !this.courseContentParent[i].open;
   }
+
+  getTestAssignmentMarks() {
+    this.testMarksData = [];
+    this.assignmentMarksData = [];
+    this.examMarksData = [];
+    Observable.forkJoin(
+      this.marksService.getAllTestMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
+      this.marksService.getAllAssignmentMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
+      this.marksService.getAllPublishedExamMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'), true, 'EXAM')
+    )
+      .subscribe( ([test, assignment, exam]) => {
+        this.testMarksData = test;
+        this.assignmentMarksData=  assignment;
+        this.testAssignmentMarksData = [];
+        this.examMarksData = exam;
+        this.testMarksData.forEach((data) => {
+          data.date = data.eventDTO.date;
+          this.testAssignmentMarksData.push(data);
+        });
+        this.assignmentMarksData.forEach((data) => {
+          data.date = data.eventDTO.date;
+          this.testAssignmentMarksData.push(data);
+        });
+        this.examMarksData.forEach((data) => {
+          data.date = data.examCourseDetailsDTO.date;
+          this.testAssignmentMarksData.push(data);
+        });
+        this.testAssignmentMarksData.sort((a, b) => moment(a.date) < moment(b.date) ? -1 : 1);
+        var testNum = 1;
+        var assignmentNum = 1;
+        for (let i = 0; i< this.testAssignmentMarksData.length; i++) {
+          if (this.testAssignmentMarksData[i].eventDTO && this.testAssignmentMarksData[i].eventDTO.type == 'TEST') {
+            this.testAssignmentMarksData[i].index = testNum;
+            testNum += 1;
+          } else  if (this.testAssignmentMarksData[i].eventDTO && this.testAssignmentMarksData[i].eventDTO.type == 'ASSIGNMENT') {
+            this.testAssignmentMarksData[i].index = assignmentNum;
+            assignmentNum += 1;
+          }
+
+        }
+
+
+      }, (error) => {
+
+      });
+
+
+
+  }
+
 
   getSubtopics(parentContentId) {
     return this.courseContentMap.get(parentContentId);

@@ -20,4 +20,30 @@ page-subject-detail {
   .card-div-syllabus {
     padding: 10px;
   }
+
+  .marks-div {
+    padding: 20px 10px;
+  }
+
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0 0 0;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16)
+  }
+
+
+
+  td, th {
+    border-bottom: 1px solid #dddddd;
+    border-top: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+  th {
+    border: none;
+  }
+
 }

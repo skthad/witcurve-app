@@ -289,7 +289,10 @@ export class CalenderPage {
         eventHeader =  event.scd.courseTeacher.course.masterSubject;
         break;
       case 'PERIODIC_TEST':
-        eventHeader =  event.name + ', ' + event.courseTeacher.course.masterSubject;
+        eventHeader =  event.name;
+        if (event.courseTeacher && event.courseTeacher.course && event.courseTeacher.course.masterSubject) {
+          eventHeader += ', ' + event.courseTeacher.course.masterSubject
+        }
         break;
       case 'ASSIGNMENT':
         eventHeader = event.courseTeacher.course.masterSubject;

@@ -28,12 +28,20 @@ export class TestAssignmentModalPage {
   }
 
   getCourseContentOfId() {
-    this.noticeService.getCourseContentByEvent(this.event.id)
-      .subscribe( (data) => {
-        this.courseContents = data;
-      }, (error) => {
+    if (this.event && this.event.keywords && this.event.keywords.length > 0 && (this.event.type == 'TEST' || this.event.type == 'ASSIGNMENT')) {
+     this.courseContents = this.event.keywords;
+    } else {
+      if (this.event.type == 'PERIODIC_TEST' && (!this.event.courseTeacher || !this.event.courseTeacher.course)) {
         this.courseContents = [];
-      });
+        return
+      }
+      this.noticeService.getCourseContentByEvent(this.event.id)
+        .subscribe((data) => {
+          this.courseContents = data;
+        }, (error) => {
+          this.courseContents = [];
+        });
+    }
   }
 
   getTime(start) {
@@ -56,7 +64,12 @@ export class TestAssignmentModalPage {
       case 'TEST':
         return this.event.scd.courseTeacher.course.masterSubject;
       case 'PERIODIC_TEST':
-        return this.event.name + ', ' + this.event.courseTeacher.course.masterSubject;
+        if (this.event.courseTeacher && this.event.courseTeacher.course && this.event.courseTeacher.course.masterSubject) {
+          return this.event.name + ', ' + this.event.courseTeacher.course.masterSubject;
+        } else {
+          return this.event.name;
+        }
+
       case 'ASSIGNMENT':
         return this.event.courseTeacher.course.masterSubject;
     }

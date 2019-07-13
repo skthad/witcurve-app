@@ -104,17 +104,41 @@
         </div>
       </div>
       <div class="mat-content-wrapper-checkbox">
-        <div style="margin-bottom: 50px" *ngIf="courseContentsToShow && courseContentsToShow.length > 0">
+        <div>
+          <ion-item  >
+            <ion-label class="margin-left-10"  >Custom </ion-label>
+            <ion-checkbox  item-left [(ngModel)]="customSyllabus"  ></ion-checkbox>
+          </ion-item>
+          <ion-item *ngIf="customSyllabus" class="textarea-wrapper">
+            <!--<ion-label > Body</ion-label>-->
+            <textarea maxlength="255" placeholder="Enter custom topics." class="announcement-textarea" [(ngModel)]="customSyllabusString"></textarea>
+            <ion-item *ngIf="customSyllabusString" float-right class="text-right">
+              {{customSyllabusString.length}}/255 characters
+            </ion-item>
+            <ion-item *ngIf="!customSyllabusString" float-right class="text-right">
+              0/255 characters
+            </ion-item>
+          </ion-item>
+         <!-- <ion-item no-lines class="custom-syllabus-string-wrapper full-marks-wrapper" *ngIf="customSyllabus">
+            &lt;!&ndash;<ion-label> Description</ion-label>&ndash;&gt;
+            <ion-input maxlength="255" [(ngModel)]="customSyllabusString"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="customSyllabus && customSyllabusString && customSyllabusString.length > 0" float-right class="text-right">
+            {{customSyllabusString.length}}/255 characters
+          </ion-item>-->
+        </div>
+        <div style="margin-bottom: 50px" *ngIf="courseContentsToShow && courseContentsToShow.length > 0 && !customSyllabus">
+          <div text-center class="demo-theme-1-color"> ( OR ) </div>
           <ion-item  *ngFor=" let data of courseContentsToShow; let i = index" >
               <ion-label [ngClass]="(!data.parentContentId || !isChildCourse) ? 'margin-left-10':''"  >{{data.index}}.{{data.contentName}} </ion-label>
               <ion-checkbox *ngIf="data.parentContentId || !isChildCourse" item-left [(ngModel)]="data.selected"  ></ion-checkbox>
           </ion-item>
         </div>
-        <div *ngIf="courseContentsToShow && courseContentsToShow.length == 0">
+        <!--<div *ngIf="courseContentsToShow && courseContentsToShow.length == 0">
           <ion-item  >
             <div style="text-align: center; padding: 16px" >There is no content to choose in the database</div>
           </ion-item>
-        </div>
+        </div>-->
       </div>
       <div class="space-for-footer">
         op
@@ -141,12 +165,12 @@
           </ion-item>
           <ion-item class="textarea-wrapper">
             <!--<ion-label > Body</ion-label>-->
-            <textarea maxlength="96" placeholder="Your message here." class="announcement-textarea" [(ngModel)]="announcementContent"></textarea>
+            <textarea maxlength="255" placeholder="Your message here." class="announcement-textarea" [(ngModel)]="announcementContent"></textarea>
           <ion-item *ngIf="announcementContent" float-right class="text-right">
-            {{announcementContent.length}}/96 characters
+            {{announcementContent.length}}/255 characters
           </ion-item>
             <ion-item *ngIf="!announcementContent" float-right class="text-right">
-              0/96 characters
+              0/255 characters
             </ion-item>
           </ion-item>
 

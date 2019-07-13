@@ -29,6 +29,33 @@
     </div>
   </div>
 
+  <div>
+    <div class="card-div marks-div">
+      <div class="std-label">Marks</div>
+      <div class="" *ngIf="!testAssignmentMarksData">
+        <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+      </div>
+      <table *ngIf="testAssignmentMarksData && testAssignmentMarksData.length > 0">
+        <tr>
+          <th>{{firstTeacher.course.masterSubject}}</th>
+          <th>Date</th>
+          <th>Marks</th>
+        </tr>
+        <tr *ngFor="let test of testAssignmentMarksData">
+          <td *ngIf="test.eventDTO" width="40%">{{test.eventDTO.type.toString() | titlecase}}  {{test.index}}</td>
+          <td *ngIf="test.examCourseDetailsDTO" width="40%">{{test.examCourseDetailsDTO.gsd.examName.toString() | titlecase}}</td>
+          <td width="30%">{{test.date | date : 'dd-MM-yyyy'}}</td>
+          <td width="30%" *ngIf="test.eventDTO">{{test.marks}}/{{test.eventDTO.fullMarks}}</td>
+          <td width="30%" *ngIf="test.examCourseDetailsDTO">{{test.marks}}/{{test.examCourseDetailsDTO.fullMarks}}</td>
+        </tr>
+
+
+      </table>
+      <div *ngIf=" (testAssignmentMarksData && testAssignmentMarksData.length === 0)">
+        There is no marks data available for this subject.
+      </div>
+    </div>
+  </div>
   <div class="card-div card-div-syllabus">
     <div class="std-label">Syllabi </div>
     <div class="" *ngIf="error">
@@ -55,4 +82,7 @@
       There is no syllabus available for this subject
     </div>
   </div>
+
+
+
 </ion-content>
