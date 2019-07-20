@@ -31,6 +31,7 @@ import {Keyboard} from "@ionic-native/keyboard/ngx";
 import {NotificationEventAdditionalData, Push, PushObject, PushOptions} from '@ionic-native/push';
 import * as moment from "moment";
 import {Deeplinks} from "@ionic-native/deeplinks";
+import {EventService} from "../srvices/event.service";
 
 @Component({
   templateUrl: 'app.html'
@@ -80,6 +81,7 @@ export class MyApp {
               private dataService: DataService,
               private screenOrientation: ScreenOrientation,
               private storage: Storage,
+              private eventService: EventService,
               private keyboard: Keyboard,
               private platform: Platform,
               private deeplinks: Deeplinks,
@@ -196,7 +198,12 @@ export class MyApp {
       console.log('Received a notification', notification)
     });
 
-    pushObject.on('registration').subscribe((registration: any) => console.log('Device registered', registration));
+    pushObject.on('registration').subscribe((registration: any) => {
+        console.log('Device registered', registration);
+
+      this.dataService.setPushToken(registration.registrationId.toString());
+      }
+    );
 
     pushObject.on('error').subscribe(error => console.error('Error with Push plugin', error));
   }
@@ -341,7 +348,15 @@ export class MyApp {
     this.nav.push(SwitchUserPage);
   }
 
+  deletePushToken() {
+    this.eventService.deleteToken(this.user['userId'])
+      .subscribe( () => {
+
+      });
+  }
+
   logout() {
+    this.deletePushToken();
     this.storage.remove('my_token').then( () => {
       this.availableUserArray = this.dataService.getSavedUsersForSwitching();
       this.usersArray = [];
