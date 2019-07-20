@@ -11,6 +11,7 @@ import {FeedbackFormPage} from "../feedback-form/feedback-form";
 import {environment} from "../../environments/environment";
 import {InAppBrowser} from "@ionic-native/in-app-browser";
 import {SetPasswordPage} from "../set-password/set-password";
+import {EventService} from "../../srvices/event.service";
 
 /**
  * Generated class for the DashboardPage page.
@@ -28,16 +29,21 @@ export class DashboardPage {
   user;
   appVersion;
   mobileMetaData;
+  availableUserArray ;
+  usersArray;
   constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,
               private schoolMailService: SchoolMailService,
               private platform: Platform,
               private iab: InAppBrowser,
+              private  eventService: EventService,
               private alertCtrl: AlertController,
               private  ds: DataService,  public tGlobal: TGlobalProvider) {
     this.user = this.ds.getUser();
     this.appVersion = environment.appVersion;
     this.getLatestVersion();
     this.ds.getLoginError().subscribe( () => {
+      this.deletePushToken();
+      this.logout();
       this.storage.remove('my_token').then( () => {
         this.navCtrl.setRoot(SelectRolePage);
         this.ds.logout();
@@ -46,6 +52,28 @@ export class DashboardPage {
 
     });
   }
+
+  logout() {
+    this.availableUserArray = this.ds.getSavedUsersForSwitching();
+    this.usersArray = [];
+    this.user = this.ds.getUser();
+    for (let user of this.availableUserArray) {
+      if (user['admissionId'] != this.user.admissionId) {
+        this.usersArray.push(user);
+      }
+    }
+
+    if (this.usersArray.length > 0) {
+        this.ds.setUserDetailsForSwitch(this.usersArray);
+    }
+  }
+
+    deletePushToken() {
+      this.eventService.deleteToken(this.user['userId'])
+        .subscribe( () => {
+
+        });
+    }
 
   getLatestVersion() {
     this.schoolMailService.getMobileDataFormattedByInstituteId(environment.instituteId)

@@ -6,6 +6,7 @@ import {DataService} from "../../srvices/data.service";
 import {Subject} from "rxjs";
 import {forkJoin} from "rxjs/observable/forkJoin";
 import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
+import {CommonService} from "../../srvices/common.service";
 
 /**
  * Generated class for the CalenderPage page.
@@ -39,6 +40,7 @@ export class CalenderPage {
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private commonService: CommonService,
               private modalCtrl: ModalController,
               private eventService: EventService) {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
@@ -117,7 +119,7 @@ export class CalenderPage {
   }
 
   populateUpcomingEvents(datas) {
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     let map = new Map();
     for (let data of datas) {
       if (map.has(data['date'])) {
@@ -231,7 +233,7 @@ export class CalenderPage {
 
   populateMonthsData(datas, todayDate?) {
     let map = new Map();
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     for (let data of datas) {
       if (!this.showInCalendar(data)) {
         continue;

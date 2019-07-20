@@ -1,14 +1,13 @@
 import { TeacherService } from './../../srvices/teacher.service';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import {IonicPage, ModalController, NavController, NavParams} from 'ionic-angular';
 import * as moment from 'moment';
 import { DataService } from "../../srvices/data.service";
-import { elementAt } from 'rxjs/operator/elementAt';
 import {EventService} from "../../srvices/event.service";
 import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
-import {TReplyMailPage} from "../t-reply-mail/t-reply-mail";
 import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
 import {forkJoin} from "rxjs/observable/forkJoin";
+import {CommonService} from "../../srvices/common.service";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -44,6 +43,7 @@ export class TCalendarPage {
   constructor(public navCtrl: NavController, public navParams: NavParams,
     private eventService: EventService,
     private ds: DataService,
+    private commonService: CommonService,
     private modalCtrl: ModalController,
     private teacherService: TeacherService) {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
@@ -123,7 +123,7 @@ export class TCalendarPage {
   }
 
   populateUpcomingEvents(datas) {
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     let map = new Map();
     for (let data of datas) {
       if (map.has(data['date'])) {
@@ -263,7 +263,7 @@ export class TCalendarPage {
   }
   populateMonthsData(datas, todayDate?) {
     let map = new Map();
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     for (let data of datas) {
       if (!this.showInCalendar(data)) {
         continue;
