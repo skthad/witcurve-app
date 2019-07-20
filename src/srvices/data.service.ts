@@ -316,12 +316,12 @@ export class DataService {
 
   validateOTPForParent(otp) {
     let url = `${this.serverUrl}/api/authenticate?otp=true`;
-    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: otp});
+    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: otp, rememberMe: true});
   }
 
   validateWithPassword(password) {
     let url = `${this.serverUrl}/api/authenticate`;
-    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: password});
+    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: password, rememberMe: true});
   }
 
   logout() {
