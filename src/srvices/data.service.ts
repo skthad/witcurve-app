@@ -51,6 +51,17 @@ export class DataService {
     let studentStandardDTO = data['studentStandardDTO'];
     let standard = studentStandardDTO['standard'];
     let student = studentStandardDTO['student'];
+    this.addmisionId = student.admissionId;
+    let alternateMobileNumbers = student.alternateMobileNumbers;
+    let dateOfBirth = student.dateOfBirth;
+    let firstName = student.firstName;
+    let lastName = student.lastName;
+    let middleName = student.middleName;
+    let loginType = 'Parent';
+    let gender = student.gender;
+    let studentId = student.id;
+    let userId = student.userId;
+    let userName = student.userName;
     let standardId = standard['id'];
     let grade = standard['grade'];
     let section = standard['section'];
@@ -71,7 +82,7 @@ export class DataService {
     let holidayList = this.getPopulatedHoliday(data['holidayList']);
     let studentCourses = data['studentCourses'];
     let sessionStartDate = data['currentSessionStartDate'];
-    this.addmisionId = (data['currentUser']['login']).toString().split((environment.schoolInfoId + '-'))[1];
+    // this.addmisionId = (data['currentUser']['login']).toString().split((environment.schoolInfoId + '-'))[1];
     let email = data['currentUser']['email'];
     let hasPassword = data['currentUser']['hasPassword'];
     let mobileNumbers = data['studentStandardDTO']['student']['registeredMobileNumber'];
@@ -97,6 +108,17 @@ export class DataService {
     user.sessionStartDate = sessionStartDate;
     user.studentCourses = studentCourses;
     user.admissionId = this.addmisionId;
+    user.alternateMobileNumbers = alternateMobileNumbers;
+    user.dateOfBirth = dateOfBirth;
+    user.firstName = firstName;
+    user.middleName = middleName;
+    user.lastName = lastName;
+    user.gender = gender;
+    user.loginType = loginType;
+    user.mobileNumbers = mobileNumbers;
+    user.studentId = studentId;
+    user.userId = userId;
+    user.userName = userName;
     user.email=  email;
     user.student = student;
     user.hasPassword = hasPassword;
@@ -316,12 +338,12 @@ export class DataService {
 
   validateOTPForParent(otp) {
     let url = `${this.serverUrl}/api/authenticate?otp=true`;
-    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: otp});
+    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: otp, rememberMe: true});
   }
 
   validateWithPassword(password) {
     let url = `${this.serverUrl}/api/authenticate`;
-    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: password});
+    return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: password, rememberMe: true});
   }
 
   logout() {

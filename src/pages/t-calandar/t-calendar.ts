@@ -340,7 +340,11 @@ export class TCalendarPage {
         eventHeader = event.name;
         break;
       case 'SCHOOL_EVENT':
-        eventHeader = event.name;
+        eventHeader = '';
+        if (event.grade) {
+          eventHeader += event.grade + ', '
+        }
+        eventHeader += event.name;
         break;
     }
     return eventHeader;
