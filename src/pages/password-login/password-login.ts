@@ -1,5 +1,5 @@
 import {Component, ViewChild} from '@angular/core';
-import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
+import {IonicPage, LoadingController, NavController, NavParams, Platform} from 'ionic-angular';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {SetPasswordPage} from "../set-password/set-password";
 import {DataService} from "../../srvices/data.service";
@@ -10,6 +10,7 @@ import {TabsPage} from "../tabs/tabs";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {FeedbackFormPage} from "../feedback-form/feedback-form";
+import {EventService} from "../../srvices/event.service";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -50,6 +51,8 @@ export class PasswordLoginPage {
               private storage: Storage,
               public navParams: NavParams,
               public formBuilder:FormBuilder,
+              private platform: Platform,
+              private eventService: EventService,
               private parentService: ParentService,
               private schoolMailService: SchoolMailService,
               public loadingCtrl: LoadingController, public ds: DataService) {
@@ -108,6 +111,7 @@ export class PasswordLoginPage {
     this.ds.validateWithPassword(this.password).subscribe((data) => {
       this.isClicked = false;
       this.storage.set('my_token', data['id_token']).then( () => {
+        this.addPushToken();
         if (this.loginType === 'Parent') {
             this.setStandardAndRollNumber();
           this.navCtrl.setRoot(TabsPage);
@@ -127,6 +131,16 @@ export class PasswordLoginPage {
       }
       // this.ds.presentToast('Wrong credentials');
     });
+  }
+
+  addPushToken() {
+    if (!this.platform.is('cordova')) {
+      return
+    }
+    this.eventService.postToken(this.ds.getLoggingUser()['userId'])
+      .subscribe( (data) => {
+      }, (error) => {
+      });
   }
 
   getLoader() {

@@ -1,5 +1,5 @@
 import {Component, ViewChild} from '@angular/core';
-import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
+import {IonicPage, LoadingController, NavController, NavParams, Platform} from 'ionic-angular';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {SetPasswordPage} from "../set-password/set-password";
 import {DataService} from "../../srvices/data.service";
@@ -8,6 +8,7 @@ import {ParentService} from "../../srvices/parent.service";
 import {TabsPage} from "../tabs/tabs";
 import {TabsTeacherPage} from "../tabs-teachers/tabs-teacher";
 import {SchoolMailService} from "../../srvices/school-mail.service";
+import {EventService} from "../../srvices/event.service";
 
 /**
  * Generated class for the RequestOtpPage page.
@@ -48,6 +49,8 @@ export class RequestOtpPage {
 
   constructor(public navCtrl: NavController,
               private storage: Storage,
+              private eventService: EventService,
+              private platform: Platform,
               public navParams: NavParams,
               public formBuilder:FormBuilder,
               private parentService: ParentService,
@@ -172,6 +175,7 @@ export class RequestOtpPage {
     this.ds.validateOTPForParent(otp).subscribe((data) => {
       if (!this.forgotPassword) {
         this.storage.set('my_token', data['id_token']).then(() => {
+          this.addPushToken();
           if (this.loginType === 'Parent') {
             this.ds.clearUser();
             this.setStandardAndRollNumber();
@@ -200,6 +204,16 @@ export class RequestOtpPage {
       this.isClicked=false;
       this.ds.presentToast('Please Enter Correct OTP');
     });
+  }
+
+  addPushToken() {
+    if (!this.platform.is('cordova')) {
+      return
+    }
+    this.eventService.postToken(this.ds.getLoggingUser()['userId'])
+      .subscribe( () => {
+
+      });
   }
 
   setStandardAndRollNumber() {
