@@ -35,11 +35,11 @@
       </ion-input>
     </ion-item>
     <ion-item>
-      <textarea [disabled] = "!edit"  maxlength="255"  #myInput (keyup)= "resize()" [(ngModel)]="noticeDetails.description" type="text"  >
+      <textarea [disabled] = "!edit"  maxlength="400"  #myInput (keyup)= "resize()" [(ngModel)]="noticeDetails.description" type="text"  >
       </textarea>
     </ion-item>
     <div class="margin-bottom-10 margin-right-10 margin-top-10" *ngIf="edit && noticeDetails.description && noticeDetails.description.length" text-right>
-      {{noticeDetails.description.length}}/255 characters
+      {{noticeDetails.description.length}}/400 characters
     </div>
     <ion-item *ngIf="!edit" class="signature">
       <div *ngIf="noticeDetails.signature" text-left>
