@@ -160,6 +160,7 @@ export class DashboardPage {
     // this.navCtrl.push(SelectRolePage);
     this.storage.get('my_token').then((val) => {
       console.log('clear clear');
+      alert('self ');
       if (val && this.user) {
         if (this.user['loginType'] === 'Parent') {
           this.setUserParent();

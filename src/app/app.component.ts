@@ -1,5 +1,5 @@
-import { Component, ViewChild } from '@angular/core';
-import {MenuController, ModalController, Nav, Platform, Tab, Tabs} from 'ionic-angular';
+import {Component, NgZone, ViewChild} from '@angular/core';
+import {App, MenuController, ModalController, Nav, Platform, Tab, Tabs} from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -32,12 +32,15 @@ import {NotificationEventAdditionalData, Push, PushObject, PushOptions} from '@i
 import * as moment from "moment";
 import {Deeplinks} from "@ionic-native/deeplinks";
 import {EventService} from "../srvices/event.service";
+import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/local-notifications";
+import {assertLessThan} from "@angular/core/src/render3/assert";
 
 @Component({
   templateUrl: 'app.html'
 })
 export class MyApp {
   rootPage:any = DashboardPage;
+  rootPageParams = {};
   userName:string;
   classDetails:string;
   profilePage:any = ProfilePage;
@@ -78,6 +81,7 @@ export class MyApp {
   enabled = true;
 
   constructor(  statusBar: StatusBar, splashScreen: SplashScreen,
+              private app: App,
               private dataService: DataService,
               private screenOrientation: ScreenOrientation,
               private storage: Storage,
@@ -85,6 +89,8 @@ export class MyApp {
               private keyboard: Keyboard,
               private platform: Platform,
               private deeplinks: Deeplinks,
+              private localNotifications: LocalNotifications,
+              private zone: NgZone,
               private modalCtrl: ModalController,
               private menuCtrl: MenuController,
               private push: Push,
@@ -119,9 +125,17 @@ export class MyApp {
     }
     if (platform.is('cordova')) {
       this.createPushNotifications();
+      this.handleClickedLocalNotifications();
     }
     this.setDeeplinks();
 
+  }
+
+  handleClickedLocalNotifications() {
+    this.localNotifications.on('click').subscribe(res => {
+      // alert(JSON.stringify(res));
+      this.sendToPath(res.data.mydata);
+    });
   }
 
   setDeeplinks() {
@@ -158,6 +172,7 @@ export class MyApp {
         }
 
       });
+    // this.push.
 
 // Create a channel (Android O and above). You'll need to provide the id, description and importance properties.
     this.push.createChannel({
@@ -192,15 +207,17 @@ export class MyApp {
     pushObject.on('notification').subscribe((notification: any) =>  {
 
       if (notification.additionalData.foreground) {
-        console.log('foreground');
+        this.createLocalNotification(notification);
       }
-       if (notification.additionalData.url) {
-        if (notification.additionalData.url.indexOf('about-us/') > -1) {
-          let index = notification.additionalData.url.split('bout-us/')[1];
-          this.navs.setRoot(TabsPage, {
-            id: index
-          });
-        }
+      // alert(JSON.stringify(notification));
+
+       if (!notification.additionalData.foreground) {
+         alert(JSON.stringify(notification.message));
+         if (notification.message.indexOf('about-us/') > -1) {
+           alert('in if');
+           this.sendToPath(notification.message);
+         }
+
       }
       // NotificationEventAdditionalData.
       console.log('Received a notification', notification)
@@ -214,6 +231,27 @@ export class MyApp {
     );
 
     pushObject.on('error').subscribe(error => console.error('Error with Push plugin', error));
+  }
+
+  sendToPath(url) {
+    let index = url.split('bout-us/')[1];
+    alert('notified');
+    this.zone.run(() => {
+      this.app.getActiveNav().setRoot(TabsPage, {
+        id: index
+      });
+    });
+  }
+
+  createLocalNotification(notification) {
+    let localNotifictaion =  {
+      title: notification.title,
+      text: notification.message,
+      data: { mydata: notification.message },
+      trigger: { in: 1, unit: ELocalNotificationTriggerUnit.SECOND },
+      foreground: true
+    };
+      this.localNotifications.schedule(localNotifictaion);
   }
   getData(data) {
     if (!data.student) {
