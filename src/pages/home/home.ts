@@ -19,6 +19,7 @@ export class HomePage {
   dd;
   processedData = [];
   showST = false;
+  doRefresher =true;
   lastDate;
   @ViewChild(Content) content: Content;
   user;
@@ -133,6 +134,11 @@ export class HomePage {
 
   @HostListener('window:scroll', ['$event'])
   scrollHandler(event) {
+    if (event.target.scrollTop == 0) {
+      this.doRefresher = true;
+    } else {
+      this.doRefresher = false;
+    }
     if (event.target.scrollTop / event.target.scrollHeight > 0.2) {
       this.showST = true;
     } else {
