@@ -196,6 +196,14 @@ export class MyApp {
       if (notification.additionalData.foreground) {
         console.log('foreground');
       }
+       if (notification.additionalData.url) {
+        if (notification.additionalData.url.indexOf('about-us/') > -1) {
+          let index = notification.additionalData.url.split('bout-us/')[1];
+          this.navs.setRoot(TabsPage, {
+            id: index
+          });
+        }
+      }
       // NotificationEventAdditionalData.
       console.log('Received a notification', notification)
     });
