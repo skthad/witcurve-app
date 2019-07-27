@@ -222,13 +222,15 @@ export class MyApp {
          }
 
       }
-       if (notification.additionalData.url) {
-        if (notification.additionalData.url.indexOf('about-us/') > -1) {
-          let index = notification.additionalData.url.split('bout-us/')[1];
-          this.navs.setRoot(TabsPage, {
-            id: index
-          });
-        }
+      // alert(JSON.stringify(notification));
+
+       if (!notification.additionalData.foreground) {
+         alert(JSON.stringify(notification.message));
+         if (notification.message.indexOf('about-us/') > -1) {
+           alert('in if');
+           this.sendToPath(notification.message);
+         }
+
       }
       // NotificationEventAdditionalData.
       console.log('Received a notification', notification)
