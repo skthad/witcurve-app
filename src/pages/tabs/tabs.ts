@@ -6,7 +6,7 @@ import {SubjectsPage} from "../subjects/subjects";
 import {NoticeBoardPage} from "../notice-board/notice-board";
 import {AnalyticsPage} from "../analytics/analytics";
 import {DataService} from "../../srvices/data.service";
-import {AlertController, NavController} from "ionic-angular";
+import {AlertController, NavController, NavParams} from "ionic-angular";
 import {PaymentsPage} from "../payments/payments";
 import * as moment from "moment";
 import {environment} from "../../environments/environment";
@@ -24,11 +24,16 @@ export class TabsPage {
   tab5Root = NoticeBoardPage;
   enabled = true;
   tabbar: any;
+  id;
   private onClickChangeCallback: () => void;
   alertOpen;
   constructor(private ds: DataService,
               private alertCtrl: AlertController,
+              private navParams: NavParams,
               private navCtrl: NavController) {
+    if (this.navParams.get('id')) {
+      this.id = navParams.get('id');
+    }
     this.ds.getUserObject().subscribe( (data) => {
       this.getData(data);
     });
