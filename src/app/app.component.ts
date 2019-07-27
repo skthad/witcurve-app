@@ -32,6 +32,8 @@ import {NotificationEventAdditionalData, Push, PushObject, PushOptions} from '@i
 import * as moment from "moment";
 import {Deeplinks} from "@ionic-native/deeplinks";
 import {EventService} from "../srvices/event.service";
+import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/local-notifications";
+import {assertLessThan} from "@angular/core/src/render3/assert";
 import {TimetablePage} from "../pages/timetable/timetable";
 import {EventService} from "../srvices/event.service";
 import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/local-notifications";
@@ -231,13 +233,15 @@ export class MyApp {
           });
         }
       }
-       if (notification.additionalData.url) {
-        if (notification.additionalData.url.indexOf('about-us/') > -1) {
-          let index = notification.additionalData.url.split('bout-us/')[1];
-          this.navs.setRoot(TabsPage, {
-            id: index
-          });
-        }
+      // alert(JSON.stringify(notification));
+
+       if (!notification.additionalData.foreground) {
+         alert(JSON.stringify(notification.message));
+         if (notification.message.indexOf('about-us/') > -1) {
+           alert('in if');
+           this.sendToPath(notification.message);
+         }
+
       }
       // NotificationEventAdditionalData.
       console.log('Received a notification', notification)
