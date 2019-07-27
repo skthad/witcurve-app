@@ -42,11 +42,11 @@
       </ion-item>
       <ion-item>
         <ion-label stacked> Description</ion-label>
-        <ion-textarea required maxlength="255" formControlName="noticeDescription" class="mail-textarea" name="mailBody"
+        <ion-textarea required maxlength="400" formControlName="noticeDescription" class="mail-textarea" name="mailBody"
           [(ngModel)]="description"></ion-textarea>
       </ion-item>
       <div class="margin-top-10 margin-bottom-10 margin-right-10" text-right *ngIf="description && description.length">
-        {{description.length}}/255 characters
+        {{description.length}}/400 characters
       </div>
     </ion-list>
     <button ion-button type="submit" [disabled]="!mailObj.valid || isClicked" round>Send</button>
