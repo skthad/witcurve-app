@@ -11,6 +11,11 @@ import {PaymentsPage} from "../payments/payments";
 import * as moment from "moment";
 import {environment} from "../../environments/environment";
 import {qR} from "@angular/core/src/render3";
+import {DirectMessagesPage} from "../parent-mail/direct-messages/direct-messages";
+import {GroupMessagesPage} from "../parent-mail/group-messages/group-messages";
+import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
+import {LeaveletterPage} from "../leaveletter/leaveletter";
+import {TMeetingRequestsPage} from "../t-meeting-requests/t-meeting-requests";
 
 @Component({
   templateUrl: 'tabs.html'
@@ -25,6 +30,8 @@ export class TabsPage {
   enabled = true;
   tabbar: any;
   id;
+  myId;
+  date;
   private onClickChangeCallback: () => void;
   alertOpen;
   constructor(private ds: DataService,
@@ -33,6 +40,14 @@ export class TabsPage {
               private navCtrl: NavController) {
     if (this.navParams.get('id')) {
       this.id = navParams.get('id');
+      if (this.id > 4) {
+        this.myId = this.id;
+        this.id = 0;
+      }
+      if (this.navParams.get('date')) {
+        this.date = this.navParams.get('date');
+      }
+      // alert(this.date);
     }
     this.ds.getUserObject().subscribe( (data) => {
       this.getData(data);
@@ -111,9 +126,32 @@ export class TabsPage {
       }, 0);
     }
   }
-
   ionViewDidEnter() {
-    this.showToast()
+    this.showToast();
+  }
+
+
+  ionViewDidLoad() {
+    if (this.myId) {
+      switch (this.myId) {
+        case 5:
+          this.navCtrl.push(DirectMessagesPage);
+          break;
+        case 6:
+          this.navCtrl.push(GroupMessagesPage);
+          break;
+        case 7:
+          this.navCtrl.push(TMeetingRequestsPage);
+          break;
+        case 8:
+          this.navCtrl.push(DirectMessagesPage, {
+            isAdminMsg: true
+          });
+          break;
+        case 9:
+          this.navCtrl.push(LeaveletterPage)
+      }
+    }
   }
 
   ionViewWillLeave() {
@@ -129,8 +167,5 @@ export class TabsPage {
   }
 
 
-  ionViewDidLoad() {
-    console.log('ionViewDidLoad TabsPage das');
-    // this.showToast();
-  }
+
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, NgZone} from '@angular/core';
 import {AlertController, IonicPage, NavController, NavParams, Platform} from 'ionic-angular';
 import {SelectRolePage} from "../select-role/select-role";
 import {TabsPage} from "../tabs/tabs";
@@ -31,14 +31,25 @@ export class DashboardPage {
   mobileMetaData;
   availableUserArray ;
   usersArray;
+  id;
+  date;
+  inPage;
   constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,
               private schoolMailService: SchoolMailService,
               private platform: Platform,
               private iab: InAppBrowser,
+              private zone: NgZone,
               private  eventService: EventService,
               private alertCtrl: AlertController,
               private  ds: DataService,  public tGlobal: TGlobalProvider) {
     this.user = this.ds.getUser();
+    if (navParams.get('id')) {
+      this.id = navParams.get('id');
+      if (navParams.get('date')) {
+        this.date = navParams.get('date');
+      }
+      this.inPage = true;
+    }
     this.appVersion = environment.appVersion;
     this.getLatestVersion();
     this.ds.getLoginError().subscribe( () => {
@@ -156,33 +167,66 @@ export class DashboardPage {
 
   }
 
+
+
   ionViewWillEnter() {
     // this.navCtrl.push(SelectRolePage);
-    this.storage.get('my_token').then((val) => {
-      console.log('clear clear');
-      alert('self ');
-      if (val && this.user) {
-        if (this.user['loginType'] === 'Parent') {
-          this.setUserParent();
-          this.navCtrl.setRoot(TabsPage);
-        } else if (this.user['loginType'] === 'Teacher') {
-          this.setUserContextForTeacher();
-          this.tGlobal.teacherId = this.user['staffId'];
-          this.tGlobal.teacherUserId = this.user['userId'];
-          if (this.ds.getInTeacherPasswordPage()) {
-           this.navCtrl.setRoot(SetPasswordPage, {
-             loginType: 'Teacher'
-           });
+    if (!this.id || !this.inPage) {
+      this.storage.get('my_token').then((val) => {
+        console.log('clear clear');
+        // alert('self ');
+        if (val && this.user) {
+          if (this.user['loginType'] === 'Parent') {
+            this.setUserParent();
+            this.navCtrl.setRoot(TabsPage);
+          } else if (this.user['loginType'] === 'Teacher') {
+            this.setUserContextForTeacher();
+            this.tGlobal.teacherId = this.user['staffId'];
+            this.tGlobal.teacherUserId = this.user['userId'];
+            if (this.ds.getInTeacherPasswordPage()) {
+              this.navCtrl.setRoot(SetPasswordPage, {
+                loginType: 'Teacher'
+              });
+            } else {
+              this.navCtrl.setRoot(TabsTeacherPage);
+            }
           } else {
-            this.navCtrl.setRoot(TabsTeacherPage);
+            this.navCtrl.push(SelectRolePage);
           }
         } else {
           this.navCtrl.push(SelectRolePage);
         }
-      } else {
-        this.navCtrl.push(SelectRolePage);
-      }
-    });
+      });
+    } else {
+      // alert('psuh');
+      // if (this.user['loginType'] === 'Parent') {
+      //   this.setUserParent();
+      //   this.zone.run( () => {
+      //     this.navCtrl.setRoot(TabsPage, {
+      //       id: this.id,
+      //       date: this.date
+      //     });
+      //   });
+      //
+      // } else if (this.user['loginType'] === 'Teacher') {
+      //   this.setUserContextForTeacher();
+      //   this.tGlobal.teacherId = this.user['staffId'];
+      //   this.tGlobal.teacherUserId = this.user['userId'];
+      //   if (this.ds.getInTeacherPasswordPage()) {
+      //     this.navCtrl.setRoot(SetPasswordPage, {
+      //       loginType: 'Teacher'
+      //     });
+      //   } else {
+      //     this.zone.run( () => {
+      //       this.navCtrl.setRoot(TabsTeacherPage, {
+      //         id: this.id,
+      //         date: this.date
+      //       });
+      //     });
+      //
+      //   }
+      // }
+    }
   }
 
   setUserParent() {
@@ -205,6 +249,40 @@ export class DashboardPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad DashboardPage das');
+    if (this.id) {
+      if (this.user['loginType'] === 'Parent') {
+        this.setUserParent();
+        this.zone.run( () => {
+          this.navCtrl.setRoot(TabsPage, {
+            id: this.id,
+            date: this.date
+          });
+        });
+
+      } else if (this.user['loginType'] === 'Teacher') {
+        this.setUserContextForTeacher();
+        this.tGlobal.teacherId = this.user['staffId'];
+        this.tGlobal.teacherUserId = this.user['userId'];
+        if (this.ds.getInTeacherPasswordPage()) {
+          this.navCtrl.setRoot(SetPasswordPage, {
+            loginType: 'Teacher'
+          });
+        } else {
+          this.zone.run( () => {
+            this.navCtrl.setRoot(TabsTeacherPage, {
+              id: this.id,
+              date: this.date
+            });
+          });
+
+        }
+      }
+    }
   }
+  ionViewWillLeave() {
+    this.inPage = false;
+  }
+
+
 
 }

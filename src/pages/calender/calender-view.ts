@@ -37,12 +37,18 @@ export class CalenderPage {
   examsData;
   wait;
   monthEvent;
-
+  date;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private commonService: CommonService,
               private modalCtrl: ModalController,
               private eventService: EventService) {
+    if (this.navParams.get('date')) {
+      this.date = moment('date');
+      this.viewType = 'calendar';
+      this.selectedDate = moment(this.date).format('dddd, MMMM Do YYYY');
+    }
+
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
     console.log(this.selDate);
     this.user = this.ds.getUser();
@@ -55,7 +61,11 @@ export class CalenderPage {
 
   ionViewWillEnter() {
     this.getUpcomingEvents();
-    this.getDailyEvent(this.currentDate);
+    if (this.date) {
+      this.getTodaysData(this.date)
+    } else {
+      this.getDailyEvent(this.currentDate);
+    }
   }
 
 
@@ -143,7 +153,7 @@ export class CalenderPage {
   getTodaysData(date) {
     this.wait = true;
     this.dailyEvents = null;
-    let todaysDate = date.toLocaleDateString('sv-SE');
+    let todaysDate = moment(date).format('YYYY-MM-DD');
     let month = parseInt(todaysDate.split('-')[1]) - 1;
     let year = parseInt(todaysDate.split('-')[0]);
     this.monthEvent = {
@@ -158,7 +168,7 @@ export class CalenderPage {
     if (!date) {
       this.getTodaysData(new Date());
     } else {
-      todaysDate = date.toLocaleDateString('sv-SE');
+      todaysDate = moment(date).format('YYYY-MM-DD');
       if (this.monthEvent &&  (((parseInt(todaysDate.split('-')[1]) - 1 != this.monthEvent.month)) || (parseInt(todaysDate.split('-')[0])  != this.monthEvent.year))) {
         this.getTodaysData(date);
       } else
