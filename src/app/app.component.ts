@@ -209,15 +209,16 @@ export class MyApp {
     pushObject.on('notification').subscribe((notification: any) =>  {
 
       if (notification.additionalData.foreground) {
+        // alert(JSON.stringify(notification));
         this.createLocalNotification(notification);
       }
       // alert(JSON.stringify(notification));
 
        if (!notification.additionalData.foreground) {
-         alert(JSON.stringify(notification.message));
-         if (notification.message.indexOf('about-us/') > -1) {
-           alert('in if');
-           this.sendToPath(notification.message);
+         // alert(JSON.stringify(notification));
+         if (notification.additionalData.url.indexOf('?') > -1) {
+           // alert('in if');
+           this.sendToPath(notification.additionalData.url);
          }
 
       }
@@ -236,20 +237,77 @@ export class MyApp {
   }
 
   sendToPath(url) {
-    let index = url.split('bout-us/')[1];
-    alert('notified');
+
+    const urlParams = new URLSearchParams(url);
+    // alert(JSON.stringify(urlParams));
+    const userId = urlParams.get('userId');
+
+    // alert(JSON.stringify(notice));
+    // let index = (url.split('bout-us/')[1]).split('?')[0];
+    // alert('notified');    // alert('notified');
+
+    if (!userId) {
+      return
+    }
+    let user = this.dataService.getUser();
+    if (user.userId !== userId) {
+      let availbleUsers = this.dataService.getSavedUsersForSwitching();
+      for (let oneUser of availbleUsers) {
+        if (oneUser.userId == userId) {
+          this.storage.set('my_token', oneUser['token']).then( () => {
+            this.dataService.setUser(oneUser);
+            this.openLink(url);
+          });
+        }
+      }
+    } else {
+      this.openLink(url);
+    }
+
+  }
+
+  openLink(url) {
+    const urlParams = new URLSearchParams(url);
+    const direct = urlParams.get('direct');
+    const notice = urlParams.get('notice');
+    const group = urlParams.get('group');
+    const event = urlParams.get('event');
+    const date = urlParams.get('date');
+    const meeting = urlParams.get('meeting');
+    const admin = urlParams.get('admin');
+    const leave = urlParams.get('leave');
+  let id = 0;
+    if (notice) {
+      id = 4;
+    } else if (direct) {
+      id = 5;
+    } else if (group) {
+      id = 6;
+    } else if (meeting) {
+      id = 7;
+    } else if (admin) {
+      id = 8;
+    } else if (leave) {
+      id = 9;
+    } else if (event) {
+      id = 1;
+    }
+
     this.zone.run(() => {
-      this.app.getActiveNav().setRoot(TabsPage, {
-        id: index
+      // if
+      this.navs.setRoot(DashboardPage, {
+        id: id,
+        date: date
       });
     });
+
   }
 
   createLocalNotification(notification) {
     let localNotifictaion =  {
       title: notification.title,
       text: notification.message,
-      data: { mydata: notification.message },
+      data: { mydata: notification.additionalData.url },
       trigger: { in: 1, unit: ELocalNotificationTriggerUnit.SECOND },
       foreground: true
     };

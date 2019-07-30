@@ -1,6 +1,6 @@
 <ion-tabs [selectedIndex]="id ? id : 0">
   <ion-tab [root]="tab1Root" tabTitle="Diary" [tabsHideOnSubPages]="true" tabIcon="book"></ion-tab>
-  <ion-tab [enabled] = "enabled"  [root]="tab2Root" tabTitle="Events" [tabsHideOnSubPages]="true" tabIcon="calendar"></ion-tab>
+  <ion-tab [enabled] = "enabled"  [rootParams]="{date: date}"  [root]="tab2Root" tabTitle="Events" [tabsHideOnSubPages]="true" tabIcon="calendar"></ion-tab>
   <ion-tab [enabled] = "enabled" [root]="tab3Root" tabTitle="Analytics" [tabsHideOnSubPages]="true" tabIcon="aperture"></ion-tab>
   <ion-tab [enabled] = "enabled" [root]="tab4Root" tabTitle="Subjects" [tabsHideOnSubPages]="true" tabIcon="albums"></ion-tab>
   <ion-tab [enabled] = "enabled" [root]="tab5Root" tabTitle="Notice" [tabsHideOnSubPages]="true" tabIcon="bookmarks"></ion-tab>
