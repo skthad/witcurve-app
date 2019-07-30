@@ -228,10 +228,10 @@ export class MyApp {
       // alert(JSON.stringify(notification));
 
        if (!notification.additionalData.foreground) {
-         alert(JSON.stringify(notification.message));
-         if (notification.message.indexOf('about-us/') > -1) {
-           alert('in if');
-           this.sendToPath(notification.message);
+         // alert(JSON.stringify(notification));
+         if (notification.additionalData.url.indexOf('?') > -1) {
+           // alert('in if');
+           this.sendToPath(notification.additionalData.url);
          }
 
       }
