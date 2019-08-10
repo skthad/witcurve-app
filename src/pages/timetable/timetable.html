@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}" >
+    <ion-buttons left>
+      <button ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'"></span>
+      </button>
+    </ion-buttons>
+    <ion-title>
+      Timetable
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding>
+  <ion-scroll scrollX="true" class="scroll-horizontal">
+    <ng-container>
+      <div *ngFor="let week of weeks; let i = index" class="subject" [ngClass]="currentIndex == i ? 'active': ''"  (click)="changeIndex(i)" >
+        {{week}}
+      </div>
+    </ng-container>
+  </ion-scroll>
+
+
+  <mat-tab-group  (swipe) ="swipeFunction($event)" *ngIf="scdData && scdData.length > 0" [selectedIndex]="currentIndex">
+    <mat-tab *ngFor="let week of weeks" >
+      <ion-list  >
+        <div ion-item   *ngFor="let data of scdMappedData.get(week)"  >
+          <div class="row">
+            <div col-6>
+              {{getSlotTime(data.gsd)}}
+            </div>
+            <div col-6 text-center >
+              {{data.courseTeacher.course.masterSubject}}
+            </div>
+          </div>
+        </div>
+      </ion-list>
+    </mat-tab>
+  </mat-tab-group>
+    <div *ngIf="!scdData" class="text-center" >
+    <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+  </div>
+</ion-content>
+
