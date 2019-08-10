@@ -42,20 +42,20 @@
           </div>
           <div col-11 >
             <div class="row">
-              <div *ngIf="isReceived" col-9 text-uppercase class="std-label" [ngClass] = "getBoldClass(message) ? 'bold-font': 'less-opacity'" >
+              <div *ngIf="isReceived" col-9 text-uppercase class="std-label" [ngClass] = "getBoldClass(message) ? 'bold-font': ''" >
                 {{inboxCreatedBy(message.messageDTOs)}}
               </div>
               <div *ngIf="!isReceived" col-9 text-uppercase class="std-label" >
                 {{outboxCreatedBy(message.messageDTOs)}}
               </div>
-              <div col-3 class="object-date" [ngClass] = "getBoldClass(message) ? 'medium-font' : 'less-opacity'">
+              <div col-3 class="object-date" [ngClass] = "getBoldClass(message) ? 'medium-font' : ''">
                 {{message.messageDTOs[message.messageDTOs.length - 1].lastModifiedDate | date : 'E, d LLL'}}
               </div>
             </div>
-            <div class="std-title" [ngClass] = "getBoldClass(message) ? 'medium-font' : 'less-opacity'">
+            <div class="std-title" [ngClass] = "getBoldClass(message) ? 'medium-font' : ''">
               {{message.messageDTOs[0].subject}} <span *ngIf="message.messageDTOs.length  > 1"> ({{message.messageDTOs.length}})</span>
             </div>
-            <div class="std-text" [ngClass] = "getBoldClass(message) ? '' : 'less-opacity'">
+            <div class="std-text" [ngClass] = "getBoldClass(message) ? '' : ''">
               {{message.messageDTOs[message.messageDTOs.length - 1].body}}
             </div>
 

@@ -76,6 +76,11 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
+
+  getScdByStandardId(standarId) {
+    const serviceUrl = `${this.serverUrl}/api/slot-course-details/standards/${standarId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
   // get a list of all the courses by a teacher in a given term
   getCourseTeacherByTeacherId(staffId, termId) {
     const serviceUrl = `${this.serverUrl}/api/course-teacher/teachers/${staffId}?termId=${termId}`;

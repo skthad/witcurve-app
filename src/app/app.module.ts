@@ -93,6 +93,7 @@ import {Deeplinks} from "@ionic-native/deeplinks";
 import {RefundCancellationPolicyPage} from "../pages/refund-cancellation-policy/refund-cancellation-policy";
 import {ContactUsPage} from "../pages/contact-us/contact-us";
 import {LocalNotifications} from "@ionic-native/local-notifications";
+import {TimetablePage} from "../pages/timetable/timetable";
 
 
 
@@ -114,6 +115,7 @@ const components = [MyApp,
   AttendancePage,
   NoticeBoardPage,
   AnalyticsPage,
+  TimetablePage,
   TeachersHomepagePage,
   TeachersNoteModalPage,
   TeachersAnnouncementPage,

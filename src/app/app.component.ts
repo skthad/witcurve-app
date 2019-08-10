@@ -31,6 +31,7 @@ import {Keyboard} from "@ionic-native/keyboard/ngx";
 import {NotificationEventAdditionalData, Push, PushObject, PushOptions} from '@ionic-native/push';
 import * as moment from "moment";
 import {Deeplinks} from "@ionic-native/deeplinks";
+import {TimetablePage} from "../pages/timetable/timetable";
 import {EventService} from "../srvices/event.service";
 import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/local-notifications";
 import {assertLessThan} from "@angular/core/src/render3/assert";
@@ -45,6 +46,7 @@ export class MyApp {
   classDetails:string;
   profilePage:any = ProfilePage;
   attendancePage:any = AttendancePage;
+  timetablePage:any = TimetablePage;
   schoolMailPage:any = ParentMailPage;
   paymentPage = PaymentsPage;
   legalPage = TermsAndConditionPage;

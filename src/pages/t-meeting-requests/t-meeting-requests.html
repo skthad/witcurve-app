@@ -34,8 +34,8 @@
   </div>
     <div (swipe)  = "swipeFunction($event)" class="message-wrapper" *ngIf="requestType == 'received' && ReceivedRes">
         <div class="message" *ngFor="let message of ReceivedRes.content; let i= index" >
-        <ion-card>
-            <ion-card-header>
+        <ion-card [ngClass]="getBoldClass(message) ? 'box-border' : ''" >
+            <ion-card-header [ngClass]="getBoldClass(message) ? 'font-bold' : ''">
               {{message.toUserId == user['userId'] ? message.fromUserName: message.toUserName}}
               <button float-right [ngClass]="user.loginType === 'Teacher'? 'teacher-button':''"   ion-button icon-start round (click)="showCompleteMessage(message)">
                 <div> View</div>
@@ -45,8 +45,8 @@
           <ion-card-content>
             <p><b>{{message.messageDTOs[0].subject}}</b></p>
             <!--<p>{{message.messageDTOs[message.messageDTOs.length - 1].body}}</p>-->
-            <p>Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
-            <p>Meeting Time - {{getTime(message.meetingTime)}}</p>
+            <p [ngClass]="getBoldClass(message) ? 'font-bold' : ''" >Meeting Date - {{message.meetingDate | date: 'dd-MM-yyyy'}}</p>
+            <p [ngClass]="getBoldClass(message) ? 'font-bold' : ''">Meeting Time - {{getTime(message.meetingTime)}}</p>
           </ion-card-content>
           <ion-row *ngIf="message.toUserId === user['userId']">
               <!--<ion-col *ngIf="message.status === 'PENDING'" >

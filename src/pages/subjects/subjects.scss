@@ -4,4 +4,20 @@ page-subjects {
     border-radius: 100%;
     margin: 0 !important;
   }
+  .arrow {
+    top: 5px;
+    ion-icon {
+      font-size: 32px;
+      line-height: 16px;
+      color: #dddddd;
+    }
+  }
+
+  [col-11], [col-1] {
+    padding: 0;
+  }
+
+  .list-md > .item-block:last-child .item-inner, .list-md > .item-wrapper:last-child .item-inner {
+    border-bottom: 1px solid #dedede;
+  }
 }
