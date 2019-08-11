@@ -240,11 +240,32 @@ export class TCalendarPage {
   }
 
   populateMonthsExam(datas, todayDate?) {
-    let map = new Map();
+
+
+    let mapByExam = new Map();
     for (let data of datas) {
-      map.set(data['date'], datas);
+      if (mapByExam.has(data.gsd.examId)) {
+        var arrays = mapByExam.get(data.gsd.examId);
+        arrays.push(data);
+        mapByExam.set(data.gsd.examId, arrays)
+
+      } else {
+        var array = [];
+        array.push(data);
+        mapByExam.set(data.gsd.examId, array);
+      }
     }
-    this.monthsExamMap = map;
+
+    let mapByExamAndDate = new Map();
+    mapByExam.forEach( (value, keys) => {
+      var array = value;
+      for (let data of array) {
+        mapByExamAndDate.set(data.date, array);
+      }
+    });
+
+
+    this.monthsExamMap = mapByExamAndDate;
     this.ds.setMonthsExamData(this.monthsExamMap);
     if (todayDate) {
       this.examEvents = this.monthsExamMap.get(todayDate);
