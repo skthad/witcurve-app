@@ -58,7 +58,7 @@
           </span>
         </div>
       </div>
-      <ion-list class="class-data" *ngIf="class.selected">
+      <ion-list [@openClose]="class.selected ? 'open' : 'close'"  class="class-data">
         <div *ngFor="let data of arraysData; let i = index" (click)="openStudentsList( $event, class.id, class.standard, class.section, class.course, i)" text-uppercase ion-item >
           <div class="row">
             <div col-12>

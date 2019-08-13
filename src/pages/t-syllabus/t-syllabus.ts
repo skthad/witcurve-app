@@ -3,6 +3,7 @@ import { IonicPage, NavController, NavParams, ToastController } from 'ionic-angu
 import { FormBuilder, Validators } from '@angular/forms';
 import { TGlobalProvider } from '../../providers/t-global/t-global';
 import { TeacherService } from '../../srvices/teacher.service';
+import {animate, state, style, transition, trigger} from "@angular/animations";
 
 /**
  * Generated class for the TReplyMailPage page.
@@ -15,6 +16,23 @@ import { TeacherService } from '../../srvices/teacher.service';
 @Component({
   selector: 'page-t-syllabus',
   templateUrl: 't-syllabus.html',
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        overflow: 'hidden',
+        height: '*',
+        width: '*'
+      })),
+      state('close',   style({
+        opacity: '0',
+        overflow: 'hidden',
+        height: '0px',
+        width: '0px'
+      })),
+      transition('open => close', animate('250ms ease-out')),
+      transition('close => open', animate('250ms ease-in'))
+    ])
+  ]
 })
 export class TSyllabusPage {
   course;
