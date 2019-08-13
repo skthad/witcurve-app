@@ -492,6 +492,10 @@ ion-spinner {
   text-decoration: underline;
 }
 
+.list-md > .item-block:last-child .item-inner, .list-md > .item-wrapper:last-child .item-inner {
+  border-bottom: 1px solid #dedede;
+}
+
 .scroll-content {
   display: flex;
   display: -webkit-flex;

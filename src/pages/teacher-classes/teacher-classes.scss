@@ -41,5 +41,8 @@ page-teacher-classes {
       }
     }
   }
+  .class-data.list-md > .item-block:last-child .item-inner, .class-data.list-md > .item-wrapper:last-child .item-inner {
+    border-bottom: 0;
+  }
 
 }

@@ -5,7 +5,13 @@ import { IonicPage, NavController, NavParams } from 'ionic-angular';
 import { StudentsListPage } from '../students-list/students-list';
 import {DataService} from "../../srvices/data.service";
 import {TSyllabusPage} from "../t-syllabus/t-syllabus";
-
+import {
+  trigger,
+  state,
+  style,
+  animate,
+  transition
+} from '@angular/animations';
 
 /**
  * Generated class for the TeacherClassesPage page.
@@ -18,6 +24,23 @@ import {TSyllabusPage} from "../t-syllabus/t-syllabus";
 @Component({
   selector: 'page-teacher-classes',
   templateUrl: 'teacher-classes.html',
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        overflow: 'hidden',
+        height: '*',
+        width: '*'
+      })),
+      state('close',   style({
+        opacity: '0',
+        overflow: 'hidden',
+        height: '0px',
+        width: '0px'
+      })),
+      transition('open => close', animate('500ms ease-out')),
+      transition('close => open', animate('500ms ease-in'))
+    ])
+  ]
 })
 export class TeacherClassesPage {
 user;

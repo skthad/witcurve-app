@@ -7,6 +7,7 @@ import {Observable} from "rxjs";
 import {MarksService} from "../../srvices/marks.service";
 import {DataService} from "../../srvices/data.service";
 import * as moment from 'moment';
+import {animate, state, style, transition, trigger} from "@angular/animations";
 
 /**
  * Generated class for the SubjectDetailPage page.
@@ -19,6 +20,23 @@ import * as moment from 'moment';
 @Component({
   selector: 'page-subject-detail',
   templateUrl: 'subject-detail.html',
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        overflow: 'hidden',
+        height: '*',
+        width: '*'
+      })),
+      state('close',   style({
+        opacity: '0',
+        overflow: 'hidden',
+        height: '0px',
+        width: '0px'
+      })),
+      transition('open => close', animate('250ms ease-out')),
+      transition('close => open', animate('250ms ease-in'))
+    ])
+  ]
 })
 export class SubjectDetailPage {
   subjectName;

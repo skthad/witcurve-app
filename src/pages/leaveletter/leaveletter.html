@@ -43,7 +43,7 @@
                   <div  class="declined" *ngIf="submitLetter.status === 'DECLINED'  ">Declined </div>
                 </div>
               </div>
-              <div *ngIf="getView(i)">
+              <div [@openClose]="getView(i) ? 'open' : 'close'">
                 <div class="border-bottom">
                 </div>
                 <div class="leave-dear margin-top-4">
