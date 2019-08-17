@@ -77,19 +77,22 @@ export class TimetablePage {
     console.log('ionViewDidLoad AttendancePage');
   }
 
-  changeIndex(i) {
+  changeIndex
+  (i) {
     this.currentIndex = i;
     document.getElementsByClassName('subject')[0].parentElement.parentElement.scrollLeft = (document.getElementsByClassName('subject')[i] as HTMLElement).offsetLeft + (document.getElementsByClassName('subject')[i].clientWidth/2) - window.innerWidth/2;
 
   }
 
   swipeFunction(event) {
-    console.log(event.direction);
     if (this.currentIndex < 5 && event.direction === 2) {
       this.changeIndex(this.currentIndex + 1);
     } else if (this.currentIndex > 0 && event.direction === 4) {
       this.changeIndex(this.currentIndex - 1);
     }
+    event.preventDefault();
+    console.log(event.direction);
+
 
   }
 

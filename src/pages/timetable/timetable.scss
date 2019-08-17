@@ -55,8 +55,9 @@ page-timetable {
   .list-md > .item-block:last-child .item-inner, .list-md > .item-wrapper:last-child .item-inner {
     border-bottom: 1px solid #dedede;
   }
-  mat-tab-group {
-    min-height: calc(100% - 75px	);
+  .list.list-md, .list.list-ios {
+    min-height: calc(100vh - 135px	);
+    margin-bottom: 0;
     //flex-grow: 1;
   }
 }
