@@ -48,7 +48,7 @@ export class TCalendarPage {
     private modalCtrl: ModalController,
     private teacherService: TeacherService) {
     if (this.navParams.get('date')) {
-      this.date = moment('date');
+      this.date = moment(this.navParams.get('date'));
       this.viewType = 'calendar';
       this.selectedDate = moment(this.date).format('dddd, MMMM Do YYYY');
     }

@@ -255,18 +255,33 @@ export class MyApp {
     // alert('notified');    // alert('notified');
 
     if (!userId) {
-      return
+      this.storage.get('my_token').then( (data) => {
+        if (data) {
+          this.openLink(url);
+        } else {
+          return;
+        }
+      });
     }
     let user = this.dataService.getUser();
     if (user.userId !== userId) {
       let availbleUsers = this.dataService.getSavedUsersForSwitching();
+      let pageOpened = false;
       for (let oneUser of availbleUsers) {
         if (oneUser.userId == userId) {
+          pageOpened = true;
           this.storage.set('my_token', oneUser['token']).then( () => {
             this.dataService.setUser(oneUser);
             this.openLink(url);
           });
         }
+      }
+      if (!pageOpened) {
+        this.storage.get('my_token').then( (data) => {
+          if (data) {
+            this.openLink(url);
+          }
+        });
       }
     } else {
       this.openLink(url);
@@ -284,6 +299,7 @@ export class MyApp {
     const meeting = urlParams.get('meeting');
     const admin = urlParams.get('admin');
     const leave = urlParams.get('leave');
+    const absent = urlParams.get('absent');
   let id = 0;
     if (notice) {
       id = 4;
@@ -297,6 +313,8 @@ export class MyApp {
       id = 8;
     } else if (leave) {
       id = 9;
+    } else if (absent) {
+      id = 10;
     } else if (event) {
       id = 1;
     }

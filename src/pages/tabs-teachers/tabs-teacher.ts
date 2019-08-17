@@ -10,6 +10,7 @@ import {DirectMessagesPage} from "../parent-mail/direct-messages/direct-messages
 import {TMbAnnouncementsPage} from "../t-mb-announcements/t-mb-announcements";
 import {TMeetingRequestsPage} from "../t-meeting-requests/t-meeting-requests";
 import {LeaveletterPage} from "../leaveletter/leaveletter";
+import {AttendancePage} from "../attendance/attendance";
 
 @Component({
   templateUrl: 'tabs-teacher.html'
@@ -33,7 +34,7 @@ export class TabsTeacherPage {
         this.id  = 2;
       }
       if (navParams.get('date')) {
-        this.date = this.date;
+        this.date = navParams.get('date');
       }
     }
 
@@ -58,6 +59,9 @@ export class TabsTeacherPage {
           break;
         case 9:
           this.navCtrl.push(LeaveletterPage);
+          break;
+        case 10:
+          this.navCtrl.push(AttendancePage);
           break;
       }
     }
