@@ -1,14 +1,13 @@
 import { TeacherService } from './../../srvices/teacher.service';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import {IonicPage, ModalController, NavController, NavParams} from 'ionic-angular';
 import * as moment from 'moment';
 import { DataService } from "../../srvices/data.service";
-import { elementAt } from 'rxjs/operator/elementAt';
 import {EventService} from "../../srvices/event.service";
 import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
-import {TReplyMailPage} from "../t-reply-mail/t-reply-mail";
 import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
 import {forkJoin} from "rxjs/observable/forkJoin";
+import {CommonService} from "../../srvices/common.service";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -40,12 +39,19 @@ export class TCalendarPage {
   monthEvent;
   lastMonth;
   lastYear;
+  date;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
     private eventService: EventService,
     private ds: DataService,
+    private commonService: CommonService,
     private modalCtrl: ModalController,
     private teacherService: TeacherService) {
+    if (this.navParams.get('date')) {
+      this.date = moment(this.navParams.get('date'));
+      this.viewType = 'calendar';
+      this.selectedDate = moment(this.date).format('dddd, MMMM Do YYYY');
+    }
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
     console.log(this.selDate);
     this.user = this.ds.getUser();
@@ -59,7 +65,11 @@ export class TCalendarPage {
   ionViewWillEnter() {
     this.user = this.ds.getUser();
     this.getUpcomingEvents();
-    this.getDailyEvent(this.currentDate);
+    if (this.date) {
+      this.getTodaysData(this.date)
+    } else {
+      this.getDailyEvent(this.currentDate);
+    }
   }
 
   onDaySelect(event) {
@@ -123,7 +133,7 @@ export class TCalendarPage {
   }
 
   populateUpcomingEvents(datas) {
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     let map = new Map();
     for (let data of datas) {
       if (map.has(data['date'])) {
@@ -164,7 +174,7 @@ export class TCalendarPage {
   getTodaysData(date) {
     this.wait = true;
     this.dailyEvents = null;
-    let todaysDate = date.toLocaleDateString('sv-SE');
+    let todaysDate = moment(date).format('YYYY-MM-DD');
     let month = parseInt(todaysDate.split('-')[1]) - 1;
     let year = parseInt(todaysDate.split('-')[0]);
     this.monthEvent = {
@@ -180,7 +190,7 @@ export class TCalendarPage {
       this.wait = true;
       this.getTodaysData(new Date());
     } else {
-      todaysDate = date.toLocaleDateString('sv-SE');
+      todaysDate = moment(date).format('YYYY-MM-DD');
       if (this.monthEvent &&  (((parseInt(todaysDate.split('-')[1]) - 1 != this.monthEvent.month)) || (parseInt(todaysDate.split('-')[0])  != this.monthEvent.year))) {
         this.getTodaysData(date);
       } else
@@ -263,7 +273,7 @@ export class TCalendarPage {
   }
   populateMonthsData(datas, todayDate?) {
     let map = new Map();
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     for (let data of datas) {
       if (!this.showInCalendar(data)) {
         continue;

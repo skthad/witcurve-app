@@ -92,6 +92,7 @@ import {Push} from "@ionic-native/push";
 import {Deeplinks} from "@ionic-native/deeplinks";
 import {RefundCancellationPolicyPage} from "../pages/refund-cancellation-policy/refund-cancellation-policy";
 import {ContactUsPage} from "../pages/contact-us/contact-us";
+import {LocalNotifications} from "@ionic-native/local-notifications";
 import {TimetablePage} from "../pages/timetable/timetable";
 
 
@@ -215,6 +216,7 @@ const components = [MyApp,
     Push,
     Deeplinks,
     HttpClient,
+    LocalNotifications,
     LZStringService,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},

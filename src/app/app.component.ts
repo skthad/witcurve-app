@@ -1,5 +1,5 @@
-import { Component, ViewChild } from '@angular/core';
-import {MenuController, ModalController, Nav, Platform, Tab, Tabs} from 'ionic-angular';
+import {Component, NgZone, ViewChild} from '@angular/core';
+import {App, MenuController, ModalController, Nav, Platform, Tab, Tabs} from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -31,6 +31,9 @@ import {Keyboard} from "@ionic-native/keyboard/ngx";
 import {NotificationEventAdditionalData, Push, PushObject, PushOptions} from '@ionic-native/push';
 import * as moment from "moment";
 import {Deeplinks} from "@ionic-native/deeplinks";
+import {EventService} from "../srvices/event.service";
+import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/local-notifications";
+import {assertLessThan} from "@angular/core/src/render3/assert";
 import {TimetablePage} from "../pages/timetable/timetable";
 
 @Component({
@@ -38,6 +41,7 @@ import {TimetablePage} from "../pages/timetable/timetable";
 })
 export class MyApp {
   rootPage:any = DashboardPage;
+  rootPageParams = {};
   userName:string;
   classDetails:string;
   profilePage:any = ProfilePage;
@@ -79,12 +83,16 @@ export class MyApp {
   enabled = true;
 
   constructor(  statusBar: StatusBar, splashScreen: SplashScreen,
+              private app: App,
               private dataService: DataService,
               private screenOrientation: ScreenOrientation,
               private storage: Storage,
+              private eventService: EventService,
               private keyboard: Keyboard,
               private platform: Platform,
               private deeplinks: Deeplinks,
+              private localNotifications: LocalNotifications,
+              private zone: NgZone,
               private modalCtrl: ModalController,
               private menuCtrl: MenuController,
               private push: Push,
@@ -119,9 +127,17 @@ export class MyApp {
     }
     if (platform.is('cordova')) {
       this.createPushNotifications();
+      this.handleClickedLocalNotifications();
     }
     this.setDeeplinks();
 
+  }
+
+  handleClickedLocalNotifications() {
+    this.localNotifications.on('click').subscribe(res => {
+      // alert(JSON.stringify(res));
+      this.sendToPath(res.data.mydata);
+    });
   }
 
   setDeeplinks() {
@@ -158,6 +174,7 @@ export class MyApp {
         }
 
       });
+    // this.push.
 
 // Create a channel (Android O and above). You'll need to provide the id, description and importance properties.
     this.push.createChannel({
@@ -192,15 +209,130 @@ export class MyApp {
     pushObject.on('notification').subscribe((notification: any) =>  {
 
       if (notification.additionalData.foreground) {
-        console.log('foreground');
+        // alert(JSON.stringify(notification));
+        this.createLocalNotification(notification);
       }
+      // alert(JSON.stringify(notification));
+
+       if (!notification.additionalData.foreground) {
+         // alert(JSON.stringify(notification));
+         if (notification.additionalData.url.indexOf('?') > -1) {
+           // alert('in if');
+           this.sendToPath(notification.additionalData.url);
+         }
+
+      }
+      // alert(JSON.stringify(notification));
+
+
       // NotificationEventAdditionalData.
       console.log('Received a notification', notification)
     });
 
-    pushObject.on('registration').subscribe((registration: any) => console.log('Device registered', registration));
+    pushObject.on('registration').subscribe((registration: any) => {
+        console.log('Device registered', registration);
+
+      this.dataService.setPushToken(registration.registrationId.toString());
+      }
+    );
 
     pushObject.on('error').subscribe(error => console.error('Error with Push plugin', error));
+  }
+
+  sendToPath(url) {
+
+    const urlParams = new URLSearchParams(url);
+    // alert(JSON.stringify(urlParams));
+    const userId = urlParams.get('userId');
+
+    // alert(JSON.stringify(notice));
+    // let index = (url.split('bout-us/')[1]).split('?')[0];
+    // alert('notified');    // alert('notified');
+
+    if (!userId) {
+      this.storage.get('my_token').then( (data) => {
+        if (data) {
+          this.openLink(url);
+        } else {
+          return;
+        }
+      });
+    }
+    let user = this.dataService.getUser();
+    if (user.userId !== userId) {
+      let availbleUsers = this.dataService.getSavedUsersForSwitching();
+      let pageOpened = false;
+      for (let oneUser of availbleUsers) {
+        if (oneUser.userId == userId) {
+          pageOpened = true;
+          this.storage.set('my_token', oneUser['token']).then( () => {
+            this.dataService.setUser(oneUser);
+            this.openLink(url);
+          });
+        }
+      }
+      if (!pageOpened) {
+        this.storage.get('my_token').then( (data) => {
+          if (data) {
+            this.openLink(url);
+          }
+        });
+      }
+    } else {
+      this.openLink(url);
+    }
+
+  }
+
+  openLink(url) {
+    const urlParams = new URLSearchParams(url);
+    const direct = urlParams.get('direct');
+    const notice = urlParams.get('notice');
+    const group = urlParams.get('group');
+    const event = urlParams.get('event');
+    const date = urlParams.get('date');
+    const meeting = urlParams.get('meeting');
+    const admin = urlParams.get('admin');
+    const leave = urlParams.get('leave');
+    const absent = urlParams.get('absent');
+  let id = 0;
+    if (notice) {
+      id = 4;
+    } else if (direct) {
+      id = 5;
+    } else if (group) {
+      id = 6;
+    } else if (meeting) {
+      id = 7;
+    } else if (admin) {
+      id = 8;
+    } else if (leave) {
+      id = 9;
+    } else if (absent) {
+      id = 10;
+    } else if (event) {
+      id = 1;
+    }
+
+    this.zone.run(() => {
+      // if
+      this.navs.setRoot(DashboardPage, {
+        id: id,
+        date: date
+      });
+    });
+
+  }
+
+  createLocalNotification(notification) {
+    let localNotifictaion =  {
+      title: notification.title,
+      text: notification.message,
+      data: { mydata: notification.additionalData.url },
+      trigger: { in: 1, unit: ELocalNotificationTriggerUnit.SECOND },
+      foreground: true
+    };
+      this.localNotifications.schedule(localNotifictaion);
   }
   getData(data) {
     if (!data.student) {
@@ -343,7 +475,15 @@ export class MyApp {
     this.nav.push(SwitchUserPage);
   }
 
+  deletePushToken() {
+    this.eventService.deleteToken(this.user['userId'])
+      .subscribe( () => {
+
+      });
+  }
+
   logout() {
+    this.deletePushToken();
     this.storage.remove('my_token').then( () => {
       this.availableUserArray = this.dataService.getSavedUsersForSwitching();
       this.usersArray = [];

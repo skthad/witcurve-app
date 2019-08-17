@@ -71,7 +71,7 @@ export class Calendar {
     monthExams;
 
     constructor(private ds: DataService) {
-      this.today();
+
       // this.createMonth(this.displayYear, this.displayMonth);
       this.ds.getMonthsDataAsObservable()
         .subscribe((data) => {
@@ -117,12 +117,21 @@ export class Calendar {
       }
     }
 
+  ngOnInit() {
+      if (this.selectedDated) {
+        this.today(moment(this.selectedDated).month(), moment(this.selectedDated).year(), moment(this.selectedDated).date());
+      } else {
+        this.today();
+      }
+
+    }
+
     ngOnChanges() {
       this.createMonth(this.displayYear, this.displayMonth);
     }
 
     ngAfterContentInit() {
-      if (this.selectedDated) {
+     /* if (this.selectedDated) {
         this.selectedYear = moment(this.selectedDated).year();
         this.selectedMonth = moment(this.selectedDated).month();
         this.selectedDate = moment(this.selectedDated).date();
@@ -135,8 +144,8 @@ export class Calendar {
         setTimeout(() => {
           this.daySelect(dayObj, Math.ceil((day + this.selectedDate) / 7) - 1, this.selectedDay);
         }, 0)
-
-      }
+*/
+      // }
       /*console.log(this.selectedDated);
       if (!this.lang) { this.lang = 'en'; }
       if (this.lang === 'es') {
@@ -165,23 +174,30 @@ export class Calendar {
     }
 
     // Jump to today
-    today() {
-        this.displayYear = this.currentYear;
-        this.displayMonth = this.currentMonth;
-        this.createMonth(this.currentYear, this.currentMonth);
+    today(pushMonth?, pushYear?, pushDate?) {
+        this.displayYear = pushYear ? pushYear : this.currentYear;
+        this.displayMonth = (pushMonth == 0) ? 0: (pushMonth ? pushMonth : this.currentMonth);
+        this.createMonth(this.displayYear, this.displayMonth);
 
         // Mark today as a selection
         let todayIndex = _.findIndex(this.dateArray, {
-            year: this.currentYear,
-            month: this.currentMonth,
-            date: this.currentDate,
+            year: this.displayYear,
+            month: this.displayMonth,
+            date: (pushDate == 0) ? 0: (pushDate ? pushDate : this.currentDate),
             isThisMonth: true
         })
+      if (this.lastSelect) {
+        this.dateArray[this.lastSelect].isSelect = false;
+      }
+      // if (this.currentMonth == this.displayMonth && this.currentYear == this.displayYear) {
         this.lastSelect = todayIndex;
-      this.lastSelectMonth = this.currentMonth;
-      this.lastSelectYear = this.currentYear;
-        this.dateArray[todayIndex].isSelect = true;
+      // }
+      this.dateArray[todayIndex].isSelect = true;
+      this.lastSelectMonth = this.displayMonth;
+      this.lastSelectYear = this.displayYear;
+      if (todayIndex > -1) {
 
+      }
         this.onDaySelect.emit(this.dateArray[todayIndex]);
     }
 
