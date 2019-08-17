@@ -186,6 +186,9 @@ export class Calendar {
             date: (pushDate == 0) ? 0: (pushDate ? pushDate : this.currentDate),
             isThisMonth: true
         })
+      if (this.lastSelect) {
+        this.dateArray[this.lastSelect].isSelect = false;
+      }
       // if (this.currentMonth == this.displayMonth && this.currentYear == this.displayYear) {
         this.lastSelect = todayIndex;
       // }

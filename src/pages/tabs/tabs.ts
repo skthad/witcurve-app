@@ -16,6 +16,7 @@ import {GroupMessagesPage} from "../parent-mail/group-messages/group-messages";
 import {MeetingRequestPage} from "../parent-mail/meeting-request/meeting-request";
 import {LeaveletterPage} from "../leaveletter/leaveletter";
 import {TMeetingRequestsPage} from "../t-meeting-requests/t-meeting-requests";
+import {AttendancePage} from "../attendance/attendance";
 
 @Component({
   templateUrl: 'tabs.html'
@@ -149,7 +150,11 @@ export class TabsPage {
           });
           break;
         case 9:
-          this.navCtrl.push(LeaveletterPage)
+          this.navCtrl.push(LeaveletterPage);
+              break;
+        case 10:
+          this.navCtrl.push(AttendancePage);
+          break;
       }
     }
   }
