@@ -22,9 +22,9 @@
   </ion-scroll>
 
 
-  <mat-tab-group  (swipe) ="swipeFunction($event)" *ngIf="scdData && scdData.length > 0" [selectedIndex]="currentIndex">
+  <mat-tab-group   *ngIf="scdData && scdData.length > 0" [selectedIndex]="currentIndex">
     <mat-tab *ngFor="let week of weeks" >
-      <ion-list  >
+      <ion-list (swipe) ="swipeFunction($event)"  >
         <div ion-item   *ngFor="let data of scdMappedData.get(week)"  >
           <div class="row">
             <div col-6>
