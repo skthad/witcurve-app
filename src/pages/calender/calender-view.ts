@@ -44,7 +44,7 @@ export class CalenderPage {
               private modalCtrl: ModalController,
               private eventService: EventService) {
     if (this.navParams.get('date')) {
-      this.date = moment('date');
+      this.date = moment(this.navParams.get('date'));
       this.viewType = 'calendar';
       this.selectedDate = moment(this.date).format('dddd, MMMM Do YYYY');
     }
