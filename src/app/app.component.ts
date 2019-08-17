@@ -224,14 +224,7 @@ export class MyApp {
       }
       // alert(JSON.stringify(notification));
 
-       if (!notification.additionalData.foreground) {
-         // alert(JSON.stringify(notification));
-         if (notification.additionalData.url.indexOf('?') > -1) {
-           // alert('in if');
-           this.sendToPath(notification.additionalData.url);
-         }
 
-      }
       // NotificationEventAdditionalData.
       console.log('Received a notification', notification)
     });
