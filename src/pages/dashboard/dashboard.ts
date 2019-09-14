@@ -43,7 +43,7 @@ export class DashboardPage {
               private alertCtrl: AlertController,
               private  ds: DataService,  public tGlobal: TGlobalProvider) {
     this.user = this.ds.getUser();
-    if (navParams.get('id')) {
+    if (navParams.get('id') || ((navParams.get('id') === 0 ))) {
       this.id = navParams.get('id');
       if (navParams.get('date')) {
         this.date = navParams.get('date');
@@ -53,7 +53,9 @@ export class DashboardPage {
     this.appVersion = environment.appVersion;
     this.getLatestVersion();
     this.ds.getLoginError().subscribe( () => {
-      this.deletePushToken();
+      if (this.platform.is('cordova')) {
+        this.deletePushToken();
+      }
       this.logout();
       this.storage.remove('my_token').then( () => {
         this.navCtrl.setRoot(SelectRolePage);
@@ -171,7 +173,7 @@ export class DashboardPage {
 
   ionViewWillEnter() {
     // this.navCtrl.push(SelectRolePage);
-    if (!this.id || !this.inPage) {
+    if (!(this.id || (this.id === 0)) || !this.inPage) {
       this.storage.get('my_token').then((val) => {
         console.log('clear clear');
         // alert('self ');
@@ -249,7 +251,7 @@ export class DashboardPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad DashboardPage das');
-    if (this.id) {
+    if (this.id || (this.id === 0)) {
       if (this.user['loginType'] === 'Parent') {
         this.setUserParent();
         this.zone.run( () => {

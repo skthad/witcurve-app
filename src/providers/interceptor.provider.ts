@@ -39,7 +39,9 @@ export class InterceptorProvider implements HttpInterceptor {
                   duration: 3000,
                   position: 'top'
                 });
-                toast.present();
+                if (!((error.url.indexOf('/api/user-mobile-end-points') > -1))) {
+                  toast.present();
+                }
               }
               if (error.status === 500) {
                 this.showAlert('Server Error', 'Server error, Please try again later');

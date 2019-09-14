@@ -80,6 +80,7 @@ export class DataService {
     let holidayList = this.commmonService.getPopulatedHoliday(data['holidayList']);
     let studentCourses = data['studentCourses'];
     let sessionStartDate = data['currentSessionStartDate'];
+    let unreadCount = data['unreadCount'];
     // this.addmisionId = (data['currentUser']['login']).toString().split((environment.schoolInfoId + '-'))[1];
     let email = data['currentUser']['email'];
     let hasPassword = data['currentUser']['hasPassword'];
@@ -126,6 +127,7 @@ export class DataService {
     user.subscriptionModel = subscriptionModel;
     user.subscriptionEndDate = subscriptionEndDate;
     user.mainSchoolInfoUserId = mainSchoolInfoUserId;
+    user.unreadCount = unreadCount;
     this.setUser(user);
     this.setLoggingUser(user);
     this.saveUserDetailsForswitching();
@@ -199,6 +201,7 @@ export class DataService {
     let teacherForClasses = data['staffStandards'];
     let standardCourseMap = data['standardCourseMap'];
     let holidayList = this.commmonService.getPopulatedHoliday(data['holidayList']);
+    let unreadCount = data['unreadCount'];
     let hasPassword = data['currentUser']['hasPassword'];
     let primaryPhone = data['currentUser']['staffDTO']['primaryPhone'];
     let secondaryPhone = data['currentUser']['staffDTO']['secondaryPhone'];
@@ -221,6 +224,7 @@ export class DataService {
     user.instituteId = instituteId;
     user.mainSchoolInfoUserId = mainSchoolInfoUserId;
     user.admissionId = admissionId;
+    user.unreadCount = unreadCount;
 
     this.setUser(user);
     this.setLoggingUser(user)
@@ -236,6 +240,14 @@ export class DataService {
 
   clearSlotCourseDetails() {
     this.localStorage.clear('slot-course-details');
+  }
+
+  setLocalNotificationId(id) {
+    this.localStorage.store('local-notification-id', id);
+  }
+
+  getLocalNotificationId() {
+    return (this.localStorage.retrieve('local-notification-id') ? this.localStorage.retrieve('local-notification-id') : 0);
   }
 
   getUser() {

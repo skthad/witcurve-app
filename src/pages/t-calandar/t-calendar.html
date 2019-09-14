@@ -65,7 +65,7 @@
         </div>
         <div class="exam-wrapper">
           <div class="detailed-exam-event" *ngFor=" let event of examEvents; let j = index">
-            <div >
+            <div (click)="showModalExam(event)" >
               <ion-card>
                 <ion-card-header>
                   <div class="row">
@@ -224,7 +224,7 @@
       </div>
       <div class="exam-wrapper">
         <div class="detailed-exam-event" *ngFor=" let event of upcomingEventsExams; let j = index">
-          <div >
+          <div (click)="showModalExam(event)" >
             <ion-card>
               <ion-card-header>
                 <div class="row">
