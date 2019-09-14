@@ -15,10 +15,17 @@
 <ion-content padding>
   <ion-list>
     <button text-uppercase ion-item *ngFor="let teachers of getMapEnteries()" (click)="subjectSelected(teachers[0])">
-      <span class="sub-name">
-        {{ teachers[0] }}
-        <!--<ion-badge class="notifications-badge" *ngIf="subject.notes" item-end>{{ subject.notes }}</ion-badge>-->
-      </span>
+      <div class="row">
+
+        <div class="sub-name" col-11>
+          {{ teachers[0] }}
+
+          <!--<ion-badge class="notifications-badge" *ngIf="subject.notes" item-end>{{ subject.notes }}</ion-badge>-->
+        </div>
+        <div class = "arrow" col-1 text-end >
+          <ion-icon size="large" name="ios-arrow-forward"></ion-icon>
+        </div>
+      </div>
     </button>
   </ion-list>
 </ion-content>

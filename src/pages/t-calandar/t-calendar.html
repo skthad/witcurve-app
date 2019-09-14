@@ -31,7 +31,7 @@
 
 
   <div class="month-view" *ngIf="viewType == 'calendar'">
-    <ion-calendar-witcurve #calendar (onDaySelect)="onDaySelect($event)" (onMonthSelect)="onMonthSelect($event)">
+    <ion-calendar-witcurve #calendar [selectedDated]="date" (onDaySelect)="onDaySelect($event)" (onMonthSelect)="onMonthSelect($event)">
     </ion-calendar-witcurve>
 
     <div class="content margin-top-10 ">
@@ -65,7 +65,7 @@
         </div>
         <div class="exam-wrapper">
           <div class="detailed-exam-event" *ngFor=" let event of examEvents; let j = index">
-            <div >
+            <div (click)="showModalExam(event)" >
               <ion-card>
                 <ion-card-header>
                   <div class="row">
@@ -224,7 +224,7 @@
       </div>
       <div class="exam-wrapper">
         <div class="detailed-exam-event" *ngFor=" let event of upcomingEventsExams; let j = index">
-          <div >
+          <div (click)="showModalExam(event)" >
             <ion-card>
               <ion-card-header>
                 <div class="row">

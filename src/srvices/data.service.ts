@@ -6,10 +6,8 @@ import {environment} from "../environments/environment";
 import {ToastController} from "ionic-angular";
 import {Storage} from "@ionic/storage";
 import {LZStringService} from "ng-lz-string";
-import * as util from 'util' // has no default export
-import { inspect } from 'util'
-import {EventService} from "./event.service";
-import * as moment from "moment";
+import * as util from 'util'
+import {CommonService} from "./common.service"; // has no default export
 
 @Injectable()
 export class DataService {
@@ -27,7 +25,7 @@ export class DataService {
   constructor(public localStorage: LocalStorageService,
               private storage: Storage,
               private lz: LZStringService,
-              private eventService: EventService,
+              private commmonService: CommonService,
               private http: HttpClient, public toastCtrl: ToastController) {
 
   }
@@ -79,9 +77,10 @@ export class DataService {
     let institute = school['institute'];
     let instituteId = institute['id'];
     let subscriptionModel = institute['subscriptionModel'];
-    let holidayList = this.getPopulatedHoliday(data['holidayList']);
+    let holidayList = this.commmonService.getPopulatedHoliday(data['holidayList']);
     let studentCourses = data['studentCourses'];
     let sessionStartDate = data['currentSessionStartDate'];
+    let unreadCount = data['unreadCount'];
     // this.addmisionId = (data['currentUser']['login']).toString().split((environment.schoolInfoId + '-'))[1];
     let email = data['currentUser']['email'];
     let hasPassword = data['currentUser']['hasPassword'];
@@ -128,6 +127,7 @@ export class DataService {
     user.subscriptionModel = subscriptionModel;
     user.subscriptionEndDate = subscriptionEndDate;
     user.mainSchoolInfoUserId = mainSchoolInfoUserId;
+    user.unreadCount = unreadCount;
     this.setUser(user);
     this.setLoggingUser(user);
     this.saveUserDetailsForswitching();
@@ -200,7 +200,8 @@ export class DataService {
     let instituteId = institute['id'];
     let teacherForClasses = data['staffStandards'];
     let standardCourseMap = data['standardCourseMap'];
-    let holidayList = this.getPopulatedHoliday(data['holidayList']);
+    let holidayList = this.commmonService.getPopulatedHoliday(data['holidayList']);
+    let unreadCount = data['unreadCount'];
     let hasPassword = data['currentUser']['hasPassword'];
     let primaryPhone = data['currentUser']['staffDTO']['primaryPhone'];
     let secondaryPhone = data['currentUser']['staffDTO']['secondaryPhone'];
@@ -223,6 +224,7 @@ export class DataService {
     user.instituteId = instituteId;
     user.mainSchoolInfoUserId = mainSchoolInfoUserId;
     user.admissionId = admissionId;
+    user.unreadCount = unreadCount;
 
     this.setUser(user);
     this.setLoggingUser(user)
@@ -238,6 +240,14 @@ export class DataService {
 
   clearSlotCourseDetails() {
     this.localStorage.clear('slot-course-details');
+  }
+
+  setLocalNotificationId(id) {
+    this.localStorage.store('local-notification-id', id);
+  }
+
+  getLocalNotificationId() {
+    return (this.localStorage.retrieve('local-notification-id') ? this.localStorage.retrieve('local-notification-id') : 0);
   }
 
   getUser() {
@@ -272,6 +282,14 @@ export class DataService {
 
   getMobile() {
     return this.localStorage.retrieve('mobile-no');
+  }
+
+  setPushToken(pushToken) {
+    this.localStorage.store('push-token', pushToken);
+  }
+
+  getPushToken() {
+    return this.localStorage.retrieve('push-token');
   }
 
   setTermsPolicies(agreed) {
@@ -341,6 +359,8 @@ export class DataService {
     return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: otp, rememberMe: true});
   }
 
+
+
   validateWithPassword(password) {
     let url = `${this.serverUrl}/api/authenticate`;
     return this.http.post(url, {username: environment.schoolInfoId + '-' + this.addmisionId, password: password, rememberMe: true});
@@ -386,24 +406,5 @@ export class DataService {
     return this.monthsExamData.asObservable();
   }
 
-  getPopulatedHoliday(datas) {
-    let length = datas.length;
-    for (let i = 0; i< length; i++) {
-      let data = datas[i];
-      if (data.type === 'HOLIDAY') {
-        let date = data.date;
-        let endDate  = data.endDate;
-        if (date != endDate) {
-          let startDate = moment(date).add(1, 'd');
-          let someEndDate = moment(endDate);
-          for (let p = startDate; p <= someEndDate; p = p.add(1, 'd')) {
-            let someDatas = Object.assign({}, data);
-            someDatas.date =  moment(p).format('YYYY-MM-DD');
-            datas.push(someDatas);
-          }
-        }
-      }
-    }
-    return datas;
-  }
+
 }

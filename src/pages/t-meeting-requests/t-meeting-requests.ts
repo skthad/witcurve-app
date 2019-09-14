@@ -66,7 +66,7 @@ export class TMeetingRequestsPage {
       if (res) {
         this.ReceivedRes = res;
         console.log('inbox meeting req res', this.ReceivedRes);
-        this.ReceivedRes.content.forEach((element) => {
+        /*this.ReceivedRes.content.forEach((element) => {
           element.messageDTOs.forEach((message) => {
             if (!message.read && message.toUserId == this.user['userId']) {
               this.teacherService.readMessageThread(message.id).subscribe((res) => {
@@ -76,7 +76,7 @@ export class TMeetingRequestsPage {
               });
             }
           });
-        });
+        });*/
       }
     });
   }
@@ -120,6 +120,13 @@ export class TMeetingRequestsPage {
 
   composeNewRequest() {
     this.navCtrl.push(MeetingRequestPage);
+  }
+
+  getBoldClass(message) {
+    if ( !message.messageDTOs[message.messageDTOs.length - 1].read  && message.messageDTOs[message.messageDTOs.length - 1].fromUserId !== this.user.userId ) {
+      return true;
+    }
+    return false;
   }
 
 }

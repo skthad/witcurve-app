@@ -6,6 +6,7 @@ import {DataService} from "../../srvices/data.service";
 import {Subject} from "rxjs";
 import {forkJoin} from "rxjs/observable/forkJoin";
 import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
+import {CommonService} from "../../srvices/common.service";
 
 /**
  * Generated class for the CalenderPage page.
@@ -36,11 +37,18 @@ export class CalenderPage {
   examsData;
   wait;
   monthEvent;
-
+  date;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
+              private commonService: CommonService,
               private modalCtrl: ModalController,
               private eventService: EventService) {
+    if (this.navParams.get('date')) {
+      this.date = moment(this.navParams.get('date'));
+      this.viewType = 'calendar';
+      this.selectedDate = moment(this.date).format('dddd, MMMM Do YYYY');
+    }
+
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
     console.log(this.selDate);
     this.user = this.ds.getUser();
@@ -53,7 +61,11 @@ export class CalenderPage {
 
   ionViewWillEnter() {
     this.getUpcomingEvents();
-    this.getDailyEvent(this.currentDate);
+    if (this.date) {
+      this.getTodaysData(this.date)
+    } else {
+      this.getDailyEvent(this.currentDate);
+    }
   }
 
 
@@ -117,7 +129,7 @@ export class CalenderPage {
   }
 
   populateUpcomingEvents(datas) {
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     let map = new Map();
     for (let data of datas) {
       if (map.has(data['date'])) {
@@ -141,7 +153,7 @@ export class CalenderPage {
   getTodaysData(date) {
     this.wait = true;
     this.dailyEvents = null;
-    let todaysDate = date.toLocaleDateString('sv-SE');
+    let todaysDate = moment(date).format('YYYY-MM-DD');
     let month = parseInt(todaysDate.split('-')[1]) - 1;
     let year = parseInt(todaysDate.split('-')[0]);
     this.monthEvent = {
@@ -156,7 +168,7 @@ export class CalenderPage {
     if (!date) {
       this.getTodaysData(new Date());
     } else {
-      todaysDate = date.toLocaleDateString('sv-SE');
+      todaysDate = moment(date).format('YYYY-MM-DD');
       if (this.monthEvent &&  (((parseInt(todaysDate.split('-')[1]) - 1 != this.monthEvent.month)) || (parseInt(todaysDate.split('-')[0])  != this.monthEvent.year))) {
         this.getTodaysData(date);
       } else
@@ -196,11 +208,32 @@ export class CalenderPage {
   }
 
   populateMonthsExam(datas, todayDate?) {
-    let map = new Map();
+
+
+    let mapByExam = new Map();
     for (let data of datas) {
-        map.set(data['date'], datas);
+      if (mapByExam.has(data.gsd.examId)) {
+        var arrays = mapByExam.get(data.gsd.examId);
+        arrays.push(data);
+        mapByExam.set(data.gsd.examId, arrays)
+
+      } else {
+        var array = [];
+        array.push(data);
+        mapByExam.set(data.gsd.examId, array);
+      }
     }
-    this.monthsExamMap = map;
+
+    let mapByExamAndDate = new Map();
+    mapByExam.forEach( (value, keys) => {
+      var array = value;
+      for (let data of array) {
+        mapByExamAndDate.set(data.date, array);
+      }
+    });
+
+
+    this.monthsExamMap = mapByExamAndDate;
     this.ds.setMonthsExamData(this.monthsExamMap);
     if (todayDate) {
       this.examEvents = this.monthsExamMap.get(todayDate);
@@ -210,7 +243,7 @@ export class CalenderPage {
 
   populateMonthsData(datas, todayDate?) {
     let map = new Map();
-    datas = this.ds.getPopulatedHoliday(datas);
+    datas = this.commonService.getPopulatedHoliday(datas);
     for (let data of datas) {
       if (!this.showInCalendar(data)) {
         continue;
@@ -290,8 +323,8 @@ export class CalenderPage {
         break;
       case 'PERIODIC_TEST':
         eventHeader =  event.name;
-        if (event.courseTeacher && event.courseTeacher.course && event.courseTeacher.course.masterSubject) {
-          eventHeader += ', ' + event.courseTeacher.course.masterSubject
+        if (event.course && event.course.masterSubject) {
+          eventHeader += ', ' + event.course.masterSubject
         }
         break;
       case 'ASSIGNMENT':
@@ -317,7 +350,14 @@ export class CalenderPage {
     }
     return false;
   }
+  showModalExam(event) {
 
+    let modal = this.modalCtrl.create(TestAssignmentModalPage, {
+      data: event,
+      exam: true
+    });
+    modal.present();
+  }
 
   showModal(event) {
 

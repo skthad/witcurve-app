@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, NgZone} from '@angular/core';
 import {AlertController, IonicPage, NavController, NavParams, Platform} from 'ionic-angular';
 import {SelectRolePage} from "../select-role/select-role";
 import {TabsPage} from "../tabs/tabs";
@@ -11,6 +11,7 @@ import {FeedbackFormPage} from "../feedback-form/feedback-form";
 import {environment} from "../../environments/environment";
 import {InAppBrowser} from "@ionic-native/in-app-browser";
 import {SetPasswordPage} from "../set-password/set-password";
+import {EventService} from "../../srvices/event.service";
 
 /**
  * Generated class for the DashboardPage page.
@@ -28,16 +29,34 @@ export class DashboardPage {
   user;
   appVersion;
   mobileMetaData;
+  availableUserArray ;
+  usersArray;
+  id;
+  date;
+  inPage;
   constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,
               private schoolMailService: SchoolMailService,
               private platform: Platform,
               private iab: InAppBrowser,
+              private zone: NgZone,
+              private  eventService: EventService,
               private alertCtrl: AlertController,
               private  ds: DataService,  public tGlobal: TGlobalProvider) {
     this.user = this.ds.getUser();
+    if (navParams.get('id') || ((navParams.get('id') === 0 ))) {
+      this.id = navParams.get('id');
+      if (navParams.get('date')) {
+        this.date = navParams.get('date');
+      }
+      this.inPage = true;
+    }
     this.appVersion = environment.appVersion;
     this.getLatestVersion();
     this.ds.getLoginError().subscribe( () => {
+      if (this.platform.is('cordova')) {
+        this.deletePushToken();
+      }
+      this.logout();
       this.storage.remove('my_token').then( () => {
         this.navCtrl.setRoot(SelectRolePage);
         this.ds.logout();
@@ -46,6 +65,28 @@ export class DashboardPage {
 
     });
   }
+
+  logout() {
+    this.availableUserArray = this.ds.getSavedUsersForSwitching();
+    this.usersArray = [];
+    this.user = this.ds.getUser();
+    for (let user of this.availableUserArray) {
+      if (user['admissionId'] != this.user.admissionId) {
+        this.usersArray.push(user);
+      }
+    }
+
+    if (this.usersArray.length > 0) {
+        this.ds.setUserDetailsForSwitch(this.usersArray);
+    }
+  }
+
+    deletePushToken() {
+      this.eventService.deleteToken(this.user['userId'])
+        .subscribe( () => {
+
+        });
+    }
 
   getLatestVersion() {
     this.schoolMailService.getMobileDataFormattedByInstituteId(environment.instituteId)
@@ -128,32 +169,66 @@ export class DashboardPage {
 
   }
 
+
+
   ionViewWillEnter() {
     // this.navCtrl.push(SelectRolePage);
-    this.storage.get('my_token').then((val) => {
-      console.log('clear clear');
-      if (val && this.user) {
-        if (this.user['loginType'] === 'Parent') {
-          this.setUserParent();
-          this.navCtrl.setRoot(TabsPage);
-        } else if (this.user['loginType'] === 'Teacher') {
-          this.setUserContextForTeacher();
-          this.tGlobal.teacherId = this.user['staffId'];
-          this.tGlobal.teacherUserId = this.user['userId'];
-          if (this.ds.getInTeacherPasswordPage()) {
-           this.navCtrl.setRoot(SetPasswordPage, {
-             loginType: 'Teacher'
-           });
+    if (!(this.id || (this.id === 0)) || !this.inPage) {
+      this.storage.get('my_token').then((val) => {
+        console.log('clear clear');
+        // alert('self ');
+        if (val && this.user) {
+          if (this.user['loginType'] === 'Parent') {
+            this.setUserParent();
+            this.navCtrl.setRoot(TabsPage);
+          } else if (this.user['loginType'] === 'Teacher') {
+            this.setUserContextForTeacher();
+            this.tGlobal.teacherId = this.user['staffId'];
+            this.tGlobal.teacherUserId = this.user['userId'];
+            if (this.ds.getInTeacherPasswordPage()) {
+              this.navCtrl.setRoot(SetPasswordPage, {
+                loginType: 'Teacher'
+              });
+            } else {
+              this.navCtrl.setRoot(TabsTeacherPage);
+            }
           } else {
-            this.navCtrl.setRoot(TabsTeacherPage);
+            this.navCtrl.push(SelectRolePage);
           }
         } else {
           this.navCtrl.push(SelectRolePage);
         }
-      } else {
-        this.navCtrl.push(SelectRolePage);
-      }
-    });
+      });
+    } else {
+      // alert('psuh');
+      // if (this.user['loginType'] === 'Parent') {
+      //   this.setUserParent();
+      //   this.zone.run( () => {
+      //     this.navCtrl.setRoot(TabsPage, {
+      //       id: this.id,
+      //       date: this.date
+      //     });
+      //   });
+      //
+      // } else if (this.user['loginType'] === 'Teacher') {
+      //   this.setUserContextForTeacher();
+      //   this.tGlobal.teacherId = this.user['staffId'];
+      //   this.tGlobal.teacherUserId = this.user['userId'];
+      //   if (this.ds.getInTeacherPasswordPage()) {
+      //     this.navCtrl.setRoot(SetPasswordPage, {
+      //       loginType: 'Teacher'
+      //     });
+      //   } else {
+      //     this.zone.run( () => {
+      //       this.navCtrl.setRoot(TabsTeacherPage, {
+      //         id: this.id,
+      //         date: this.date
+      //       });
+      //     });
+      //
+      //   }
+      // }
+    }
   }
 
   setUserParent() {
@@ -176,6 +251,40 @@ export class DashboardPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad DashboardPage das');
+    if (this.id || (this.id === 0)) {
+      if (this.user['loginType'] === 'Parent') {
+        this.setUserParent();
+        this.zone.run( () => {
+          this.navCtrl.setRoot(TabsPage, {
+            id: this.id,
+            date: this.date
+          });
+        });
+
+      } else if (this.user['loginType'] === 'Teacher') {
+        this.setUserContextForTeacher();
+        this.tGlobal.teacherId = this.user['staffId'];
+        this.tGlobal.teacherUserId = this.user['userId'];
+        if (this.ds.getInTeacherPasswordPage()) {
+          this.navCtrl.setRoot(SetPasswordPage, {
+            loginType: 'Teacher'
+          });
+        } else {
+          this.zone.run( () => {
+            this.navCtrl.setRoot(TabsTeacherPage, {
+              id: this.id,
+              date: this.date
+            });
+          });
+
+        }
+      }
+    }
   }
+  ionViewWillLeave() {
+    this.inPage = false;
+  }
+
+
 
 }

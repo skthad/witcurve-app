@@ -1,0 +1,63 @@
+$border-radius: 2px;
+page-timetable {
+
+
+  .arrow {
+    padding-left: 9%;
+    position: relative;
+    top: 5px;
+    ion-icon {
+     font-size: 32px;
+     line-height: 16px;
+     color: #dddddd;
+    }
+  }
+    .scroll-horizontal{
+      margin: 25px 0 0 0;
+      white-space: nowrap;
+      height: 50px;
+      position: sticky;
+  }
+
+  .scroll-zoom-wrapper {
+    display: inline-flex;
+    //margin-right: 12px;
+    border-bottom: 1px solid color($colors, primary);
+  }
+
+  .scroll-content {
+    display: block;
+  }
+
+  .subject {
+    //border: 1px solid color($colors, primary);
+    color : color($colors, primary);
+    padding: 4px 6px;
+    margin: 4px;
+    //border-radius: 24px;
+
+    //box-sizing: border-box;
+    display:inline-block;
+  }
+
+  .active {
+    border-bottom: 2px solid color($colors, primary);
+  }
+  .mat-tab-header {
+    display: none;
+  }
+
+  .label-md, .label-ios {
+    margin: 4px;
+  }
+
+
+  .list-md > .item-block:last-child .item-inner, .list-md > .item-wrapper:last-child .item-inner {
+    border-bottom: 1px solid #dedede;
+  }
+  .list.list-md, .list.list-ios {
+    min-height: calc(100vh - 135px	);
+    margin-bottom: 0;
+    //flex-grow: 1;
+  }
+}

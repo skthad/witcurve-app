@@ -7,6 +7,7 @@ import {DataService} from "../../srvices/data.service";
 import {TeacherService} from "../../srvices/teacher.service";
 import {TApplyLeavePage} from "../t-apply-leave/t-apply-leave";
 import * as moment from 'moment';
+import {animate, state, style, transition, trigger} from "@angular/animations";
 
 /**
  * Generated class for the LeaveletterPage page.
@@ -19,6 +20,23 @@ import * as moment from 'moment';
 @Component({
   selector: 'page-leaveletter',
   templateUrl: 'leaveletter.html',
+  animations: [
+    trigger('openClose', [
+      state('open', style({
+        overflow: 'hidden',
+        height: '*',
+        width: '*'
+      })),
+      state('close',   style({
+        opacity: '0',
+        overflow: 'hidden',
+        height: '0px',
+        width: '0px'
+      })),
+      transition('open => close', animate('300ms ease-out')),
+      transition('close => open', animate('300ms ease-in'))
+    ])
+  ]
 })
 export class LeaveletterPage {
   /*submitedLetters = [

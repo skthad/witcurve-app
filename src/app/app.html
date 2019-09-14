@@ -29,17 +29,26 @@
         <button ion-item menuToggle (click)="goToOtherPage(attendancePage)">
           <ion-icon name="person"></ion-icon><span style="vertical-align: 5%;"> ATTENDANCE</span>
         </button>
+        <button ion-item menuToggle (click)="goToOtherPage(timetablePage)">
+          <ion-icon name="ios-calculator"></ion-icon> TIMETABLE
+        </button>
         <button ion-item menuToggle (click)="goToOtherPage(leaveletterPage)">
           <ion-icon name="paper"></ion-icon> LEAVE LETTER
         </button>
-        <button *ngIf="enabled" ion-item (click)="goToOtherPage('schoolMailPage')">
-          <ion-icon name="mail"></ion-icon> TEACHER MESSAGES
+        <button class="school-mail" *ngIf="enabled" ion-item (click)="goToOtherPage('schoolMailPage')">
+          <ion-icon name="mail"></ion-icon>
+          <span>  TEACHER MESSAGES
+            <ion-badge class="notifications-badge"  item-end>{{ teacherMgsUnreadCount ? teacherMgsUnreadCount : 0}} </ion-badge>
+          </span>
           <ion-icon *ngIf="!showSchoolToggle" item-end name="ios-arrow-down"></ion-icon>
           <ion-icon *ngIf="showSchoolToggle" item-end name="ios-arrow-up"></ion-icon>
 
         </button>
-        <button *ngIf="!enabled"  menuToggle ion-item (click)="goToOtherPage('schoolMailPage')">
-          <ion-icon name="mail"></ion-icon> TEACHER MESSAGES
+        <button   class="school-mail" *ngIf="!enabled"  menuToggle ion-item (click)="goToOtherPage('schoolMailPage')">
+          <ion-icon name="mail"></ion-icon>
+          <span>  TEACHER MESSAGES
+            <ion-badge class="notifications-badge"  item-end>{{ teacherMgsUnreadCount ? teacherMgsUnreadCount : 0}} </ion-badge>
+          </span>
           <ion-icon *ngIf="!showSchoolToggle" item-end name="ios-arrow-down"></ion-icon>
           <ion-icon *ngIf="showSchoolToggle" item-end name="ios-arrow-up"></ion-icon>
 
@@ -49,14 +58,14 @@
           <button  menuToggle ion-item class="border-bottom" [ngClass]="i === 0 ? 'border-top': ''" *ngFor="let message of messages; let i  = index" (click)="messageSelected(message)">
             <span class="sub-name">
               {{ message.name }}
-              <ion-badge class="notifications-badge" *ngIf="message.notes" item-end>{{ message.notes }}</ion-badge>
+              <ion-badge *ngIf="i != 1" class="notifications-badge"  item-end>{{ message.notes  ? message.notes : 0 }}</ion-badge>
             </span>
           </button>
 
         </div>
-        <button ion-item menuToggle (click)="goToOtherPage(adminMailPage)">
+        <button class="school-mail" ion-item menuToggle (click)="goToOtherPage(adminMailPage)">
           <ion-icon name="mail"></ion-icon> ADMIN MESSAGES
-          <ion-badge class="notifications-badge" *ngIf="adminMsgUnreadCount" item-end>{{ adminMsgUnreadCount }}</ion-badge>
+          <ion-badge class="notifications-badge" item-end>{{ adminMsgUnreadCount ? adminMsgUnreadCount : 0}}</ion-badge>
         </button>
         <button ion-item menuToggle (click)="goToOtherPage(paymentPage)">
           <ion-icon name="card"></ion-icon> FEE PAYMENT
@@ -133,4 +142,4 @@
   <img src="./assets/imgs/fake-splash.gif" width="80%">
 </div>
 
-<ion-nav [root]="rootPage" #content></ion-nav>
+<ion-nav [root]="rootPage" [rootParams]="rootPageParams"  #content></ion-nav>

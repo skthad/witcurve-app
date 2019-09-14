@@ -88,10 +88,12 @@ import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-cond
 import {PrivacyPolicyPage} from "../pages/privacy-policy/privacy-policy";
 import {TermsPoliciesPopup} from "../pages/modals/terms-policies-popup/terms-policies-popup";
 import {CommonService} from "../srvices/common.service";
-import {Push} from "@ionic-native/push";
 import {Deeplinks} from "@ionic-native/deeplinks";
 import {RefundCancellationPolicyPage} from "../pages/refund-cancellation-policy/refund-cancellation-policy";
 import {ContactUsPage} from "../pages/contact-us/contact-us";
+import {LocalNotifications} from "@ionic-native/local-notifications";
+import {TimetablePage} from "../pages/timetable/timetable";
+import {FCM} from "@ionic-native/fcm";
 
 
 
@@ -113,6 +115,7 @@ const components = [MyApp,
   AttendancePage,
   NoticeBoardPage,
   AnalyticsPage,
+  TimetablePage,
   TeachersHomepagePage,
   TeachersNoteModalPage,
   TeachersAnnouncementPage,
@@ -210,9 +213,10 @@ const components = [MyApp,
     ScreenOrientation,
     InAppBrowser,
     Keyboard,
-    Push,
+    FCM,
     Deeplinks,
     HttpClient,
+    LocalNotifications,
     LZStringService,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HTTP_INTERCEPTORS, useClass: InterceptorProvider, multi: true},

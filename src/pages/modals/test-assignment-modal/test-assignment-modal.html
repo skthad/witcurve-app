@@ -12,20 +12,29 @@
     </div>
     <div  class="test-content row">
       <div class="content-subject" [ngClass]="user.loginType === 'Parent'  ? 'parent-color': 'teacher-color'" col-6>
-        <span *ngIf="user.loginType === 'Teacher' && event.standardName"> {{event.standardName}}, </span>
-        <span *ngIf="user.loginType === 'Teacher' && event.grade"> {{event.grade}}, </span>
+        <span *ngIf="!isExam">
+          <span *ngIf="user.loginType === 'Teacher' && event.standardName"> {{event.standardName}}, </span>
+          <span *ngIf="user.loginType === 'Teacher' && event.grade"> {{event.grade}}, </span>
+        </span>
+        <span *ngIf="isExam">
+          <span *ngIf="user.loginType === 'Teacher' && event.gsd && event.gsd.standardName"> {{event.gsd.standardName}}, </span>
+          <span *ngIf="user.loginType === 'Teacher' && event.gsd && event.gsd.grade"> {{event.gsd.grade}}, </span>
+        </span>
         {{getCourseName()}}
       </div>
       <div col-6 class="date-wrapper">
         <span *ngIf="event.type === 'TEST'">
           {{getTime(event.scd.gsd.start)}},
         </span>
+        <span *ngIf="isExam">
+          {{getTime(event.gsd.start)}},
+        </span>
         {{event.date | date: 'd MMMM'}}
       </div>
     </div>
     <div class="test-content">
       <div class="description">
-        {{event.description}}
+        {{isExam ? event.course.description : event.description}}
       </div>
       <div class="text-center" *ngIf="!courseContents">
         <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
