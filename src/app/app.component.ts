@@ -28,16 +28,13 @@ import {FeedbackFormPage} from "../pages/feedback-form/feedback-form";
 import {PaymentsPage} from "../pages/payments/payments";
 import {TermsAndConditionPage} from "../pages/terms-and-condition/terms-and-condition";
 import {Keyboard} from "@ionic-native/keyboard/ngx";
-import {NotificationEventAdditionalData, Push, PushObject, PushOptions} from '@ionic-native/push';
 import * as moment from "moment";
 import {Deeplinks} from "@ionic-native/deeplinks";
 import {EventService} from "../srvices/event.service";
 import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/local-notifications";
 import {assertLessThan} from "@angular/core/src/render3/assert";
 import {TimetablePage} from "../pages/timetable/timetable";
-import {EventService} from "../srvices/event.service";
-import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/local-notifications";
-import {assertLessThan} from "@angular/core/src/render3/assert";
+import {FCM} from "@ionic-native/fcm";
 
 @Component({
   templateUrl: 'app.html'
@@ -61,6 +58,7 @@ export class MyApp {
   teachersAttendance: any = AttendancePage;
   showSchoolToggle: boolean = false;
   adminMsgUnreadCount;
+  teacherMgsUnreadCount = 0;
 
   messages = [{
     name: 'Direct Messages',
@@ -98,7 +96,8 @@ export class MyApp {
               private zone: NgZone,
               private modalCtrl: ModalController,
               private menuCtrl: MenuController,
-              private push: Push,
+              // private push: Push,
+                private fcm: FCM,
               // priatvate nsns: Push
               private schoolMailService: SchoolMailService) {
     // splashScreen.hide();
@@ -131,15 +130,45 @@ export class MyApp {
     if (platform.is('cordova')) {
       this.createPushNotifications();
       this.handleClickedLocalNotifications();
+      this.setFCM();
+
     }
     this.setDeeplinks();
 
+  }
+
+  setFCM() {
+
+    this.fcm.subscribeToTopic('marketing');
+
+    this.fcm.getToken().then(token => {
+
+      this.dataService.setPushToken(token);
+    });
+
+    this.fcm.onNotification().subscribe(data => {
+      if(data.wasTapped){
+        this.sendToPath(data.url);
+        console.log("Received in background");
+      } else {
+        this.createLocalNotification(data);
+        console.log("Received in foreground");
+      }
+    }, (error) => {
+    });
+
+    this.fcm.onTokenRefresh().subscribe(token => {
+      this.dataService.setPushToken(token);
+    });
+
+    this.fcm.unsubscribeFromTopic('marketing');
   }
 
   handleClickedLocalNotifications() {
     this.localNotifications.on('click').subscribe(res => {
       // alert(JSON.stringify(res));
       this.sendToPath(res.data.mydata);
+      this.localNotifications.clear(res.id);
     });
   }
 
@@ -167,7 +196,7 @@ export class MyApp {
   }
 
   createPushNotifications() {
-    this.push.hasPermission()
+    /*this.push.hasPermission()
       .then((res: any) => {
 
         if (res.isEnabled) {
@@ -210,17 +239,18 @@ export class MyApp {
 
 
     pushObject.on('notification').subscribe((notification: any) =>  {
-
+      alert(JSON.stringify(notification));
       if (notification.additionalData.foreground) {
         // alert(JSON.stringify(notification));
         this.createLocalNotification(notification);
       }
-      // alert(JSON.stringify(notification));
+      alert(JSON.stringify(notification));
 
        if (!notification.additionalData.foreground) {
-         // alert(JSON.stringify(notification));
+         alert('not foreground');
+         alert(JSON.stringify(notification));
          if (notification.additionalData.url.indexOf('?') > -1) {
-           // alert('in if');
+           alert('in if');
            this.sendToPath(notification.additionalData.url);
          }
 
@@ -264,7 +294,7 @@ export class MyApp {
       }
     );
 
-    pushObject.on('error').subscribe(error => console.error('Error with Push plugin', error));
+    pushObject.on('error').subscribe(error => console.error('Error with Push plugin', error));*/
   }
 
   sendToPath(url) {
@@ -272,6 +302,7 @@ export class MyApp {
     const urlParams = new URLSearchParams(url);
     // alert(JSON.stringify(urlParams));
     const userId = urlParams.get('userId');
+    let users = userId.split(',');
 
     // alert(JSON.stringify(notice));
     // let index = (url.split('bout-us/')[1]).split('?')[0];
@@ -287,11 +318,11 @@ export class MyApp {
       });
     }
     let user = this.dataService.getUser();
-    if (user.userId !== userId) {
+    if (users.indexOf(user.userId.toString()) < 0) {
       let availbleUsers = this.dataService.getSavedUsersForSwitching();
       let pageOpened = false;
       for (let oneUser of availbleUsers) {
-        if (oneUser.userId == userId) {
+        if (users.indexOf(oneUser.userId.toString()) > -1) {
           pageOpened = true;
           this.storage.set('my_token', oneUser['token']).then( () => {
             this.dataService.setUser(oneUser);
@@ -315,6 +346,7 @@ export class MyApp {
   openLink(url) {
     const urlParams = new URLSearchParams(url);
     const direct = urlParams.get('direct');
+    const diary = urlParams.get('diary');
     const notice = urlParams.get('notice');
     const group = urlParams.get('group');
     const event = urlParams.get('event');
@@ -323,8 +355,10 @@ export class MyApp {
     const admin = urlParams.get('admin');
     const leave = urlParams.get('leave');
     const absent = urlParams.get('absent');
-  let id = 0;
-    if (notice) {
+    let id;
+    if (diary) {
+      id = 0;
+    } else if (notice) {
       id = 4;
     } else if (direct) {
       id = 5;
@@ -354,15 +388,21 @@ export class MyApp {
 
   createLocalNotification(notification) {
     let localNotifictaion =  {
-      title: notification.title,
-      text: notification.message,
-      data: { mydata: notification.additionalData.url },
+      text: notification.body,
+      id: this.dataService.getLocalNotificationId() + 1,
+      data: { mydata: notification.url },
       trigger: { in: 1, unit: ELocalNotificationTriggerUnit.SECOND },
+      autoClear: false,
       foreground: true
     };
+    this.dataService.setLocalNotificationId(localNotifictaion.id);
       this.localNotifications.schedule(localNotifictaion);
   }
   getData(data) {
+    this.messages[0].notes = data['unreadCount']['PERSONAL'];
+    this.messages[2].notes = data['unreadCount']['MEETING_REQUEST'];
+    this.teacherMgsUnreadCount = (this.messages[0].notes ? this.messages[0].notes : 0) + (this.messages[2].notes ? this.messages[2].notes : 0);
+    this.adminMsgUnreadCount = data['unreadCount']['BOARD_ADMIN'];
     if (!data.student) {
       this.enabled = false;
       return
@@ -436,6 +476,7 @@ export class MyApp {
           console.log(data);
           this.messages[0].notes = data['PERSONAL'];
           this.messages[2].notes = data['MEETING_REQUEST'];
+          this.teacherMgsUnreadCount = (this.messages[0].notes ? this.messages[0].notes : 0) + (this.messages[2].notes ? this.messages[2].notes : 0);
           this.adminMsgUnreadCount = data['BOARD_ADMIN'];
         }, (error) => {
 
@@ -511,7 +552,9 @@ export class MyApp {
   }
 
   logout() {
-    this.deletePushToken();
+    if (this.platform.is('cordova')) {
+      this.deletePushToken();
+    }
     this.storage.remove('my_token').then( () => {
       this.availableUserArray = this.dataService.getSavedUsersForSwitching();
       this.usersArray = [];

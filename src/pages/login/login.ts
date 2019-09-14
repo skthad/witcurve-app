@@ -123,12 +123,14 @@ export class LoginPage {
               this.ds.setAdmissionId(admissionId);
 
               this.ds.setLoggingUser(user);
-              if (!data['hasPassword'] || this.addingUser) {
+              if (!data['hasPassword']){
                 this.navCtrl.push(RequestOtpPage, { loginType: this.loginType,
                 addingUser: this.addingUser
                 });
               } else {
-                this.navCtrl.push(PasswordLoginPage, { loginType: this.loginType })
+                this.navCtrl.push(PasswordLoginPage, { loginType: this.loginType,
+                  addingUser: this.addingUser
+                });
               }
             }, (error) => {
               this.isClicked = false;

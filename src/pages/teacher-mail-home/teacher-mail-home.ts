@@ -52,20 +52,6 @@ export class TeacherMailHomePage {
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService, public teacherService: TeacherService) {
     this.user = this.ds.getUser();
-    this.teacherService.inboxUnreadMessageCount().subscribe((res) => {
-      console.log(res);
-      if(res) {
-        this.unreadData = res;
-        console.log(res);
-      }
-      if(this.unreadData) {
-        this.personalMessageUnreadCount = this.unreadData.PERSONAL;
-        console.log(this.personalMessageUnreadCount);
-        this.meetingRequestUnreadCount = this.unreadData.MEETING_REQUEST;
-        this.subjectNoteUnreadCount = this.unreadData.SUBJECT_NOTE;
-        this.adminMessageUnreadCount = this.unreadData.BOARD_ADMIN;
-      }
-    });
     
   }
 
@@ -89,6 +75,11 @@ export class TeacherMailHomePage {
 
   ionViewWillEnter() {
     this.user = this.ds.getUser();
+
+    this.personalMessageUnreadCount = this.user.unreadCount.PERSONAL;
+    this.meetingRequestUnreadCount = this.user.unreadCount.MEETING_REQUEST;
+    this.subjectNoteUnreadCount = this.user.unreadCount.SUBJECT_NOTE;
+    this.adminMessageUnreadCount = this.user.unreadCount.BOARD_ADMIN;
     this.getStandardForClassTeacher();
     this.teacherService.inboxUnreadMessageCount().subscribe((res) => {
       console.log(res);
@@ -98,9 +89,9 @@ export class TeacherMailHomePage {
       }
       if(this.unreadData) {
         this.personalMessageUnreadCount = this.unreadData.PERSONAL;
-        console.log(this.personalMessageUnreadCount);
         this.meetingRequestUnreadCount = this.unreadData.MEETING_REQUEST;
         this.subjectNoteUnreadCount = this.unreadData.SUBJECT_NOTE;
+        this.adminMessageUnreadCount = this.unreadData.BOARD_ADMIN;
       }
     });
   }

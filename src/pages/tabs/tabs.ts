@@ -39,7 +39,7 @@ export class TabsPage {
               private alertCtrl: AlertController,
               private navParams: NavParams,
               private navCtrl: NavController) {
-    if (this.navParams.get('id')) {
+    if (navParams.get('id') || ((navParams.get('id') === 0 ))) {
       this.id = navParams.get('id');
       if (this.id > 4) {
         this.myId = this.id;

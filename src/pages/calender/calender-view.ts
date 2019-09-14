@@ -323,8 +323,8 @@ export class CalenderPage {
         break;
       case 'PERIODIC_TEST':
         eventHeader =  event.name;
-        if (event.courseTeacher && event.courseTeacher.course && event.courseTeacher.course.masterSubject) {
-          eventHeader += ', ' + event.courseTeacher.course.masterSubject
+        if (event.course && event.course.masterSubject) {
+          eventHeader += ', ' + event.course.masterSubject
         }
         break;
       case 'ASSIGNMENT':
@@ -350,7 +350,14 @@ export class CalenderPage {
     }
     return false;
   }
+  showModalExam(event) {
 
+    let modal = this.modalCtrl.create(TestAssignmentModalPage, {
+      data: event,
+      exam: true
+    });
+    modal.present();
+  }
 
   showModal(event) {
 

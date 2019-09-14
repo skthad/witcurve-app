@@ -14,6 +14,7 @@ export class TestAssignmentModalPage {
   time;
   courseContents;
   ifmodalContentClicked = false;
+  isExam;
 
   constructor( public navCtrl: NavController,
                public navParams: NavParams,
@@ -23,19 +24,31 @@ export class TestAssignmentModalPage {
 
     this.user = this.ds.getUser();
     this.event = this.navParams.get('data');
+    if (navParams.get('exam')) {
+      this.isExam = this.navParams.get('exam');
+    }
     this.getCourseContentOfId();
 
   }
 
   getCourseContentOfId() {
-    if (this.event && this.event.keywords && this.event.keywords.length > 0 && (this.event.type == 'TEST' || this.event.type == 'ASSIGNMENT')) {
-     this.courseContents = this.event.keywords;
-    } else {
-      if (this.event.type == 'PERIODIC_TEST' && (!this.event.courseTeacher || !this.event.courseTeacher.course)) {
-        this.courseContents = [];
-        return
+    if (!this.isExam) {
+      if (this.event && this.event.keywords && this.event.keywords.length > 0 && (this.event.type == 'TEST' || this.event.type == 'ASSIGNMENT')) {
+        this.courseContents = this.event.keywords;
+      } else {
+        if (this.event.type == 'PERIODIC_TEST' && (!this.event.course)) {
+          this.courseContents = [];
+          return
+        }
+        this.noticeService.getCourseContentByEvent(this.event.id)
+          .subscribe((data) => {
+            this.courseContents = data;
+          }, (error) => {
+            this.courseContents = [];
+          });
       }
-      this.noticeService.getCourseContentByEvent(this.event.id)
+    } else {
+      this.noticeService.getCourseContentsByEcdId(this.event.id)
         .subscribe((data) => {
           this.courseContents = data;
         }, (error) => {
@@ -49,29 +62,40 @@ export class TestAssignmentModalPage {
   }
 
   getHeader() {
-    switch(this.event.type) {
-      case 'TEST':
-        return 'TEST';
-      case 'PERIODIC_TEST':
-        return 'WEEKLY TEST';
-      case 'ASSIGNMENT':
-        return 'ASSIGNMENT';
+    if (!this.isExam) {
+      switch (this.event.type) {
+        case 'TEST':
+          return 'TEST';
+        case 'PERIODIC_TEST':
+          return 'WEEKLY TEST';
+        case 'ASSIGNMENT':
+          return 'ASSIGNMENT';
+      }
+    }
+    if (this.isExam && this.event.gsd && this.event.gsd.examName) {
+      return this.event.gsd.examName;
     }
     return '';
   }
   getCourseName() {
-    switch(this.event.type) {
-      case 'TEST':
-        return this.event.scd.courseTeacher.course.masterSubject;
-      case 'PERIODIC_TEST':
-        if (this.event.courseTeacher && this.event.courseTeacher.course && this.event.courseTeacher.course.masterSubject) {
-          return this.event.name + ', ' + this.event.courseTeacher.course.masterSubject;
-        } else {
-          return this.event.name;
-        }
+    if (!this.isExam) {
+      switch (this.event.type) {
+        case 'TEST':
+          return this.event.scd.courseTeacher.course.masterSubject;
+        case 'PERIODIC_TEST':
+          if (this.event.course && this.event.course.masterSubject) {
+            return this.event.name + ', ' + this.event.course.masterSubject;
+          } else {
+            return this.event.name;
+          }
 
-      case 'ASSIGNMENT':
-        return this.event.courseTeacher.course.masterSubject;
+        case 'ASSIGNMENT':
+          return this.event.courseTeacher.course.masterSubject;
+      }
+    } else {
+      if (this.event.course && this.event.course.masterSubject) {
+        return this.event.course.masterSubject;
+      }
     }
     return '';
 }

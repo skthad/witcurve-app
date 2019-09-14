@@ -70,6 +70,11 @@ export class NoticeService {
     return this.http.get(serviceUrl);
   }
 
+  getCourseContentsByEcdId(ecdId) {
+    const serviceUrl = `${this.serverUrl}/api/course-content/ecd/${ecdId}`;
+    return this.http.get(serviceUrl);
+  }
+
   getPaymentDetails(studentId, subscriptionPackage, mobileNumber) {
     const serviceUrl = `${this.serverUrl}/api/payment/paytm/create-order`;
     if (!mobileNumber) {

@@ -46,7 +46,7 @@ export class PasswordLoginPage {
   otpForm: FormGroup;
   loginType: any;
   showPassword = false;
-
+  addingUser;
   constructor(public navCtrl: NavController,
               private storage: Storage,
               public navParams: NavParams,
@@ -62,7 +62,9 @@ export class PasswordLoginPage {
       third: ['', Validators.required],
       fourth: ['', Validators.required]
     });
-
+    if (navParams.get('addingUser')) {
+      this.addingUser = this.navParams.get('addingUser');
+    }
     this.isOtpSent = false;
     this.secondsDisplay = null;
     this.showSpinner = false;
@@ -86,8 +88,7 @@ export class PasswordLoginPage {
         this.mobileNos.push(user['secondaryPhone']);
       }
     }
-    this.mobileNos.push("8789358470");
-    this.mobileNos.push("8436241229");
+    // this.mobileNos.push("8789358470");
 }
 
 
@@ -266,7 +267,8 @@ export class PasswordLoginPage {
   }
 
   loginUsingOTP() {
-    this.navCtrl.push(RequestOtpPage, {loginType: this.loginType});
+    this.navCtrl.push(RequestOtpPage, {loginType: this.loginType,
+    addingUser: this.addingUser});
   }
 
 }

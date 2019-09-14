@@ -11,9 +11,11 @@ import {TMbAnnouncementsPage} from "../t-mb-announcements/t-mb-announcements";
 import {TMeetingRequestsPage} from "../t-meeting-requests/t-meeting-requests";
 import {LeaveletterPage} from "../leaveletter/leaveletter";
 import {AttendancePage} from "../attendance/attendance";
+import {el} from "@angular/platform-browser/testing/src/browser_util";
 
 @Component({
-  templateUrl: 'tabs-teacher.html'
+  templateUrl: 'tabs-teacher.html',
+  selector: 'page-tabs-teacher'
 })
 export class TabsTeacherPage {
 
@@ -65,6 +67,24 @@ export class TabsTeacherPage {
           break;
       }
     }
+
+    // this.setDot();
+  }
+
+  setDot() {
+    let element;
+    for (let i = 0; i < 1000; i++) {
+      element = document.getElementById('tab-t' + i + '-2');
+      if (element) {
+        break;
+      }
+    }
+    // var para = document.createElement("span");
+    // var node = document.createTextNode("");
+    // para.className = "blip";
+    // para.appendChild(node);
+    // element.appendChild(para);
+
   }
 
 
