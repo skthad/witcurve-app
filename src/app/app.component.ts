@@ -257,32 +257,7 @@ export class MyApp {
       }
       // alert(JSON.stringify(notification));
 
-       if (!notification.additionalData.foreground) {
-         // alert(JSON.stringify(notification));
-         if (notification.additionalData.url.indexOf('?') > -1) {
-           // alert('in if');
-           this.sendToPath(notification.additionalData.url);
-         }
 
-      }
-      // alert(JSON.stringify(notification));
-
-       if (!notification.additionalData.foreground) {
-         // alert(JSON.stringify(notification));
-         if (notification.additionalData.url.indexOf('?') > -1) {
-           // alert('in if');
-           this.sendToPath(notification.additionalData.url);
-         }
-
-      }
-       if (notification.additionalData.url) {
-        if (notification.additionalData.url.indexOf('about-us/') > -1) {
-          let index = notification.additionalData.url.split('bout-us/')[1];
-          this.navs.setRoot(TabsPage, {
-            id: index
-          });
-        }
-      }
       // NotificationEventAdditionalData.
       console.log('Received a notification', notification)
     });
