@@ -38,6 +38,7 @@ export class CalenderPage {
   wait;
   monthEvent;
   date;
+  badgeCount;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private commonService: CommonService,
@@ -52,6 +53,18 @@ export class CalenderPage {
     this.selDate = new Date(this.currentDate.getTime() + (24 * 60 * 60 * 1000));
     console.log(this.selDate);
     this.user = this.ds.getUser();
+    this.getData();
+    this.ds.getUserObject()
+      .subscribe( (data) => {
+        this.user = data;
+        this.getData();
+      });
+  }
+
+  getData() {
+      if (this.user && this.user.unreadCount) {
+        this.badgeCount = this.user.unreadCount.PERSONAL + this.user.unreadCount.MEETING_REQUEST + this.user.unreadCount.BOARD_ADMIN;
+      }
   }
 
   ionViewDidLoad() {
@@ -319,16 +332,16 @@ export class CalenderPage {
     let eventHeader;
     switch (event.type) {
       case 'TEST':
-        eventHeader =  event.scd.courseTeacher.course.masterSubject;
+        eventHeader =  event.scd.courseTeacher.course.displayName;
         break;
       case 'PERIODIC_TEST':
         eventHeader =  event.name;
-        if (event.course && event.course.masterSubject) {
-          eventHeader += ', ' + event.course.masterSubject
+        if (event.course && event.course.displayName) {
+          eventHeader += ', ' + event.course.displayName
         }
         break;
       case 'ASSIGNMENT':
-        eventHeader = event.courseTeacher.course.masterSubject;
+        eventHeader = event.courseTeacher.course.displayName;
         break;
       case 'HOLIDAY':
         eventHeader = event.name;

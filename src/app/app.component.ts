@@ -277,8 +277,11 @@ export class MyApp {
     const urlParams = new URLSearchParams(url);
     // alert(JSON.stringify(urlParams));
     const userId = urlParams.get('userId');
-    let users = userId.split(',');
+    let users ;
 
+    if (userId) {
+      users = userId.split(',');
+    }
     // alert(JSON.stringify(notice));
     // let index = (url.split('bout-us/')[1]).split('?')[0];
     // alert('notified');    // alert('notified');
@@ -287,6 +290,7 @@ export class MyApp {
       this.storage.get('my_token').then( (data) => {
         if (data) {
           this.openLink(url);
+          return;
         } else {
           return;
         }

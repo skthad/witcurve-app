@@ -73,7 +73,7 @@
                 <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
               </span>
               <span class="data-details" >
-                          {{data.course.masterSubject}}
+                          {{data.course.displayName}}
               </span>
             </button>
           </ion-list>
@@ -84,7 +84,7 @@
                 <ion-icon float-end size="large" name="ios-arrow-forward"></ion-icon>
               </span>
               <span class="data-details" >
-                        {{data.courseTeacher.course.masterSubject}}, {{getStartTime(data.gsd.start)}}-{{getEndTime(data.gsd)}}
+                        {{data.courseTeacher.course.displayName}}, {{getStartTime(data.gsd.start)}}-{{getEndTime(data.gsd)}}
               </span>
             </button>
           </ion-list>
@@ -93,7 +93,7 @@
     </mat-tab>
     <mat-tab >
       <div class="header-title-wrapper" *ngIf="courseTeacher && course && courseTeacher.standard">
-        You are posting {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.masterSubject}}
+        You are posting {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.displayName}}
       </div>
       <div class="steps-wrapper text-center">
         <div class = "steps">
@@ -146,7 +146,7 @@
     </mat-tab>
     <mat-tab >
       <div class="header-title-wrapper" *ngIf="courseTeacher && course && courseTeacher.standard">
-        You are posting {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.masterSubject}}
+        You are posting {{announcementType}} for {{course.grade}}-{{courseTeacher.standard.section}} in {{course.displayName}}
       </div>
       <div class="steps-wrapper text-center">
         <div class = "steps">

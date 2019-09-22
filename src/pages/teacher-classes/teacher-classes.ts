@@ -67,7 +67,7 @@ arraysData = ['STUDENT LIST', 'SYLLABUS'];
             standard: classes.grade,
             section: classes.section,
             description: data.description,
-            masterSubject: data.masterSubject,
+            displayName: data.displayName,
             course: data
           });
       }

@@ -349,7 +349,7 @@ export class TCalendarPage {
     let eventHeader;
     switch (event.type) {
       case 'TEST':
-        eventHeader = event.scd.courseTeacher.standard.grade + '-' + event.scd.courseTeacher.standard.section + ', ' +  event.scd.courseTeacher.course.masterSubject;
+        eventHeader = event.scd.courseTeacher.standard.grade + '-' + event.scd.courseTeacher.standard.section + ', ' +  event.scd.courseTeacher.course.displayName;
         break;
       case 'PERIODIC_TEST':
         eventHeader =  '';
@@ -360,12 +360,12 @@ export class TCalendarPage {
           eventHeader +=  event.grade + ', ';
         }
         eventHeader += event.name;
-        if (event.course && event.course.masterSubject) {
-          eventHeader += ', ' + event.course.masterSubject;
+        if (event.course && event.course.displayName) {
+          eventHeader += ', ' + event.course.displayName;
         }
         break;
       case 'ASSIGNMENT':
-        eventHeader = event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.masterSubject;
+        eventHeader = event.courseTeacher.standard.grade + '-' + event.courseTeacher.standard.section + ', ' + event.courseTeacher.course.displayName;
         break;
       case 'HOLIDAY':
         eventHeader = event.name;

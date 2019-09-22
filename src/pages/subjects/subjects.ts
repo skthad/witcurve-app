@@ -37,6 +37,7 @@ export class SubjectsPage {
   teacherMap;
   teacherMapWithId;
   user;
+  badgeCount;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService) {
@@ -44,28 +45,41 @@ export class SubjectsPage {
     this.teachersList = this.user.studentCourses;
     this.populateTeacher();
 
+    this.getData();
+    this.ds.getUserObject()
+      .subscribe( (data) => {
+        this.user = data;
+        this.getData();
+      });
   }
 
+  getData() {
+    if (this.user && this.user.unreadCount) {
+      this.badgeCount = this.user.unreadCount.PERSONAL + this.user.unreadCount.MEETING_REQUEST + this.user.unreadCount.BOARD_ADMIN;
+    }
+  }
   ionViewDidLoad() {
     console.log('ionViewDidLoad SubjectsPage');
   }
 
   ionViewWillEnter() {
-
+    this.user = this.ds.getUser();
+    this.teachersList = this.user.studentCourses;
+    this.populateTeacher();
   }
 
 
   populateTeacher() {
     let map = new Map();
     for (let teacher of this.teachersList) {
-      if (map.has(teacher.course.masterSubject)) {
-        let mapArray =  map.get(teacher.course.masterSubject);
+      if (map.has(teacher.course.displayName)) {
+        let mapArray =  map.get(teacher.course.displayName);
         mapArray.push(teacher);
-        map.set(teacher.course.masterSubject, mapArray)
+        map.set(teacher.course.displayName, mapArray)
       } else {
         let mapArray = [];
         mapArray.push(teacher);
-        map.set(teacher.course.masterSubject, mapArray)
+        map.set(teacher.course.displayName, mapArray)
       }
     }
 

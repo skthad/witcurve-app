@@ -28,6 +28,7 @@ export class HomePage {
   wait = false;
   loadMore = true;
   enabled = true;
+  badgeCount;
 
   constructor(public navCtrl: NavController,
               public modalCtrl: ModalController,
@@ -83,6 +84,9 @@ export class HomePage {
 
   getData(data) {
     // data.subscriptionEndDate = '2019-06-15';
+    if (data && data.unreadCount) {
+      this.badgeCount = data.unreadCount.PERSONAL + data.unreadCount.MEETING_REQUEST + data.unreadCount.BOARD_ADMIN;
+    }
     if (!data.student) {
       this.enabled = false;
       return

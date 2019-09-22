@@ -101,6 +101,11 @@ export class TeacherService {
     return this.http.get<any[]>(serviceUrl);
   }
 
+  getStudentsByStandardIdAndCourseId(standardId, courseId) {
+    const serviceUrl = `${this.serverUrl}/api/student-standard/standards/${standardId}?courseId=${courseId}`;
+    return this.http.get<any[]>(serviceUrl);
+  }
+
   dailyUpdateService(dairyNote, schoolInfoId) {
     console.log(dairyNote);
     const url = `${this.serverUrl}/api/events`;

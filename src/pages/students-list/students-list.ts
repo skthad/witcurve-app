@@ -29,7 +29,7 @@ export class StudentsListPage {
     this.course = this.navParams.get('course');
     this.courseId = this.course.id;
     // get student list by class id
-    this.teacherService.getStudentsByStandardId(this.classId).subscribe(
+    this.teacherService.getStudentsByStandardIdAndCourseId(this.classId, this.courseId).subscribe(
       (data) => {
         this.studentListByClassId = data;
         this.studentListByClassId.sort((n1,n2) => parseInt(n1.rollNo) - parseInt(n2.rollNo));

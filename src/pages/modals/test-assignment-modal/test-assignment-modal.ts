@@ -81,20 +81,20 @@ export class TestAssignmentModalPage {
     if (!this.isExam) {
       switch (this.event.type) {
         case 'TEST':
-          return this.event.scd.courseTeacher.course.masterSubject;
+          return this.event.scd.courseTeacher.course.displayName;
         case 'PERIODIC_TEST':
-          if (this.event.course && this.event.course.masterSubject) {
-            return this.event.name + ', ' + this.event.course.masterSubject;
+          if (this.event.course && this.event.course.displayName) {
+            return this.event.name + ', ' + this.event.course.displayName;
           } else {
             return this.event.name;
           }
 
         case 'ASSIGNMENT':
-          return this.event.courseTeacher.course.masterSubject;
+          return this.event.courseTeacher.course.displayName;
       }
     } else {
-      if (this.event.course && this.event.course.masterSubject) {
-        return this.event.course.masterSubject;
+      if (this.event.course && this.event.course.displayName) {
+        return this.event.course.displayName;
       }
     }
     return '';

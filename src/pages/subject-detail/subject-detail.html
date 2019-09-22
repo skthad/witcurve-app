@@ -7,7 +7,7 @@
 <ion-header>
 
   <ion-navbar>
-    <ion-title>{{  firstTeacher.course.masterSubject}}</ion-title>
+    <ion-title>{{  firstTeacher.course.displayName}}</ion-title>
   </ion-navbar>
 
 </ion-header>
@@ -37,7 +37,7 @@
       </div>
       <table *ngIf="testAssignmentMarksData && testAssignmentMarksData.length > 0">
         <tr>
-          <th>{{firstTeacher.course.masterSubject}}</th>
+          <th>{{firstTeacher.course.displayName}}</th>
           <th>Date</th>
           <th>Marks</th>
         </tr>

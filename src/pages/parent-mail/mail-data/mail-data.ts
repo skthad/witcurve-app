@@ -104,10 +104,19 @@ export class MailDataPage {
       if (!this.messageData.messageDTOs[i].read && this.userId !== this.messageData.messageDTOs[i].fromUserId) {
         this.schoolMailService.readMessageThread(this.messageData.messageDTOs[i].id)
           .subscribe((data) => {
+            this.getUserContext();
           }, (error) => {
           });
       }
     }
+  }
+
+  getUserContext() {
+    this.schoolMailService.getUserContext()
+      .subscribe( (data) => {
+        this.ds.setUserDetails(data);
+        }, (error) => {
+      });
   }
 
   toggleOpenedMail(i) {

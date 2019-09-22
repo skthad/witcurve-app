@@ -136,7 +136,7 @@ export class TComposeMailPage {
 
   getCoursePlaceholder() {
     if (this.course) {
-      return this.course.grade + '-' + this.course.section + ' (' + this.course.masterSubject + ')';
+      return this.course.grade + '-' + this.course.section + ' (' + this.course.displayName + ')';
     }
   }
 

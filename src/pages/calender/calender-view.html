@@ -1,8 +1,10 @@
 <ion-header>
   <ion-navbar color="{{user.loginType === 'Parent' ? 'color-primary': 'teacher-primary'}}">
     <ion-buttons left>
-      <button ion-button icon-only menuToggle>
-        <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'"></span>
+      <button id="notification-button" ion-button icon-only menuToggle>
+        <span name="menu" class="wit wit-group-447 font-32" [ngClass] = "user.loginType === 'Teacher' ? 'color-white': 'color-primary'">
+          <ion-badge *ngIf="badgeCount" id="notifications-badge" color="danger">{{badgeCount}}</ion-badge>
+        </span>
       </button>
     </ion-buttons>
     <ion-title align-title="left" class="text-left">
@@ -74,7 +76,7 @@
                         </div>
                       </div >
                       <div col-11>
-                        <div  class="event-name"><span> {{event.course.masterSubject}} </span></div>
+                        <div  class="event-name"><span> {{event.course.displayName}} </span></div>
                         <div class="event-description">
                           {{event.course.description}}
                         </div>
@@ -217,7 +219,7 @@
                       </div>
                     </div >
                     <div col-11>
-                      <div  class="event-name"><span> {{event.course.masterSubject}} </span></div>
+                      <div  class="event-name"><span> {{event.course.displayName}} </span></div>
                       <div class="event-description">
                         {{event.course.description}}
                       </div>
