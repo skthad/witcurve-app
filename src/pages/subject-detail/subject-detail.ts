@@ -98,7 +98,7 @@ export class SubjectDetailPage {
       teacherName += ' ' + teacher.teacher.lastName;
     }
     this.navCtrl.push(ComposeMailPage, {
-      recipient: this.firstTeacher.course.masterSubject,
+      recipient: this.firstTeacher.course.displayName,
       teacherUserId: teacher.teacher.userId,
       teacherName: teacherName,
       courserTeacherDTOId: teacher.id
@@ -113,7 +113,7 @@ export class SubjectDetailPage {
       teacherName += ' ' + teacher.teacher.lastName;
     }
     this.navCtrl.push(MeetingRequestPage, {
-      recipient: this.firstTeacher.course.masterSubject,
+      recipient: this.firstTeacher.course.displayName,
       teacherUserId: teacher.teacher.userId,
       teacherName: teacherName,
       courserTeacherDTOId: teacher.id

@@ -58,14 +58,14 @@
           <button  menuToggle ion-item class="border-bottom" [ngClass]="i === 0 ? 'border-top': ''" *ngFor="let message of messages; let i  = index" (click)="messageSelected(message)">
             <span class="sub-name">
               {{ message.name }}
-              <ion-badge *ngIf="i != 1" class="notifications-badge"  item-end>{{ message.notes  ? message.notes : 0 }}</ion-badge>
+              <ion-badge *ngIf="i != 1" class="notifications-badge"  item-end>{{ message.notes  ? message.notes : '' }}</ion-badge>
             </span>
           </button>
 
         </div>
         <button class="school-mail" ion-item menuToggle (click)="goToOtherPage(adminMailPage)">
           <ion-icon name="mail"></ion-icon> ADMIN MESSAGES
-          <ion-badge class="notifications-badge" item-end>{{ adminMsgUnreadCount ? adminMsgUnreadCount : 0}}</ion-badge>
+          <ion-badge class="notifications-badge" item-end>{{ adminMsgUnreadCount ? adminMsgUnreadCount : ''}}</ion-badge>
         </button>
         <button ion-item menuToggle (click)="goToOtherPage(paymentPage)">
           <ion-icon name="card"></ion-icon> FEE PAYMENT

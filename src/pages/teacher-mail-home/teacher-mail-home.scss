@@ -2,4 +2,9 @@ page-teacher-mail-home {
   .disabled {
     opacity: 0.5;
   }
+
+  .badge-md, .badge-ios {
+    background-color: color($colors, secondary);
+  ;
+  }
 }

@@ -7,6 +7,7 @@ import { TMbAnnouncementsPage } from '../t-mb-announcements/t-mb-announcements';
 import { TMeetingRequestsPage } from '../t-meeting-requests/t-meeting-requests';
 import {LeaveletterPage} from "../leaveletter/leaveletter";
 import {DataService} from "../../srvices/data.service";
+import {SchoolMailService} from "../../srvices/school-mail.service";
 
 /**
  * Generated class for the TeacherMailHomePage page.
@@ -50,6 +51,7 @@ export class TeacherMailHomePage {
   }
     
   constructor(public navCtrl: NavController, public navParams: NavParams,
+              private schoolMailService: SchoolMailService,
               private ds: DataService, public teacherService: TeacherService) {
     this.user = this.ds.getUser();
     
@@ -72,10 +74,18 @@ export class TeacherMailHomePage {
   ionViewDidLoad() {
     console.log('ionViewDidLoad TeacherMailHomePage');
   }
+  setUserContextForTeacher() {
+    this.schoolMailService.getUserContext()
+      .subscribe( (data) => {
+        this.ds.setUserDetailsForTeacher(data);
+      }, (error) => {
+
+      });
+  }
 
   ionViewWillEnter() {
     this.user = this.ds.getUser();
-
+    this.setUserContextForTeacher();
     this.personalMessageUnreadCount = this.user.unreadCount.PERSONAL;
     this.meetingRequestUnreadCount = this.user.unreadCount.MEETING_REQUEST;
     this.subjectNoteUnreadCount = this.user.unreadCount.SUBJECT_NOTE;

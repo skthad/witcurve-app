@@ -1,8 +1,10 @@
 <ion-header>
   <ion-navbar>
       <ion-buttons left>
-          <button ion-button icon-only menuToggle>
-            <span name="menu" class="wit wit-group-447 color-primary font-32"></span>
+          <button id="notification-button" ion-button icon-only menuToggle>
+            <span name="menu" class="wit wit-group-447 color-primary font-32">
+              <ion-badge *ngIf="badgeCount" id="notifications-badge" color="danger">{{badgeCount}}</ion-badge>
+            </span>
           </button>
       </ion-buttons>
     <!--<ion-buttons end>
@@ -48,7 +50,7 @@
             <div class="dc-header">
               <!--<div *ngIf="d.data[0].scd">-->
               <div class="margin-top-4" *ngFor="let data of d.data; let i = index">
-                <span float-left text-uppercase>{{data.scd.courseTeacher.course.masterSubject}}</span>
+                <span float-left text-uppercase>{{data.scd.courseTeacher.course.displayName}}</span>
                 <span float-left class="margin-left-5 period-time">{{formatTime(data.scd.gsd)}}</span>
                 <div class="clear"></div>
 

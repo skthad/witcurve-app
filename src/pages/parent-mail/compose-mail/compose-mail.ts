@@ -137,14 +137,14 @@ export class ComposeMailPage {
   populateTeacher() {
     let map = new Map();
     for (let teacher of this.mailRecipients) {
-      if (map.has(teacher.course.masterSubject)) {
-        let mapArray =  map.get(teacher.course.masterSubject);
+      if (map.has(teacher.course.displayName)) {
+        let mapArray =  map.get(teacher.course.displayName);
         mapArray.push(teacher);
-        map.set(teacher.course.masterSubject, mapArray)
+        map.set(teacher.course.displayName, mapArray)
       } else {
         let mapArray = [];
         mapArray.push(teacher);
-        map.set(teacher.course.masterSubject, mapArray)
+        map.set(teacher.course.displayName, mapArray)
       }
     }
 

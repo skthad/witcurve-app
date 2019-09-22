@@ -41,25 +41,25 @@
       <ion-icon  name="person" item-start></ion-icon>
       <h2>Personal Messages</h2>
       <p> This contains personal one to one messages </p>
-      <ion-badge color="secondary" item-end>{{ personalMessageUnreadCount ? personalMessageUnreadCount : 0 }}</ion-badge>
+      <ion-badge color="secondary" item-end>{{ personalMessageUnreadCount ? personalMessageUnreadCount : '' }}</ion-badge>
     </ion-item>
     <ion-item (click)="goToPage('announcements')">
       <ion-icon  name="people" item-start></ion-icon>
       <h2>Announcements</h2>
       <p> This contains Group messages </p>
-      <ion-badge  color="secondary" item-end>{{ subjectNoteUnreadCount ? subjectNoteUnreadCount : 0 }}</ion-badge>
+      <ion-badge  color="secondary" item-end>{{ subjectNoteUnreadCount ? subjectNoteUnreadCount : '' }}</ion-badge>
     </ion-item>
     <ion-item (click)="goToPage('meetingRequest')">
       <ion-icon name="timer" item-start></ion-icon>
       <h2>Meeting Requests</h2>
       <p> Current Status </p>
-      <ion-badge color="secondary" item-end>{{ meetingRequestUnreadCount ? meetingRequestUnreadCount : 0 }}</ion-badge>
+      <ion-badge color="secondary" item-end>{{ meetingRequestUnreadCount ? meetingRequestUnreadCount : '' }}</ion-badge>
     </ion-item>
     <ion-item (click)="goToPage('adminMsg')">
       <ion-icon name="ios-people" item-start></ion-icon>
       <h2>Admin Messages</h2>
       <p> Contains messages from administration. </p>
-      <ion-badge  color="secondary" item-end>{{ adminMessageUnreadCount ? adminMessageUnreadCount : 0 }}</ion-badge>
+      <ion-badge  color="secondary" item-end>{{ adminMessageUnreadCount ? adminMessageUnreadCount : '' }}</ion-badge>
     </ion-item>
     <ion-item *ngIf="standardForClassTeacher.length > 0" [ngClass]="standardForClassTeacher.length === 0 ? 'disabled': ''" (click)="goToPage('studentLeave')">
       <ion-icon name="paper" item-start></ion-icon>

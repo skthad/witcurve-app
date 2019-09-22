@@ -4,8 +4,10 @@
 
     <ion-navbar color="color-primary" >
       <ion-buttons left>
-          <button ion-button icon-only menuToggle>
-            <span name="menu" class="wit wit-group-447 font-32 color-primary" ></span>
+          <button id="notification-button" ion-button icon-only menuToggle>
+            <span name="menu" class="wit wit-group-447 font-32 color-primary" >
+              <ion-badge *ngIf="badgeCount" id="notifications-badge" color="danger">{{badgeCount}}</ion-badge>
+            </span>
           </button>
       </ion-buttons>
     

@@ -37,7 +37,7 @@
           #standardDetails (ionChange)="getstudentList(standardDetails.value)">
           <div *ngFor="let course of courseList">
             <ion-option required value="{{course.id}}">{{course.standard.grade}}-{{course.standard.section}}
-              ({{course.course.masterSubject}})</ion-option>
+              ({{course.course.displayName}})</ion-option>
           </div>
         </ion-select>
       </ion-item >

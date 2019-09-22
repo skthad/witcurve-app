@@ -303,7 +303,7 @@ export class TeachersAddEventPage {
     }
     if(this.announcementType === this.testTypes[1]) {
       this.testData = {
-        name: this.course.masterSubject,
+        name: this.course.displayName,
         description: this.announcementContent,
         type: 'TEST',
         date: moment(this.date).format('YYYY-MM-DD'),
@@ -317,7 +317,7 @@ export class TeachersAddEventPage {
         this.announcementObject = this.testData;
     } else if (this.announcementType === this.testTypes[0]) {
       this.homeWorkData = {
-        name: this.course.masterSubject,
+        name: this.course.displayName,
         description: this.announcementContent,
         type: 'ASSIGNMENT',
         date: moment(this.date).format('YYYY-MM-DD'),

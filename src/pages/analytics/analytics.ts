@@ -48,7 +48,7 @@ export class AnalyticsPage {
   viewType = 'columnChart';
   columnLineChartTest;
   columnLineChartExam;
-
+  badgeCount;
   constructor(public navCtrl: NavController,
               private ds: DataService,
               public navParams: NavParams) {
@@ -73,8 +73,19 @@ export class AnalyticsPage {
       ],
       options: {title: 'Countries'}
     };*/
+    this.getData();
+    this.ds.getUserObject()
+      .subscribe( (data) => {
+        this.user = data;
+        this.getData();
+      });
   }
 
+  getData() {
+    if (this.user && this.user.unreadCount) {
+      this.badgeCount = this.user.unreadCount.PERSONAL + this.user.unreadCount.MEETING_REQUEST + this.user.unreadCount.BOARD_ADMIN;
+    }
+  }
   populateColumnChartData() {
     this.examMarksArray = new Array([]);
     var i = 0;
@@ -141,14 +152,14 @@ export class AnalyticsPage {
   populateTeacher() {
     let map = new Map();
     for (let teacher of this.teachersList) {
-      if (map.has(teacher.course.masterSubject)) {
-        let mapArray =  map.get(teacher.course.masterSubject);
+      if (map.has(teacher.course.displayName)) {
+        let mapArray =  map.get(teacher.course.displayName);
         mapArray.push(teacher);
-        map.set(teacher.course.masterSubject, mapArray)
+        map.set(teacher.course.displayName, mapArray)
       } else {
         let mapArray = [];
         mapArray.push(teacher);
-        map.set(teacher.course.masterSubject, mapArray)
+        map.set(teacher.course.displayName, mapArray)
       }
     }
 

@@ -12,6 +12,7 @@ import {TMeetingRequestsPage} from "../t-meeting-requests/t-meeting-requests";
 import {LeaveletterPage} from "../leaveletter/leaveletter";
 import {AttendancePage} from "../attendance/attendance";
 import {el} from "@angular/platform-browser/testing/src/browser_util";
+import {DataService} from "../../srvices/data.service";
 
 @Component({
   templateUrl: 'tabs-teacher.html',
@@ -27,8 +28,18 @@ export class TabsTeacherPage {
   id;
   myId;
   date;
+  user;
+  myCount;
   constructor(private navParams: NavParams,
-              private navCtrl: NavController) {
+              private navCtrl: NavController,
+              private ds: DataService,) {
+    this.user = this.ds.getUser();
+    this.getUnreadCount();
+    this.ds.getUserObject()
+      .subscribe( (data) => {
+        this.user = data;
+        this.getUnreadCount();
+      });
     if (navParams.get('id')) {
       this.id = this.navParams.get('id');
       if (this.id > 4) {
@@ -40,6 +51,13 @@ export class TabsTeacherPage {
       }
     }
 
+  }
+
+  getUnreadCount() {
+    if (this.user  && this.user.unreadCount) {
+      this.myCount = this.user.unreadCount.PERSONAL + this.user.unreadCount.MEETING_REQUEST + this.user.unreadCount.SUBJECT_NOTE + this.user.unreadCount.BOARD_ADMIN;
+    } else {
+    }
   }
 
   ionViewDidLoad() {

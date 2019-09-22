@@ -68,13 +68,25 @@ export class NoticeBoardPage {
   orderId;
 
   options;
+  badgeCount;
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private iab: InAppBrowser,
               private noticeService: NoticeService) {
     this.user = this.ds.getUser();
+    this.getData();
+    this.ds.getUserObject()
+      .subscribe( (data) => {
+        this.user = data;
+        this.getData();
+      });
   }
 
+  getData() {
+    if (this.user && this.user.unreadCount) {
+      this.badgeCount = this.user.unreadCount.PERSONAL + this.user.unreadCount.MEETING_REQUEST + this.user.unreadCount.BOARD_ADMIN;
+    }
+  }
   ionViewDidLoad() {
     console.log('ionViewDidLoad NoticeBoardPage');
     // this.noticeService.getPaymentDetails(this.user['studentId'])
