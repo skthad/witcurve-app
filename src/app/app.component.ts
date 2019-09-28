@@ -35,7 +35,7 @@ import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/l
 import {assertLessThan} from "@angular/core/src/render3/assert";
 import {TimetablePage} from "../pages/timetable/timetable";
 import {FCM} from "@ionic-native/fcm";
-import {AlertController} from "ionic-angular/umd";
+import {AlertController} from "ionic-angular";
 
 @Component({
   templateUrl: 'app.html'
