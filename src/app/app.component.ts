@@ -375,7 +375,7 @@ export class MyApp {
       message: notification.aps.alert,
       enableBackdropDismiss: false,
       buttons: [{
-        text: 'OPEN LATER',
+        text: 'CANCEL',
         cssClass: 'red-color-button',
         handler: () => {
 
