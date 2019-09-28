@@ -81,11 +81,6 @@
       "cordova-plugin-screen-orientation": {},
       "cordova-plugin-inappbrowser": {},
       "cordova-plugin-ionic-keyboard": {},
-      "phonegap-plugin-push": {
-        "SENDER_ID": "654956651530",
-        "ANDROID_SUPPORT_V13_VERSION": "27.+",
-        "FCM_VERSION": "11.6.2"
-      },
       "ionic-plugin-deeplinks": {
         "URL_SCHEME": "witcurve",
         "DEEPLINK_SCHEME": "https",

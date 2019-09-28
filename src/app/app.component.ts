@@ -35,6 +35,7 @@ import {ELocalNotificationTriggerUnit, LocalNotifications} from "@ionic-native/l
 import {assertLessThan} from "@angular/core/src/render3/assert";
 import {TimetablePage} from "../pages/timetable/timetable";
 import {FCM} from "@ionic-native/fcm";
+import {AlertController} from "ionic-angular/umd";
 
 @Component({
   templateUrl: 'app.html'
@@ -94,6 +95,7 @@ export class MyApp {
               private deeplinks: Deeplinks,
               private localNotifications: LocalNotifications,
               private zone: NgZone,
+              private alertCtrl: AlertController,
               private modalCtrl: ModalController,
               private menuCtrl: MenuController,
               // private push: Push,
@@ -114,7 +116,7 @@ export class MyApp {
       if (platform.is('android')) {
         this.screenOrientation.lock(this.screenOrientation.ORIENTATIONS.PORTRAIT);
       }
-    });
+
     this.availableUserArray = this.dataService.getSavedUsersForSwitching();
     this.dataService.getSavedUsersAtMainComponent().subscribe( (data) => {
       this.availableUserArray = data;
@@ -134,7 +136,7 @@ export class MyApp {
 
     }
     this.setDeeplinks();
-
+    });
   }
 
   setFCM() {
@@ -149,10 +151,12 @@ export class MyApp {
     this.fcm.onNotification().subscribe(data => {
       if(data.wasTapped){
         this.sendToPath(data.url);
-        console.log("Received in background");
       } else {
-        this.createLocalNotification(data);
-        console.log("Received in foreground");
+        if (this.platform.is('ios')) {
+          this.createPopupForIOS(data);
+        } else {
+          this.createLocalNotification(data);
+        }
       }
     }, (error) => {
     });
@@ -365,6 +369,27 @@ export class MyApp {
 
   }
 
+  createPopupForIOS(notification) {
+    let alert = this.alertCtrl.create({
+      title: 'You got a new notification',
+      message: notification.aps.alert,
+      enableBackdropDismiss: false,
+      buttons: [{
+        text: 'OPEN LATER',
+        handler: () => {
+
+        }
+      },
+        {
+          text: 'OPEN NOW',
+          handler: () => {
+            this.sendToPath(notification.url);
+          }
+        }
+      ]
+    });
+    alert.present();
+  }
   createLocalNotification(notification) {
     let localNotifictaion =  {
       text: notification.body,
