@@ -376,6 +376,7 @@ export class MyApp {
       enableBackdropDismiss: false,
       buttons: [{
         text: 'OPEN LATER',
+        cssClass: 'red-color-button',
         handler: () => {
 
         }
