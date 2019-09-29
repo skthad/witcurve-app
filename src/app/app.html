@@ -38,7 +38,7 @@
         <button class="school-mail" *ngIf="enabled" ion-item (click)="goToOtherPage('schoolMailPage')">
           <ion-icon name="mail"></ion-icon>
           <span>  TEACHER MESSAGES
-            <ion-badge class="notifications-badge"  item-end>{{ teacherMgsUnreadCount ? teacherMgsUnreadCount : ''}} </ion-badge>
+            <ion-badge class="notifications-badge"  *ngIf="teacherMgsUnreadCount" item-end>{{ teacherMgsUnreadCount ? teacherMgsUnreadCount : ''}} </ion-badge>
           </span>
           <ion-icon *ngIf="!showSchoolToggle" item-end name="ios-arrow-down"></ion-icon>
           <ion-icon *ngIf="showSchoolToggle" item-end name="ios-arrow-up"></ion-icon>
@@ -47,7 +47,7 @@
         <button   class="school-mail" *ngIf="!enabled"  menuToggle ion-item (click)="goToOtherPage('schoolMailPage')">
           <ion-icon name="mail"></ion-icon>
           <span>  TEACHER MESSAGES
-            <ion-badge class="notifications-badge"  item-end>{{ teacherMgsUnreadCount ? teacherMgsUnreadCount : ''}} </ion-badge>
+            <ion-badge class="notifications-badge"  *ngIf="teacherMgsUnreadCount" item-end>{{ teacherMgsUnreadCount ? teacherMgsUnreadCount : ''}} </ion-badge>
           </span>
           <ion-icon *ngIf="!showSchoolToggle" item-end name="ios-arrow-down"></ion-icon>
           <ion-icon *ngIf="showSchoolToggle" item-end name="ios-arrow-up"></ion-icon>
