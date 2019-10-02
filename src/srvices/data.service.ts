@@ -189,6 +189,7 @@ export class DataService {
     let termId = term['id'];
     let termStartDate = data['currentTermStartDate'];
     let session = data['currentAcademicSession'];
+    let sessionStartDate = data['currentSessionStartDate'];
     let termEndDate = data['currentTermEndDate'];
     let admissionId = (data['currentUser']['login']).toString().split(environment.schoolInfoId + '-')[1];
     let sessionId = session['id'];
@@ -225,6 +226,7 @@ export class DataService {
     user.mainSchoolInfoUserId = mainSchoolInfoUserId;
     user.admissionId = admissionId;
     user.unreadCount = unreadCount;
+    user.sessionStartDate = sessionStartDate;
 
     this.setUser(user);
     this.setLoggingUser(user)
