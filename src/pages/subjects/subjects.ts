@@ -38,13 +38,17 @@ export class SubjectsPage {
   teacherMapWithId;
   user;
   badgeCount;
+  courseId;
 
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService) {
+    if (navParams.get('courseId')) {
+      this.courseId = parseInt(navParams.get('courseId'));
+    }
     this.user = this.ds.getUser();
     this.teachersList = this.user.studentCourses;
     this.populateTeacher();
-
+    this.subjectSelected(this.courseId);
     this.getData();
     this.ds.getUserObject()
       .subscribe( (data) => {
@@ -72,14 +76,14 @@ export class SubjectsPage {
   populateTeacher() {
     let map = new Map();
     for (let teacher of this.teachersList) {
-      if (map.has(teacher.course.displayName)) {
-        let mapArray =  map.get(teacher.course.displayName);
+      if (map.has(teacher.course.id)) {
+        let mapArray =  map.get(teacher.course.id);
         mapArray.push(teacher);
-        map.set(teacher.course.displayName, mapArray)
+        map.set(teacher.course.id, mapArray)
       } else {
         let mapArray = [];
         mapArray.push(teacher);
-        map.set(teacher.course.displayName, mapArray)
+        map.set(teacher.course.id, mapArray)
       }
     }
 
@@ -99,8 +103,10 @@ export class SubjectsPage {
     return Array.from(this.teacherMap.entries());
   }
 
-  subjectSelected(teacher) {
-    this.navCtrl.push(SubjectDetailPage, {teacher: this.teacherMap.get(teacher)});
+  subjectSelected(courseId) {
+    if (this.teacherMap.get(courseId)) {
+      this.navCtrl.push(SubjectDetailPage, {teacher: this.teacherMap.get(courseId)});
+    }
   }
 
 }

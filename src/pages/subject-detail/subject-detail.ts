@@ -79,7 +79,6 @@ export class SubjectDetailPage {
         this.populateCourseContent();
       }, (error) => {
         this.error = false;
-        this.errorMsg = error['error']['Error Message'];
       });
   }
 
@@ -203,7 +202,7 @@ export class SubjectDetailPage {
 
 
       }, (error) => {
-
+          this.testAssignmentMarksData = [];
       });
 
 
