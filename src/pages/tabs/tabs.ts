@@ -33,6 +33,7 @@ export class TabsPage {
   id;
   myId;
   date;
+  courseId;
   private onClickChangeCallback: () => void;
   alertOpen;
   constructor(private ds: DataService,
@@ -47,6 +48,9 @@ export class TabsPage {
       }
       if (this.navParams.get('date')) {
         this.date = this.navParams.get('date');
+      }
+      if (this.navParams.get('courseId')) {
+        this.courseId = this.navParams.get('courseId');
       }
       // alert(this.date);
     }

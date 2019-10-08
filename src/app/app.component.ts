@@ -338,6 +338,8 @@ export class MyApp {
     const admin = urlParams.get('admin');
     const leave = urlParams.get('leave');
     const absent = urlParams.get('absent');
+    const marks = urlParams.get('marks');
+    const courseId = urlParams.get('courseId');
     let id;
     if (diary) {
       id = 0;
@@ -357,13 +359,16 @@ export class MyApp {
       id = 10;
     } else if (event) {
       id = 1;
+    } else if (marks && courseId) {
+      id = 3;
     }
 
     this.zone.run(() => {
       // if
       this.navs.setRoot(DashboardPage, {
         id: id,
-        date: date
+        date: date,
+        courseId: courseId
       });
     });
 

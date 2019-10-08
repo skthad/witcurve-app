@@ -84,7 +84,7 @@ export class StudentProfilePage {
         });
         
       }, (error) => {
-
+        this.testAssignmentMarksData = [];
       });
 
 
