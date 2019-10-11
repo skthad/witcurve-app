@@ -65,7 +65,6 @@
     "ngx-infinite-scroll": "0.8.4",
     "ngx-webstorage": "^2.0.1",
     "phonegap-plugin-multidex": "^1.0.0",
-    "phonegap-plugin-push": "^2.2.3",
     "rxjs": "5.5.11",
     "sw-toolbox": "3.6.0",
     "zone.js": "0.8.26"
