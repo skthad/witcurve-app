@@ -340,6 +340,7 @@ export class MyApp {
     const absent = urlParams.get('absent');
     const marks = urlParams.get('marks');
     const courseId = urlParams.get('courseId');
+    const gradeCard = urlParams.get('gradeCard');
     let id;
     if (diary) {
       id = 0;
@@ -361,6 +362,8 @@ export class MyApp {
       id = 1;
     } else if (marks && courseId) {
       id = 3;
+    } else if (gradeCard) {
+      id = 2;
     }
 
     this.zone.run(() => {

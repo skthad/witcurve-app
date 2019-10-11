@@ -27,5 +27,28 @@ page-analytics {
   .scroll-content {
     display: block;
   }
+  table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0 0 0;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16);
+    .button-md, .button-ios {
+      background-color: #800000;
+      text-transform: none;
+      color: white;
+    }
+  }
+  td, th {
+    border-bottom: 1px solid #dddddd;
+    border-top: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+  }
+  th {
+    border: none;
+  }
+
 
 }

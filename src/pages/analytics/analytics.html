@@ -15,7 +15,7 @@
 
 
 <ion-content padding>
-  <ion-scroll scrollX="true" class="scroll-horizontal">
+  <!--<ion-scroll scrollX="true" class="scroll-horizontal">
     <ng-container  >
       <div class="subject" [ngClass]="!currentActive ? 'active': ''"  (click)="changeSubject(0)" >
         All
@@ -50,6 +50,28 @@
       <google-chart [data]="columnLineChartTest"></google-chart>
       <google-chart [data]="columnLineChartExam"></google-chart>
 
+    </div>
+  </div>-->
+  <div class="card-div marks-div">
+    <div class="std-label">Report Cards</div>
+    <div class="" *ngIf="!reportsArray">
+      <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+    </div>
+    <table *ngIf="reportsArray && reportsArray.length > 0">
+      <tr>
+        <th>Exam Name</th>
+        <th>Reports</th>
+      </tr>
+      <tr *ngFor="let test of reportsArray">
+        <td  width="40%">{{test.examName| titlecase}}</td>
+        <td width="60%" (click)="downloadReport(test.attachment.id, test.attachment.originalFileName)" ><button ion-button small>
+          Download Report Card</button></td>
+      </tr>
+
+
+    </table>
+    <div *ngIf=" (reportsArray && reportsArray.length === 0)">
+      There is no report card data available for this user.
     </div>
   </div>
 
