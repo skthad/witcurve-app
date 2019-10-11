@@ -42,9 +42,9 @@
     "cordova-ios": "5.0.1",
     "cordova-plugin-badge": "^0.8.8",
     "cordova-plugin-device": "^2.0.3",
-    "cordova-plugin-fcm-with-dependecy-updated": "^3.0.0",
-    "cordova-plugin-file": "6.0.2",
-    "cordova-plugin-file-opener2": "2.2.1",
+    "cordova-plugin-fcm-with-dependecy-updated": "^3.2.0",
+    "cordova-plugin-file": "^6.0.2",
+    "cordova-plugin-file-opener2": "^2.2.1",
     "cordova-plugin-inappbrowser": "^3.1.0",
     "cordova-plugin-ionic-keyboard": "^2.2.0",
     "cordova-plugin-ionic-webview": "^1.2.1",
@@ -65,7 +65,6 @@
     "ngx-infinite-scroll": "0.8.4",
     "ngx-webstorage": "^2.0.1",
     "phonegap-plugin-multidex": "^1.0.0",
-    "phonegap-plugin-push": "^2.2.3",
     "rxjs": "5.5.11",
     "sw-toolbox": "3.6.0",
     "zone.js": "0.8.26"
@@ -111,7 +110,9 @@
         "GOOGLE_SERVICES_VERSION": "3.0.0"
       },
       "cordova-plugin-file": {},
-      "cordova-plugin-file-opener2": {}
+      "cordova-plugin-file-opener2": {
+        "ANDROID_SUPPORT_V4_VERSION": "27.+"
+      }
     },
     "platforms": [
       "android",
