@@ -94,6 +94,8 @@ import {ContactUsPage} from "../pages/contact-us/contact-us";
 import {LocalNotifications} from "@ionic-native/local-notifications";
 import {TimetablePage} from "../pages/timetable/timetable";
 import {FCM} from "@ionic-native/fcm";
+import { File } from '@ionic-native/file';
+import { FileOpener } from '@ionic-native/file-opener';
 
 
 
@@ -211,6 +213,8 @@ const components = [MyApp,
     MarksService,
     CommonService,
     ScreenOrientation,
+    File,
+    FileOpener,
     InAppBrowser,
     Keyboard,
     FCM,

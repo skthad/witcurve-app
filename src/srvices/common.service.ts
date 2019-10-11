@@ -1,11 +1,16 @@
 import {Injectable} from '@angular/core';
 import * as moment from "moment";
+import {Platform} from "ionic-angular";
+import { File } from '@ionic-native/file';
+import { FileOpener } from '@ionic-native/file-opener';
 
 
 @Injectable()
 export class CommonService {
 
-  constructor() {
+  constructor(private plt: Platform,
+              private file: File,
+              private fileOpener: FileOpener) {
 
   }
 
@@ -40,6 +45,33 @@ export class CommonService {
     var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return re.test(String(email).toLowerCase());
   }
+
+  openPDF(data, loader, fileName?) {
+
+      if (this.plt.is('cordova')) {
+          var blob = new Blob([data], { type: 'application/pdf' });
+
+          // Save the PDF to the data Directory of our App
+          this.file.writeFile(this.file.dataDirectory, fileName ? fileName :'gradeCard.pdf', blob, { replace: true }).then(fileEntry => {
+            console.log(fileEntry);
+            // Open the PDf with the correct OS tools
+          }).catch( (error) => {
+            console.log(error);
+          });
+          setTimeout(() => {
+            loader.dismiss();
+            this.fileOpener.open(this.file.dataDirectory + (fileName ? fileName : 'gradeCard.pdf'), 'application/pdf');
+          }, 2000);
+      } else {
+        var file = new Blob([data], {type: 'application/pdf'});
+        var fileURL = window.URL.createObjectURL(file);
+        loader.dismiss();
+        window.location.href = fileURL;
+      }
+
+
+
+    }
 
 
 }

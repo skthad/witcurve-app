@@ -1,6 +1,7 @@
 import { environment } from './../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import {ResponseContentType} from "@angular/http";
 
 @Injectable()
 export class MarksService {
@@ -60,4 +61,14 @@ export class MarksService {
     const serviceUrl = `${this.serverUrl}/api/student-marks/standards/${standardId}/courses/${courseId}?type=ASSIGNMENT&startDate=${startDate}&endDate=${endDate}`;
     return this.http.get(serviceUrl);
   }
+  getStudentReportsByStudentId(studentId) {
+    const serviceUrl = `${this.serverUrl}/api/student-report/student/${studentId}`;
+    return this.http.get(serviceUrl);
+  }
+
+  downloadAttachmentById(attachmentId) {
+    const serviceUrl = `${this.serverUrl}/api/attachments/${attachmentId}/download`;
+    return this.http.get( serviceUrl,  {responseType: 'arraybuffer'});
+  }
+
 }

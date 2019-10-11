@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController, NavParams } from 'ionic-angular';
+import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angular';
 import {DataService} from "../../srvices/data.service";
+import {MarksService} from "../../srvices/marks.service";
+import {CommonService} from "../../srvices/common.service";
 /**
  * Generated class for the AnalyticsPage page.
  *
@@ -49,8 +51,12 @@ export class AnalyticsPage {
   columnLineChartTest;
   columnLineChartExam;
   badgeCount;
+  reportsArray;
   constructor(public navCtrl: NavController,
               private ds: DataService,
+              private commonService: CommonService,
+              private marksService: MarksService,
+              private loadingCtrl: LoadingController,
               public navParams: NavParams) {
     this.user = this.ds.getUser();
     this.teachersList = this.user.studentCourses;
@@ -79,6 +85,34 @@ export class AnalyticsPage {
         this.user = data;
         this.getData();
       });
+    this.getReportsArray();
+  }
+
+  getReportsArray() {
+    this.marksService.getStudentReportsByStudentId(this.user['studentId'])
+      .subscribe( (data) => {
+        this.reportsArray =  data;
+      }, (error) => {
+        this.reportsArray = [];
+      });
+  }
+
+  downloadReport(attachmentId, fileName?) {
+
+    let loader = this.loadingCtrl.create({content: 'Downloading Report Card',
+      spinner: 'crescent'
+    });
+    loader.present();
+    this.marksService.downloadAttachmentById(attachmentId)
+      .subscribe( (data) => {
+        this.commonService.openPDF(data, loader, fileName);
+      }, (error) => {
+        loader.dismiss();
+      });
+  }
+
+  ionViewWillEnter() {
+    this.getReportsArray();
   }
 
   getData() {
