@@ -33,6 +33,7 @@ export class DashboardPage {
   usersArray;
   id;
   date;
+  courseId;
   inPage;
   constructor(public navCtrl: NavController, public navParams: NavParams, private storage: Storage,
               private schoolMailService: SchoolMailService,
@@ -47,6 +48,9 @@ export class DashboardPage {
       this.id = navParams.get('id');
       if (navParams.get('date')) {
         this.date = navParams.get('date');
+      }
+      if (navParams.get('courseId')) {
+        this.courseId = navParams.get('courseId');
       }
       this.inPage = true;
     }
@@ -257,7 +261,8 @@ export class DashboardPage {
         this.zone.run( () => {
           this.navCtrl.setRoot(TabsPage, {
             id: this.id,
-            date: this.date
+            date: this.date,
+            courseId: this.courseId
           });
         });
 

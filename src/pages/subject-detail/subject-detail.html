@@ -42,11 +42,11 @@
           <th>Marks</th>
         </tr>
         <tr *ngFor="let test of testAssignmentMarksData">
-          <td *ngIf="test.eventDTO" width="40%">{{test.eventDTO.type.toString() | titlecase}}  {{test.index}}</td>
-          <td *ngIf="test.examCourseDetailsDTO" width="40%">{{test.examCourseDetailsDTO.gsd.examName.toString() | titlecase}}</td>
-          <td width="30%">{{test.date | date : 'dd-MM-yyyy'}}</td>
+          <td *ngIf="test.eventDTO" width="40%">{{test.eventDTO.type.toString().split('_').join(' ') | titlecase}}  {{test.index}}</td>
+          <td *ngIf="!test.eventDTO" width="40%">{{test.examName.toString() | titlecase}}</td>
+          <td width="30%">{{test.eventOrExamDate | date : 'dd-MM-yyyy'}}</td>
           <td width="30%" *ngIf="test.eventDTO">{{test.marks}}/{{test.eventDTO.fullMarks}}</td>
-          <td width="30%" *ngIf="test.examCourseDetailsDTO">{{test.marks}}/{{test.examCourseDetailsDTO.fullMarks}}</td>
+          <td width="30%" *ngIf="!test.eventDTO">{{test.marks}}/{{test.reportCardDesignDTO.marks}}</td>
         </tr>
 
 
