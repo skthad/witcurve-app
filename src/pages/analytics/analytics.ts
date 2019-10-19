@@ -52,6 +52,8 @@ export class AnalyticsPage {
   columnLineChartExam;
   badgeCount;
   reportsArray;
+  marksMap;
+  subjectsArray;
   constructor(public navCtrl: NavController,
               private ds: DataService,
               private commonService: CommonService,
@@ -88,6 +90,48 @@ export class AnalyticsPage {
     this.getReportsArray();
   }
 
+  getAnalyticsMarks() {
+    this.marksService.getAnalyticsMarks(this.user['studentId'])
+      .subscribe((data) => {
+        this.formatData(data['exams']);
+      }, (error) => {
+
+      });
+  }
+
+  formatData(examData) {
+    this.marksMap = new Map();
+    for (let i = 0; i< examData.length; i++) {
+      for (let j = 0; j< examData[i]['courseMarks'].length; j++) {
+        if (examData[i]['courseMarks'][j]['marks'] == null) {
+          continue;
+        }
+        if (this.marksMap.has(examData[i]['courseMarks'][j]['subjectName'])) {
+          let myArray = this.marksMap.get(examData[i]['courseMarks'][j]['subjectName']);
+          examData[i]['courseMarks'][j]['examName'] = examData[i]['examName'];
+          myArray.push(examData[i]['courseMarks'][j]);
+          this.marksMap.set(examData[i]['courseMarks'][j]['subjectName'], myArray);
+        } else {
+          let myArray = [];
+          examData[i]['courseMarks'][j]['examName'] = examData[i]['examName'];
+          myArray.push(examData[i]['courseMarks'][j]);
+          this.marksMap.set(examData[i]['courseMarks'][j]['subjectName'], myArray);
+        }
+
+      }
+    }
+    this.subjectsArray = [];
+    let i = 0;
+    this.marksMap.forEach((value, keys) => {
+      this.subjectsArray.push(keys);
+      if (i == this.currentActive) {
+        this.changeSubject(keys, i);
+      }
+      i++;
+    });
+  }
+
+
   getReportsArray() {
     this.marksService.getStudentReportsByStudentId(this.user['studentId'])
       .subscribe( (data) => {
@@ -112,6 +156,7 @@ export class AnalyticsPage {
   }
 
   ionViewWillEnter() {
+    this.getAnalyticsMarks();
     this.getReportsArray();
   }
 
@@ -210,33 +255,32 @@ export class AnalyticsPage {
     console.log('ionViewDidLoad AnalyticsPage');
   }
 
+  getValidMarks(marks) {
+    return  marks.toFixed(2);
+  }
 
-  changeSubject(i) {
 
+  changeSubject(subjectToShow, i) {
     this.currentActive = i;
-    let subject = '';
-    let count = 0;
-    if (i > 0 ) {
-      this.subject = this.subjects[i - 1];
-      this.teacherMap.forEach((value, keys) => {
-        if (count == i) {
-          subject = keys;
-        }
-        count++;
-      });
-      this.populateColumnChartDataTest(this.examMarksArray[i-1], this.sectionAvgArray[i-1], this.classAvgArray[i-1]);
-      this.populateColumnChartDataExams(this.examMarksArray[i-1], this.sectionAvgArray[i-1], this.classAvgArray[i-1]);
-
-      this.populateLineChartDataTest(this.examMarksArray[i-1],  this.sectionAvgArray[i-1], this.classAvgArray[i-1]);
-      this.populateLineChartDataExams(this.examMarksArray[i-1],  this.sectionAvgArray[i-1], this.classAvgArray[i-1]);
-      /*
-          this.navCtrl.push(AnalyticsDetailsPage, {
-            examMarksArray: this.examMarksArray[i],
-            sectionAvgArray: this.sectionAvgArray[i],
-            classAvgArray: this.classAvgArray[i],
-            subject: subject
-          });*/
+    let marksArray = this.marksMap.get(subjectToShow);
+    let drawableTable = new Array([]);
+    drawableTable[0] = [subjectToShow, 'Self' ,'SecAvg.', 'ClassAvg.'];
+    for (let i = 0; i< marksArray.length; i++) {
+      drawableTable.push([marksArray[i]['examName'] , marksArray[i]['marks'], marksArray[i]['sectionAvg'], marksArray[i]['classAvg']]);
     }
+    let options =  {
+      title: 'Students Performance',
+      hAxis: {title: subjectToShow},
+      vAxis: {title: 'Percentage', minValue: 0, maxValue: 100},
+      legend: {
+        position: 'top',
+      }
+    };
+    this.columnChartExam = {
+      chartType: 'ColumnChart',
+      dataTable: drawableTable,
+      options: options
+    };
   }
 
 

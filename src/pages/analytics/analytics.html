@@ -15,43 +15,26 @@
 
 
 <ion-content padding>
-  <!--<ion-scroll scrollX="true" class="scroll-horizontal">
-    <ng-container  >
-      <div class="subject" [ngClass]="!currentActive ? 'active': ''"  (click)="changeSubject(0)" >
-        All
-      </div>
-    </ng-container>
-    <ng-container>
-      <div *ngFor="let subject of subjects; let i = index" class="subject" [ngClass]="currentActive === i+1 ? 'active': ''"  (click)="changeSubject(i+1)" >
-        {{subject}}
-      </div>
-    </ng-container>
-  </ion-scroll>
+  <div class="card-div marks-div" no-padding>
+    <div *ngIf="!marksMap">
+      <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
+    </div>
+    <div *ngIf=" (marksMap && ( marksMap.size === 0))">
+      There is no analytics data available for this user.
+    </div>
 
-  <div *ngIf="!currentActive">
-    <div *ngFor="let columnChart of columnCharts">
-      <google-chart [data]="columnChart"></google-chart>
+    <ion-scroll *ngIf="subjectsArray && subjectsArray.length > 0" scrollX="true" class="scroll-horizontal">
+      <ng-container >
+        <div *ngFor="let subject of subjectsArray; let i = index" class="subject" [ngClass]="currentActive === i ? 'active': ''"  (click)="changeSubject(subject, i)" >
+          {{subject}}
+        </div>
+      </ng-container>
+    </ion-scroll>
+
+    <div *ngIf="marksMap && marksMap.size > 0" >
+        <google-chart [data]="columnChartExam"></google-chart>
     </div>
   </div>
-  <div *ngIf="currentActive">
-    <ion-segment [(ngModel)]="viewType" color="primary" >
-      <ion-segment-button value="columnChart">
-        Bar Graph
-      </ion-segment-button>
-      <ion-segment-button value="lineChart">
-        Line Graph
-      </ion-segment-button>
-    </ion-segment>
-    <div *ngIf="viewType == 'columnChart'">
-    <google-chart [data]="columnChartTest"></google-chart>
-    <google-chart [data]="columnChartExam"></google-chart>
-    </div>
-    <div *ngIf="viewType == 'lineChart'">
-      <google-chart [data]="columnLineChartTest"></google-chart>
-      <google-chart [data]="columnLineChartExam"></google-chart>
-
-    </div>
-  </div>-->
   <div class="card-div marks-div">
     <div class="std-label">Report Cards</div>
     <div class="" *ngIf="!reportsArray">
