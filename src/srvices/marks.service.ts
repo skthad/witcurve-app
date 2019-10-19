@@ -71,4 +71,9 @@ export class MarksService {
     return this.http.get( serviceUrl,  {responseType: 'arraybuffer'});
   }
 
+  getAnalyticsMarks(studentId) {
+    const serviceUrl = `${this.serverUrl}/api/analytics/student/${studentId}`;
+    return this.http.get(serviceUrl);
+  }
+
 }
