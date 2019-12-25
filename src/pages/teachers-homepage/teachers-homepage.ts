@@ -132,6 +132,8 @@ export class TeachersHomepagePage {
       } else {
         this.getSlotCourseDetails();
       }
+    } else {
+      this.getSlotCourseDetails();
     }
     // this.testUpdateFunction();
     // this.assignmentUpdateFunction();
