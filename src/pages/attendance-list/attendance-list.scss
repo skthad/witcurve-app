@@ -39,4 +39,12 @@ page-attendance-list {
   .take-attendance .scroll-content {
     margin-bottom: 50px !important;
   }
+
+  .row {
+    min-height: 35px;
+  }
+  .list-header-ios {
+    border-top: 1px solid #dedede;
+    border-bottom: none;
+  }
 }
