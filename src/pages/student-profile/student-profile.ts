@@ -31,10 +31,9 @@ export class StudentProfilePage {
   city: any;
   user;
   courseId;
-  examMarksData;
-  testMarksData;
-  assignmentMarksData;
   testAssignmentMarksData;
+  testAssignmentGradeData;
+  testAssignmentData;
 
   course;
   studentObject;
@@ -50,7 +49,6 @@ export class StudentProfilePage {
     this.user = this.ds.getUser();
     this.getStudentData();
     this.getTestAssignmentMarks();
-    this.getExamMarks()
   }
 
   ionViewDidLoad() {
@@ -61,14 +59,22 @@ export class StudentProfilePage {
       // this.marksService.getAllTestMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
       // this.marksService.getAllAssignmentMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
       // this.marksService.getAllPublishedExamMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'), true, 'EXAM'),
-      this.marksService.getStudentMarksByStudentIdAndCourseId(this.studentData['id'], this.courseId, this.user['sessionStartDate'], moment().format('YYYY-MM-DD'))
+      this.marksService.getStudentMarksByStudentIdAndCourseId(this.studentData['id'], this.courseId, this.user['sessionStartDate'], moment().format('YYYY-MM-DD')),
+      this.marksService.getAllGradesByStudentIdAndCourseId(this.studentData['id'], this.courseId, this.user['sessionStartDate'], moment().format('YYYY-MM-DD'))
+
     )
-      .subscribe( ([all]) => {
-        this.testAssignmentMarksData = all;
+      .subscribe( ([allMarks, allGrades]) => {
+        this.testAssignmentMarksData = allMarks;
+        this.testAssignmentData = allMarks;
+        this.testAssignmentGradeData = allGrades;
+        for (let gradeData of this.testAssignmentGradeData) {
+          this.testAssignmentData.push(gradeData);
+        }
+        this.testAssignmentData.sort((a, b) => ((a.examDate ? moment(a.examDate) : moment(a.eventOrExamDate)) < (b.examDate ? moment(b.examDate) : moment(b.eventOrExamDate)) ? -1 : 1));
         var testIndex = 1;
         var assignmentIndex = 1;
         var periodicTestIndex = 1;
-        this.testAssignmentMarksData.forEach((data) => {
+        this.testAssignmentData.forEach((data) => {
           if (data.eventDTO) {
             if (data.eventDTO.type == 'TEST') {
               data.index = testIndex;
@@ -91,14 +97,6 @@ export class StudentProfilePage {
 
   }
 
-  getExamMarks() {
-    // this.marksService.getAllExamMarksForAStudentInCourse(this.studentData['id'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'))
-    //   .subscribe( (data) => {
-    //     this.examMarksData = data;
-    //   }, (error) => {
-    //
-    //   });
-  }
 
   getStudentData() {
       console.log(this.studentData);

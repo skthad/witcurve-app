@@ -49,10 +49,11 @@ export class SubjectDetailPage {
   courseContentParent = [];
   user;
   courseContentMap = new Map();
-  testMarksData;
   assignmentMarksData;
   examMarksData;
   testAssignmentMarksData;
+  testAssignmentGradeData;
+  testAssignmentData;
 
   constructor(public navCtrl: NavController,
               private marksService: MarksService,
@@ -142,21 +143,25 @@ export class SubjectDetailPage {
   }
 
   getTestAssignmentMarks() {
-    this.testMarksData = [];
-    this.assignmentMarksData = [];
-    this.examMarksData = [];
     Observable.forkJoin(
       // this.marksService.getAllTestMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
       // this.marksService.getAllAssignmentMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD')),
       // this.marksService.getAllPublishedExamMarksForAStudentInCourse(this.user['studentId'], this.courseId, this.user['termStartDate'], moment().format('YYYY-MM-DD'), true, 'EXAM'),
-      this.marksService.getStudentMarksByStudentIdAndCourseId(this.user['studentId'], this.courseId, this.user['sessionStartDate'], moment().format('YYYY-MM-DD'))
+      this.marksService.getStudentMarksByStudentIdAndCourseId(this.user['studentId'], this.courseId, this.user['sessionStartDate'], moment().format('YYYY-MM-DD')),
+      this.marksService.getAllGradesByStudentIdAndCourseId(this.user['studentId'], this.courseId, this.user['sessionStartDate'], moment().format('YYYY-MM-DD'))
     )
-      .subscribe( ([all]) => {
-        this.testAssignmentMarksData = all;
+      .subscribe( ([allMarks, allGrades]) => {
+        this.testAssignmentMarksData = allMarks;
+        this.testAssignmentData = allMarks;
+        this.testAssignmentGradeData = allGrades;
+        for ( let gradeMark of this.testAssignmentGradeData) {
+          this.testAssignmentData.push(gradeMark);
+        }
+        this.testAssignmentData.sort((a, b) => ((a.examDate ? moment(a.examDate) : moment(a.eventOrExamDate)) < (b.examDate ? moment(b.examDate) : moment(b.eventOrExamDate)) ? -1 : 1));
         var testIndex = 1;
         var assignmentIndex = 1;
         var periodicTestIndex = 1;
-        this.testAssignmentMarksData.forEach((data) => {
+        this.testAssignmentData.forEach((data) => {
           if (data.eventDTO) {
             if (data.eventDTO.type == 'TEST') {
               data.index = testIndex;
@@ -170,39 +175,8 @@ export class SubjectDetailPage {
             }
           }
         });
-        // this.testMarksData = test;
-        // this.assignmentMarksData=  assignment;
-        // this.testAssignmentMarksData = [];
-        // this.examMarksData = exam;
-        // this.testMarksData.forEach((data) => {
-        //   data.date = data.eventDTO.date;
-        //   this.testAssignmentMarksData.push(data);
-        // });
-        // this.assignmentMarksData.forEach((data) => {
-        //   data.date = data.eventDTO.date;
-        //   this.testAssignmentMarksData.push(data);
-        // });
-        // this.examMarksData.forEach((data) => {
-        //   data.date = data.examCourseDetailsDTO.date;
-        //   this.testAssignmentMarksData.push(data);
-        // });
-        // this.testAssignmentMarksData.sort((a, b) => moment(a.date) < moment(b.date) ? -1 : 1);
-        // var testNum = 1;
-        // var assignmentNum = 1;
-        // for (let i = 0; i< this.testAssignmentMarksData.length; i++) {
-        //   if (this.testAssignmentMarksData[i].eventDTO && this.testAssignmentMarksData[i].eventDTO.type == 'TEST') {
-        //     this.testAssignmentMarksData[i].index = testNum;
-        //     testNum += 1;
-        //   } else  if (this.testAssignmentMarksData[i].eventDTO && this.testAssignmentMarksData[i].eventDTO.type == 'ASSIGNMENT') {
-        //     this.testAssignmentMarksData[i].index = assignmentNum;
-        //     assignmentNum += 1;
-        //   }
-        //
-        // }
-
-
       }, (error) => {
-          this.testAssignmentMarksData = [];
+          this.testAssignmentData = [];
       });
 
 

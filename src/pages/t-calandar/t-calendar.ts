@@ -8,6 +8,7 @@ import {TeachersAddEventPage} from "../teacher-add-event/teachers-add-event";
 import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
 import {forkJoin} from "rxjs/observable/forkJoin";
 import {CommonService} from "../../srvices/common.service";
+import {CustomAnalyticsService} from "../../srvices/custom-analytics.service";
 
 /**
  * Generated class for the TCalandarPage page.
@@ -44,6 +45,7 @@ export class TCalendarPage {
   constructor(public navCtrl: NavController, public navParams: NavParams,
     private eventService: EventService,
     private ds: DataService,
+    private caService: CustomAnalyticsService,
     private commonService: CommonService,
     private modalCtrl: ModalController,
     private teacherService: TeacherService) {
@@ -61,6 +63,9 @@ export class TCalendarPage {
 
   }
 
+  ionViewDidEnter() {
+    this.caService.trackView('Staff Calendar');
+  }
 
   ionViewWillEnter() {
     this.user = this.ds.getUser();
