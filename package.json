@@ -29,6 +29,7 @@
     "@ionic-native/fcm": "^4.20.0",
     "@ionic-native/file": "^4.20.0",
     "@ionic-native/file-opener": "^4.20.0",
+    "@ionic-native/firebase-analytics": "^4.20.0",
     "@ionic-native/in-app-browser": "^4.20.0",
     "@ionic-native/keyboard": "^5.6.1",
     "@ionic-native/local-notifications": "^4.20.0",
@@ -45,6 +46,7 @@
     "cordova-plugin-fcm-with-dependecy-updated": "^3.2.0",
     "cordova-plugin-file": "^6.0.2",
     "cordova-plugin-file-opener2": "^2.2.1",
+    "cordova-plugin-firebase-analytics": "4.0.1",
     "cordova-plugin-inappbrowser": "^3.1.0",
     "cordova-plugin-ionic-keyboard": "^2.2.0",
     "cordova-plugin-ionic-webview": "^1.2.1",
@@ -112,7 +114,8 @@
       "cordova-plugin-file": {},
       "cordova-plugin-file-opener2": {
         "ANDROID_SUPPORT_V4_VERSION": "27.+"
-      }
+      },
+      "cordova-plugin-firebase-analytics": {}
     },
     "platforms": [
       "android",

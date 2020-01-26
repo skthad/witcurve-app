@@ -7,6 +7,7 @@ import {Subject} from "rxjs";
 import {forkJoin} from "rxjs/observable/forkJoin";
 import {TestAssignmentModalPage} from "../modals/test-assignment-modal/test-assignment-modal";
 import {CommonService} from "../../srvices/common.service";
+import {CustomAnalyticsService} from "../../srvices/custom-analytics.service";
 
 /**
  * Generated class for the CalenderPage page.
@@ -42,6 +43,7 @@ export class CalenderPage {
   constructor(public navCtrl: NavController, public navParams: NavParams,
               private ds: DataService,
               private commonService: CommonService,
+              private caService: CustomAnalyticsService,
               private modalCtrl: ModalController,
               private eventService: EventService) {
     if (this.navParams.get('date')) {
@@ -69,6 +71,10 @@ export class CalenderPage {
 
   ionViewDidLoad() {
 
+  }
+
+  ionViewDidEnter() {
+    this.caService.trackView('Calendar');
   }
 
 

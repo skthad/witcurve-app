@@ -3,6 +3,7 @@ import {IonicPage, LoadingController, NavController, NavParams} from 'ionic-angu
 import {DataService} from "../../srvices/data.service";
 import {MarksService} from "../../srvices/marks.service";
 import {CommonService} from "../../srvices/common.service";
+import {CustomAnalyticsService} from "../../srvices/custom-analytics.service";
 /**
  * Generated class for the AnalyticsPage page.
  *
@@ -56,6 +57,7 @@ export class AnalyticsPage {
   subjectsArray;
   constructor(public navCtrl: NavController,
               private ds: DataService,
+              private caService: CustomAnalyticsService,
               private commonService: CommonService,
               private marksService: MarksService,
               private loadingCtrl: LoadingController,
@@ -253,6 +255,10 @@ export class AnalyticsPage {
 
   ionViewDidLoad() {
     console.log('ionViewDidLoad AnalyticsPage');
+  }
+
+  ionViewDidEnter() {
+    this.caService.trackView('Analytics');
   }
 
   getValidMarks(marks) {

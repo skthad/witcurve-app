@@ -9,6 +9,7 @@ import {DataService} from "../../srvices/data.service";
 import * as moment from "moment";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {forkJoin} from "rxjs/observable/forkJoin";
+import {CustomAnalyticsService} from "../../srvices/custom-analytics.service";
 /**
  * Generated class for the TeachersHomepagePage page.
  *
@@ -42,6 +43,7 @@ export class TeachersHomepagePage {
     public modalCtrl: ModalController,
     public teacherService: TeacherService,
     private ds: DataService,
+    private caService: CustomAnalyticsService,
     private schoolMailService: SchoolMailService,
     public menuCtrl: MenuController
     ) {
@@ -58,6 +60,9 @@ export class TeachersHomepagePage {
       })
     }
 
+  ionViewDidEnter() {
+    this.caService.trackView('Staff Diary');
+  }
   ionViewWillEnter() {
     this.user = this.ds.getUser();
     this.today = Date.now();

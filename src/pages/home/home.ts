@@ -8,6 +8,7 @@ import {EventService} from "../../srvices/event.service";
 import {forkJoin} from "rxjs/observable/forkJoin";
 import {SchoolMailService} from "../../srvices/school-mail.service";
 import {PaymentsPage} from "../payments/payments";
+import {CustomAnalyticsService} from "../../srvices/custom-analytics.service";
 
 @Component({
   selector: 'page-home',
@@ -33,6 +34,7 @@ export class HomePage {
   constructor(public navCtrl: NavController,
               public modalCtrl: ModalController,
               private menuCtrl: MenuController,
+              private caService: CustomAnalyticsService,
               private ds: DataService,
               private schoolMailService: SchoolMailService,
               public pds: ParentDiaryService) {
@@ -120,6 +122,10 @@ export class HomePage {
       }
     );
 
+  }
+
+  ionViewDidEnter() {
+    this.caService.trackView('Diary');
   }
 
   ionViewDidLoad() {
