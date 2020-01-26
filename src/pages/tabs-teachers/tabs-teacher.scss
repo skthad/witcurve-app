@@ -1,0 +1,17 @@
+page-tabs-teacher {
+  /*#tab-t0-2 ion-icon{
+    size: 10px 10px;
+    border: 10px;
+    box-sizing: border-box;
+    background-color: red;
+  }*/
+  .badge-md, .badge-ios {
+    background-color: red;
+  }
+  .has-icon .tab-badge {
+    right: calc(50% - 15px);
+    top: 5%;
+    padding: 1px 4px;
+    font-size: 8px;
+  }
+}
