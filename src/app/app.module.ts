@@ -96,6 +96,8 @@ import {TimetablePage} from "../pages/timetable/timetable";
 import {FCM} from "@ionic-native/fcm";
 import { File } from '@ionic-native/file';
 import { FileOpener } from '@ionic-native/file-opener';
+import {FirebaseAnalytics} from "@ionic-native/firebase-analytics";
+import {CustomAnalyticsService} from "../srvices/custom-analytics.service";
 
 
 
@@ -210,6 +212,7 @@ const components = [MyApp,
     NoticeService,
     ParentService,
     EventService,
+    CustomAnalyticsService,
     MarksService,
     CommonService,
     ScreenOrientation,
@@ -217,6 +220,7 @@ const components = [MyApp,
     FileOpener,
     InAppBrowser,
     Keyboard,
+    FirebaseAnalytics,
     FCM,
     Deeplinks,
     HttpClient,

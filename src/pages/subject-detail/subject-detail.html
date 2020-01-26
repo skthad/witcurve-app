@@ -31,28 +31,30 @@
 
   <div>
     <div class="card-div marks-div">
-      <div class="std-label">Marks</div>
-      <div class="" *ngIf="!testAssignmentMarksData">
+      <div class="std-label">Marks/Grades</div>
+      <div class="" *ngIf="!testAssignmentData">
         <ion-spinner cssClass="spinner" item-start name="crescent"></ion-spinner>
       </div>
-      <table *ngIf="testAssignmentMarksData && testAssignmentMarksData.length > 0">
+      <table *ngIf="testAssignmentData && testAssignmentData.length > 0">
         <tr>
           <th>{{firstTeacher.course.displayName}}</th>
           <th>Date</th>
-          <th>Marks</th>
+          <th>Marks/Grades</th>
         </tr>
-        <tr *ngFor="let test of testAssignmentMarksData">
+        <tr *ngFor="let test of testAssignmentData">
           <td *ngIf="test.eventDTO" width="40%">{{test.eventDTO.type.toString().split('_').join(' ') | titlecase}}  {{test.index}}</td>
           <td *ngIf="!test.eventDTO" width="40%">{{test.examName.toString() | titlecase}}</td>
-          <td width="30%">{{test.eventOrExamDate | date : 'dd-MM-yyyy'}}</td>
-          <td width="30%" *ngIf="test.eventDTO">{{test.marks}}/{{test.eventDTO.fullMarks}}</td>
-          <td width="30%" *ngIf="!test.eventDTO">{{test.marks}}/{{test.reportCardDesignDTO.marks}}</td>
+          <td width="30%" *ngIf="test.examDate"> {{test.examDate | date : 'dd-MM-yyyy'}}</td>
+          <td width="30%" *ngIf="!test.examDate"> {{test.eventOrExamDate | date : 'dd-MM-yyyy'}}</td>
+          <td width="30%" *ngIf="test.courseGrade">{{test.courseGrade}}</td>
+          <td width="30%" *ngIf="!test.courseGrade && test.eventDTO">{{test.marks}}/{{test.eventDTO.fullMarks}}</td>
+          <td width="30%" *ngIf="!test.courseGrade && !test.eventDTO">{{test.marks}}/{{test.reportCardDesignDTO.marks}}</td>
         </tr>
 
 
       </table>
-      <div *ngIf=" (testAssignmentMarksData && testAssignmentMarksData.length === 0)">
-        There is no marks data available for this subject.
+      <div *ngIf=" (testAssignmentData && testAssignmentData.length === 0)">
+        There is no marks/grades data available for this subject.
       </div>
     </div>
   </div>
